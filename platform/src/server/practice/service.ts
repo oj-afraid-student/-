@@ -8,6 +8,7 @@ import type {
   SubmissionDetail,
   SubmissionSummary,
   SubmitPracticeResult,
+  TeacherAnswerReview,
 } from '@/shared/contracts';
 import { withTransaction } from '@/server/db';
 import { ApiError } from '@/server/http';
@@ -178,46 +179,57 @@ export async function submitPractice(
   });
 }
 
-export async function getSubmission(userId: string, id: string): Promise<SubmissionDetail> {
+/** Reuse within a caller-authorized database transaction; never call without an ownership check. */
+export async function readSubmission(
+  client: PoolClient,
+  userId: string,
+  id: string,
+): Promise<SubmissionDetail> {
   resourceId(id);
+  const { rows } = await client.query<SubmissionSummary>(
+    `SELECT ${summaryColumns} FROM submission s JOIN practice p ON p.id = s.practice_id
+      WHERE s.id = $1 AND p.user_id = $2`,
+    [id, userId],
+  );
+  if (!rows.length) missing();
+  const { practice, versions } = await ownedPractice(client, userId, rows[0].practiceId);
+  const { rows: saved } = await client.query<{
+    practiceItemId: string;
+    answer: Answer;
+    isCorrect: boolean | null;
+    review: TeacherAnswerReview | null;
+  }>(
+    `SELECT practice_item_id AS "practiceItemId", answer, is_correct AS "isCorrect",
+      to_jsonb(submission_answer)->'teacher_review' AS review
+      FROM submission_answer WHERE submission_id = $1`,
+    [id],
+  );
+  const items: ResultItem[] = practice.items.map((item, index) => {
+    const answer = saved.find((entry) => entry.practiceItemId === item.id);
+    if (!answer) throw new Error('Stored submission is incomplete');
+    return {
+      practiceItemId: item.id,
+      question: item.question,
+      answer: answer.answer,
+      ...(answer.review ? { review: answer.review } : {}),
+      reference: {
+        answerText: versions[index].reference.answerText,
+        explanation: versions[index].reference.explanation,
+      },
+      evaluation:
+        answer.isCorrect === null
+          ? { status: 'PENDING_REVIEW', isCorrect: null, score: null }
+          : answer.isCorrect
+            ? { status: 'CORRECT', isCorrect: true, score: 1 }
+            : { status: 'INCORRECT', isCorrect: false, score: 0 },
+    };
+  });
+  return { ...summary(rows[0]), items };
+}
+export async function getSubmission(userId: string, id: string): Promise<SubmissionDetail> {
   return withTransaction(async (client) => {
     await client.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
-    const { rows } = await client.query<SubmissionSummary>(
-      `SELECT ${summaryColumns} FROM submission s JOIN practice p ON p.id = s.practice_id
-        WHERE s.id = $1 AND p.user_id = $2`,
-      [id, userId],
-    );
-    if (!rows.length) missing();
-    const { practice, versions } = await ownedPractice(client, userId, rows[0].practiceId);
-    const { rows: saved } = await client.query<{
-      practiceItemId: string;
-      answer: Answer;
-      isCorrect: boolean | null;
-    }>(
-      `SELECT practice_item_id AS "practiceItemId", answer, is_correct AS "isCorrect"
-        FROM submission_answer WHERE submission_id = $1`,
-      [id],
-    );
-    const items: ResultItem[] = practice.items.map((item, index) => {
-      const answer = saved.find((entry) => entry.practiceItemId === item.id);
-      if (!answer) throw new Error('Stored submission is incomplete');
-      return {
-        practiceItemId: item.id,
-        question: item.question,
-        answer: answer.answer,
-        reference: {
-          answerText: versions[index].reference.answerText,
-          explanation: versions[index].reference.explanation,
-        },
-        evaluation:
-          answer.isCorrect === null
-            ? { status: 'PENDING_REVIEW', isCorrect: null, score: null }
-            : answer.isCorrect
-              ? { status: 'CORRECT', isCorrect: true, score: 1 }
-              : { status: 'INCORRECT', isCorrect: false, score: 0 },
-      };
-    });
-    return { ...summary(rows[0]), items };
+    return readSubmission(client, userId, id);
   });
 }
 

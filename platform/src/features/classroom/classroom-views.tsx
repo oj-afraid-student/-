@@ -151,6 +151,9 @@ function StudentClassrooms() {
       <div className="classroom-workbench">
         <div className="classroom-stack">
           <h2 className="classroom-list-title">已加入的班级</h2>
+          <Link className="btn primary" href="/tasks">
+            查看班级任务
+          </Link>
           {loading ? (
             <LoadingState />
           ) : error ? (
@@ -344,6 +347,9 @@ export function TeacherClassroomView({ id }: { id: string }) {
             </section>
             <section className="panel">
               <h2>已发布任务</h2>
+              <Link className="btn primary" href={`/teacher/classes/${id}/prepare`}>
+                备题与发布任务
+              </Link>
               {data.tasks.length ? (
                 <ul className="classroom-tasks">
                   {data.tasks.map((task) => (

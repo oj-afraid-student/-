@@ -17,6 +17,7 @@ import {
 } from '@/shared/ui/common';
 import { Icon } from '@/shared/ui/icons';
 import { QuestionContent, QuestionStructure } from './question-renderer';
+import { TeacherReviewFeedback } from '@/features/classroom/answer-review-form';
 
 const evaluations = {
   CORRECT: { label: '正确', className: 'green', icon: 'check' },
@@ -214,6 +215,7 @@ function ResultContent({ result }: { result: SubmissionDetail }) {
                 <summary>查看解析与依据</summary>
                 <MathText>{item.reference.explanation}</MathText>
               </details>
+              {item.review && <TeacherReviewFeedback review={item.review} />}
             </article>
           );
         })}
@@ -221,7 +223,7 @@ function ResultContent({ result }: { result: SubmissionDetail }) {
     </>
   );
 }
-function AnswerReview({ question, answer }: { question: PublicQuestion; answer: Answer }) {
+export function AnswerReview({ question, answer }: { question: PublicQuestion; answer: Answer }) {
   if (answer.type === 'SINGLE_CHOICE') return <MathText>{answer.selectedOptionId}</MathText>;
   if (answer.type === 'MULTIPLE_CHOICE')
     return <MathText>{answer.selectedOptionIds.join('、')}</MathText>;

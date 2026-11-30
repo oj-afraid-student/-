@@ -37,7 +37,7 @@ export function TaskReportView({ id, taskId }: { id: string; taskId: string }) {
 
   return (
     <>
-      <Link className="classroom-back" href={`/teacher/classes/${id}`}>
+      <Link className="btn classroom-return-button" href={`/teacher/classes/${id}`}>
         ← 返回班级
       </Link>
       <PageHead
@@ -77,6 +77,7 @@ export function TaskReportView({ id, taskId }: { id: string; taskId: string }) {
                         <th scope="col">状态</th>
                         <th scope="col">得分</th>
                         <th scope="col">提交日期</th>
+                        <th scope="col">作答详情</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -90,6 +91,21 @@ export function TaskReportView({ id, taskId }: { id: string; taskId: string }) {
                             </td>
                             <td>{student.score === null ? '—' : `${student.score} 分`}</td>
                             <td>{student.submittedAt ? dateLabel(student.submittedAt) : '—'}</td>
+                            <td>
+                              {student.status === 'NOT_SUBMITTED' ? (
+                                <button className="btn small" disabled title="学生提交后即可查看">
+                                  尚未提交
+                                </button>
+                              ) : (
+                                <Link
+                                  className="btn small"
+                                  aria-label={`查看 ${student.username} 的作答`}
+                                  href={`/teacher/classes/${id}/tasks/${taskId}/students/${student.studentId}`}
+                                >
+                                  查看作答
+                                </Link>
+                              )}
+                            </td>
                           </tr>
                         );
                       })}

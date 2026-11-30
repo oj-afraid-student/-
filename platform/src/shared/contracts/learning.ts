@@ -119,11 +119,19 @@ export type Evaluation =
   | { status: 'INCORRECT'; isCorrect: false; score: 0 }
   | { status: 'PENDING_REVIEW'; isCorrect: null; score: null };
 export interface ResultItem {
+  review?: TeacherAnswerReview;
   practiceItemId: string;
   question: PublicQuestion;
   answer: Answer;
   evaluation: Evaluation;
   reference: { answerText: string; explanation: string };
+}
+export interface TeacherAnswerReview {
+  revision: number;
+  decision: 'CORRECT' | 'INCORRECT';
+  feedback: string;
+  reviewerName: string;
+  reviewedAt: string;
 }
 export interface SubmissionSummary {
   id: string;

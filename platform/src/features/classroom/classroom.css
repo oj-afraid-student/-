@@ -7,6 +7,77 @@
   --gradient-end: #edf9f5;
   --shadow-color: rgb(18 82 132 / 23%);
 }
+.classroom-return-button {
+  margin-bottom: 18px;
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+.student-answer-content {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  background: var(--wash);
+  padding: 18px;
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+.student-answer-content h3 {
+  margin-bottom: 10px;
+}
+.student-answer-reference {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.student-answer-reference summary {
+  cursor: pointer;
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+.student-answer-reference h3 {
+  margin: 16px 0 8px;
+}
+.teacher-review-panel {
+  margin-top: 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 20px;
+  background: var(--wash);
+}
+.teacher-review-options {
+  border: 0;
+  padding: 0;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.teacher-review-options legend {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.teacher-review-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 12px;
+  background: white;
+  cursor: pointer;
+}
+.teacher-review-options label:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+.teacher-review-feedback {
+  padding: 16px;
+  margin: 16px 0;
+  border-left: 4px solid var(--accent);
+  background: var(--wash);
+}
+.teacher-review-feedback small {
+  color: var(--muted);
+}
 
 .classroom-stack,
 .classroom-cards {

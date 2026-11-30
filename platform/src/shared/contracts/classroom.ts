@@ -1,5 +1,13 @@
 import type { GradingStatus } from './learning';
 import type { ProgressOverview } from './progress';
+import type { SubmissionDetail } from './learning';
+
+export interface ClassroomStudentSubmission {
+  classroomName: string;
+  taskTitle: string;
+  student: { studentId: string; username: string };
+  result: SubmissionDetail;
+}
 
 export interface ClassroomSummary {
   id: string;

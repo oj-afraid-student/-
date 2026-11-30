@@ -1,4 +1,4 @@
-.points {
+.profile-points {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: 14px;
@@ -7,40 +7,40 @@
   padding: 0;
 }
 
-.point {
+.profile-point {
   display: grid;
   align-content: start;
   gap: 8px;
 }
 
-.point p,
-.point h3 {
+.profile-point p,
+.profile-point h3 {
   margin: 0;
 }
 
-.heading {
+.profile-point-heading {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
 }
 
-.heading h3 {
+.profile-point-heading h3 {
   font-size: 1rem;
   line-height: 1.35;
 }
 
-.heading span {
+.profile-point-heading span {
   flex: none;
 }
 
-.accuracy {
+.profile-point-accuracy {
   display: grid;
   gap: 4px;
   font-size: 0.875rem;
 }
 
-.accuracy progress {
+.profile-point-accuracy progress {
   width: 100%;
   accent-color: var(--accent);
 }

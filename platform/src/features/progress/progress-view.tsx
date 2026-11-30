@@ -6,7 +6,6 @@ import { useSession } from '@/features/auth/session';
 import { useResource } from '@/shared/api/use-resource';
 import type { ProgressOverview, StudentProgress } from '@/shared/contracts';
 import { EmptyState, ErrorState, LoadingState, PageHead } from '@/shared/ui/common';
-import styles from './progress.module.css';
 
 const percent = new Intl.NumberFormat('zh-CN', { style: 'percent', maximumFractionDigits: 1 });
 const evidence = {
@@ -109,7 +108,7 @@ export function ProgressDetails({
           <p className="field-hint">
             正确率按已判定题次计算。每个知识点至少需要 {minimumGradedCount} 次判定才达到参考门槛。
           </p>
-          <ul className={styles.points}>
+          <ul className="profile-points">
             {visible.map((point) => {
               const status = evidence[point.status];
               const recentSubmissionId =
@@ -117,8 +116,8 @@ export function ProgressDetails({
                   ? point.latestSubmissionId
                   : null;
               return (
-                <li key={point.id} className={`panel ${styles.point}`}>
-                  <div className={styles.heading}>
+                <li key={point.id} className="panel profile-point">
+                  <div className="profile-point-heading">
                     <h3>{point.title}</h3>
                     <span className={status.style}>{status.label}</span>
                   </div>
@@ -128,7 +127,7 @@ export function ProgressDetails({
                     {point.correctCount} 次
                   </p>
                   {point.accuracy !== null && (
-                    <div className={styles.accuracy}>
+                    <div className="profile-point-accuracy">
                       <span>正确率 {percent.format(point.accuracy)}</span>
                       {point.status === 'ENOUGH_EVIDENCE' && (
                         <progress value={point.accuracy} max={1} aria-label="正确率" />

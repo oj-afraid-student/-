@@ -1,0 +1,61 @@
+import type { GradingStatus } from './learning';
+
+export interface ClassroomSummary {
+  id: string;
+  name: string;
+  memberCount: number;
+}
+
+export interface TeacherClassroom extends ClassroomSummary {
+  joinCode: string;
+}
+
+export interface ClassroomMember {
+  studentId: string;
+  username: string;
+  joinedAt: string;
+}
+
+export interface ClassroomTask {
+  id: string;
+  title: string;
+  publishedAt: string;
+}
+
+export interface ClassroomDetail {
+  classroom: TeacherClassroom;
+  members: ClassroomMember[];
+  tasks: ClassroomTask[];
+}
+
+export interface TaskStudentStatus {
+  studentId: string;
+  username: string;
+  status: GradingStatus | 'NOT_SUBMITTED';
+  score: number | null;
+  submittedAt: string | null;
+}
+
+export interface TaskKnowledgeStatus {
+  id: string;
+  title: string;
+  gradedCount: number;
+  correctCount: number;
+  accuracy: number | null;
+}
+
+export interface ClassroomTaskReport {
+  classroom: ClassroomSummary;
+  task: ClassroomTask;
+  questionCount: number;
+  counts: {
+    expected: number;
+    submitted: number;
+    missing: number;
+    pending: number;
+    scored: number;
+    averageScore: number | null;
+  };
+  students: TaskStudentStatus[];
+  knowledgePoints: TaskKnowledgeStatus[];
+}

@@ -69,12 +69,14 @@ export async function request<T>(
   return envelope.data;
 }
 
-export function safeReturnPath(value: string | null | undefined): string {
+export function safeReturnPath(value: string | null | undefined, fallback = '/learn'): string {
   if (
     !value ||
-    !/^\/(learn(?:\/|\?|$)|practice\/|results\/|history(?:\?|$)|knowledge-map(?:\?|$))/.test(value)
+    !/^\/(learn(?:\/|\?|$)|practice\/|results\/|history(?:\?|$)|knowledge-map(?:\?|$)|teacher(?:\/|\?|$)|classrooms(?:\?|$))/.test(
+      value,
+    )
   )
-    return '/learn';
-  if (value.includes('\\') || /[\r\n]/.test(value)) return '/learn';
+    return fallback;
+  if (value.includes('\\') || /[\r\n]/.test(value)) return fallback;
   return value;
 }

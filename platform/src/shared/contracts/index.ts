@@ -3,6 +3,7 @@ export * from './learning';
 export type ApiErrorCode =
   | 'VALIDATION_ERROR'
   | 'UNAUTHENTICATED'
+  | 'FORBIDDEN'
   | 'NOT_FOUND'
   | 'CONFLICT'
   | 'NOT_IMPLEMENTED'
@@ -15,6 +16,7 @@ export type ApiResponse<T> =
 export interface CurrentUser {
   id: string;
   username: string;
+  role?: 'STUDENT' | 'TEACHER';
 }
 
 export interface HealthStatus {

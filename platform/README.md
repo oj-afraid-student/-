@@ -51,6 +51,8 @@ export PATH="$HOME/.local/bin:$PATH"
 
 开发样例模式无需数据库、老师服务器或 AI 密钥。真实模式使用 PostgreSQL。按[数据库说明](db/README.md)完成迁移和内容导入后，即可登录、学习、作答及回看历史。health 不检查数据库。
 
+教师端初版支持教师登录、建班、成员管理及按任务查看学情。学生通过「我的班级」加入。开通教师账号、迁移数据库和联调任务快照见 [教师端班级与学情交接](docs/teacher-classroom-handoff.md)。
+
 ## 常用命令
 
 | 命令                     | 用途                                          |

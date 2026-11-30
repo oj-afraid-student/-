@@ -39,6 +39,21 @@ const navigation = [
     hint: '折叠 · 构造 · 动态量测',
   },
 ];
+const classroomNav = {
+  href: '/classrooms',
+  text: '我的班级',
+  theme: 'teacher',
+  icon: 'book',
+  hint: '使用班级码加入',
+};
+const teacherNav = {
+  href: '/teacher',
+  text: '班级工作台',
+  theme: 'teacher',
+  icon: 'book',
+  hint: '管理班级 · 查看学情',
+};
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -79,7 +94,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {children}
       </>
     );
-  if (pathname === '/knowledge-map')
+  const teacher = user?.role === 'TEACHER';
+  if (pathname === '/knowledge-map' && !teacher)
     return (
       <div className="graph-app" data-theme="graph">
         <header className="graph-topbar">
@@ -139,10 +155,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     : pathname.startsWith('/practice')
       ? '/practice/new'
       : pathname;
+  const items = teacher ? [teacherNav] : [...navigation, classroomNav];
   const current =
-    navigation.find(
-      (item) => currentPath === item.href || currentPath.startsWith(item.href + '/'),
-    ) ?? navigation.find((item) => item.href === '/learn')!;
+    items.find((item) => currentPath === item.href || currentPath.startsWith(item.href + '/')) ??
+    (teacher ? teacherNav : navigation[1]);
 
   return (
     <div className="student-app" data-theme={current.theme}>
@@ -153,16 +169,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <button className="nav-scrim" aria-label="关闭导航" onClick={() => setOpen(false)} />
       )}
       <aside className={`sidebar ${open ? 'is-open' : ''}`}>
-        <Link className="brand" href="/learn" onClick={() => setOpen(false)}>
+        <Link
+          className="brand"
+          href={teacher ? '/teacher' : '/learn'}
+          onClick={() => setOpen(false)}
+        >
           <span className="brandmark">知</span>
           <span>
             <strong>知序</strong>
-            <small>让抽象，变得可理解</small>
+            <small>{teacher ? '教师工作台' : '让抽象，变得可理解'}</small>
           </span>
         </Link>
-        <p className="nav-label">我的学习空间</p>
+        <p className="nav-label">{teacher ? '教学管理' : '我的学习空间'}</p>
         <nav aria-label="主要导航">
-          {navigation.map((item) => (
+          {items.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -179,19 +199,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <div className="sidebar-note">
-            <Icon name="diamond" />
-            <p>
-              从条件出发，
-              <br />
-              让每一步推理都有依据。
-            </p>
-          </div>
+          {!teacher && (
+            <div className="sidebar-note">
+              <Icon name="diamond" />
+              <p>
+                从条件出发，
+                <br />
+                让每一步推理都有依据。
+              </p>
+            </div>
+          )}
           <div className="user-card">
             <span className="avatar">{user?.username.slice(0, 1).toUpperCase() ?? '同'}</span>
             <span>
               <strong>{user?.username ?? '学习者'}</strong>
-              <small>高中数学 · 学生</small>
+              <small>高中数学 · {teacher ? '教师' : '学生'}</small>
             </span>
             <button
               className="icon-button"
@@ -222,12 +244,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Icon name="menu" />
             </button>
             <span className="breadcrumbs">
-              学习空间 <span>/</span> <b>{current.text}</b>
+              {teacher ? '教师端' : '学习空间'} <span>/</span> <b>{current.text}</b>
             </span>
           </div>
           <div className="row">
             <span className="subject-label">数学 · 立体几何</span>
-            <span className="tag green">学生端</span>
+            <span className="tag green">{teacher ? '教师端' : '学生端'}</span>
           </div>
         </header>
         {developmentFixtures && (
@@ -247,7 +269,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {children}
           <footer className="page-footer">
             <span>知序 · 理解空间，建立联系</span>
-            <span>学习 / 思考 / 回顾</span>
+            <span>{teacher ? '班级 / 学情' : '学习 / 思考 / 回顾'}</span>
           </footer>
         </main>
       </div>

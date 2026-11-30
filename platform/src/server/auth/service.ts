@@ -4,6 +4,7 @@ import type { Credentials, CurrentUser } from '@/shared/contracts';
 import { getPool, withTransaction } from '@/server/db';
 import { ApiError } from '@/server/http';
 import { hashPassword, verifyPassword } from './password';
+import { isTeacherAccount } from './teachers';
 
 export const SESSION_COOKIE = 'zhixu_session';
 export const SESSION_SECONDS = 8 * 60 * 60;
@@ -63,7 +64,7 @@ export async function registerUser(credentials: Credentials): Promise<CurrentUse
         'INSERT INTO app_user (username, password_hash) VALUES ($1, $2) RETURNING id, username',
         [credentials.username, passwordHash],
       );
-      return rows[0];
+      return { ...rows[0], role: 'STUDENT' };
     } catch (error) {
       if (errorCode(error) === '23505') {
         throw new ApiError('CONFLICT', 409, '用户名已存在，请换一个用户名。');
@@ -97,8 +98,12 @@ export async function loginUser(credentials: Credentials, previousToken?: string
         [account.id, tokenHash(token), expiresAt],
       );
     });
-    return { user: { id: account.id, username: account.username }, token, expiresAt };
+    return { user: userWithRole(account), token, expiresAt };
   });
+}
+
+function userWithRole({ id, username }: CurrentUser): CurrentUser {
+  return { id, username, role: isTeacherAccount(id) ? 'TEACHER' : 'STUDENT' };
 }
 
 export async function sessionUser(token: string | undefined): Promise<CurrentUser> {
@@ -111,7 +116,7 @@ export async function sessionUser(token: string | undefined): Promise<CurrentUse
       [tokenHash(token)],
     );
     if (!rows[0]) throw new ApiError('UNAUTHENTICATED', 401, '登录状态已失效，请重新登录。');
-    return rows[0];
+    return userWithRole(rows[0]);
   });
 }
 

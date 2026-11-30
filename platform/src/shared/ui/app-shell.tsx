@@ -24,6 +24,7 @@ const navigation = [
     hint: '选择题组，逐步推理',
   },
   { href: '/history', text: '练习记录', theme: 'history', icon: 'history', hint: '回顾每一次思考' },
+  { href: '/progress', text: '学习画像', theme: 'history', icon: 'chart', hint: '作答与知识点统计' },
   {
     href: '/knowledge-map',
     text: '知识图谱',

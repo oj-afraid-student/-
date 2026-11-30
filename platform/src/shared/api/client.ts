@@ -72,7 +72,7 @@ export async function request<T>(
 export function safeReturnPath(value: string | null | undefined, fallback = '/learn'): string {
   if (
     !value ||
-    !/^\/(learn(?:\/|\?|$)|practice\/|results\/|history(?:\?|$)|knowledge-map(?:\?|$)|teacher(?:\/|\?|$)|classrooms(?:\?|$))/.test(
+    !/^\/(learn(?:\/|\?|$)|practice\/|results\/|teacher(?:\/|\?|$)|(?:history|progress|knowledge-map|classrooms)(?:\?|$))/.test(
       value,
     )
   )

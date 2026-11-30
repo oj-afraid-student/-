@@ -14,6 +14,10 @@ export interface KnowledgeProgress extends ProgressCounts {
   latestSubmissionId: string | null;
 }
 
+export type ProgressOverview = Omit<StudentProgress, 'points'> & {
+  points: Omit<KnowledgeProgress, 'latestSubmissionId'>[];
+};
+
 export interface StudentProgress {
   submissionCount: number;
   minimumGradedCount: number;

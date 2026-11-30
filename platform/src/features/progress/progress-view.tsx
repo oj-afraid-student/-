@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useCallback, useState } from 'react';
 import { useSession } from '@/features/auth/session';
 import { useResource } from '@/shared/api/use-resource';
-import type { StudentProgress } from '@/shared/contracts';
+import type { ProgressOverview, StudentProgress } from '@/shared/contracts';
 import { EmptyState, ErrorState, LoadingState, PageHead } from '@/shared/ui/common';
 import styles from './progress.module.css';
 
@@ -42,7 +42,13 @@ export function ProgressView() {
   );
 }
 
-function ProgressDetails({ profile }: { profile: StudentProgress }) {
+export function ProgressDetails({
+  profile,
+  studentActions = true,
+}: {
+  profile: StudentProgress | ProgressOverview;
+  studentActions?: boolean;
+}) {
   const { overall, points, minimumGradedCount } = profile;
   const [unitFilter, setUnitFilter] = useState('');
   const units = new Map(points.map((point) => [point.unitId, point.unitTitle]));
@@ -72,10 +78,16 @@ function ProgressDetails({ profile }: { profile: StudentProgress }) {
       </section>
       {profile.submissionCount === 0 && (
         <EmptyState title="还没有提交记录">
-          <p>完成一组练习后，这里会显示作答数据。</p>
-          <Link className="btn" href="/practice/new">
-            开始练习
-          </Link>
+          <p>
+            {studentActions
+              ? '完成一组练习后，这里会显示作答数据。'
+              : '这位学生提交练习后，这里会显示作答数据。'}
+          </p>
+          {studentActions && (
+            <Link className="btn" href="/practice/new">
+              开始练习
+            </Link>
+          )}
         </EmptyState>
       )}
       {points.length > 0 && (
@@ -100,6 +112,10 @@ function ProgressDetails({ profile }: { profile: StudentProgress }) {
           <ul className={styles.points}>
             {visible.map((point) => {
               const status = evidence[point.status];
+              const recentSubmissionId =
+                'latestSubmissionId' in point && typeof point.latestSubmissionId === 'string'
+                  ? point.latestSubmissionId
+                  : null;
               return (
                 <li key={point.id} className={`panel ${styles.point}`}>
                   <div className={styles.heading}>
@@ -119,10 +135,10 @@ function ProgressDetails({ profile }: { profile: StudentProgress }) {
                       )}
                     </div>
                   )}
-                  {point.latestSubmissionId && (
+                  {studentActions && recentSubmissionId && (
                     <Link
                       className="text-link"
-                      href={`/results/${encodeURIComponent(point.latestSubmissionId)}`}
+                      href={`/results/${encodeURIComponent(recentSubmissionId)}`}
                     >
                       查看最近作答
                     </Link>

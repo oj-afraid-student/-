@@ -6,6 +6,7 @@ import type { CurrentUser } from '@/shared/contracts';
 import type {
   ClassroomDetail,
   ClassroomMember,
+  ClassroomMemberProgress,
   ClassroomSummary,
   ClassroomTask,
   ClassroomTaskReport,
@@ -14,6 +15,7 @@ import type {
 } from '@/shared/contracts/classroom';
 import { withTransaction } from '@/server/db';
 import { ApiError } from '@/server/http';
+import { readStudentProgress } from '@/server/progress/service';
 
 const idSchema = z.uuid();
 const nameSchema = z.object({ name: z.string().trim().min(1).max(60) }).strict();
@@ -67,6 +69,65 @@ export async function listClassroomMembers(client: PoolClient, classroomId: stri
     [classroomId],
   );
   return rows;
+}
+
+export async function getClassroomMemberProgress(
+  user: CurrentUser,
+  id: string,
+  studentId: string,
+): Promise<ClassroomMemberProgress> {
+  role(user, 'TEACHER');
+  const memberId = validate(idSchema, studentId, '无效的成员编号。');
+  return withTransaction(async (client) => {
+    await client.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
+    const classroom = await requireManagedClassroom(client, user, id);
+    const {
+      rows: [student],
+    } = await client.query<ClassroomMemberProgress['student']>(
+      `SELECT m.student_id AS "studentId", u.username
+        FROM classroom_member m JOIN app_user u ON u.id = m.student_id
+        WHERE m.classroom_id = $1 AND m.student_id = $2`,
+      [classroom.id, memberId],
+    );
+    if (!student) throw new ApiError('NOT_FOUND', 404, '没有找到该班级的成员。');
+
+    const { submissionCount, minimumGradedCount, overall, points } = await readStudentProgress(
+      client,
+      student.studentId,
+    );
+    return {
+      classroomName: classroom.name,
+      student,
+      progress: {
+        submissionCount,
+        minimumGradedCount,
+        overall,
+        points: points.map(
+          ({
+            id,
+            title,
+            unitId,
+            unitTitle,
+            status,
+            attemptCount,
+            gradedCount,
+            correctCount,
+            accuracy,
+          }) => ({
+            id,
+            title,
+            unitId,
+            unitTitle,
+            status,
+            attemptCount,
+            gradedCount,
+            correctCount,
+            accuracy,
+          }),
+        ),
+      },
+    };
+  });
 }
 
 export async function listTeacherClassrooms(user: CurrentUser) {

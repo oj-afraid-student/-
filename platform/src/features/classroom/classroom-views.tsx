@@ -260,7 +260,7 @@ export function TeacherClassroomView({ id }: { id: string }) {
                 </p>
               </section>
             </div>
-            <section className="panel">
+            <section className="panel" id="classroom-members">
               <h2>班级成员</h2>
               {removalError && (
                 <p className="notice error" role="alert">
@@ -288,41 +288,50 @@ export function TeacherClassroomView({ id }: { id: string }) {
                           <th scope="row">{member.username}</th>
                           <td>{dateLabel(member.joinedAt)}</td>
                           <td>
-                            {confirm === member.studentId ? (
-                              <div className="classroom-confirm">
-                                <span>确认移除？</span>
+                            <div className="classroom-member-actions">
+                              <Link
+                                className="btn small"
+                                href={`/teacher/classes/${id}/members/${member.studentId}/progress`}
+                                aria-label={`查看个人画像：${member.username}`}
+                              >
+                                查看个人画像
+                              </Link>
+                              {confirm === member.studentId ? (
+                                <div className="classroom-confirm">
+                                  <span>确认移除？</span>
+                                  <button
+                                    className="btn small classroom-danger"
+                                    type="button"
+                                    aria-label={`确认移除 ${member.username}`}
+                                    disabled={removing}
+                                    onClick={() => void remove(member.studentId, member.username)}
+                                  >
+                                    确认
+                                  </button>
+                                  <button
+                                    className="btn small"
+                                    type="button"
+                                    disabled={removing}
+                                    onClick={() => setConfirm(null)}
+                                  >
+                                    取消
+                                  </button>
+                                </div>
+                              ) : (
                                 <button
                                   className="btn small classroom-danger"
                                   type="button"
-                                  aria-label={`确认移除 ${member.username}`}
+                                  aria-label={`移除 ${member.username}`}
                                   disabled={removing}
-                                  onClick={() => void remove(member.studentId, member.username)}
+                                  onClick={() => {
+                                    setRemovalError('');
+                                    setConfirm(member.studentId);
+                                  }}
                                 >
-                                  确认
+                                  移除
                                 </button>
-                                <button
-                                  className="btn small"
-                                  type="button"
-                                  disabled={removing}
-                                  onClick={() => setConfirm(null)}
-                                >
-                                  取消
-                                </button>
-                              </div>
-                            ) : (
-                              <button
-                                className="btn small classroom-danger"
-                                type="button"
-                                aria-label={`移除 ${member.username}`}
-                                disabled={removing}
-                                onClick={() => {
-                                  setRemovalError('');
-                                  setConfirm(member.studentId);
-                                }}
-                              >
-                                移除
-                              </button>
-                            )}
+                              )}
+                            </div>
                           </td>
                         </tr>
                       ))}

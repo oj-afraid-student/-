@@ -7,17 +7,19 @@ import { PGlite } from '@electric-sql/pglite';
 const {
   createClassroom,
   getClassroomDetail,
+  getClassroomMemberProgress,
   getClassroomTaskReport,
   joinClassroom,
   listStudentClassrooms,
   listTeacherClassrooms,
   removeClassroomMember,
 } = await import('../src/server/classroom/service.ts');
+const { getStudentProgress } = await import('../src/server/progress/service.ts');
 const { createPractice, submitPractice } = await import('../src/server/practice/service.ts');
 
 const read = (file) => readFile(new URL(`../${file}`, import.meta.url), 'utf8');
 
-test('教室按角色及所属教师隔离，真实提交统计遵循发布快照', async (t) => {
+test('班级和学生画像按权限隔离，真实提交统计遵循发布快照', async (t) => {
   const db = new PGlite();
   const previousUrl = process.env.DATABASE_URL;
   t.after(async () => {
@@ -164,7 +166,43 @@ test('教室按角色及所属教师隔离，真实提交统计遵循发布快�
     ),
     { code: '23503' },
   );
+  const ownProgress = await getStudentProgress(scored.id);
+  const memberProgress = await getClassroomMemberProgress(teacher, classroom.id, scored.id);
+  assert.deepEqual(memberProgress.student, { studentId: scored.id, username: scored.username });
+  assert.equal(memberProgress.classroomName, classroom.name);
+  assert.equal(memberProgress.progress.submissionCount, 1);
+  assert.deepEqual(memberProgress.progress.overall, ownProgress.overall);
+  assert.ok(ownProgress.points.some((point) => point.latestSubmissionId));
+  assert.deepEqual(
+    memberProgress.progress.points,
+    ownProgress.points.map((point) => {
+      const overview = { ...point };
+      delete overview.latestSubmissionId;
+      return overview;
+    }),
+  );
+  assert.equal(
+    (await getClassroomMemberProgress(teacher, classroom.id, pending.id)).progress.overall.accuracy,
+    0,
+  );
+  assert.equal(
+    (await getClassroomMemberProgress(teacher, classroom.id, missing.id)).progress.submissionCount,
+    0,
+  );
+  await assert.rejects(getClassroomMemberProgress(scored, classroom.id, scored.id), {
+    status: 403,
+  });
+  await assert.rejects(getClassroomMemberProgress(otherTeacher, classroom.id, scored.id), {
+    status: 404,
+  });
+  await assert.rejects(getClassroomMemberProgress(otherTeacher, otherClass.id, scored.id), {
+    status: 404,
+  });
+
   await removeClassroomMember(teacher, classroom.id, { studentId: missing.id });
+  await assert.rejects(getClassroomMemberProgress(teacher, classroom.id, missing.id), {
+    status: 404,
+  });
   await removeClassroomMember(teacher, classroom.id, { studentId: missing.id });
   assert.deepEqual(await listStudentClassrooms(missing), []);
   assert.equal((await getClassroomDetail(teacher, classroom.id)).classroom.memberCount, 2);

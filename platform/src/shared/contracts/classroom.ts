@@ -1,4 +1,5 @@
 import type { GradingStatus } from './learning';
+import type { ProgressOverview } from './progress';
 
 export interface ClassroomSummary {
   id: string;
@@ -14,6 +15,12 @@ export interface ClassroomMember {
   studentId: string;
   username: string;
   joinedAt: string;
+}
+
+export interface ClassroomMemberProgress {
+  classroomName: string;
+  student: Pick<ClassroomMember, 'studentId' | 'username'>;
+  progress: ProgressOverview;
 }
 
 export interface ClassroomTask {

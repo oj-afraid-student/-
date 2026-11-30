@@ -103,6 +103,7 @@ a.classroom-card:hover {
   line-height: 1;
 }
 .classroom-code-row,
+.classroom-member-actions,
 .classroom-confirm,
 .classroom-accuracy {
   display: flex;

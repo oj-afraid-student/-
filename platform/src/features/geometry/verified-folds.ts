@@ -1,5 +1,7 @@
 import type { StudyProblem } from '@/shared/study-contract';
 import type { UniversalPlan } from './universal';
+import { factRows, hasFact, matchingInput, type MatchingInput } from './problem-matching';
+
 export const foldProblems: Record<string, StudyProblem> = {
   adm: {
     title: 'ADM 绕 DM 翻转',
@@ -203,53 +205,98 @@ export function verifiedFold(
     ],
   };
 }
-/** Only exact, fully specified benchmark problems use these verified recipes. */
+function sideEquals(input: MatchingInput, edge: string, value: number) {
+  const name = '(?:' + edge + '|' + [...edge].reverse().join('') + ')';
+  const subject = new RegExp('(?<![A-Z0-9])' + name + '(?:=|长为|为)');
+  return hasFact(input, subject, new RegExp(subject.source + value + '(?![0-9./A-Z])'));
+}
+
+function atEdges(input: MatchingInput, first: string, second: string, midpoint: boolean) {
+  const separator = '[、,和与及]';
+  const both = first + separator + '?' + second + '分别';
+  const relation = midpoint ? '的?中点' : '(?:上(?:的动点)?|的动点)';
+  const edge = '(?:线段|边)?';
+  const pairRule = new RegExp(
+    both + '(?:为|是|在|位于)' + edge + '(?:AB|BA)' + separator + edge + '(?:CD|DC)' + relation,
+  );
+  const pairSubject = new RegExp(both + '.*(?:中点|动点|上)');
+  for (const [point, ends] of [
+    [first, '(?:AB|BA)'],
+    [second, '(?:CD|DC)'],
+  ]) {
+    const prefix = point + '(?:点)?(?:为|是|在|位于)' + edge;
+    const subject = new RegExp(prefix + '[A-D]{2}');
+    const value = new RegExp(prefix + ends + relation);
+    // A "分别" list can spell the second point immediately before the verb.
+    const singles = (rows: string[]) => rows.filter((c) => !pairSubject.test(c) && subject.test(c));
+    const edits = [
+      ...singles(input.conditions),
+      ...input.conditions.filter((c) => pairSubject.test(c)),
+    ];
+    const rows = edits.length
+      ? edits
+      : [...singles(input.stem), ...input.stem.filter((c) => pairSubject.test(c))];
+    if (!rows.length || rows.some((c) => !(pairSubject.test(c) ? pairRule : value).test(c)))
+      return false;
+  }
+  return true;
+}
+
 export function matchVerifiedFold(problem: StudyProblem): 'trajectory' | 'ratio' | 'adm' | null {
-  const s = (problem.text + ' ' + problem.conditions.join(' ') + ' ' + problem.questions.join(' '))
-    .replace(/\s/g, '')
-    .replace(/[′’]/g, "'");
-  if (!s.includes('矩形')) return null;
+  const input = matchingInput(problem);
+  if (!hasFact(input, /矩形|长方形/, /(?:矩形|长方形)ABCD|ABCD(?:是|为)(?:矩形|长方形)/))
+    return null;
+  const folds = /(?:沿|绕)(?:直线|线段|折痕)?[A-Z]{2}.*(?:折叠|翻折|翻转)/;
+  const axis = (edge: string) =>
+    hasFact(
+      input,
+      folds,
+      new RegExp(
+        '(?:沿|绕)(?:直线|线段|折痕)?(?:' +
+          edge +
+          '|' +
+          [...edge].reverse().join('') +
+          ').*(?:折叠|翻折|翻转)',
+      ),
+    );
+  const given = [...input.conditions, ...input.stem].join(';');
+  const chained = /AB=2BC=6(?![\d./A-Z])/;
+  const abRows = factRows(input, /(?<![A-Z0-9])AB=/);
+  const sixByThree =
+    (sideEquals(input, 'AB', 6) || (abRows.length && abRows.every((c) => chained.test(c)))) &&
+    (factRows(input, /(?<![A-Z0-9])BC=/).length ? sideEquals(input, 'BC', 3) : chained.test(given));
   if (
-    (/AB[=＝]2BC[=＝]6(?![\d.])/.test(s) ||
-      (/AB[=＝]6(?![\d.])/.test(s) && /BC[=＝]3(?![\d.])/.test(s))) &&
-    /M[、,，和与]?N分别[为是](?:线段|边)?AB[、,，和与](?:线段|边)?CD的?中点/.test(s) &&
-    /ADM沿(?:直线|线段)?DM翻[折转]/.test(s) &&
-    /NDM首次重合/.test(s) &&
-    /AC的?中点/.test(s)
+    sixByThree &&
+    atEdges(input, 'M', 'N', true) &&
+    axis('DM') &&
+    /ADM/.test(given) &&
+    /NDM(?:首次|第一次)?重合/.test(given) &&
+    /AC的?中点/.test(input.goals)
   )
     return 'adm';
-  // Explicit contradictory incidences must never enter a pre-verified recipe.
-  const sides = (point: string) =>
-    [
-      ...s.matchAll(new RegExp(point + '(?:点)?(?:在|位于)(?:线段|边)?([A-D]{2})(?![A-D])', 'g')),
-    ].map((m) => m[1]);
   if (
-    sides('E').some((side) => !['AB', 'BA'].includes(side)) ||
-    sides('F').some((side) => !['CD', 'DC'].includes(side))
-  )
-    return null;
-  if (
-    /AB[=＝]4(?![\d.])/.test(s) &&
-    /BC[=＝]2(?![\d.])/.test(s) &&
-    s.includes('中点') &&
-    s.includes('DE') &&
-    s.includes('CP') &&
-    s.includes('G') &&
-    s.includes('P') &&
-    s.includes('F') &&
-    /翻折|折叠/.test(s)
+    sideEquals(input, 'AB', 4) &&
+    sideEquals(input, 'BC', 2) &&
+    atEdges(input, 'E', 'F', true) &&
+    axis('DE') &&
+    /ADE/.test(given) &&
+    hasFact(input, /P(?:从|由)A/, /P(?:从|由)A(?:运动|移动)?(?:到|至)F/) &&
+    hasFact(
+      input,
+      /G(?:为|是)|中点(?:为|是)?G/,
+      /G(?:为|是)(?:线段)?(?:CP|PC)的?中点|(?:CP|PC)的?中点(?:为|是)?G/,
+    ) &&
+    /轨迹/.test(input.goals)
   )
     return 'trajectory';
   if (
-    /AB[=＝]2(?![\d.])/.test(s) &&
-    /AD[=＝]3(?![\d.])/.test(s) &&
-    /BE[=＝]2DF/.test(s) &&
-    s.includes('AEFD') &&
-    s.includes('EF') &&
-    /A'D'|A′D′/.test(s) &&
-    /翻折|折叠/.test(s) &&
-    /E.*AB/.test(s) &&
-    /F.*(?:CD|DC)/.test(s)
+    sideEquals(input, 'AB', 2) &&
+    sideEquals(input, 'AD', 3) &&
+    atEdges(input, 'E', 'F', false) &&
+    hasFact(input, /BE=/, /BE=2DF(?![A-Z0-9])/) &&
+    axis('EF') &&
+    /AEFD/.test(given) &&
+    /C到(?:直线)?A'D'的?距离/.test(input.goals)
   )
     return 'ratio';
   return null;

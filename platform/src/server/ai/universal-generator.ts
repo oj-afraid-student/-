@@ -1,4 +1,8 @@
 import 'server-only';
+import { plannerMatchingHints } from '@/features/geometry/problem-matching';
+import { standardSolid } from '@/features/geometry/standard-solid';
+import { inscribedFrustum } from '@/features/geometry/inscribed-frustum';
+import { pointDragBindings } from '@/features/geometry/point-drag';
 import { sceneContract, readModelPlan, repairTargets, applyModelRepair } from './scene-protocol';
 import { rhombicPrismMotion } from '@/features/geometry/rhombic-prism';
 import { rhombusSphere } from '@/features/geometry/rhombus-sphere';
@@ -20,6 +24,7 @@ export async function generateUniversal(
   problem: StudyProblem,
   photo?: string,
   options: {
+    motionMode?: 'static' | 'moving' | 'fold';
     foldRequired?: boolean;
     bypassRecipes?: boolean;
     model?: typeof modelJson;
@@ -32,14 +37,28 @@ export async function generateUniversal(
       problem,
     );
     if (options.foldRequired !== false) verifyMotionEndpoints(checked.plan, problem);
-    if (options.foldRequired === false && checked.plan.parameters.some((p) => p.unit === 'rad'))
+    if (options.motionMode === 'static' && checked.plan.parameters.length)
+      throw new Error('题目只需静态构型，请固定坐标和构造参数。');
+    if (
+      (options.motionMode === 'moving' || options.motionMode === 'fold') &&
+      !Object.keys(pointDragBindings(checked.plan)).length
+    )
+      throw new Error('本题需要动点，请将动点的位置绑定到可调参数。');
+    if (
+      options.motionMode !== 'moving' &&
+      options.foldRequired === false &&
+      checked.plan.parameters.some((p) => p.unit === 'rad')
+    )
       throw new Error('本题只需固定构型，请使用题设终态的固定角度，不得设置可调折角。');
     if (options.foldRequired === true && !checked.plan.parameters.some((p) => p.unit === 'rad'))
       throw new Error('本题需要连续翻折，请提供与动点旋转关联的角度参数。');
     return checked;
   };
   const prism =
-    !options.bypassRecipes && options.foldRequired !== true && rhombicPrismMotion(problem);
+    !options.bypassRecipes &&
+    options.motionMode !== 'static' &&
+    options.foldRequired !== true &&
+    rhombicPrismMotion(problem);
   if (prism) {
     logAi('plan.recipe', { kind: 'rhombicPrismMotion' });
     try {
@@ -48,8 +67,33 @@ export async function generateUniversal(
       throw validationFailure(e, 1);
     }
   }
+  if (!options.bypassRecipes && options.motionMode === 'static') {
+    const simple = standardSolid(problem);
+    if (simple) {
+      logAi('plan.recipe', { kind: simple.skills?.[0].skill ?? 'standardSolid' });
+      try {
+        return validate(simple);
+      } catch (e) {
+        throw validationFailure(e, 1);
+      }
+    }
+    const frustum = inscribedFrustum(problem, (missing) =>
+      logAi('plan.recipe_skipped', { kind: 'inscribedFrustum', missing: missing.join(',') }),
+    );
+    if (frustum) {
+      logAi('plan.recipe', { kind: 'inscribedFrustum' });
+      try {
+        return validate(frustum);
+      } catch (e) {
+        throw validationFailure(e, 1);
+      }
+    }
+  }
   const staticPlan =
-    !options.bypassRecipes && options.foldRequired === false && rhombusSphere(problem);
+    !options.bypassRecipes &&
+    options.motionMode !== 'moving' &&
+    options.foldRequired === false &&
+    rhombusSphere(problem);
   if (staticPlan) {
     logAi('plan.recipe', { kind: 'rhombusSphere' });
     try {
@@ -70,6 +114,7 @@ export async function generateUniversal(
     }
     return { ...checked, verification: '已匹配经数学检查的折叠构造；请核对原题与下方条件一致' };
   }
+  const hints = plannerMatchingHints(problem);
   let correction = '';
   let previous: unknown;
   let targets: ReturnType<typeof repairTargets> = [];
@@ -77,9 +122,15 @@ export async function generateUniversal(
   for (let attempt = 0; attempt < 3; attempt++) {
     const text =
       JSON.stringify(problem) +
-      (options.foldRequired === false
-        ? '\n本题不需要折叠演示。根据题设终态直接计算坐标或使用固定角度旋转；注意二面角和翻折转角的区别。不得生成可调角度。'
-        : '') +
+      '\n规范写法及候选几何技能（仅供选择，核对每个实体、尺寸、轴向与组合关系，以原题为准）：' +
+      JSON.stringify(hints) +
+      (options.motionMode === 'moving'
+        ? '\n构造可探索的动点，用参数绑定位置并覆盖所求位置。无需翻折。'
+        : options.motionMode === 'fold'
+          ? '\n构造连续翻折动点并绑定可调角度。'
+          : options.foldRequired === false
+            ? '\n本题不需要折叠演示。根据题设终态直接计算坐标或使用固定角度旋转；注意二面角和翻折转角的区别。不得生成可调角度。'
+            : '') +
       '\n必须满足的独立题设检查（点名为原题标签，不可删除或修改）：' +
       JSON.stringify(required) +
       '\ncoverage逐行复制以下index和quote，每个输入条件恰好一行，不拆分条件、不为题干或问题追加索引：' +
@@ -173,7 +224,7 @@ function validationFailure(e: unknown, attempt: number, raw?: unknown) {
               (index + 1) +
               '条几何检查的类型缺失或不受支持' +
               name +
-              '。支持 line_plane_parallel、angle、dihedral、distance、ratio、length_multiple、perpendicular、parallel。请用等价的受支持约束表达；无法验证的条件须标为 unresolved。'
+              '。支持 line_plane_perpendicular、line_plane_parallel、angle、dihedral、distance、ratio、length_multiple、perpendicular、parallel。请用等价的受支持约束表达；无法验证的条件须标为 unresolved。'
             );
           }
           return issue.path.join('.') + ' ' + issue.code;

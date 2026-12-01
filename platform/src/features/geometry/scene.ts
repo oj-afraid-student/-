@@ -1,3 +1,4 @@
+import { MAX_PROBLEM_TITLE_LENGTH } from '@/shared/study-contract';
 import { z } from 'zod';
 
 const id = z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{0,39}$/);
@@ -22,7 +23,7 @@ export const sceneSchema = z
   .object({
     version: z.literal('1.0'),
     id,
-    title: z.string().max(120),
+    title: z.string().max(MAX_PROBLEM_TITLE_LENGTH),
     facts: z.array(z.string().max(300)).max(20),
     assumptions: z.array(z.string().max(300)).max(20),
     points: z

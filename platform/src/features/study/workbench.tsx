@@ -215,7 +215,10 @@ export function StudyWorkbench() {
                   </ul>
                 </div>
               )}
-              <p>请对照原题修改识别结果，尤其是符号、图示关系和分问。AI 整理结果尚未经数学验证。</p>
+              <p>
+                请对照原题修改识别结果，尤其是点名、符号和分问；仅在图中给出的条件可手动补充。AI
+                整理结果尚未经数学验证。
+              </p>
               <label className="field">
                 <span>完整题干</span>
                 <textarea
@@ -375,7 +378,7 @@ export function StudyWorkbench() {
           <p className="field-hint">
             三维探索按受支持模板生成，不支持的题目保留文字学习；AI 提示可能出错，请结合原题核对。
           </p>
-          {busy && <p role="status">正在识别题目或复核图示，请稍候…</p>}
+          {busy && <p role="status">正在处理题目，请稍候…</p>}
           {error && problem && <p role="alert">{error}</p>}
         </section>
       </div>

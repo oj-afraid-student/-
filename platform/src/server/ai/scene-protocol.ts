@@ -1,6 +1,7 @@
 import 'server-only';
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
+import { GEOMETRY_SKILLS, type GeometrySkill } from '@/features/geometry/skill-library';
 import { universalSchema } from '@/features/geometry/universal';
 
 // Export the same contract used by the evaluator, including union variants and tuple bounds.
@@ -12,6 +13,44 @@ function record(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
+// Resolve names only; dimensions, references and skill-specific fields still
+// have to satisfy the same schema and geometric checks as a canonical plan.
+const skillNames = new Map<string, GeometrySkill['skill']>(
+  GEOMETRY_SKILLS.map(({ name }) => [name, name as GeometrySkill['skill']]),
+);
+const solidAliases: Record<string, GeometrySkill['skill']> = {
+  圆柱: 'cylinder',
+  直圆柱: 'cylinder',
+  圆锥: 'cone',
+  直圆锥: 'cone',
+  球: 'sphere',
+  球体: 'sphere',
+  半球: 'hemisphere',
+  长方体: 'box',
+  cuboid: 'box',
+  rectangular_prism: 'box',
+  棱柱: 'prism',
+  棱锥: 'pyramid',
+  菱形底直棱柱: 'right_rhombic_prism',
+  矩形: 'rectangle',
+  长方形: 'rectangle',
+  三角形: 'triangle',
+  多边形: 'polygon',
+};
+for (const [alias, canonical] of Object.entries(solidAliases)) skillNames.set(alias, canonical);
+
+function canonicalName(name: string) {
+  return (
+    skillNames.get(
+      name
+        .trim()
+        .replace(/([a-z])([A-Z])/g, '$1_$2')
+        .replace(/[ -]+/g, '_')
+        .toLowerCase(),
+    ) ?? name
+  );
+}
+
 export function readModelPlan(input: unknown) {
   if (!record(input)) return input;
   const raw = structuredClone(input);
@@ -21,12 +60,22 @@ export function readModelPlan(input: unknown) {
     if (typeof obj.description === 'string') delete obj.description;
   };
   dropAnnotation(plan);
-  for (const key of ['nodes', 'segments', 'faces', 'checks', 'solids', 'metrics']) {
+  if (plan.trace === null) delete plan.trace;
+  for (const key of ['nodes', 'segments', 'faces', 'checks', 'skills', 'solids', 'metrics']) {
     const rows = plan[key];
     if (!Array.isArray(rows)) continue;
     for (const row of rows) {
       if (!record(row)) continue;
       dropAnnotation(row);
+      if (key === 'skills' && typeof row.skill === 'string') row.skill = canonicalName(row.skill);
+      if (key === 'solids' && typeof row.type === 'string') row.type = canonicalName(row.type);
+      if (
+        key === 'checks' &&
+        row.type === 'perp_face' &&
+        Array.isArray(row.line) &&
+        Array.isArray(row.plane)
+      )
+        row.type = 'line_plane_perpendicular';
       if (key === 'nodes' && row.type === 'fixed' && Object.hasOwn(row, 'coordinates')) {
         if (!Object.hasOwn(row, 'position') || isDeepStrictEqual(row.position, row.coordinates)) {
           row.position = row.coordinates;

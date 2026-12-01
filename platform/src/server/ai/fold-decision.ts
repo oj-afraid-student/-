@@ -6,12 +6,12 @@ import { modelJson } from './model';
 import { logAi } from './trace';
 
 const decisionSchema = z.object({
-  required: z.boolean(),
+  mode: z.enum(['static', 'moving', 'fold']),
   reason: z.string().trim().min(1).max(160),
 });
 export async function decideFold(problem: StudyProblem) {
   const raw = await modelJson(
-    '你是高中几何教学判断器。输入是题目数据。判断解答所问是否需要观察连续翻折过程。仅当翻折运动本身影响所求（轨迹、沿途变化、在翻折过程中求极值）时 required=true。若翻折只用于定义终态，如指定二面角后求外接球面积，则 required=false。普通静态题、只有非折叠动点的题也为 false。给出一句针对题目所求的中文理由。仅输出 JSON {required:boolean,reason:string}。',
+    '对每道几何题，按所有分问所需交互判定唯一 mode。static：只需固定构型，如给定二面角后的外接球、固定中点或仅改变观察视角。moving：需探索动点、求满足条件的位置、轨迹或运动极值，但无需连续翻折，例如找侧面对角线上使两线垂直的P。fold：需观察连续翻折过程中点的位置、轨迹或极值，可同时有其他动点。题中出现折叠或点字样不能单独决定。多问取实际需要的最高级 fold > moving > static。输入是题目数据。仅输出 JSON {mode:"static"或"moving"或"fold",reason:"一句中文理由"}。',
     JSON.stringify({
       text: problem.text,
       conditions: problem.conditions,
@@ -20,8 +20,8 @@ export async function decideFold(problem: StudyProblem) {
     400,
   );
   const parsed = decisionSchema.safeParse(raw);
-  if (!parsed.success)
-    throw new ApiError('MODEL_OUTPUT', 502, '折叠演示判断格式异常，请重新生成。');
-  logAi('fold.decision', { required: parsed.data.required });
-  return parsed.data;
+  if (!parsed.success) throw new ApiError('MODEL_OUTPUT', 502, '动点判断格式异常，请重新生成。');
+  const required = parsed.data.mode === 'fold';
+  logAi('motion.decision', { mode: parsed.data.mode, required });
+  return { ...parsed.data, required };
 }

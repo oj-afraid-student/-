@@ -1,3 +1,4 @@
+import { mathText } from './problem-matching';
 import { sub, dot, unit } from './geometry';
 import type { StudyProblem } from '@/shared/study-contract';
 import { expandSkills } from './skill-library';
@@ -7,13 +8,13 @@ import { universalSchema, evaluateUniversal, type UniversalPlan } from './univer
  * No inference from drawings, questions, inequalities, variables or expressions. */
 export function extractRequiredChecks(problem: StudyProblem) {
   const checks: UniversalPlan['checks'] = [];
-  const point = "[A-Z](?:['′])?";
+  const point = "[A-Z](?:[0-9]+|')?";
   const pattern = new RegExp(
     `(?<![A-Za-z0-9])(${point})(${point})[=＝](\\d+(?:\\.\\d+)?)(?:(${point})(${point}))?(?=$|[，,。；;、\\s）)])`,
     'g',
   );
   for (const condition of problem.conditions) {
-    const compact = condition.replace(/\s/g, '');
+    const compact = mathText(condition);
     for (const m of compact.matchAll(
       /(?:^|[，,；;。])∠([A-Z])([A-Z])([A-Z])(?:为|[=＝])(\d+(?:\.\d+)?)[°度](?=$|[，,；;。])/g,
     ))
@@ -22,7 +23,10 @@ export function extractRequiredChecks(problem: StudyProblem) {
       /(?:^|[，,；;。])二面角([A-Z])[-－—]([A-Z])([A-Z])[-－—]([A-Z])(?:为|[=＝])(\d+(?:\.\d+)?)[°度](?=$|[，,；;。])/g,
     ))
       checks.push({ type: 'dihedral', points: [m[1], m[2], m[3], m[4]], degrees: Number(m[5]) });
-    for (const m of condition.replace(/\s*([=＝])\s*/g, '$1').matchAll(pattern)) {
+    const lengths = mathText(
+      condition.replace(/(?<=\d)\s+(?=[A-Z](?:_?\d+)?[A-Z](?:_?\d+)?\s*=)/g, ';'),
+    );
+    for (const m of lengths.matchAll(pattern)) {
       const value = Number(m[3]);
       if (!(value > 0 && value <= 10000)) continue;
       const label = (s: string) => s.replace(/′/g, "'");
@@ -77,7 +81,7 @@ export function enforceRequiredChecks(
   const expanded = expandSkills(plan);
   const labels = new Map<string, string[]>();
   for (const n of expanded.nodes) {
-    const label = n.label.replace(/[′’]/g, "'");
+    const label = mathText(n.label);
     labels.set(label, [...(labels.get(label) ?? []), n.id]);
   }
   const resolve = (label: string) => {
@@ -87,7 +91,6 @@ export function enforceRequiredChecks(
   };
   const pair = (p: [string, string]): [string, string] => [resolve(p[0]), resolve(p[1])];
   // A perpendicularity requested at an unknown position is a measurement goal.
-  const mathText = (text: string) => text.replace(/[\s${}_]/g, '').replace(/\\perp/g, '⊥');
   const goal =
     problem &&
     /使(?:得)?([A-Z])([A-Z])(?:⊥|垂直于)([A-Z])([A-Z])/.exec(
@@ -133,7 +136,7 @@ export function enforceRequiredChecks(
     }
   }
   const checks = required.map((c) =>
-    c.type === 'line_plane_parallel'
+    c.type === 'line_plane_parallel' || c.type === 'line_plane_perpendicular'
       ? { ...c, line: pair(c.line), plane: c.plane.map(resolve) as [string, string, string] }
       : c.type === 'angle'
         ? {

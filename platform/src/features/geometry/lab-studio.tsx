@@ -31,7 +31,7 @@ class CanvasBoundary extends Component<{ children: ReactNode }, { failed: boolea
   }
 }
 type Result = ReturnType<typeof validateUniversal> & {
-  foldDecision?: { required: boolean; reason: string };
+  foldDecision?: { mode?: 'static' | 'moving' | 'fold'; required: boolean; reason: string };
 };
 type Entry = { problem: StudyProblem; photo?: string; result: Result };
 const empty: StudyProblem = {
@@ -263,7 +263,7 @@ export function LabStudio({
       let p = problem;
       if (needsRecognition) {
         stage = 'recognition';
-        setStatus('正在识别题干并复核示意图…');
+        setStatus('正在转录题干和公式…');
         p = await request<StudyProblem>('/api/v1', '/ai/study', {
           method: 'POST',
           body: { action: 'recognize', text: problem.text, photo },
@@ -334,13 +334,17 @@ export function LabStudio({
       return null;
     }
   }, [result]);
-  const bindings = useMemo(() => (result ? pointDragBindings(result.plan) : {}), [result]);
-  const parameters = result?.plan.parameters ?? [];
-  const angleParams = parameters.filter((p) => p.unit === 'rad');
+  const bindings = useMemo(
+    () => (result && result.foldDecision?.mode !== 'static' ? pointDragBindings(result.plan) : {}),
+    [result],
+  );
+  const parameters = result?.foldDecision?.mode === 'static' ? [] : (result?.plan.parameters ?? []);
+  const angleParams =
+    result?.foldDecision?.mode === 'moving' ? [] : parameters.filter((p) => p.unit === 'rad');
   const allowFold = result?.foldDecision?.required ?? angleParams.length > 0;
   const fold = angleParams.find((p) => p.id === foldParameter) ?? angleParams[0];
   function change(parameter: string, value: number) {
-    if (!result) return;
+    if (!result || result.foldDecision?.mode === 'static') return;
     const next = { ...values, [parameter]: value };
     try {
       evaluateUniversal(result.plan, next);
@@ -881,13 +885,6 @@ export function LabStudio({
               >
                 选折叠面
               </button>
-              <button
-                aria-pressed={traceEnabled}
-                disabled={!Object.keys(bindings).length}
-                onClick={() => setTraceEnabled((v) => !v)}
-              >
-                选轨迹点
-              </button>
             </div>
             {choosingFace && (
               <select
@@ -903,21 +900,6 @@ export function LabStudio({
                       .join('–')}
                   </option>
                 ))}
-              </select>
-            )}
-            {traceEnabled && (
-              <select
-                aria-label="轨迹点"
-                value={tracePoint || result?.plan.trace?.point || Object.keys(bindings)[0]}
-                onChange={(e) => setTracePoint(e.target.value)}
-              >
-                {pointOptions
-                  .filter((p) => bindings[p.id])
-                  .map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.label} 的轨迹
-                    </option>
-                  ))}
               </select>
             )}
             {angleParams.length > 1 && (
@@ -1021,8 +1003,30 @@ export function LabStudio({
             </div>
             {!foldEnabled && fold && <button onClick={() => setFoldEnabled(true)}>启用折叠</button>}
           </fieldset>
+          <button
+            aria-pressed={traceEnabled}
+            disabled={busy || !Object.keys(bindings).length}
+            onClick={() => setTraceEnabled((v) => !v)}
+          >
+            选轨迹点
+          </button>
+          {traceEnabled && (
+            <select
+              aria-label="轨迹点"
+              value={tracePoint || result?.plan.trace?.point || Object.keys(bindings)[0]}
+              onChange={(e) => setTracePoint(e.target.value)}
+            >
+              {pointOptions
+                .filter((p) => bindings[p.id])
+                .map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.label} 的轨迹
+                  </option>
+                ))}
+            </select>
+          )}
           {parameters
-            .filter((p) => p.unit !== 'rad')
+            .filter((p) => !angleParams.includes(p))
             .map((p) => (
               <label key={p.id} className="studio-parameter">
                 <span>

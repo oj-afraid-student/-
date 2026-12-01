@@ -1,3 +1,4 @@
+import { coincidentEdgeConflict } from '@/features/geometry/condition-conflict';
 import { logAi, withAiTrace } from '@/server/ai/trace';
 import { z } from 'zod';
 import type { NextRequest } from 'next/server';
@@ -13,10 +14,18 @@ export async function POST(request: NextRequest) {
     const response = await practiceResponse(request, async () => {
       const parsed = schema.safeParse(await readJson(request));
       if (!parsed.success) throw new ApiError('VALIDATION_ERROR', 400, '请核对原题和图片');
-      const { problem, photo } = parsed.data;
+      const { problem } = parsed.data;
+      const conflict = coincidentEdgeConflict(problem.conditions);
+      if (conflict) {
+        logAi('conditions.conflict', { kind: 'coincident_edge' });
+        throw new ApiError('VALIDATION_ERROR', 422, conflict);
+      }
       const foldDecision = await decideFold(problem);
       return success({
-        ...(await generateUniversal(problem, photo, { foldRequired: foldDecision.required })),
+        ...(await generateUniversal(problem, undefined, {
+          foldRequired: foldDecision.required,
+          motionMode: foldDecision.mode,
+        })),
         foldDecision,
       });
     });

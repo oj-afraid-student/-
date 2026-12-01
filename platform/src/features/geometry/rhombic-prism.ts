@@ -1,42 +1,33 @@
 import type { StudyProblem } from '@/shared/study-contract';
 import type { UniversalPlan } from './universal';
 
+import { hasFact, matchingInput, mathText } from './problem-matching';
+
 export function rhombicPrismMotion(problem: StudyProblem): UniversalPlan | null {
-  const normalize = (text: string) =>
-    text
-      .replace(/\\parallel/g, '平行')
-      .replace(/\\perp/g, '⊥')
-      .replace(/\\angle/g, '∠')
-      .replace(/\\circ/g, '°')
-      .replace(/₁/g, '1')
-      .replace(/[\s${}_^]/g, '')
-      .replace(/[。；;，,]$/, '');
-  const statement = normalize(problem.text);
+  const input = matchingInput(problem);
+  const base = /直四棱柱|直棱柱/;
+  const shape = /菱形ABCD|ABCD(?:是|为)(?:一个)?菱形/;
+  const angle = /∠(?:DAB|BAD)(?:=|为)60(?:°|度)/;
+  const path =
+    /(?:点?P(?:是|为|在|位于)(?:棱|线段|边)?(?:BC1|C1B)上(?:的)?(?:一个)?动点|(?:BC1|C1B)上的动点P)/;
   if (
-    !statement.includes('直四棱柱') ||
-    !/ABCD.{0,4}菱形/.test(statement) ||
-    !/DAB[=＝为]60°/.test(statement) ||
-    !/P.{0,5}BC1上.{0,3}动点/.test(statement) ||
-    !/DP(?:平行于?|∥)平面AB1D1/.test(statement) ||
-    !/使(?:得)?BC(?:⊥|垂直于)DP/.test(statement)
+    !hasFact(input, base, /直(?:四)?棱柱ABCD-A1B1C1D1/) ||
+    !hasFact(input, /菱形|ABCD(?:是|为)/, shape) ||
+    !hasFact(input, /∠(?:DAB|BAD)/, angle) ||
+    !hasFact(input, /P.*(?:动点|位于|在)|动点P/, path) ||
+    !/DP∥平面AB1D1/.test(input.goals) ||
+    !/使(?:得)?BC(?:⊥|垂直于?)DP/.test(input.goals)
   )
     return null;
-
-  const explanations = [
-    [/^在?直四棱柱ABCD[-－—]A1B1C1D1中?$/, '顶点沿底面法向平移得到直棱柱'],
-    [/^(?:(?:四边形)?ABCD[是为]菱形|∠DAB[=＝为]60°)$/, '用边长和 60° 内角构造底面'],
-    [/^(?:点?P[为是](?:线段)?BC1上的?动点|线段BC1上标注有点P)$/, 'P 随参数在线段 BC₁ 上移动'],
-    [/^(?:图中)?画有辅助线AB1、AD1、AC、BD1$/, '连接 AB₁、AD₁、AC、BD₁'],
-  ] as const;
-  // Only specialize the dimension-free exercise. Extra givens go through the planner.
+  const supported = [base, shape, angle, path, /(?:BC1|C1B)上标注有点P/, /辅助线AB1、AD1、AC、BD1/];
+  // This construction chooses arbitrary dimensions. An extra size or incidence
+  // in either source must reach the planner, even if OCR omitted its condition row.
   if (
-    problem.conditions.some((condition) => {
-      const c = normalize(condition);
-      return (
-        !explanations.some(([pattern]) => pattern.test(c)) ||
-        /[=＝](?!60°)|高为|边长为|体积|面积|中点|长度为/.test(c)
-      );
-    })
+    [...input.conditions, ...input.stem].some(
+      (c) =>
+        /(?:[A-Z]1?[A-Z]1?|高|长|体积|面积)(?:为|是|=)\d/.test(c.replace(angle, '')) ||
+        !supported.some((r) => r.test(c)),
+    )
   )
     return null;
   return {
@@ -87,7 +78,9 @@ export function rhombicPrismMotion(problem: StudyProblem): UniversalPlan | null 
       quote,
       index,
       status: 'represented',
-      explanation: explanations.find(([r]) => r.test(normalize(quote)))![1],
+      explanation: path.test(mathText(quote))
+        ? 'P 在线段 BC₁ 上移动'
+        : '由菱形底面及直棱柱构造表达',
     })),
   };
 }

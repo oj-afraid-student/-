@@ -7,6 +7,8 @@ import {
   scale,
   sub,
   planeNormal,
+  cross,
+  norm,
   foldRigidPanel,
   projectToPlane,
   distance,
@@ -14,7 +16,7 @@ import {
   unit,
 } from './geometry';
 import { evaluateMetrics } from './metrics';
-import type { StudyProblem } from '@/shared/study-contract';
+import { MAX_PROBLEM_TITLE_LENGTH, type StudyProblem } from '@/shared/study-contract';
 const id = z.string().regex(/^[A-Za-z][A-Za-z0-9_]{0,24}$/),
   pair = z.tuple([id, id]);
 const scalar = z.union([
@@ -83,6 +85,13 @@ const check = z.discriminatedUnion('type', [
   z
     .object({ type: z.literal('line_plane_parallel'), line: pair, plane: z.tuple([id, id, id]) })
     .strict(),
+  z
+    .object({
+      type: z.literal('line_plane_perpendicular'),
+      line: pair,
+      plane: z.tuple([id, id, id]),
+    })
+    .strict(),
   z.object({ type: z.literal('angle'), points: z.tuple([id, id, id]), degrees }).strict(),
   z.object({ type: z.literal('dihedral'), points: z.tuple([id, id, id, id]), degrees }).strict(),
   z
@@ -111,7 +120,7 @@ export const universalSchema = z
   .object({
     boundaryCollapse: z.boolean().optional(),
     trace: z.object({ point: id, parameter: id }).strict().optional(),
-    title: z.string().min(1).max(120),
+    title: z.string().min(1).max(MAX_PROBLEM_TITLE_LENGTH),
     reason: z.string().max(1500),
     limitations: z.array(z.string().max(500)).max(15),
     parameters: z
@@ -246,7 +255,10 @@ export function evaluateUniversal(input: UniversalPlan, values: Record<string, n
   for (const c of plan.checks) {
     let r = 0;
     if (c.type === 'distance') r = Math.abs(length(c.points) - c.value) / Math.max(1, c.value);
-    else if (c.type === 'line_plane_parallel') {
+    else if (c.type === 'line_plane_perpendicular') {
+      const [a, b, d] = c.plane.map(get);
+      r = norm(cross(direction(c.line), planeNormal(a, b, d)));
+    } else if (c.type === 'line_plane_parallel') {
       const [a, b, d] = c.plane.map(get);
       const normal = planeNormal(a, b, d);
       if (Math.abs(dot(sub(get(c.line[0]), a), normal)) < 1e-9)

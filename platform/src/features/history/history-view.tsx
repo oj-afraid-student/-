@@ -6,14 +6,16 @@ import { useSession } from '@/features/auth/session';
 import { useResource } from '@/shared/api/use-resource';
 import { EmptyState, ErrorState, GradingBadge, LoadingState, PageHead } from '@/shared/ui/common';
 import { Icon } from '@/shared/ui/icons';
+import type { Subject } from '@/shared/contracts';
+import { subjectPath } from '@/shared/subjects';
 
-export function HistoryView() {
+export function HistoryView({ subject = 'MATH' }: { subject?: Subject }) {
   const { api } = useSession();
   const [page, setPage] = useState(1);
   const pageSize = 10;
   const loader = useCallback(
-    (signal: AbortSignal) => api.history({ page, pageSize }, signal),
-    [api, page],
+    (signal: AbortSignal) => api.history({ page, pageSize, subject }, signal),
+    [api, page, subject],
   );
   const state = useResource(loader);
   return (
@@ -23,7 +25,7 @@ export function HistoryView() {
         title="每一次思考，都值得回顾"
         description="这里只记录已提交的练习。打开详情，查看自己的作答与参考解析。"
         actions={
-          <Link className="btn primary" href="/practice/new">
+          <Link className="btn primary" href={subjectPath(subject, '/practice/new')}>
             开始新练习
             <Icon name="arrow" />
           </Link>
@@ -45,7 +47,7 @@ export function HistoryView() {
                 {state.data.total === 0 ? (
                   <>
                     <p>完成一组练习后，可以在这里重新查看。</p>
-                    <Link className="btn" href="/practice/new">
+                    <Link className="btn" href={subjectPath(subject, '/practice/new')}>
                       开始第一组练习
                     </Link>
                   </>
@@ -74,7 +76,7 @@ export function HistoryView() {
                       {state.data.items.map((item) => (
                         <tr key={item.id}>
                           <td>
-                            <strong>立体几何练习</strong>
+                            <strong>{subject === 'PHYSICS' ? '物理练习' : '立体几何练习'}</strong>
                             <small>
                               {new Date(item.submittedAt).toLocaleString('zh-CN', {
                                 hour12: false,
@@ -96,7 +98,7 @@ export function HistoryView() {
                             <Link
                               className="text-link"
                               aria-label={`查看 ${new Date(item.submittedAt).toLocaleString('zh-CN')} 的练习结果`}
-                              href={`/results/${encodeURIComponent(item.id)}`}
+                              href={subjectPath(subject, `/results/${encodeURIComponent(item.id)}`)}
                             >
                               查看详情
                               <Icon name="arrow" />

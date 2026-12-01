@@ -15,11 +15,16 @@ import {
   PageHead,
 } from '@/shared/ui/common';
 import { GeometryArt, Icon } from '@/shared/ui/icons';
-import type { KnowledgeSummary } from '@/shared/contracts';
+import type { KnowledgeSummary, Subject } from '@/shared/contracts';
+import { subjectPath } from '@/shared/subjects';
 
-export function LearningList() {
+export function LearningList({ subject = 'MATH' }: { subject?: Subject }) {
   const { api, user } = useSession();
-  const loader = useCallback((signal: AbortSignal) => api.knowledgePoints(signal), [api]);
+  const physics = subject === 'PHYSICS';
+  const loader = useCallback(
+    (signal: AbortSignal) => api.knowledgePoints(signal, subject),
+    [api, subject],
+  );
   const state = useResource(loader);
   if (state.loading) return <LoadingState />;
   if (state.error) return <ErrorState message={state.error} retry={state.retry} />;
@@ -29,27 +34,44 @@ export function LearningList() {
       <PageHead
         eyebrow="LEARNING / 知识学习"
         title={`你好，${user?.username ?? '同学'}`}
-        description="从空间关系出发，把条件、图形与推理连在一起。"
+        description={
+          physics
+            ? '从动量和冲量出发，学习动量定理与动量守恒定律。'
+            : '从空间关系出发，把条件、图形与推理连在一起。'
+        }
       />
       <section className="learning-hero">
         <div>
-          <span className="tag hero-tag">高中数学 · 立体几何</span>
-          <h2>
-            看懂一个图形，
-            <br />
-            建立一条推理路径。
-          </h2>
-          <p>
-            先理解概念成立的条件，再用练习检验思考。
-            <br />
-            每一次作答，都是连接知识的一步。
-          </p>
-          <Link className="btn primary" href="/practice/new">
+          <span className="tag hero-tag">{physics ? '高中物理' : '高中数学 · 立体几何'}</span>
+          {physics ? (
+            <>
+              <h2>动量及其守恒定律</h2>
+              <p>从物体的动量变化出发，分析碰撞、反冲和多阶段运动。</p>
+            </>
+          ) : (
+            <>
+              <h2>
+                看懂一个图形，
+                <br />
+                建立一条推理路径。
+              </h2>
+              <p>
+                先理解概念成立的条件，再用练习检验思考。
+                <br />
+                每一次作答，都是连接知识的一步。
+              </p>
+            </>
+          )}
+          <Link className="btn primary" href={subjectPath(subject, '/practice/new')}>
             开始自主练习
             <Icon name="arrow" />
           </Link>
         </div>
-        <GeometryArt />
+        {physics ? (
+          <MathText className="physics-hero-formula">{String.raw`$$\vec p = m\vec v$$`}</MathText>
+        ) : (
+          <GeometryArt />
+        )}
       </section>
       <div className="learning-strip">
         <span>
@@ -74,7 +96,7 @@ export function LearningList() {
                   <p className="eyebrow">
                     {extension ? 'EXPLORE FURTHER' : 'BUILD THE FOUNDATION'}
                   </p>
-                  <h2>{extension ? '拓展与综合' : '从基础建立空间观念'}</h2>
+                  <h2>{extension ? '拓展与综合' : physics ? '核心知识' : '从基础建立空间观念'}</h2>
                 </div>
                 <span className="muted small">
                   {extension
@@ -86,7 +108,7 @@ export function LearningList() {
                 {units
                   .filter((unit) => unit.extension === extension)
                   .map((unit) => (
-                    <UnitCard key={unit.id} unit={unit} />
+                    <UnitCard key={unit.id} unit={unit} subject={subject} />
                   ))}
               </div>
             </section>
@@ -96,7 +118,7 @@ export function LearningList() {
     </>
   );
 }
-function UnitCard({ unit }: { unit: KnowledgeSummary }) {
+function UnitCard({ unit, subject }: { unit: KnowledgeSummary; subject: Subject }) {
   return (
     <article className={`panel unit-card ${unit.extension ? 'extension' : ''}`}>
       <div className="unit-card-top">
@@ -114,17 +136,23 @@ function UnitCard({ unit }: { unit: KnowledgeSummary }) {
         <span>{unit.knowledgeIds.length} 个知识点</span>
         <span>{unit.questionIds.length} 道关联练习</span>
       </div>
-      <Link className="unit-link" href={`/learn/${encodeURIComponent(unit.id)}`}>
+      <Link
+        className="unit-link"
+        href={subjectPath(subject, `/learn/${encodeURIComponent(unit.id)}`)}
+      >
         进入学习
         <Icon name="arrow" />
       </Link>
     </article>
   );
 }
-export function KnowledgeView({ id }: { id: string }) {
+export function KnowledgeView({ id, subject = 'MATH' }: { id: string; subject?: Subject }) {
   const { api, expire } = useSession();
   const router = useRouter();
-  const loader = useCallback((signal: AbortSignal) => api.knowledgePoint(id, signal), [api, id]);
+  const loader = useCallback(
+    (signal: AbortSignal) => api.knowledgePoint(id, signal, subject),
+    [api, id, subject],
+  );
   const state = useResource(loader);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -132,8 +160,12 @@ export function KnowledgeView({ id }: { id: string }) {
     setBusy(true);
     setError('');
     try {
-      const result = await api.createPractice({ mode: 'FILTERED', knowledgePointId: id });
-      router.push(`/practice/${encodeURIComponent(result.id)}`);
+      const result = await api.createPractice({
+        mode: 'FILTERED',
+        knowledgePointId: id,
+        ...(subject === 'PHYSICS' ? { subject } : {}),
+      });
+      router.push(subjectPath(subject, `/practice/${encodeURIComponent(result.id)}`));
     } catch (error) {
       if (error instanceof ApiClientError && error.status === 401) expire();
       setError(errorMessage(error));
@@ -152,7 +184,7 @@ export function KnowledgeView({ id }: { id: string }) {
         title={unit.title}
         description={unit.summary}
         actions={
-          <Link className="btn" href="/learn">
+          <Link className="btn" href={subjectPath(subject, '/learn')}>
             返回目录
           </Link>
         }
@@ -217,7 +249,10 @@ export function KnowledgeView({ id }: { id: string }) {
               {busy ? '正在创建练习…' : '开始单元练习'}
               <Icon name="arrow" />
             </button>
-            <Link className="text-link" href={`/practice/new?unit=${encodeURIComponent(unit.id)}`}>
+            <Link
+              className="text-link"
+              href={subjectPath(subject, `/practice/new?unit=${encodeURIComponent(unit.id)}`)}
+            >
               自行选择题型与难度
             </Link>
           </div>

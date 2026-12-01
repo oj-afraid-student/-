@@ -524,6 +524,25 @@ hr {
   letter-spacing: 1.3px;
   margin: 0 14px 14px;
 }
+.sidebar .subject-switch {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 18px;
+}
+.learning-hero .physics-hero-formula {
+  align-self: center;
+  justify-self: center;
+  font-size: clamp(1.5rem, 4vw, 3.25rem);
+}
+.math-text img[alt='原题公式'] {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  max-height: 3em;
+  margin: 0 0.1em;
+  object-fit: contain;
+  vertical-align: middle;
+}
 .sidebar nav {
   display: flex;
   flex-direction: column;

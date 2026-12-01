@@ -37,7 +37,10 @@ try {
     const names = await applyMigrations(client, path.join(root, 'db/migrations'));
     console.log(names.length ? `已执行迁移：${names.join(', ')}` : '迁移已是最新。');
   } else if (command === 'import-content') {
-    const { units, questions } = await importContent(client, readContentRelease());
+    const { units, questions } = await importContent(
+      client,
+      readContentRelease({ includePhysics: true }),
+    );
     console.log('正式内容导入完成：' + units + ' 个知识单元，' + questions + ' 道已发布题目。');
   } else {
     await client.query('BEGIN');

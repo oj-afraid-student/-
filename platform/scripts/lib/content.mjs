@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 
 const root = new URL('../../', import.meta.url);
 
-export function readContentRelease() {
+export function readContentRelease({ includePhysics = false } = {}) {
   const release = JSON.parse(readFileSync(new URL('db/content-release.json', root), 'utf8'));
   function readReviewedFile(path) {
     const data = readFileSync(new URL(path, root));
@@ -37,6 +37,14 @@ export function readContentRelease() {
       throw new Error('配图地址无效：' + src);
     }
     readReviewedFile('public' + src);
+  }
+  if (includePhysics) {
+    const physics = JSON.parse(readReviewedFile('fixtures/server/physics-release.json'));
+    for (const asset of Object.keys(release.files)) {
+      if (/^public\/physics-content\/image\d+\.png$/.test(asset)) readReviewedFile(asset);
+    }
+    units.push(...physics.units);
+    bank.push(...physics.bank);
   }
   return { units, bank, heldQuestionIds };
 }
@@ -106,13 +114,14 @@ export async function importContent(client, release) {
         [release.heldQuestionIds],
       );
     for (const unit of units) {
-      const { id, title, summary, order, extension, knowledgeIds, sections, figures } = unit;
+      const { id, title, summary, order, extension, knowledgeIds, sections, figures, subject } =
+        unit;
       await client.query(
         'INSERT INTO knowledge_point (id, title, summary, sort_order, content) ' +
           'VALUES ($1, $2, $3, $4, $5) ON CONFLICT (id) DO UPDATE SET ' +
           'title = EXCLUDED.title, summary = EXCLUDED.summary, ' +
           'sort_order = EXCLUDED.sort_order, content = EXCLUDED.content',
-        [id, title, summary, order, { extension, knowledgeIds, sections, figures }],
+        [id, title, summary, order, { extension, knowledgeIds, sections, figures, subject }],
       );
     }
 

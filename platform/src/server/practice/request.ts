@@ -5,6 +5,14 @@ import { requireCurrentUser } from '@/server/auth';
 import { readBody, requireNoBody, validateRequest } from '@/server/auth/request';
 import { ApiError, failure } from '@/server/http';
 import { invalid } from './rules';
+import { isSubject } from '@/shared/subjects';
+
+export function subjectQuery(params: URLSearchParams) {
+  const values = params.getAll('subject');
+  if (values.length === 0) return undefined;
+  if (values.length !== 1 || !isSubject(values[0])) return invalid('未知学科。');
+  return values[0];
+}
 
 export async function readJson(request: NextRequest): Promise<unknown> {
   if (
@@ -22,11 +30,11 @@ export async function readJson(request: NextRequest): Promise<unknown> {
 export async function practiceResponse(
   request: NextRequest,
   work: (user: CurrentUser) => Promise<NextResponse>,
-  paginated = false,
+  queryKeys?: readonly string[],
 ): Promise<NextResponse> {
   let response: NextResponse;
   try {
-    if (!paginated) validateRequest(request);
+    validateRequest(request, queryKeys);
     const user = await requireCurrentUser();
     if (request.method === 'GET') await requireNoBody(request);
     response = await work(user);

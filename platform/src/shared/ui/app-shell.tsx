@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { useSession } from '@/features/auth/session';
 import { errorMessage } from '@/shared/api/client';
 import { Icon } from './icons';
+import { subjectPath } from '@/shared/subjects';
 
 const navigation = [
   {
@@ -102,6 +103,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </>
     );
   const teacher = user?.role === 'TEACHER';
+  const subject = pathname.startsWith('/physics/') ? 'PHYSICS' : 'MATH';
+  const physics = subject === 'PHYSICS';
+  const learningPath = physics ? pathname.slice('/physics'.length) : pathname;
+  const switchHref = physics ? '/learn' : '/physics/learn';
+  const switchLabel = physics ? '返回数学学习' : '进入物理学习';
   if (pathname === '/knowledge-map' && !teacher)
     return (
       <div className="graph-app" data-theme="graph">
@@ -111,6 +117,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <strong>知序</strong>
           </Link>
           <nav aria-label="主要导航">
+            <Link href={switchHref}>{switchLabel} →</Link>
             {navigation.map((item) => (
               <Link
                 key={item.href}
@@ -157,11 +164,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
     );
-  const currentPath = pathname.startsWith('/results')
+  const currentPath = learningPath.startsWith('/results')
     ? '/history'
-    : pathname.startsWith('/practice')
+    : learningPath.startsWith('/practice')
       ? '/practice/new'
-      : pathname;
+      : learningPath;
   const items = teacher ? [teacherNav] : [...navigation, classroomNav];
   const current =
     items.find((item) => currentPath === item.href || currentPath.startsWith(item.href + '/')) ??
@@ -178,7 +185,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <aside className={`sidebar ${open ? 'is-open' : ''}`}>
         <Link
           className="brand"
-          href={teacher ? '/teacher' : '/learn'}
+          href={teacher ? '/teacher' : subjectPath(subject, '/learn')}
           onClick={() => setOpen(false)}
         >
           <span className="brandmark">知</span>
@@ -187,20 +194,31 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <small>{teacher ? '教师工作台' : '让抽象，变得可理解'}</small>
           </span>
         </Link>
-        <p className="nav-label">{teacher ? '教学管理' : '我的学习空间'}</p>
+        {!teacher && (
+          <Link className="btn subject-switch" href={switchHref} onClick={() => setOpen(false)}>
+            {switchLabel} <span aria-hidden="true">→</span>
+          </Link>
+        )}
+        <p className="nav-label">
+          {teacher ? '教学管理' : physics ? '物理学习空间' : '我的学习空间'}
+        </p>
         <nav aria-label="主要导航">
           {items.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
+              href={teacher || item === classroomNav ? item.href : subjectPath(subject, item.href)}
               onClick={() => setOpen(false)}
               className={`nav-item ${current === item ? 'active' : ''}`}
               aria-current={current === item ? 'page' : undefined}
             >
               <Icon name={item.icon} />
               <span>
-                {item.text}
-                <small>{item.hint}</small>
+                {physics && item.href === '/geometry' ? '物理实验室' : item.text}
+                <small>
+                  {physics && ['/study', '/knowledge-map', '/geometry'].includes(item.href)
+                    ? '待加入'
+                    : item.hint}
+                </small>
               </span>
             </Link>
           ))}
@@ -220,7 +238,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span className="avatar">{user?.username.slice(0, 1).toUpperCase() ?? '同'}</span>
             <span>
               <strong>{user?.username ?? '学习者'}</strong>
-              <small>高中数学 · {teacher ? '教师' : '学生'}</small>
+              <small>{teacher ? '教师' : physics ? '高中物理 · 学生' : '高中数学 · 学生'}</small>
             </span>
             <button
               className="icon-button"
@@ -255,7 +273,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </span>
           </div>
           <div className="row">
-            <span className="subject-label">数学 · 立体几何</span>
+            <span className="subject-label">
+              {teacher ? '教学工作台' : physics ? '物理 · 动量及其守恒定律' : '数学 · 立体几何'}
+            </span>
             <span className="tag green">{teacher ? '教师端' : '学生端'}</span>
           </div>
         </header>

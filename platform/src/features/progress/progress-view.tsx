@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useCallback, useState } from 'react';
 import { useSession } from '@/features/auth/session';
 import { useResource } from '@/shared/api/use-resource';
-import type { ProgressOverview, StudentProgress } from '@/shared/contracts';
+import type { ProgressOverview, StudentProgress, Subject } from '@/shared/contracts';
+import { subjectPath } from '@/shared/subjects';
 import { EmptyState, ErrorState, LoadingState, PageHead } from '@/shared/ui/common';
 
 const percent = new Intl.NumberFormat('zh-CN', { style: 'percent', maximumFractionDigits: 1 });
@@ -14,9 +15,12 @@ const evidence = {
   ENOUGH_EVIDENCE: { label: '样本达标', style: 'tag green' },
 };
 
-export function ProgressView() {
+export function ProgressView({ subject = 'MATH' }: { subject?: Subject }) {
   const { api } = useSession();
-  const loader = useCallback((signal: AbortSignal) => api.progress(signal), [api]);
+  const loader = useCallback(
+    (signal: AbortSignal) => api.progress(signal, subject),
+    [api, subject],
+  );
   const state = useResource(loader);
 
   return (
@@ -25,7 +29,7 @@ export function ProgressView() {
         title="学习画像"
         description="查看历次已提交练习的整体表现，以及各知识点的掌握情况。"
         actions={
-          <Link className="btn" href="/history">
+          <Link className="btn" href={subjectPath(subject, '/history')}>
             查看练习记录
           </Link>
         }
@@ -35,7 +39,7 @@ export function ProgressView() {
       ) : state.error ? (
         <ErrorState message={state.error} retry={state.retry} />
       ) : (
-        state.data && <ProgressDetails profile={state.data} />
+        state.data && <ProgressDetails profile={state.data} subject={subject} />
       )}
     </>
   );
@@ -44,9 +48,11 @@ export function ProgressView() {
 export function ProgressDetails({
   profile,
   studentActions = true,
+  subject = 'MATH',
 }: {
   profile: StudentProgress | ProgressOverview;
   studentActions?: boolean;
+  subject?: Subject;
 }) {
   const { overall, points, minimumGradedCount } = profile;
   const [unitFilter, setUnitFilter] = useState('');
@@ -83,7 +89,7 @@ export function ProgressDetails({
               : '这位学生提交练习后，这里会显示作答数据。'}
           </p>
           {studentActions && (
-            <Link className="btn" href="/practice/new">
+            <Link className="btn" href={subjectPath(subject, '/practice/new')}>
               开始练习
             </Link>
           )}
@@ -137,7 +143,10 @@ export function ProgressDetails({
                   {studentActions && recentSubmissionId && (
                     <Link
                       className="text-link"
-                      href={`/results/${encodeURIComponent(recentSubmissionId)}`}
+                      href={subjectPath(
+                        subject,
+                        `/results/${encodeURIComponent(recentSubmissionId)}`,
+                      )}
                     >
                       查看最近作答
                     </Link>

@@ -43,17 +43,19 @@ export async function questionBank(user: CurrentUser) {
       versionId: v.versionId,
       question: publicQuestion(v.question),
       reference: v.reference,
-      subject: v.question.unitIds.some((id) => {
-        const u = units.find((u) => u.id === id);
-        return (
-          u?.content.subject === 'PHYSICS' ||
-          id.startsWith('PHY') ||
-          id.startsWith('MP') ||
-          /动量|碰撞|物理/.test(u?.title ?? '')
-        );
-      })
-        ? 'PHYSICS'
-        : 'MATH',
+      subject:
+        v.question.subject ??
+        (v.question.unitIds.some((id) => {
+          const u = units.find((u) => u.id === id);
+          return (
+            u?.content.subject === 'PHYSICS' ||
+            id.startsWith('PHY') ||
+            id.startsWith('MP') ||
+            /动量|碰撞|物理/.test(u?.title ?? '')
+          );
+        })
+          ? 'PHYSICS'
+          : 'MATH'),
     }));
   });
 }

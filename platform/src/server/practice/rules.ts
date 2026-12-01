@@ -3,6 +3,7 @@ import type { Answer, CreatePracticeRequest, Evaluation } from '@/shared/contrac
 import type { QuestionVersionRecord } from './contracts';
 import { ApiError } from '@/server/http';
 import { restoreAnswer, serializeAnswer, validateAnswer } from '@/features/practice/answer-model';
+import { isSubject } from '@/shared/subjects';
 
 export const invalid = (message = '请求字段不符合契约。'): never => {
   throw new ApiError('VALIDATION_ERROR', 400, message);
@@ -43,12 +44,16 @@ export function selection(
   keys(
     value,
     ['mode'],
-    ['knowledgePointId', 'difficulty', 'questionTypes', 'count', 'questionIds'],
+    ['knowledgePointId', 'difficulty', 'questionTypes', 'count', 'questionIds', 'subject'],
   );
-  let versions = [...bank];
-  if (value.mode === 'ALL') keys(value, ['mode']);
+  if (value.subject !== undefined && !isSubject(value.subject)) invalid('未知学科。');
+  const subject = value.subject ?? (value.mode === 'EXPLICIT' ? undefined : 'MATH');
+  let versions = bank.filter(
+    (record) => !subject || (record.question.subject ?? 'MATH') === subject,
+  );
+  if (value.mode === 'ALL') keys(value, ['mode'], ['subject']);
   else if (value.mode === 'EXPLICIT') {
-    keys(value, ['mode', 'questionIds']);
+    keys(value, ['mode', 'questionIds'], ['subject']);
     if (
       !Array.isArray(value.questionIds) ||
       !value.questionIds.length ||
@@ -58,10 +63,10 @@ export function selection(
     )
       invalid('题号应为 1—100 个不重复字符串。');
     versions = (value.questionIds as string[]).map(
-      (id) => bank.find((record) => record.question.id === id) ?? missing(),
+      (id) => versions.find((record) => record.question.id === id) ?? missing(),
     );
   } else if (value.mode === 'FILTERED') {
-    keys(value, ['mode'], ['knowledgePointId', 'difficulty', 'questionTypes', 'count']);
+    keys(value, ['mode'], ['knowledgePointId', 'difficulty', 'questionTypes', 'count', 'subject']);
     if (value.knowledgePointId !== undefined) {
       if (typeof value.knowledgePointId !== 'string') invalid();
       versions = versions.filter(

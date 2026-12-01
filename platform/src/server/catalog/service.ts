@@ -1,5 +1,5 @@
 import 'server-only';
-import type { KnowledgeDetail, KnowledgeSummary } from '@/shared/contracts';
+import type { KnowledgeDetail, KnowledgeSummary, Subject } from '@/shared/contracts';
 import { withTransaction } from '@/server/db';
 import { ApiError } from '@/server/http';
 import { practiceCatalog, publicQuestion } from '@/server/practice/catalog';
@@ -8,13 +8,14 @@ type UnitRow = Pick<KnowledgeSummary, 'id' | 'title' | 'summary' | 'order'> & {
   content: Pick<KnowledgeDetail, 'extension' | 'knowledgeIds' | 'sections' | 'figures'>;
 };
 
-async function readUnits(id?: string): Promise<KnowledgeDetail[]> {
+async function readUnits(subject: Subject, id?: string): Promise<KnowledgeDetail[]> {
   return withTransaction(async (client) => {
     await client.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
     const { rows } = await client.query<UnitRow>(
       'SELECT id, title, summary, sort_order AS "order", content FROM knowledge_point ' +
-        "WHERE content ? 'sections' AND ($1::text IS NULL OR id = $1) ORDER BY sort_order, id",
-      [id ?? null],
+        `WHERE content ? 'sections' AND ($1::text IS NULL OR id = $1)
+         AND coalesce(content->>'subject', 'MATH') = $2 ORDER BY sort_order, id`,
+      [id ?? null, subject],
     );
     if (!rows.length) return [];
 
@@ -38,20 +39,25 @@ async function readUnits(id?: string): Promise<KnowledgeDetail[]> {
   });
 }
 
-export async function listKnowledgeUnits(): Promise<KnowledgeSummary[]> {
-  return (await readUnits()).map(
+export async function listKnowledgeUnits(subject: Subject = 'MATH'): Promise<KnowledgeSummary[]> {
+  return (await readUnits(subject)).map(
     ({ sections: _sections, figures: _figures, ...summary }) => summary,
   );
 }
 
-export async function getKnowledgeUnit(id: string): Promise<KnowledgeDetail> {
-  const [unit] = await readUnits(id);
+export async function getKnowledgeUnit(
+  id: string,
+  subject: Subject = 'MATH',
+): Promise<KnowledgeDetail> {
+  const [unit] = await readUnits(subject, id);
   if (!unit) throw new ApiError('NOT_FOUND', 404, '没有找到这个知识单元。');
   return unit;
 }
 
 export async function listPublishedQuestions() {
   return withTransaction(async (client) =>
-    (await practiceCatalog(client).listPublished()).map(({ question }) => publicQuestion(question)),
+    (await practiceCatalog(client).listPublished())
+      .filter(({ question }) => question.subject !== 'PHYSICS')
+      .map(({ question }) => publicQuestion(question)),
   );
 }

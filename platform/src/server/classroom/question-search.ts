@@ -30,7 +30,16 @@ const schema = z
     pageSize: z.number().int().min(1).max(30),
   })
   .strict();
-const latest = `WITH latest AS (SELECT DISTINCT ON (question_key) id,question_key,version,public_question,reference_answer FROM question_version WHERE is_published ORDER BY question_key,version DESC), classified AS (SELECT latest.*, CASE WHEN EXISTS(SELECT 1 FROM knowledge_point k WHERE (public_question->'unitIds') ? k.id AND (k.content->>'subject'='PHYSICS' OR k.id LIKE 'PHY%' OR k.id LIKE 'MP%' OR k.title ~ '动量|碰撞|物理')) THEN 'PHYSICS' ELSE 'MATH' END AS subject FROM latest)`;
+const latest = `WITH latest AS (
+  SELECT DISTINCT ON (question_key) id, question_key, version, public_question, reference_answer
+  FROM question_version WHERE is_published ORDER BY question_key, version DESC
+), classified AS (
+  SELECT latest.*, coalesce(public_question->>'subject', CASE WHEN EXISTS (
+    SELECT 1 FROM knowledge_point k WHERE (public_question->'unitIds') ? k.id
+      AND (k.content->>'subject' = 'PHYSICS' OR k.id LIKE 'PHY%' OR k.id LIKE 'MP%'
+        OR k.title ~ '动量|碰撞|物理')
+  ) THEN 'PHYSICS' ELSE 'MATH' END) AS subject FROM latest
+)`;
 export async function searchQuestions(user: CurrentUser, input: unknown): Promise<BankPage> {
   teacher(user);
   const p = schema.safeParse(input);

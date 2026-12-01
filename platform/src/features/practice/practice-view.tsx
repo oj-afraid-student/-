@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Practice, SubmitPracticeRequest } from '@/shared/contracts';
+import type { Practice, Subject, SubmitPracticeRequest } from '@/shared/contracts';
+import { subjectPath } from '@/shared/subjects';
 import { ApiClientError, errorMessage } from '@/shared/api/client';
 import { useResource } from '@/shared/api/use-resource';
 import { ErrorState, LoadingState, PageHead } from '@/shared/ui/common';
@@ -44,25 +45,42 @@ function hintProgress(draft: Drafts[string] | undefined, partId: string) {
   return context.join('\n\n').slice(0, 16000);
 }
 
-export function PracticeView({ id }: { id: string }) {
+export function PracticeView({ id, subject = 'MATH' }: { id: string; subject?: Subject }) {
   const { api, user } = useSession();
   const router = useRouter();
   const loader = useCallback((signal: AbortSignal) => api.practice(id, signal), [api, id]);
   const state = useResource(loader);
   useEffect(() => {
     if (state.data?.status === 'SUBMITTED' && state.data.submissionId)
-      router.replace(`/results/${encodeURIComponent(state.data.submissionId)}`);
-  }, [state.data, router]);
+      router.replace(
+        subjectPath(subject, `/results/${encodeURIComponent(state.data.submissionId)}`),
+      );
+  }, [state.data, router, subject]);
   if (state.loading || state.data?.status === 'SUBMITTED')
     return <LoadingState text={state.data ? '正在读取已提交的结果…' : '正在读取练习…'} />;
   if (state.error) return <ErrorState message={state.error} retry={state.retry} />;
   if (!state.data || !user) return null;
   if (!state.data.items.length || state.data.totalCount !== state.data.items.length)
     return <ErrorState message="练习题项与题数不一致，请联系接口维护人。" retry={state.retry} />;
-  return <PracticeEditor key={`${user.id}:${id}`} practice={state.data} userId={user.id} />;
+  return (
+    <PracticeEditor
+      key={`${user.id}:${id}`}
+      practice={state.data}
+      userId={user.id}
+      subject={subject}
+    />
+  );
 }
 
-function PracticeEditor({ practice, userId }: { practice: Practice; userId: string }) {
+function PracticeEditor({
+  practice,
+  userId,
+  subject,
+}: {
+  practice: Practice;
+  userId: string;
+  subject: Subject;
+}) {
   const { api, expire } = useSession();
   const router = useRouter();
   const key = draftKey(userId, practice.id);
@@ -81,6 +99,7 @@ function PracticeEditor({ practice, userId }: { practice: Practice; userId: stri
   const [hasSnapshot, setHasSnapshot] = useState(!!initial.pending);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const item = practice.items[index];
+  const physicsQuestion = item.question.subject === 'PHYSICS';
   const completed = practice.items.filter(
     (entry) => !validateAnswer(entry.question, drafts[entry.id]).length,
   ).length;
@@ -134,7 +153,9 @@ function PracticeEditor({ practice, userId }: { practice: Practice; userId: stri
         } catch {
           /* Server result remains authoritative. */
         }
-        router.replace('/results/' + encodeURIComponent(current.submissionId));
+        router.replace(
+          subjectPath(subject, '/results/' + encodeURIComponent(current.submissionId)),
+        );
       } else setError('当前练习尚未确认提交成功。原答案已保留，可使用原内容重试。');
     } catch (error) {
       if (error instanceof ApiClientError && error.status === 401) expire();
@@ -178,7 +199,7 @@ function PracticeEditor({ practice, userId }: { practice: Practice; userId: stri
       } catch {
         /* Submission is already saved by the server. */
       }
-      router.replace(`/results/${encodeURIComponent(result.submissionId)}`);
+      router.replace(subjectPath(subject, `/results/${encodeURIComponent(result.submissionId)}`));
     } catch (error) {
       if (error instanceof ApiClientError && error.status === 400) {
         snapshot.current = null;
@@ -196,7 +217,9 @@ function PracticeEditor({ practice, userId }: { practice: Practice; userId: stri
             try {
               localStorage.removeItem(key);
             } catch {}
-            router.replace(`/results/${encodeURIComponent(current.submissionId)}`);
+            router.replace(
+              subjectPath(subject, `/results/${encodeURIComponent(current.submissionId)}`),
+            );
             return;
           }
         } catch {
@@ -223,10 +246,10 @@ function PracticeEditor({ practice, userId }: { practice: Practice; userId: stri
     <>
       <PageHead
         eyebrow="PRACTICE / 独立思考"
-        title="立体几何练习"
+        title={subject === 'PHYSICS' ? '物理练习' : '立体几何练习'}
         description="读清条件，写出依据。所有题目完成后统一提交。"
         actions={
-          <Link className="btn" href="/learn">
+          <Link className="btn" href={subjectPath(subject, '/learn')}>
             返回学习
           </Link>
         }
@@ -278,15 +301,18 @@ function PracticeEditor({ practice, userId }: { practice: Practice; userId: stri
             第 {item.position} 题
           </h2>
           <QuestionContent question={item.question} />
-          {!locked && !('parts' in item.question) && !('statements' in item.question) && (
-            <NextStepHint
-              question={item.question}
-              key={`hint:${item.id}`}
-              practiceId={practice.id}
-              itemId={item.id}
-              progress={JSON.stringify(drafts[item.id])?.slice(0, 16000)}
-            />
-          )}
+          {!locked &&
+            !physicsQuestion &&
+            !('parts' in item.question) &&
+            !('statements' in item.question) && (
+              <NextStepHint
+                question={item.question}
+                key={`hint:${item.id}`}
+                practiceId={practice.id}
+                itemId={item.id}
+                progress={JSON.stringify(drafts[item.id])?.slice(0, 16000)}
+              />
+            )}
           <QuestionRenderer
             key={item.id}
             prefix={item.id}
@@ -296,7 +322,7 @@ function PracticeEditor({ practice, userId }: { practice: Practice; userId: stri
             issues={issues.filter((issue) => issue.itemId === item.id)}
             onChange={changeAnswer}
             partTools={
-              locked
+              locked || physicsQuestion
                 ? undefined
                 : (partId, applyPhoto) => (
                     <>
@@ -388,7 +414,7 @@ function PracticeEditor({ practice, userId }: { practice: Practice; userId: stri
             </button>
           )}
           {locked && !hasSnapshot && (
-            <Link className="btn wide" href="/practice/new">
+            <Link className="btn wide" href={subjectPath(subject, '/practice/new')}>
               创建新练习
             </Link>
           )}

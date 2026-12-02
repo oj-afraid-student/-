@@ -8,12 +8,14 @@ export function VisualizeButton({
   progress = '',
   question = 0,
   photo,
+  rememberStudy,
 }: {
   problem: StudyProblem;
   hint: string;
   progress?: string;
   question?: number;
   photo?: string;
+  rememberStudy?: () => string | undefined;
 }) {
   const router = useRouter();
   const [error, setError] = useState('');
@@ -28,7 +30,14 @@ export function VisualizeButton({
             const id = crypto.randomUUID();
             sessionStorage.setItem(
               'geometry-transfer:' + id,
-              JSON.stringify({ problem: checked, hint, progress, question, photo }),
+              JSON.stringify({
+                problem: checked,
+                hint,
+                progress,
+                question,
+                photo,
+                returnId: rememberStudy?.(),
+              }),
             );
             router.push('/geometry?task=' + id);
           } catch {

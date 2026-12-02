@@ -21,11 +21,11 @@ interface StudyReturnDraft {
   followup: string;
   guidance: StudyGuidance | null;
   redrawn: { diagram: CandidateDiagram; photo: string } | null;
-  knowledge: StudyKnowledgeSelection;
-  anchorTop: number;
+  knowledge?: StudyKnowledgeSelection;
+  anchorTop?: number;
 }
 
-// Keep one same-tab snapshot for the graph round trip, scoped to the signed-in user.
+// Keep one same-tab snapshot when leaving the study page, scoped to the signed-in user.
 let pendingReturn: { id: string; userId: string; draft: StudyReturnDraft } | undefined;
 
 export function saveStudyReturn(userId: string, draft: StudyReturnDraft) {

@@ -5,21 +5,19 @@ import { useRouter } from 'next/navigation';
 import { useResource } from '@/shared/api/use-resource';
 import { request, errorMessage } from '@/shared/api/client';
 import { PageHead } from '@/shared/ui/common';
-type Task = {
-  id: string;
-  title: string;
-  classroomName: string;
-  practiceId: string | null;
-  submissionId: string | null;
-};
+import type { StudentClassroomTask } from '@/shared/contracts/classroom';
+import { subjectPath } from '@/shared/subjects';
 export function StudentTasks() {
   const router = useRouter();
   const tasks = useResource(
-    useCallback((signal: AbortSignal) => request<Task[]>('/api/v1', '/me/tasks', { signal }), []),
+    useCallback(
+      (signal: AbortSignal) => request<StudentClassroomTask[]>('/api/v1', '/me/tasks', { signal }),
+      [],
+    ),
   );
   const [busy, setBusy] = useState(false),
     [error, setError] = useState('');
-  async function start(id: string) {
+  async function start({ id, subject }: StudentClassroomTask) {
     setBusy(true);
     setError('');
     try {
@@ -27,7 +25,7 @@ export function StudentTasks() {
         method: 'POST',
         body: {},
       });
-      router.push(`/practice/${p.id}`);
+      router.push(subjectPath(subject, `/practice/${p.id}`));
     } catch (e) {
       setError(errorMessage(e));
       setBusy(false);
@@ -54,11 +52,11 @@ export function StudentTasks() {
           <h2>{t.title}</h2>
           <p>{t.classroomName}</p>
           {t.submissionId ? (
-            <Link className="btn" href={`/results/${t.submissionId}`}>
+            <Link className="btn" href={subjectPath(t.subject, `/results/${t.submissionId}`)}>
               已提交 · 回看结果
             </Link>
           ) : (
-            <button className="btn primary" disabled={busy} onClick={() => void start(t.id)}>
+            <button className="btn primary" disabled={busy} onClick={() => void start(t)}>
               {t.practiceId ? '继续作答' : '开始作答'}
             </button>
           )}

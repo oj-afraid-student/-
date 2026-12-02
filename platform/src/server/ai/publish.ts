@@ -189,13 +189,35 @@ export async function publishCandidate(userId: string, input: unknown) {
       grading = { mode: 'CHOICE_SET', correctOptionIds };
       answerText = correctOptionIds.join('、');
     } else if (type === 'FILL_BLANK') {
-      const blanks = fields.map((label, index) => ({
-        id: 'b' + (index + 1),
-        label,
-        valueCount: 1,
-        unordered: false,
-        unit: null,
-      }));
+      const originalBlanks =
+        previous?.question.type === 'FILL_BLANK' ? previous.question.blanks : [];
+      const originalLabels = originalBlanks.map((blank) => blank.label.trim());
+      const blanks = fields.map((label, index) => {
+        const slot = originalBlanks[index];
+        const previousIndex = originalLabels.indexOf(label);
+        // A reordered label only identifies a blank if it is unique on both versions.
+        const moved =
+          previousIndex >= 0 &&
+          previousIndex === originalLabels.lastIndexOf(label) &&
+          fields.indexOf(label) === fields.lastIndexOf(label)
+            ? originalBlanks[previousIndex]
+            : undefined;
+        const renamedSlot =
+          slot &&
+          previousIndex === -1 &&
+          originalBlanks.length === fields.length &&
+          !fields.includes(originalLabels[index])
+            ? slot
+            : undefined;
+        const original = originalLabels[index] === label ? slot : (moved ?? renamedSlot);
+        return {
+          id: 'b' + (index + 1),
+          label,
+          valueCount: 1,
+          unordered: false,
+          unit: original?.unit ?? null,
+        };
+      });
       question = { ...base, type, blanks };
       grading = {
         mode: 'ALIASES_OR_REVIEW',

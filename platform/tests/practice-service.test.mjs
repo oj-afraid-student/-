@@ -305,6 +305,64 @@ test('题库修订保留旧练习和判题、新练习取新版，拒绝越权�
   );
 });
 
+test('在线修订 Q31 保留填空单位，旧练习仍引用原题', async (t) => {
+  await setup(t);
+  const prior = process.env.ZHIXU_QUESTION_REVIEWER_IDS;
+  process.env.ZHIXU_QUESTION_REVIEWER_IDS = users[0];
+  t.after(() =>
+    prior === undefined
+      ? delete process.env.ZHIXU_QUESTION_REVIEWER_IDS
+      : (process.env.ZHIXU_QUESTION_REVIEWER_IDS = prior),
+  );
+  const release = JSON.parse(await read('fixtures/server/geometry-release.json'));
+  const record = release.bank.find(({ question }) => question.id === 'Q31');
+  for (const unit of release.units.filter(({ id }) => record.question.unitIds.includes(id))) {
+    await db.query(
+      'INSERT INTO knowledge_point (id, title, sort_order, content) VALUES ($1, $2, $3, $4)',
+      [unit.id, unit.title, unit.order, { sections: [], knowledgeIds: unit.knowledgeIds }],
+    );
+  }
+  await insertVersion(record, true);
+  const makePractice = () => createPractice(users[1], { mode: 'EXPLICIT', questionIds: ['Q31'] });
+  const original = await makePractice();
+  const { title, stem, answers, explanation, type, difficulty, knowledgeIds, revision } =
+    await loadQuestionForRevision(users[0], 'Q31');
+  const edit = {
+    requestId: 'e725ed13-ac40-490a-b289-f3802cfa3193',
+    confirmed: true,
+    title,
+    stem,
+    fields: ['圆柱高'],
+    answers,
+    explanation,
+    type,
+    difficulty,
+    knowledgeIds,
+    revision,
+  };
+  assert.deepEqual(await publishCandidate(users[0], edit), { id: 'Q31', version: 2 });
+  const updated = (await makePractice()).items[0].question;
+  assert.equal(updated.version, 2);
+  assert.deepEqual(
+    updated.blanks,
+    original.items[0].question.blanks.map((blank) => ({ ...blank, label: '圆柱高' })),
+  );
+  assert.equal(updated.blanks[0].unit, 'cm');
+
+  await publishCandidate(users[0], {
+    ...edit,
+    requestId: 'e725ed13-ac40-490a-b289-f3802cfa3194',
+    revision: { id: 'Q31', baseVersion: 2 },
+    fields: ['新增空', '圆柱高'],
+    answers: ['1', ...answers],
+  });
+  assert.deepEqual(
+    (await makePractice()).items[0].question.blanks.map((blank) => blank.unit),
+    [null, 'cm'],
+  );
+  assert.deepEqual(await getPractice(users[1], original.id), original);
+});
+
 test('扩充知识点可用于候选出题，组卷仅取已发布且匹配细分标签的题', async (t) => {
   await setup(t);
   const scopes = await candidateScopes();

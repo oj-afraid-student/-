@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { withTransaction } from '@/server/db';
 import { ApiError } from '@/server/http';
 import type { CurrentUser } from '@/shared/contracts';
+import type { StudentClassroomTask } from '@/shared/contracts/classroom';
 import type { BankEntry } from '@/shared/contracts/paper';
 import { requireManagedClassroom } from './service';
 import { practiceCatalog, publicQuestion } from '@/server/practice/catalog';
@@ -199,17 +200,29 @@ export async function publishTask(
     return { id: taskId, published: true };
   });
 }
-export async function studentTasks(user: CurrentUser) {
+export async function studentTasks(user: CurrentUser): Promise<StudentClassroomTask[]> {
   if (user.role === 'TEACHER') throw new ApiError('FORBIDDEN', 403, '请使用学生账号。');
-  return withTransaction(
-    async (c) =>
-      (
-        await c.query(
-          `SELECT t.id,t.title,c.name AS "classroomName",t.published_at AS "publishedAt",p.practice_id AS "practiceId",s.id AS "submissionId" FROM classroom_task_student r JOIN classroom_task t ON t.id=r.task_id JOIN classroom c ON c.id=t.classroom_id LEFT JOIN classroom_task_practice p ON p.task_id=t.id AND p.student_id=r.student_id LEFT JOIN submission s ON s.practice_id=p.practice_id WHERE r.student_id=$1 AND t.published_at IS NOT NULL ORDER BY t.published_at DESC,t.id`,
-          [user.id],
-        )
-      ).rows,
-  );
+  return withTransaction(async (c) => {
+    const { rows } = await c.query<StudentClassroomTask>(
+      `SELECT t.id, t.title, c.name AS "classroomName", t.published_at AS "publishedAt",
+              p.practice_id AS "practiceId", s.id AS "submissionId",
+              CASE WHEN (
+                SELECT bool_and(COALESCE(v.public_question->>'subject', 'MATH') = 'PHYSICS')
+                FROM classroom_task_question q
+                JOIN question_version v ON v.id = q.question_version_id
+                WHERE q.task_id = t.id
+              ) THEN 'PHYSICS' ELSE 'MATH' END AS subject
+       FROM classroom_task_student r
+       JOIN classroom_task t ON t.id = r.task_id
+       JOIN classroom c ON c.id = t.classroom_id
+       LEFT JOIN classroom_task_practice p ON p.task_id = t.id AND p.student_id = r.student_id
+       LEFT JOIN submission s ON s.practice_id = p.practice_id
+       WHERE r.student_id = $1 AND t.published_at IS NOT NULL
+       ORDER BY t.published_at DESC, t.id`,
+      [user.id],
+    );
+    return rows;
+  });
 }
 export async function startTask(user: CurrentUser, taskId: string) {
   if (user.role === 'TEACHER') throw new ApiError('FORBIDDEN', 403, '请使用学生账号。');

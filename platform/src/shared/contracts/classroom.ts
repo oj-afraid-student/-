@@ -1,6 +1,5 @@
-import type { GradingStatus } from './learning';
+import type { GradingStatus, Subject, SubmissionDetail } from './learning';
 import type { ProgressOverview } from './progress';
-import type { SubmissionDetail } from './learning';
 
 export interface ClassroomStudentSubmission {
   classroomName: string;
@@ -35,6 +34,13 @@ export interface ClassroomTask {
   id: string;
   title: string;
   publishedAt: string;
+}
+
+export interface StudentClassroomTask extends ClassroomTask {
+  classroomName: string;
+  subject: Subject;
+  practiceId: string | null;
+  submissionId: string | null;
 }
 
 export interface ClassroomDetail {

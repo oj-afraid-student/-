@@ -21,9 +21,9 @@ export function readContentRelease({ includePhysics = false } = {}) {
     ...JSON.parse(readReviewedFile('fixtures/server/question-bank.json')),
     ...expansion.filter((record) => record.publicationStatus === 'PUBLISHED'),
   ];
-  const heldQuestionIds = expansion
+  const heldQuestionVersions = expansion
     .filter((record) => record.publicationStatus !== 'PUBLISHED')
-    .map((record) => record.question.id);
+    .map(({ question: { id, version } }) => ({ id, version }));
   const available = new Set(bank.map((record) => record.question.id));
   for (const unit of units) unit.questionIds = unit.questionIds.filter((id) => available.has(id));
   const figures = new Set(
@@ -46,7 +46,7 @@ export function readContentRelease({ includePhysics = false } = {}) {
     units.push(...physics.units);
     bank.push(...physics.bank);
   }
-  return { units, bank, heldQuestionIds };
+  return { units, bank, heldQuestionVersions };
 }
 
 const sameIds = (left, right) =>
@@ -108,11 +108,14 @@ export async function importContent(client, release) {
   try {
     // Serialize releases, including repeat imports against the same versions.
     await client.query('LOCK TABLE knowledge_point, question_version IN SHARE ROW EXCLUSIVE MODE');
-    if (release.heldQuestionIds?.length)
+    if (release.heldQuestionVersions?.length) {
       await client.query(
-        'UPDATE question_version SET is_published = false WHERE question_key = ANY($1::text[])',
-        [release.heldQuestionIds],
+        `UPDATE question_version AS q SET is_published = false
+         FROM jsonb_to_recordset($1::jsonb) AS held(id text, version integer)
+         WHERE q.question_key = held.id AND q.version = held.version AND q.is_published`,
+        [JSON.stringify(release.heldQuestionVersions)],
       );
+    }
     for (const unit of units) {
       const { id, title, summary, order, extension, knowledgeIds, sections, figures, subject } =
         unit;

@@ -7,6 +7,9 @@ import { importContent, readContentRelease } from '../scripts/lib/content.mjs';
 
 const { getKnowledgeUnit, listKnowledgeUnits } = await import('../src/server/catalog/service.ts');
 const { searchQuestions } = await import('../src/server/classroom/question-search.ts');
+const { createClassroom, joinClassroom } = await import('../src/server/classroom/service.ts');
+const { publishTask, saveDraft, startTask, studentTasks } =
+  await import('../src/server/classroom/tasks.ts');
 const { createPractice, getSubmission, listSubmissions, submitPractice } =
   await import('../src/server/practice/service.ts');
 const { getStudentProgress } = await import('../src/server/progress/service.ts');
@@ -22,7 +25,13 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
     else process.env.DATABASE_URL = oldDatabaseUrl;
     await db.close();
   });
-  for (const migration of ['001_initial', '002_practice_v2']) {
+  for (const migration of [
+    '001_initial',
+    '002_practice_v2',
+    '003_classroom_workspace',
+    '004_task_drafts',
+    '005_teacher_answer_review',
+  ]) {
     await db.exec(
       await readFile(new URL(`../db/migrations/${migration}.sql`, import.meta.url), 'utf8'),
     );
@@ -105,4 +114,48 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
     bank.items.map(({ question }) => question.id),
     ['PHY-11'],
   );
+
+  const {
+    rows: [teacherAccount],
+  } = await db.query(
+    "INSERT INTO app_user(username,password_hash) VALUES ('physics_teacher','test') RETURNING id,username",
+  );
+  const teacher = { ...teacherAccount, role: 'TEACHER' };
+  const classroom = await createClassroom(teacher, { name: '动量专题班' });
+  await joinClassroom(user, { joinCode: classroom.joinCode });
+  const { rows: versions } = await db.query(
+    "SELECT id, question_key FROM question_version WHERE question_key IN ('Q01', 'PHY-01')",
+  );
+  const byKey = new Map(versions.map(({ id, question_key }) => [question_key, id]));
+  const expectedSubjects = new Map();
+  for (const [title, keys, subject] of [
+    ['物理练习', ['PHY-01'], 'PHYSICS'],
+    ['数学练习', ['Q01'], 'MATH'],
+    ['跨学科练习', ['Q01', 'PHY-01'], 'MATH'],
+  ]) {
+    const draft = await saveDraft(teacher, classroom.id, null, {
+      title,
+      versionIds: keys.map((key) => byKey.get(key)),
+    });
+    await publishTask(teacher, classroom.id, draft.id, {
+      revision: draft.revision,
+      confirmed: true,
+    });
+    expectedSubjects.set(draft.id, subject);
+  }
+  const assigned = await studentTasks(user);
+  assert.deepEqual(new Map(assigned.map(({ id, subject }) => [id, subject])), expectedSubjects);
+  const physicsTask = assigned.find(({ subject }) => subject === 'PHYSICS');
+  const practice = await startTask(user, physicsTask.id);
+  const {
+    rows: [taskItem],
+  } = await db.query('SELECT id FROM practice_item WHERE practice_id = $1', [practice.id]);
+  const taskResult = await submitPractice(user.id, practice.id, {
+    answers: [
+      { practiceItemId: taskItem.id, answer: { type: 'SINGLE_CHOICE', selectedOptionId: 'A' } },
+    ],
+  });
+  const completed = (await studentTasks(user)).find(({ id }) => id === physicsTask.id);
+  assert.equal(completed.subject, 'PHYSICS');
+  assert.equal(completed.submissionId, taskResult.data.submissionId);
 });

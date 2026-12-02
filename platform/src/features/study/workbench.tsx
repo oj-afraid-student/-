@@ -50,21 +50,22 @@ export function StudyWorkbench() {
   );
   useEffect(() => () => pending.current?.abort(), []);
   useEffect(() => {
-    if (!restored) return;
+    const anchorTop = restored?.anchorTop;
+    if (anchorTop === undefined) return;
     const frame = window.requestAnimationFrame(() => {
       const anchor = document.getElementById(STUDY_KNOWLEDGE_ANCHOR);
       if (anchor)
         window.scrollBy({
-          top: anchor.getBoundingClientRect().top - restored.anchorTop,
+          top: anchor.getBoundingClientRect().top - anchorTop,
           behavior: 'instant',
         });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [restored]);
 
-  function locateKnowledge(knowledge: StudyKnowledgeSelection) {
+  function rememberStudy(knowledge?: StudyKnowledgeSelection) {
     if (!problem || !confirmed || !user) return;
-    const anchor = document.getElementById(STUDY_KNOWLEDGE_ANCHOR);
+    const anchor = knowledge ? document.getElementById(STUDY_KNOWLEDGE_ANCHOR) : null;
     const returnId = saveStudyReturn(user.id, {
       text,
       photo,
@@ -76,10 +77,14 @@ export function StudyWorkbench() {
       guidance,
       redrawn,
       knowledge,
-      anchorTop: anchor?.getBoundingClientRect().top ?? 0,
+      anchorTop: anchor?.getBoundingClientRect().top,
     });
     window.history.replaceState(null, '', studyReturnHref(returnId));
-    router.push(uploadedTopicHref(knowledge.selected, returnId));
+    return returnId;
+  }
+  function locateKnowledge(knowledge: StudyKnowledgeSelection) {
+    const returnId = rememberStudy(knowledge);
+    if (returnId) router.push(uploadedTopicHref(knowledge.selected, returnId));
   }
   async function choose(file: File) {
     setBusy(true);
@@ -280,7 +285,10 @@ export function StudyWorkbench() {
                   </ul>
                 </div>
               )}
-              <p>请对照原题修改识别结果，尤其是符号、图示关系和分问。AI 整理结果尚未经数学验证。</p>
+              <p>
+                请对照原题修改识别结果，尤其是点名、符号和分问；仅在图中给出的条件可手动补充。AI
+                整理结果尚未经数学验证。
+              </p>
               <label className="field">
                 <span>完整题干</span>
                 <textarea
@@ -437,6 +445,7 @@ export function StudyWorkbench() {
                     hint={guidance.hint}
                     question={selected}
                     progress={answers[selected] || ''}
+                    rememberStudy={rememberStudy}
                   />
                   <h3>试着想一想</h3>
                   <MathText>{guidance.check}</MathText>

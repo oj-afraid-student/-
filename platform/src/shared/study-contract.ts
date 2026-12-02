@@ -1,4 +1,6 @@
 import { z } from 'zod';
+
+export const MAX_PROBLEM_TITLE_LENGTH = 300;
 export const photoSchema = z
   .string()
   .max(950000)
@@ -6,7 +8,7 @@ export const photoSchema = z
 const text = z.string().trim().min(1).max(10000);
 export const problemSchema = z
   .object({
-    title: z.string().trim().min(1).max(160),
+    title: z.string().trim().min(1).max(MAX_PROBLEM_TITLE_LENGTH),
     text,
     conditions: z.array(z.string().max(1000)).max(30),
     questions: z.array(z.string().trim().min(1).max(2000)).min(1).max(15),

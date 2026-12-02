@@ -1,4 +1,5 @@
 import 'server-only';
+import { logAi } from './trace';
 import { ApiError } from '@/server/http';
 import { MODEL_TIMEOUT_MS } from '@/shared/api/timeouts';
 
@@ -19,7 +20,7 @@ export async function modelJson(
   } = {},
 ): Promise<unknown> {
   const { ZHIXU_AI_API_KEY: key, ZHIXU_AI_BASE_URL: base, ZHIXU_AI_MODEL: model } = process.env;
-  if (!key || !base || !model) throw new ApiError('SERVICE_UNAVAILABLE', 503, '模型服务尚未配置。');
+  if (!key || !base || !model) throw new ApiError('MODEL_CONFIG', 503, '模型服务尚未配置。');
   const signal = AbortSignal.timeout(options.timeoutMs ?? MODEL_TIMEOUT_MS);
   let truncated = false;
   try {
@@ -65,10 +66,10 @@ export async function modelJson(
           429: '模型请求过于频繁或额度受限，请稍后重试。',
           400: '模型服务不接受当前请求，请检查模型是否支持图片与 JSON 输出。',
         };
-        console.warn('[ai] upstream_http', response.status);
+        logAi('upstream.http', { status: response.status, attempt: attempt + 1 });
         throw new ApiError(
-          'SERVICE_UNAVAILABLE',
-          503,
+          response.status === 429 ? 'MODEL_RATE_LIMIT' : 'MODEL_UPSTREAM',
+          response.status === 429 ? 429 : 502,
           messages[response.status] ??
             '模型服务返回错误（HTTP ' + response.status + '），请稍后重试。',
         );
@@ -80,25 +81,21 @@ export async function modelJson(
         continue;
       }
       if (choice?.finish_reason === 'length')
-        throw new ApiError(
-          'SERVICE_UNAVAILABLE',
-          503,
-          '内容超出模型输出长度，未收到完整结果，请重试。',
-        );
+        throw new ApiError('MODEL_OUTPUT', 502, '内容超出模型输出长度，未收到完整结果，请重试。');
       if (choice?.finish_reason === 'content_filter')
         throw new ApiError(
-          'SERVICE_UNAVAILABLE',
-          503,
+          'MODEL_OUTPUT',
+          502,
           '模型服务未返回该图片的识别结果，请更换清晰题图后重试。',
         );
       if (choice?.finish_reason !== 'stop' || typeof choice.message?.content !== 'string')
-        throw new ApiError('SERVICE_UNAVAILABLE', 503, '模型未返回完整文本，请重试。');
+        throw new ApiError('MODEL_OUTPUT', 502, '模型未返回完整文本，请重试。');
       try {
         const raw = choice.message.content.trim();
         const fenced = /^```(?:json)?\s*\n([\s\S]*?)\n```$/i.exec(raw);
         return JSON.parse(fenced ? fenced[1] : raw);
       } catch (parseError) {
-        console.warn('[ai] invalid_json', {
+        logAi('upstream.invalid_json', {
           attempt: attempt + 1,
           characters: choice.message.content.length,
           finishReason: choice.finish_reason,
@@ -106,13 +103,13 @@ export async function modelJson(
         });
         if (attempt === 0) continue;
         throw new ApiError(
-          'SERVICE_UNAVAILABLE',
-          503,
+          'MODEL_OUTPUT',
+          502,
           '模型连续返回无效JSON，图片已保留。请裁剪到题目区域后重试。',
         );
       }
     }
-    throw new ApiError('SERVICE_UNAVAILABLE', 503, '模型未返回可用结果。');
+    throw new ApiError('MODEL_OUTPUT', 502, '模型未返回可用结果。');
   } catch (error) {
     if (error instanceof ApiError) throw error;
     console.warn(
@@ -120,8 +117,12 @@ export async function modelJson(
       error instanceof Error ? error.name : 'UnknownError',
     );
     throw new ApiError(
-      'SERVICE_UNAVAILABLE',
-      503,
+      signal.aborted
+        ? 'MODEL_TIMEOUT'
+        : error instanceof SyntaxError
+          ? 'MODEL_OUTPUT'
+          : 'MODEL_UPSTREAM',
+      signal.aborted ? 504 : 502,
       signal.aborted ? '模型响应超时，请重试。' : '模型服务暂不可用或返回格式异常，请重试。',
     );
   }

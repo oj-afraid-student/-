@@ -2,6 +2,13 @@
 export * from './learning';
 export * from './progress';
 export type ApiErrorCode =
+  | 'MODEL_CONFIG'
+  | 'MODEL_TIMEOUT'
+  | 'MODEL_UPSTREAM'
+  | 'MODEL_RATE_LIMIT'
+  | 'MODEL_OUTPUT'
+  | 'SCENE_SCHEMA'
+  | 'SCENE_CONSTRAINT'
   | 'VALIDATION_ERROR'
   | 'UNAUTHENTICATED'
   | 'FORBIDDEN'

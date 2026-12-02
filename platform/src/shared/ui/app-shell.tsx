@@ -108,6 +108,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const learningPath = physics ? pathname.slice('/physics'.length) : pathname;
   const switchHref = physics ? '/learn' : '/physics/learn';
   const switchLabel = physics ? '返回数学学习' : '进入物理学习';
+  if (pathname === '/geometry' && !teacher) return <>{children}</>;
   if (pathname === '/knowledge-map' && !teacher)
     return (
       <div className="graph-app" data-theme="graph">

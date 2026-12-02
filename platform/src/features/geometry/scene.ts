@@ -1,3 +1,4 @@
+import { MAX_PROBLEM_TITLE_LENGTH } from '@/shared/study-contract';
 import { z } from 'zod';
 
 const id = z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{0,39}$/);
@@ -22,7 +23,7 @@ export const sceneSchema = z
   .object({
     version: z.literal('1.0'),
     id,
-    title: z.string().max(120),
+    title: z.string().max(MAX_PROBLEM_TITLE_LENGTH),
     facts: z.array(z.string().max(300)).max(20),
     assumptions: z.array(z.string().max(300)).max(20),
     points: z
@@ -42,6 +43,40 @@ export const sceneSchema = z
           .strict(),
       )
       .max(16),
+    solids: z
+      .array(
+        z.discriminatedUnion('type', [
+          z
+            .object({
+              id,
+              type: z.literal('sphere'),
+              center: id,
+              radius: z.number().positive().max(10000),
+              color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+            })
+            .strict(),
+          z
+            .object({
+              id,
+              type: z.literal('hemisphere'),
+              center: id,
+              radius: z.number().positive().max(10000),
+              color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+            })
+            .strict(),
+          z
+            .object({
+              id,
+              type: z.enum(['cylinder', 'cone']),
+              ends: pair,
+              radius: z.number().positive().max(10000),
+              color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+            })
+            .strict(),
+        ]),
+      )
+      .max(12)
+      .optional(),
     constraints: z
       .array(
         z.discriminatedUnion('type', [

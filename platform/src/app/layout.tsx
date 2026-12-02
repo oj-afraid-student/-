@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import { SessionProvider } from '@/features/auth/session';
 import { AppShell } from '@/shared/ui/app-shell';
 import './globals.css';
+import '@/features/classroom/classroom.css';
+import '@/features/classroom/task-editor.css';
+import '@/features/progress/progress.css';
 
 export const metadata: Metadata = {
   title: '知序 · 立体几何学习',

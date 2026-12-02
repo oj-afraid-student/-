@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 
 const root = new URL('../../', import.meta.url);
 
-export function readContentRelease() {
+export function readContentRelease({ includePhysics = false } = {}) {
   const release = JSON.parse(readFileSync(new URL('db/content-release.json', root), 'utf8'));
   function readReviewedFile(path) {
     const data = readFileSync(new URL(path, root));
@@ -19,8 +19,13 @@ export function readContentRelease() {
   );
   const bank = [
     ...JSON.parse(readReviewedFile('fixtures/server/question-bank.json')),
-    ...expansion,
+    ...expansion.filter((record) => record.publicationStatus === 'PUBLISHED'),
   ];
+  const heldQuestionVersions = expansion
+    .filter((record) => record.publicationStatus !== 'PUBLISHED')
+    .map(({ question: { id, version } }) => ({ id, version }));
+  const available = new Set(bank.map((record) => record.question.id));
+  for (const unit of units) unit.questionIds = unit.questionIds.filter((id) => available.has(id));
   const figures = new Set(
     [
       ...units.flatMap((unit) => unit.figures),
@@ -33,7 +38,15 @@ export function readContentRelease() {
     }
     readReviewedFile('public' + src);
   }
-  return { units, bank };
+  if (includePhysics) {
+    const physics = JSON.parse(readReviewedFile('fixtures/server/physics-release.json'));
+    for (const asset of Object.keys(release.files)) {
+      if (/^public\/physics-content\/image\d+\.png$/.test(asset)) readReviewedFile(asset);
+    }
+    units.push(...physics.units);
+    bank.push(...physics.bank);
+  }
+  return { units, bank, heldQuestionVersions };
 }
 
 const sameIds = (left, right) =>
@@ -95,14 +108,23 @@ export async function importContent(client, release) {
   try {
     // Serialize releases, including repeat imports against the same versions.
     await client.query('LOCK TABLE knowledge_point, question_version IN SHARE ROW EXCLUSIVE MODE');
+    if (release.heldQuestionVersions?.length) {
+      await client.query(
+        `UPDATE question_version AS q SET is_published = false
+         FROM jsonb_to_recordset($1::jsonb) AS held(id text, version integer)
+         WHERE q.question_key = held.id AND q.version = held.version AND q.is_published`,
+        [JSON.stringify(release.heldQuestionVersions)],
+      );
+    }
     for (const unit of units) {
-      const { id, title, summary, order, extension, knowledgeIds, sections, figures } = unit;
+      const { id, title, summary, order, extension, knowledgeIds, sections, figures, subject } =
+        unit;
       await client.query(
         'INSERT INTO knowledge_point (id, title, summary, sort_order, content) ' +
           'VALUES ($1, $2, $3, $4, $5) ON CONFLICT (id) DO UPDATE SET ' +
           'title = EXCLUDED.title, summary = EXCLUDED.summary, ' +
           'sort_order = EXCLUDED.sort_order, content = EXCLUDED.content',
-        [id, title, summary, order, { extension, knowledgeIds, sections, figures }],
+        [id, title, summary, order, { extension, knowledgeIds, sections, figures, subject }],
       );
     }
 

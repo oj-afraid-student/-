@@ -1,0 +1,161 @@
+import './helpers/server-loader.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { PGlite } from '@electric-sql/pglite';
+import { importContent, readContentRelease } from '../scripts/lib/content.mjs';
+
+const { getKnowledgeUnit, listKnowledgeUnits } = await import('../src/server/catalog/service.ts');
+const { searchQuestions } = await import('../src/server/classroom/question-search.ts');
+const { createClassroom, joinClassroom } = await import('../src/server/classroom/service.ts');
+const { publishTask, saveDraft, startTask, studentTasks } =
+  await import('../src/server/classroom/tasks.ts');
+const { createPractice, getSubmission, listSubmissions, submitPractice } =
+  await import('../src/server/practice/service.ts');
+const { getStudentProgress } = await import('../src/server/progress/service.ts');
+
+test('导入物理题库后，学生按学科作答和回看，教师能检索人船模型题', async (t) => {
+  const db = new PGlite();
+  const oldDatabaseUrl = process.env.DATABASE_URL;
+  process.env.DATABASE_URL = 'postgresql://test-only';
+  globalThis.zhixuPool = { connect: async () => ({ query: db.query.bind(db), release() {} }) };
+  t.after(async () => {
+    delete globalThis.zhixuPool;
+    if (oldDatabaseUrl === undefined) delete process.env.DATABASE_URL;
+    else process.env.DATABASE_URL = oldDatabaseUrl;
+    await db.close();
+  });
+  for (const migration of [
+    '001_initial',
+    '002_practice_v2',
+    '003_classroom_workspace',
+    '004_task_drafts',
+    '005_teacher_answer_review',
+  ]) {
+    await db.exec(
+      await readFile(new URL(`../db/migrations/${migration}.sql`, import.meta.url), 'utf8'),
+    );
+  }
+  const release = readContentRelease({ includePhysics: true });
+  assert.deepEqual(await importContent(db, release), { units: 25, questions: 115 });
+  assert.deepEqual(await importContent(db, release), { units: 25, questions: 115 });
+  const {
+    rows: [user],
+  } = await db.query(
+    "INSERT INTO app_user(username,password_hash) VALUES ('physics_test','test') RETURNING id,username",
+  );
+  const physicsUnits = await listKnowledgeUnits('PHYSICS');
+  assert.equal(physicsUnits.length, 10);
+  assert.equal(physicsUnits.filter(({ extension }) => extension).length, 3);
+  assert.equal((await listKnowledgeUnits()).length, 15);
+  assert.equal((await getKnowledgeUnit('PH-SG-02', 'PHYSICS')).title, '动量定理');
+  await assert.rejects(getKnowledgeUnit('PH-SG-02'), { status: 404 });
+  const physics = await createPractice(user.id, { mode: 'ALL', subject: 'PHYSICS' });
+  assert.equal(physics.totalCount, 30);
+  assert.equal(
+    physics.items.reduce((sum, { question }) => sum + question.figures.length, 0),
+    20,
+  );
+  assert.ok(physics.items.every(({ question }) => question.subject === 'PHYSICS'));
+  assert.ok(physics.items.every((item) => !('reference' in item.question)));
+  const math = await createPractice(user.id, { mode: 'ALL' });
+  assert.equal(math.totalCount, 85);
+  assert.ok(math.items.every(({ question }) => question.subject === undefined));
+  await assert.rejects(
+    createPractice(user.id, { mode: 'EXPLICIT', subject: 'PHYSICS', questionIds: ['Q01'] }),
+    { status: 404 },
+  );
+  const paper = await createPractice(user.id, {
+    mode: 'EXPLICIT',
+    subject: 'PHYSICS',
+    questionIds: ['PHY-01', 'PHY-12', 'PHY-16'],
+  });
+  const [single, multiple, written] = paper.items;
+  const { data } = await submitPractice(user.id, paper.id, {
+    answers: [
+      { practiceItemId: single.id, answer: { type: 'SINGLE_CHOICE', selectedOptionId: 'A' } },
+      {
+        practiceItemId: multiple.id,
+        answer: { type: 'MULTIPLE_CHOICE', selectedOptionIds: ['C', 'D'] },
+      },
+      {
+        practiceItemId: written.id,
+        answer: {
+          type: 'COMPREHENSIVE',
+          parts: written.question.parts.map(({ id }) => ({ partId: id, text: '原始作答' })),
+        },
+      },
+    ],
+  });
+  const result = await getSubmission(user.id, data.submissionId);
+  assert.deepEqual(
+    result.items.map(({ evaluation }) => evaluation.status),
+    ['CORRECT', 'CORRECT', 'PENDING_REVIEW'],
+  );
+  assert.match(result.items[2].reference.answerText, /data:image\/png;base64,/);
+  assert.equal((await listSubmissions(user.id, new URLSearchParams('subject=PHYSICS'))).total, 1);
+  assert.equal((await listSubmissions(user.id, new URLSearchParams(), 'MATH')).total, 0);
+  assert.equal((await getStudentProgress(user.id, 'PHYSICS')).overall.gradedCount, 2);
+  assert.equal((await getStudentProgress(user.id, 'MATH')).overall.attemptCount, 0);
+  const bank = await searchQuestions(
+    { ...user, role: 'TEACHER' },
+    {
+      subject: 'PHYSICS',
+      unitId: 'PH-SG-07',
+      knowledgeId: '',
+      keyword: 'PHY-11',
+      type: '',
+      difficulty: '',
+      page: 1,
+      pageSize: 10,
+    },
+  );
+  assert.deepEqual(
+    bank.items.map(({ question }) => question.id),
+    ['PHY-11'],
+  );
+
+  const {
+    rows: [teacherAccount],
+  } = await db.query(
+    "INSERT INTO app_user(username,password_hash) VALUES ('physics_teacher','test') RETURNING id,username",
+  );
+  const teacher = { ...teacherAccount, role: 'TEACHER' };
+  const classroom = await createClassroom(teacher, { name: '动量专题班' });
+  await joinClassroom(user, { joinCode: classroom.joinCode });
+  const { rows: versions } = await db.query(
+    "SELECT id, question_key FROM question_version WHERE question_key IN ('Q01', 'PHY-01')",
+  );
+  const byKey = new Map(versions.map(({ id, question_key }) => [question_key, id]));
+  const expectedSubjects = new Map();
+  for (const [title, keys, subject] of [
+    ['物理练习', ['PHY-01'], 'PHYSICS'],
+    ['数学练习', ['Q01'], 'MATH'],
+    ['跨学科练习', ['Q01', 'PHY-01'], 'MATH'],
+  ]) {
+    const draft = await saveDraft(teacher, classroom.id, null, {
+      title,
+      versionIds: keys.map((key) => byKey.get(key)),
+    });
+    await publishTask(teacher, classroom.id, draft.id, {
+      revision: draft.revision,
+      confirmed: true,
+    });
+    expectedSubjects.set(draft.id, subject);
+  }
+  const assigned = await studentTasks(user);
+  assert.deepEqual(new Map(assigned.map(({ id, subject }) => [id, subject])), expectedSubjects);
+  const physicsTask = assigned.find(({ subject }) => subject === 'PHYSICS');
+  const practice = await startTask(user, physicsTask.id);
+  const {
+    rows: [taskItem],
+  } = await db.query('SELECT id FROM practice_item WHERE practice_id = $1', [practice.id]);
+  const taskResult = await submitPractice(user.id, practice.id, {
+    answers: [
+      { practiceItemId: taskItem.id, answer: { type: 'SINGLE_CHOICE', selectedOptionId: 'A' } },
+    ],
+  });
+  const completed = (await studentTasks(user)).find(({ id }) => id === physicsTask.id);
+  assert.equal(completed.subject, 'PHYSICS');
+  assert.equal(completed.submissionId, taskResult.data.submissionId);
+});

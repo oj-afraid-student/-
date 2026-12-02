@@ -12,7 +12,7 @@
 
 `/api/v1/auth/register`（POST）、`login`（POST）、`logout`（POST）、`me`（GET）遵守现有 `docs/api.md`。注册201且不自动登录；重复用户名409；凭据错误和无会话401；退出幂等200。
 
-其他服务从 `@/server/auth` 导入 `requireCurrentUser(): Promise<CurrentUser>`。成功仅返回 `{ id, username }`；失败抛出统一 `ApiError`。业务仍须根据该用户校验每份练习、结果的归属。
+其他服务从 `@/server/auth` 导入 `requireCurrentUser(): Promise<CurrentUser>`。成功返回 `{ id, username, role }`；失败抛出统一 `ApiError`。业务仍须根据该用户校验每份练习、结果的归属。
 
 用户名 trim 并转小写，4—20位ASCII字母、数字或下划线；密码不trim，8—64字符。拒绝额外字段、非法JSON、超过1MiB的正文及跨站账号写入请求。返回值不包含密码、密码哈希或会话令牌，并禁止缓存。
 

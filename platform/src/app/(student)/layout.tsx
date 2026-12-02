@@ -1,4 +1,8 @@
-import { RequireUser } from '@/features/auth/session';
+import { RequireUser, StudentAccess } from '@/features/auth/session';
 export default function StudentLayout({ children }: { children: React.ReactNode }) {
-  return <RequireUser>{children}</RequireUser>;
+  return (
+    <RequireUser>
+      <StudentAccess>{children}</StudentAccess>
+    </RequireUser>
+  );
 }

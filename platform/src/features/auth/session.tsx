@@ -10,11 +10,12 @@ import {
   useRef,
   useState,
 } from 'react';
+import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import type { CurrentUser } from '@/shared/contracts';
 import { ApiClientError, errorMessage } from '@/shared/api/client';
 import { createLearningApi, type LearningApi } from '@/shared/api/learning-api';
-import { ErrorState, LoadingState } from '@/shared/ui/common';
+import { EmptyState, ErrorState, LoadingState } from '@/shared/ui/common';
 
 interface SessionContext {
   api: LearningApi;
@@ -143,6 +144,24 @@ export function useSession() {
   const session = useContext(Session);
   if (!session) throw new Error('SessionProvider is required');
   return session;
+}
+export function StudentAccess({ children }: { children: React.ReactNode }) {
+  const { user } = useSession();
+  const router = useRouter();
+  const teacher = user?.role === 'TEACHER';
+  useEffect(() => {
+    if (teacher) router.replace('/teacher');
+  }, [router, teacher]);
+  if (teacher) {
+    return (
+      <EmptyState title="正在前往教师工作台">
+        <Link className="btn" href="/teacher">
+          进入教师工作台
+        </Link>
+      </EmptyState>
+    );
+  }
+  return children;
 }
 export function RequireUser({ children }: { children: React.ReactNode }) {
   const session = useSession();

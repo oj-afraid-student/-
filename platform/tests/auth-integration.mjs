@@ -74,7 +74,8 @@ test('真实 PostgreSQL 认证：校验、密码哈希、会话、退出、过�
     });
     assert.equal(first.status, 201);
     user = first.body.data;
-    assert.deepEqual(Object.keys(user).sort(), ['id', 'username']);
+    assert.deepEqual(Object.keys(user).sort(), ['id', 'role', 'username']);
+    assert.equal(user.role, 'STUDENT');
     assert.equal(user.username, c.username);
     assert.equal(first.setCookie, null);
     assert.equal((await a.call('/me')).status, 401);

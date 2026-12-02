@@ -6,16 +6,62 @@ import { useState } from 'react';
 import { useSession } from '@/features/auth/session';
 import { errorMessage } from '@/shared/api/client';
 import { Icon } from './icons';
+import { subjectPath } from '@/shared/subjects';
 
 const navigation = [
-  { href: '/study', text: '拍照学题', icon: 'pen', hint: '上传题目 · 核对条件 · AI 提示' },
-  { href: '/learn', text: '知识学习', icon: 'book', hint: '概念 · 条件 · 例题' },
-  { href: '/practice/new', text: '自主练习', icon: 'pen', hint: '选择题组，逐步推理' },
-  { href: '/history', text: '练习记录', icon: 'history', hint: '回顾每一次思考' },
-  { href: '/progress', text: '学习画像', icon: 'chart', hint: '作答与知识点统计' },
-  { href: '/knowledge-map', text: '知识图谱', icon: 'diamond', hint: '探索知识的上下层关系' },
-  { href: '/geometry', text: '几何实验室', icon: 'diamond', hint: '折叠 · 构造 · 动态量测' },
+  {
+    href: '/study',
+    text: '拍照学题',
+    theme: 'study',
+    icon: 'camera',
+    hint: '上传题目 · 核对条件 · AI 提示',
+  },
+  { href: '/learn', text: '知识学习', theme: 'learn', icon: 'book', hint: '概念 · 条件 · 例题' },
+  {
+    href: '/practice/new',
+    text: '自主练习',
+    theme: 'practice',
+    icon: 'pen',
+    hint: '选择题组，逐步推理',
+  },
+  { href: '/history', text: '练习记录', theme: 'history', icon: 'history', hint: '回顾每一次思考' },
+  {
+    href: '/progress',
+    text: '学习画像',
+    theme: 'history',
+    icon: 'chart',
+    hint: '作答与知识点统计',
+  },
+  {
+    href: '/knowledge-map',
+    text: '知识图谱',
+    theme: 'graph',
+    icon: 'network',
+    hint: '探索知识的上下层关系',
+  },
+  {
+    href: '/geometry',
+    text: '几何实验室',
+    theme: 'geometry',
+    icon: 'diamond',
+    hint: '折叠 · 构造 · 动态量测',
+  },
 ];
+const classroomNav = {
+  href: '/classrooms',
+  text: '我的班级',
+  theme: 'teacher',
+  icon: 'book',
+  hint: '使用班级码加入',
+};
+const teacherNav = {
+  href: '/teacher',
+  text: '班级工作台',
+  theme: 'teacher',
+  icon: 'book',
+  hint: '管理班级 · 查看学情',
+};
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -56,15 +102,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {children}
       </>
     );
-  if (pathname === '/knowledge-map')
+  const teacher = user?.role === 'TEACHER';
+  const subject = pathname.startsWith('/physics/') ? 'PHYSICS' : 'MATH';
+  const physics = subject === 'PHYSICS';
+  const learningPath = physics ? pathname.slice('/physics'.length) : pathname;
+  const switchHref = physics ? '/learn' : '/physics/learn';
+  const switchLabel = physics ? '返回数学学习' : '进入物理学习';
+  if (pathname === '/knowledge-map' && !teacher)
     return (
-      <div className="graph-app">
+      <div className="graph-app" data-theme="graph">
         <header className="graph-topbar">
           <Link className="brand" href="/learn">
             <span className="brandmark">知</span>
             <strong>知序</strong>
           </Link>
           <nav aria-label="主要导航">
+            <Link href={switchHref}>{switchLabel} →</Link>
             {navigation.map((item) => (
               <Link
                 key={item.href}
@@ -111,18 +164,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
     );
-  const currentPath = pathname.startsWith('/results')
+  const currentPath = learningPath.startsWith('/results')
     ? '/history'
-    : pathname.startsWith('/practice')
+    : learningPath.startsWith('/practice')
       ? '/practice/new'
-      : pathname;
+      : learningPath;
+  const items = teacher ? [teacherNav] : [...navigation, classroomNav];
   const current =
-    navigation.find(
-      (item) => currentPath === item.href || currentPath.startsWith(item.href + '/'),
-    ) ?? navigation.find((item) => item.href === '/learn')!;
+    items.find((item) => currentPath === item.href || currentPath.startsWith(item.href + '/')) ??
+    (teacher ? teacherNav : navigation[1]);
 
   return (
-    <>
+    <div className="student-app" data-theme={current.theme}>
       <a className="skip-link" href="#main-content">
         跳到主要内容
       </a>
@@ -130,45 +183,62 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <button className="nav-scrim" aria-label="关闭导航" onClick={() => setOpen(false)} />
       )}
       <aside className={`sidebar ${open ? 'is-open' : ''}`}>
-        <Link className="brand" href="/learn" onClick={() => setOpen(false)}>
+        <Link
+          className="brand"
+          href={teacher ? '/teacher' : subjectPath(subject, '/learn')}
+          onClick={() => setOpen(false)}
+        >
           <span className="brandmark">知</span>
           <span>
             <strong>知序</strong>
-            <small>让抽象，变得可理解</small>
+            <small>{teacher ? '教师工作台' : '让抽象，变得可理解'}</small>
           </span>
         </Link>
-        <p className="nav-label">我的学习空间</p>
+        {!teacher && (
+          <Link className="btn subject-switch" href={switchHref} onClick={() => setOpen(false)}>
+            {switchLabel} <span aria-hidden="true">→</span>
+          </Link>
+        )}
+        <p className="nav-label">
+          {teacher ? '教学管理' : physics ? '物理学习空间' : '我的学习空间'}
+        </p>
         <nav aria-label="主要导航">
-          {navigation.map((item) => (
+          {items.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
+              href={teacher || item === classroomNav ? item.href : subjectPath(subject, item.href)}
               onClick={() => setOpen(false)}
               className={`nav-item ${current === item ? 'active' : ''}`}
               aria-current={current === item ? 'page' : undefined}
             >
               <Icon name={item.icon} />
               <span>
-                {item.text}
-                <small>{item.hint}</small>
+                {physics && item.href === '/geometry' ? '物理实验室' : item.text}
+                <small>
+                  {physics && ['/study', '/knowledge-map', '/geometry'].includes(item.href)
+                    ? '待加入'
+                    : item.hint}
+                </small>
               </span>
             </Link>
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <div className="sidebar-note">
-            <Icon name="diamond" />
-            <p>
-              从条件出发，
-              <br />
-              让每一步推理都有依据。
-            </p>
-          </div>
+          {!teacher && (
+            <div className="sidebar-note">
+              <Icon name="diamond" />
+              <p>
+                从条件出发，
+                <br />
+                让每一步推理都有依据。
+              </p>
+            </div>
+          )}
           <div className="user-card">
             <span className="avatar">{user?.username.slice(0, 1).toUpperCase() ?? '同'}</span>
             <span>
               <strong>{user?.username ?? '学习者'}</strong>
-              <small>高中数学 · 学生</small>
+              <small>{teacher ? '教师' : physics ? '高中物理 · 学生' : '高中数学 · 学生'}</small>
             </span>
             <button
               className="icon-button"
@@ -199,12 +269,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Icon name="menu" />
             </button>
             <span className="breadcrumbs">
-              学习空间 <span>/</span> <b>{current.text}</b>
+              {teacher ? '教师端' : '学习空间'} <span>/</span> <b>{current.text}</b>
             </span>
           </div>
           <div className="row">
-            <span className="subject-label">数学 · 立体几何</span>
-            <span className="tag green">学生端</span>
+            <span className="subject-label">
+              {teacher ? '教学工作台' : physics ? '物理 · 动量及其守恒定律' : '数学 · 立体几何'}
+            </span>
+            <span className="tag green">{teacher ? '教师端' : '学生端'}</span>
           </div>
         </header>
         {developmentFixtures && (
@@ -224,10 +296,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {children}
           <footer className="page-footer">
             <span>知序 · 理解空间，建立联系</span>
-            <span>学习 / 思考 / 回顾</span>
+            <span>{teacher ? '班级 / 学情' : '学习 / 思考 / 回顾'}</span>
           </footer>
         </main>
       </div>
-    </>
+    </div>
   );
 }

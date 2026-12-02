@@ -2,6 +2,7 @@ import type { ApiResponse, CurrentUser, Figure, PracticeStatus } from './index';
 
 /** 契约 v2：字段约束与状态语义见 docs/api.md；类型不是运行时校验器。 */
 export type Difficulty = 'BASIC' | 'INTERMEDIATE' | 'COMPREHENSIVE';
+export type Subject = 'MATH' | 'PHYSICS';
 export type QuestionType =
   | 'SINGLE_CHOICE'
   | 'MULTIPLE_CHOICE'
@@ -37,6 +38,7 @@ export interface KnowledgeDetail extends KnowledgeSummary {
   figures: Figure[];
 }
 export interface QuestionBase {
+  subject?: Subject;
   id: string;
   version: number;
   title: string;
@@ -81,7 +83,7 @@ export type Answer =
       parts: { partId: string; text: string }[];
     };
 /** ALL 不设置 count；FILTERED 仅按当前目录中匹配题选取；EXPLICIT 保留给定顺序。 */
-export type CreatePracticeRequest =
+export type CreatePracticeRequest = { subject?: Subject } & (
   | { mode: 'ALL' }
   | {
       mode: 'FILTERED';
@@ -90,7 +92,8 @@ export type CreatePracticeRequest =
       questionTypes?: QuestionType[];
       count?: number;
     }
-  | { mode: 'EXPLICIT'; questionIds: string[] };
+  | { mode: 'EXPLICIT'; questionIds: string[] }
+);
 export interface PracticeItem {
   id: string;
   position: number;
@@ -119,11 +122,19 @@ export type Evaluation =
   | { status: 'INCORRECT'; isCorrect: false; score: 0 }
   | { status: 'PENDING_REVIEW'; isCorrect: null; score: null };
 export interface ResultItem {
+  review?: TeacherAnswerReview;
   practiceItemId: string;
   question: PublicQuestion;
   answer: Answer;
   evaluation: Evaluation;
   reference: { answerText: string; explanation: string };
+}
+export interface TeacherAnswerReview {
+  revision: number;
+  decision: 'CORRECT' | 'INCORRECT';
+  feedback: string;
+  reviewerName: string;
+  reviewedAt: string;
 }
 export interface SubmissionSummary {
   id: string;
@@ -144,6 +155,7 @@ export interface SubmissionDetail extends SubmissionSummary {
 export interface HistoryQuery {
   page?: number;
   pageSize?: number;
+  subject?: Subject;
 }
 export interface HistoryPage {
   items: SubmissionSummary[];

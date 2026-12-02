@@ -3,7 +3,14 @@
 import Link from 'next/link';
 import { useCallback, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import type { Answer, Evaluation, PublicQuestion, SubmissionDetail } from '@/shared/contracts';
+import type {
+  Answer,
+  Evaluation,
+  PublicQuestion,
+  Subject,
+  SubmissionDetail,
+} from '@/shared/contracts';
+import { subjectPath } from '@/shared/subjects';
 import { useSession } from '@/features/auth/session';
 import { ApiClientError, errorMessage } from '@/shared/api/client';
 import { useResource } from '@/shared/api/use-resource';
@@ -17,21 +24,22 @@ import {
 } from '@/shared/ui/common';
 import { Icon } from '@/shared/ui/icons';
 import { QuestionContent, QuestionStructure } from './question-renderer';
+import { TeacherReviewFeedback } from '@/features/classroom/answer-review-form';
 
 const evaluations = {
   CORRECT: { label: '正确', className: 'green', icon: 'check' },
   INCORRECT: { label: '错误', className: 'red', icon: 'close' },
   PENDING_REVIEW: { label: '待复核', className: 'amber', icon: 'clock' },
 };
-export function ResultView({ id }: { id: string }) {
+export function ResultView({ id, subject = 'MATH' }: { id: string; subject?: Subject }) {
   const { api } = useSession();
   const loader = useCallback((signal: AbortSignal) => api.submission(id, signal), [api, id]);
   const state = useResource(loader);
   if (state.loading) return <LoadingState text="正在读取作答结果…" />;
   if (state.error) return <ErrorState message={state.error} retry={state.retry} />;
-  return state.data ? <ResultContent key={id} result={state.data} /> : null;
+  return state.data ? <ResultContent key={id} result={state.data} subject={subject} /> : null;
 }
-function ResultContent({ result }: { result: SubmissionDetail }) {
+function ResultContent({ result, subject }: { result: SubmissionDetail; subject: Subject }) {
   const { api, expire } = useSession();
   const router = useRouter();
   const [filter, setFilter] = useState<'ALL' | Evaluation['status']>('ALL');
@@ -49,7 +57,7 @@ function ResultContent({ result }: { result: SubmissionDetail }) {
         mode: 'EXPLICIT',
         questionIds: (onlyIncorrect ? incorrect : result.items).map((item) => item.question.id),
       });
-      router.push(`/practice/${encodeURIComponent(practice.id)}`);
+      router.push(subjectPath(subject, `/practice/${encodeURIComponent(practice.id)}`));
     } catch (error) {
       if (error instanceof ApiClientError && error.status === 401) expire();
       setError(
@@ -73,10 +81,10 @@ function ResultContent({ result }: { result: SubmissionDetail }) {
         description={`提交于 ${new Date(result.submittedAt).toLocaleString('zh-CN', { hour12: false })} · 本次 ${result.totalCount} 题`}
         actions={
           <>
-            <Link className="btn" href="/history">
+            <Link className="btn" href={subjectPath(subject, '/history')}>
               返回练习记录
             </Link>
-            <Link className="btn" href="/progress">
+            <Link className="btn" href={subjectPath(subject, '/progress')}>
               查看学习画像
             </Link>
           </>
@@ -193,6 +201,15 @@ function ResultContent({ result }: { result: SubmissionDetail }) {
               </div>
               <QuestionContent question={item.question} />
               <QuestionStructure question={item.question} />
+              {item.question.subject !== 'PHYSICS' && (
+                <Link
+                  className="text-link"
+                  href={'/knowledge-map?question=' + encodeURIComponent(item.question.id)}
+                  prefetch={false}
+                >
+                  在知识图谱中查看关联知识点
+                </Link>
+              )}
               <div className="answer-review">
                 <div>
                   <h3>我的作答</h3>
@@ -207,6 +224,7 @@ function ResultContent({ result }: { result: SubmissionDetail }) {
                 <summary>查看解析与依据</summary>
                 <MathText>{item.reference.explanation}</MathText>
               </details>
+              {item.review && <TeacherReviewFeedback review={item.review} />}
             </article>
           );
         })}
@@ -214,7 +232,7 @@ function ResultContent({ result }: { result: SubmissionDetail }) {
     </>
   );
 }
-function AnswerReview({ question, answer }: { question: PublicQuestion; answer: Answer }) {
+export function AnswerReview({ question, answer }: { question: PublicQuestion; answer: Answer }) {
   if (answer.type === 'SINGLE_CHOICE') return <MathText>{answer.selectedOptionId}</MathText>;
   if (answer.type === 'MULTIPLE_CHOICE')
     return <MathText>{answer.selectedOptionIds.join('、')}</MathText>;

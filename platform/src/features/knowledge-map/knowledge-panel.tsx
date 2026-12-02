@@ -1,66 +1,135 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useRouter } from 'next/navigation';
 import { useSession } from '@/features/auth/session';
 import { ApiClientError, errorMessage } from '@/shared/api/client';
 import { GeometryFigure, MathText } from '@/shared/ui/common';
-import { questionsForNode, type GraphNode, type GraphStructure } from './graph-model';
+import type { GraphNode, GraphQuestion, GraphStructure } from './graph-model';
 
-export function KnowledgePanel({
-  data,
-  focus,
-  select,
-}: {
+interface QuestionPanelProps {
   data: GraphStructure;
   focus: GraphNode;
-  select: (id: string) => void;
-}) {
-  const questions = questionsForNode(data, focus.id);
-  const [index, setIndex] = useState(0);
-  const [busy, setBusy] = useState(false);
+  questions: GraphQuestion[];
+  select: (id: string, question?: string) => void;
+  questionId: string | null;
+  selectQuestion: (id: string) => void;
+}
+
+interface UploadPanel {
+  active: boolean;
+  onChange: (active: boolean) => void;
+  content: ReactNode;
+}
+
+export function KnowledgePanel({
+  upload,
+  ...props
+}: QuestionPanelProps & { upload?: UploadPanel }) {
+  const panel = useRef<HTMLElement>(null);
+  const uploadActive = upload?.active ?? false;
+
+  useLayoutEffect(() => {
+    panel.current?.scrollTo({ top: 0, behavior: 'instant' });
+  }, [uploadActive]);
+
+  return (
+    <section className="km-questions" aria-label="关联题目" ref={panel}>
+      <header>
+        <h2>关联题目</h2>
+        {!uploadActive && <span className="tag">{props.questions.length} 道</span>}
+      </header>
+      <div className="km-tabs" role="group" aria-label="关联题目栏目">
+        {upload ? (
+          <>
+            <button
+              type="button"
+              aria-pressed={!uploadActive}
+              onClick={() => upload.onChange(false)}
+            >
+              知识点题目
+            </button>
+            <button type="button" aria-pressed={uploadActive} onClick={() => upload.onChange(true)}>
+              上传题目
+            </button>
+          </>
+        ) : (
+          <>
+            <span aria-current="page">知识点题目</span>
+            <Link href="/study">
+              上传题目 <span aria-hidden="true">→</span>
+            </Link>
+          </>
+        )}
+      </div>
+      {uploadActive ? (
+        upload?.content
+      ) : (
+        <QuestionPanelContent key={props.focus.id} {...props} panel={panel} />
+      )}
+    </section>
+  );
+}
+
+function QuestionPanelContent({
+  data,
+  focus,
+  questions,
+  select,
+  questionId,
+  selectQuestion,
+  panel,
+}: QuestionPanelProps & { panel: RefObject<HTMLElement | null> }) {
+  const requestedIndex = questions.findIndex((question) => question.id === questionId);
+  const index = Math.max(0, requestedIndex);
+  const [busy, setBusy] = useState<'one' | 'group' | null>(null);
   const [error, setError] = useState('');
   const locked = useRef(false);
-  const panel = useRef<HTMLElement>(null);
+  const active = useRef(false);
   const { api, expire } = useSession();
   const router = useRouter();
   const question = questions[index];
   useLayoutEffect(() => {
+    active.current = true;
+    return () => {
+      active.current = false;
+    };
+  }, []);
+  useLayoutEffect(() => {
     panel.current?.scrollTo({ top: 0, behavior: 'instant' });
-  }, [index]);
+  }, [index, panel]);
   const children = data.nodes.filter((n) => n.parentId === focus.id);
-  async function practice() {
-    if (!question || question.readingOnly || locked.current) return;
+  async function practice(mode: 'one' | 'group') {
+    if (!question || locked.current || (mode === 'group' && questions.length > 100)) return;
     locked.current = true;
-    setBusy(true);
+    setBusy(mode);
     setError('');
+    const questionIds = mode === 'one' ? [question.id] : questions.map((entry) => entry.id);
     try {
-      const result = await api.createPractice({ mode: 'EXPLICIT', questionIds: [question.id] });
-      router.push('/practice/' + encodeURIComponent(result.id));
+      const result = await api.createPractice({ mode: 'EXPLICIT', questionIds });
+      if (active.current) router.push('/practice/' + encodeURIComponent(result.id));
     } catch (error) {
+      if (!active.current) return;
       if (error instanceof ApiClientError && error.status === 401) expire();
-      setError(errorMessage(error));
+      setError(
+        error instanceof ApiClientError && error.status === 404
+          ? '关联题的发布状态有更新，请刷新题目后重试。'
+          : errorMessage(error),
+      );
     } finally {
       locked.current = false;
-      setBusy(false);
+      if (active.current) setBusy(null);
     }
   }
   function change(next: number) {
-    setIndex(next);
+    const selected = questions[next];
+    if (!selected) return;
+    selectQuestion(selected.id);
     setError('');
   }
   return (
-    <section className="km-questions" ref={panel}>
-      <header>
-        <h2>关联题目</h2>
-        <span className="tag">{questions.length} 道</span>
-      </header>
-      <div className="km-tabs">
-        <span aria-current="page">知识点题目</span>
-        <button disabled>
-          上传的题目 <small>待接入</small>
-        </button>
-      </div>
+    <>
       <p className="km-context" aria-live="polite">
         当前节点：<b>{focus.label}</b>
       </p>
@@ -80,6 +149,11 @@ export function KnowledgePanel({
           <GeometryFigure key={f.id} figure={f} />
         ))}
       </details>
+      {questionId && requestedIndex < 0 && (
+        <p className="notice amber" role="status">
+          原题当前不在此节点的可练习题目中，可查看下方其他关联题。
+        </p>
+      )}
       {question ? (
         <>
           <label className="km-picker">
@@ -87,7 +161,7 @@ export function KnowledgePanel({
             <select
               aria-label="选择关联题目"
               value={index}
-              disabled={busy}
+              disabled={Boolean(busy)}
               onChange={(e) => change(Number(e.target.value))}
             >
               {questions.map((q, i) => (
@@ -102,7 +176,7 @@ export function KnowledgePanel({
               <span className="code-label">
                 {question.id} · 第 {question.version} 版 · {index + 1}/{questions.length}
               </span>
-              <span className="tag">{question.readingOnly ? '学习题目' : '练习题目'}</span>
+
               {question.needsReview && <span className="tag amber">内容待复核</span>}
             </div>
             <h3>{question.title}</h3>
@@ -123,7 +197,7 @@ export function KnowledgePanel({
               {question.knowledgeIds.map((id) => {
                 const n = data.nodes.find((n) => n.kind === 'point' && n.code === id);
                 return n ? (
-                  <button key={id} onClick={() => select(n.id)} title={n.label}>
+                  <button key={id} onClick={() => select(n.id, question.id)} title={n.label}>
                     {n.label}
                   </button>
                 ) : null;
@@ -133,35 +207,41 @@ export function KnowledgePanel({
           <div className="km-question-actions">
             <button
               className="btn small"
-              disabled={index === 0 || busy}
+              disabled={index === 0 || Boolean(busy)}
               onClick={() => change(index - 1)}
             >
               上一题
             </button>
             <button
               className="btn small"
-              disabled={index === questions.length - 1 || busy}
+              disabled={index === questions.length - 1 || Boolean(busy)}
               onClick={() => change(index + 1)}
             >
               下一题
             </button>
             <button
               className="btn small primary"
-              disabled={question.readingOnly || busy}
-              onClick={() => void practice()}
+              disabled={Boolean(busy)}
+              onClick={() => void practice('one')}
             >
-              {busy ? '正在创建…' : '练习此题'}
+              {busy === 'one' ? '正在创建…' : '练习此题'}
             </button>
           </div>
+          {questions.length > 1 && questions.length <= 100 && (
+            <button
+              className="btn small wide"
+              disabled={Boolean(busy)}
+              onClick={() => void practice('group')}
+            >
+              {busy === 'group' ? '正在创建…' : `练习本节点全部 ${questions.length} 题`}
+            </button>
+          )}
+          {questions.length > 100 && (
+            <p className="km-future-note">整组练习最多 100 题，请选择下级节点缩小范围。</p>
+          )}
           {error && (
             <p role="alert" className="notice error">
               {error}
-            </p>
-          )}
-          {question.readingOnly && (
-            <p className="km-future-note">
-              本题用于阅读学习，完成正式题库录入后开放作答与判题。
-              {question.needsReview ? '本题内容仍在复核。' : ''}
             </p>
           )}
         </>
@@ -171,6 +251,6 @@ export function KnowledgePanel({
           <p>可以先阅读知识详情，或选择其他知识点。</p>
         </div>
       )}
-    </section>
+    </>
   );
 }

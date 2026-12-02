@@ -5,13 +5,16 @@ import type {
   HistoryPage,
   Practice,
   ResultItem,
+  Subject,
   SubmissionDetail,
   SubmissionSummary,
   SubmitPracticeResult,
+  TeacherAnswerReview,
 } from '@/shared/contracts';
 import { withTransaction } from '@/server/db';
 import { ApiError } from '@/server/http';
 import { practiceCatalog, publicQuestion } from './catalog';
+import { isSubject } from '@/shared/subjects';
 import {
   canonical,
   evaluate,
@@ -178,53 +181,70 @@ export async function submitPractice(
   });
 }
 
-export async function getSubmission(userId: string, id: string): Promise<SubmissionDetail> {
+/** Reuse within a caller-authorized database transaction; never call without an ownership check. */
+export async function readSubmission(
+  client: PoolClient,
+  userId: string,
+  id: string,
+): Promise<SubmissionDetail> {
   resourceId(id);
+  const { rows } = await client.query<SubmissionSummary>(
+    `SELECT ${summaryColumns} FROM submission s JOIN practice p ON p.id = s.practice_id
+      WHERE s.id = $1 AND p.user_id = $2`,
+    [id, userId],
+  );
+  if (!rows.length) missing();
+  const { practice, versions } = await ownedPractice(client, userId, rows[0].practiceId);
+  const { rows: saved } = await client.query<{
+    practiceItemId: string;
+    answer: Answer;
+    isCorrect: boolean | null;
+    review: TeacherAnswerReview | null;
+  }>(
+    `SELECT practice_item_id AS "practiceItemId", answer, is_correct AS "isCorrect",
+      to_jsonb(submission_answer)->'teacher_review' AS review
+      FROM submission_answer WHERE submission_id = $1`,
+    [id],
+  );
+  const items: ResultItem[] = practice.items.map((item, index) => {
+    const answer = saved.find((entry) => entry.practiceItemId === item.id);
+    if (!answer) throw new Error('Stored submission is incomplete');
+    return {
+      practiceItemId: item.id,
+      question: item.question,
+      answer: answer.answer,
+      ...(answer.review ? { review: answer.review } : {}),
+      reference: {
+        answerText: versions[index].reference.answerText,
+        explanation: versions[index].reference.explanation,
+      },
+      evaluation:
+        answer.isCorrect === null
+          ? { status: 'PENDING_REVIEW', isCorrect: null, score: null }
+          : answer.isCorrect
+            ? { status: 'CORRECT', isCorrect: true, score: 1 }
+            : { status: 'INCORRECT', isCorrect: false, score: 0 },
+    };
+  });
+  return { ...summary(rows[0]), items };
+}
+export async function getSubmission(userId: string, id: string): Promise<SubmissionDetail> {
   return withTransaction(async (client) => {
     await client.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
-    const { rows } = await client.query<SubmissionSummary>(
-      `SELECT ${summaryColumns} FROM submission s JOIN practice p ON p.id = s.practice_id
-        WHERE s.id = $1 AND p.user_id = $2`,
-      [id, userId],
-    );
-    if (!rows.length) missing();
-    const { practice, versions } = await ownedPractice(client, userId, rows[0].practiceId);
-    const { rows: saved } = await client.query<{
-      practiceItemId: string;
-      answer: Answer;
-      isCorrect: boolean | null;
-    }>(
-      `SELECT practice_item_id AS "practiceItemId", answer, is_correct AS "isCorrect"
-        FROM submission_answer WHERE submission_id = $1`,
-      [id],
-    );
-    const items: ResultItem[] = practice.items.map((item, index) => {
-      const answer = saved.find((entry) => entry.practiceItemId === item.id);
-      if (!answer) throw new Error('Stored submission is incomplete');
-      return {
-        practiceItemId: item.id,
-        question: item.question,
-        answer: answer.answer,
-        reference: {
-          answerText: versions[index].reference.answerText,
-          explanation: versions[index].reference.explanation,
-        },
-        evaluation:
-          answer.isCorrect === null
-            ? { status: 'PENDING_REVIEW', isCorrect: null, score: null }
-            : answer.isCorrect
-              ? { status: 'CORRECT', isCorrect: true, score: 1 }
-              : { status: 'INCORRECT', isCorrect: false, score: 0 },
-      };
-    });
-    return { ...summary(rows[0]), items };
+    return readSubmission(client, userId, id);
   });
 }
 
-export function historyQuery(params: URLSearchParams): { page: number; pageSize: number } {
+export function historyQuery(params: URLSearchParams): {
+  page: number;
+  pageSize: number;
+  subject?: Subject;
+} {
+  const subject = params.get('subject');
   if (
-    [...params.keys()].some((key) => !['page', 'pageSize'].includes(key)) ||
-    ['page', 'pageSize'].some((key) => params.getAll(key).length > 1)
+    [...params.keys()].some((key) => !['page', 'pageSize', 'subject'].includes(key)) ||
+    ['page', 'pageSize', 'subject'].some((key) => params.getAll(key).length > 1) ||
+    (subject !== null && !isSubject(subject))
   )
     invalid();
   const parse = (key: string, fallback: string) => {
@@ -236,26 +256,31 @@ export function historyQuery(params: URLSearchParams): { page: number; pageSize:
   const page = parse('page', '1'),
     pageSize = parse('pageSize', '20');
   if (pageSize > 100) invalid('每页最多 100 条。');
-  return { page, pageSize };
+  return { page, pageSize, ...(isSubject(subject) ? { subject } : {}) };
 }
 export async function listSubmissions(
   userId: string,
   params: URLSearchParams,
+  defaultSubject?: Subject,
 ): Promise<HistoryPage> {
-  const { page, pageSize } = historyQuery(params);
+  const { page, pageSize, subject = defaultSubject } = historyQuery(params);
+  const owned = `FROM submission s JOIN practice p ON p.id = s.practice_id
+    WHERE p.user_id = $1 AND ($2::text IS NULL OR EXISTS (
+      SELECT 1 FROM practice_item i JOIN question_version q ON q.id = i.question_version_id
+      WHERE i.practice_id = p.id AND coalesce(q.public_question->>'subject', 'MATH') = $2
+    ))`;
   return withTransaction(async (client) => {
     await client.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
     const { rows: counts } = await client.query<{ total: string }>(
-      'SELECT count(*) AS total FROM submission s JOIN practice p ON p.id = s.practice_id WHERE p.user_id = $1',
-      [userId],
+      `SELECT count(*) AS total ${owned}`,
+      [userId, subject ?? null],
     );
     const total = Number(counts[0].total);
     // Avoid overflowing PostgreSQL bigint for valid but far out-of-range pages.
     if (page > Math.ceil(total / pageSize)) return { items: [], total, page, pageSize };
     const { rows } = await client.query<SubmissionSummary>(
-      `SELECT ${summaryColumns} FROM submission s JOIN practice p ON p.id = s.practice_id
-        WHERE p.user_id = $1 ORDER BY s.submitted_at DESC, s.id DESC LIMIT $2 OFFSET $3`,
-      [userId, pageSize, (page - 1) * pageSize],
+      `SELECT ${summaryColumns} ${owned} ORDER BY s.submitted_at DESC, s.id DESC LIMIT $3 OFFSET $4`,
+      [userId, subject ?? null, pageSize, (page - 1) * pageSize],
     );
     return { items: rows.map(summary), total, page, pageSize };
   });

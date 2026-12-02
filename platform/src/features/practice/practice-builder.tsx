@@ -4,7 +4,8 @@ import { useCallback, useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useSession } from '@/features/auth/session';
-import type { CreatePracticeRequest, Difficulty, QuestionType } from '@/shared/contracts';
+import type { CreatePracticeRequest, Difficulty, QuestionType, Subject } from '@/shared/contracts';
+import { subjectPath } from '@/shared/subjects';
 import { ApiClientError, errorMessage } from '@/shared/api/client';
 import { useResource } from '@/shared/api/use-resource';
 import { difficultyLabels, PageHead, questionTypeLabels } from '@/shared/ui/common';
@@ -13,13 +14,20 @@ import { GeometryArt, Icon } from '@/shared/ui/icons';
 export function PracticeBuilder({
   initialUnit = '',
   paper = false,
+  subject = 'MATH',
 }: {
   initialUnit?: string;
   paper?: boolean;
+  subject?: Subject;
 }) {
   const { api, expire } = useSession();
   const router = useRouter();
-  const loader = useCallback((signal: AbortSignal) => api.knowledgePoints(signal), [api]);
+  const physics = subject === 'PHYSICS';
+  const sample = physics ? 'PHY-02、PHY-06、PHY-14、PHY-24' : 'Q02、Q06、Q14、Q24';
+  const loader = useCallback(
+    (signal: AbortSignal) => api.knowledgePoints(signal, subject),
+    [api, subject],
+  );
   const state = useResource(loader);
   const [mode, setMode] = useState<'ALL' | 'FILTERED' | 'EXPLICIT'>(
     initialUnit || paper ? 'FILTERED' : 'ALL',
@@ -60,9 +68,9 @@ export function PracticeBuilder({
         !questionIds.length ||
         questionIds.length > 100 ||
         new Set(questionIds).size !== questionIds.length ||
-        questionIds.some((id) => !/^Q\d{2,}$/.test(id))
+        questionIds.some((id) => !(physics ? /^PHY-\d{2}$/ : /^Q\d{2,}$/).test(id))
       ) {
-        setError('请输入 1—100 个不重复题号，例如 Q02、Q06、Q14、Q24。');
+        setError(`请输入 1—100 个不重复题号，例如 ${sample}。`);
         return;
       }
       selection = { mode: 'EXPLICIT', questionIds };
@@ -70,8 +78,8 @@ export function PracticeBuilder({
     creating.current = true;
     setBusy(true);
     try {
-      const practice = await api.createPractice(selection);
-      router.push(`/practice/${encodeURIComponent(practice.id)}`);
+      const practice = await api.createPractice(physics ? { ...selection, subject } : selection);
+      router.push(subjectPath(subject, `/practice/${encodeURIComponent(practice.id)}`));
     } catch (error) {
       if (error instanceof ApiClientError && error.status === 401) expire();
       setError(errorMessage(error));
@@ -94,7 +102,7 @@ export function PracticeBuilder({
       <div className="builder-layout">
         <section className="panel">
           <h2>{paper ? '设置试卷条件' : '创建练习'}</h2>
-          {!paper && (
+          {!paper && !physics && (
             <p>
               <Link className="btn" href="/practice/paper">
                 模拟组卷
@@ -205,22 +213,28 @@ export function PracticeBuilder({
                   <fieldset className="answer-fieldset">
                     <legend>题型（可多选，留空表示全部）</legend>
                     <div className="type-filters">
-                      {(Object.keys(questionTypeLabels) as QuestionType[]).map((type) => (
-                        <label className="option-pill" key={type}>
-                          <input
-                            type="checkbox"
-                            checked={types.includes(type)}
-                            onChange={() =>
-                              setTypes((current) =>
-                                current.includes(type)
-                                  ? current.filter((value) => value !== type)
-                                  : [...current, type],
-                              )
-                            }
-                          />
-                          {questionTypeLabels[type]}
-                        </label>
-                      ))}
+                      {(Object.keys(questionTypeLabels) as QuestionType[])
+                        .filter(
+                          (type) =>
+                            !physics ||
+                            ['SINGLE_CHOICE', 'MULTIPLE_CHOICE', 'COMPREHENSIVE'].includes(type),
+                        )
+                        .map((type) => (
+                          <label className="option-pill" key={type}>
+                            <input
+                              type="checkbox"
+                              checked={types.includes(type)}
+                              onChange={() =>
+                                setTypes((current) =>
+                                  current.includes(type)
+                                    ? current.filter((value) => value !== type)
+                                    : [...current, type],
+                                )
+                              }
+                            />
+                            {questionTypeLabels[type]}
+                          </label>
+                        ))}
                     </div>
                   </fieldset>
                   <label className="field">
@@ -248,7 +262,7 @@ export function PracticeBuilder({
                     aria-label="题号"
                     value={ids}
                     onChange={(event) => setIds(event.target.value)}
-                    placeholder="Q02、Q06、Q14、Q24"
+                    placeholder={sample}
                     rows={3}
                   />
                   <small>用逗号或空格分隔，保持输入顺序。</small>

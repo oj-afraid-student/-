@@ -24,12 +24,12 @@ test('正式内容可从 002 空库导入和重跑，版本冲突不留下半次
     )
   ).rows;
   const release = readContentRelease();
-  const summary = { units: 15, questions: 86 };
+  const summary = { units: 15, questions: 85 };
   assert.deepEqual(await importContent(db, release), summary);
   const { rows: first } = await db.query(
     'SELECT id, question_key, version, is_published FROM question_version ORDER BY question_key',
   );
-  assert.equal(first.length, 86);
+  assert.equal(first.length, 85);
   assert.ok(first.every(({ is_published }) => is_published));
   assert.deepEqual(await importContent(db, release), summary);
   assert.deepEqual(
@@ -52,8 +52,11 @@ test('正式内容可从 002 空库导入和重跑，版本冲突不留下半次
     ).rows,
     original,
   );
-  const q33 = release.bank.find(({ question }) => question.id === 'Q33');
-  assert.deepEqual(q33.grading.blanks.find(({ blankId }) => blankId === 'b2').acceptedValues, [[]]);
+  assert.equal(
+    release.bank.some(({ question }) => question.id === 'Q33'),
+    false,
+  );
+  assert.deepEqual(release.heldQuestionVersions, [{ id: 'Q33', version: 1 }]);
 
   const modified = structuredClone(release);
   modified.units[0].title = '用于验证回滚的标题';
@@ -68,4 +71,27 @@ test('正式内容可从 002 空库导入和重跑，版本冲突不留下半次
   const invalid = structuredClone(release);
   invalid.bank[0].question.knowledgeIds.push('unknown');
   await assert.rejects(() => importContent(db, invalid), /题目与所属单元、知识点不一致：Q01/);
+
+  const expansion = JSON.parse(await sql('fixtures/server/geometry-release.json'));
+  const { question, reference, grading, source } = expansion.bank.find(
+    (record) => record.question.id === 'Q33',
+  );
+  for (const version of [1, 2]) {
+    await db.query(
+      `INSERT INTO question_version
+         (question_key, version, public_question, reference_answer, grading, source, is_published)
+       VALUES ($1, $2, $3, $4, $5, $6, true)`,
+      [question.id, version, { ...question, version }, reference, grading, source],
+    );
+  }
+  for (let run = 0; run < 2; run++) {
+    assert.deepEqual(await importContent(db, release), summary);
+    const { rows } = await db.query(
+      "SELECT version, is_published FROM question_version WHERE question_key = 'Q33' ORDER BY version",
+    );
+    assert.deepEqual(rows, [
+      { version: 1, is_published: false },
+      { version: 2, is_published: true },
+    ]);
+  }
 });

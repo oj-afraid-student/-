@@ -15,6 +15,7 @@ export function publicQuestion(q: PublicQuestion): PublicQuestion {
     unitIds: q.unitIds,
     figures: q.figures.map(({ id, src, alt, caption }) => ({ id, src, alt, caption })),
     sourceLabel: q.sourceLabel,
+    ...(q.subject ? { subject: q.subject } : {}),
   };
   if ('options' in q)
     return { ...base, type: q.type, options: q.options.map(({ id, text }) => ({ id, text })) };

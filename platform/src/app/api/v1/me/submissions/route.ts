@@ -9,8 +9,8 @@ export async function GET(request: NextRequest) {
   return practiceResponse(
     request,
     async (user) => {
-      return success(await listSubmissions(user.id, request.nextUrl.searchParams));
+      return success(await listSubmissions(user.id, request.nextUrl.searchParams, 'MATH'));
     },
-    true,
+    ['page', 'pageSize', 'subject'],
   );
 }

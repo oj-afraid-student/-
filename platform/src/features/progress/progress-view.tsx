@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { useCallback, useState } from 'react';
 import { useSession } from '@/features/auth/session';
 import { useResource } from '@/shared/api/use-resource';
-import type { StudentProgress } from '@/shared/contracts';
+import type { ProgressOverview, StudentProgress, Subject } from '@/shared/contracts';
+import { subjectPath } from '@/shared/subjects';
 import { EmptyState, ErrorState, LoadingState, PageHead } from '@/shared/ui/common';
-import styles from './progress.module.css';
 
 const percent = new Intl.NumberFormat('zh-CN', { style: 'percent', maximumFractionDigits: 1 });
 const evidence = {
@@ -15,9 +15,12 @@ const evidence = {
   ENOUGH_EVIDENCE: { label: '样本达标', style: 'tag green' },
 };
 
-export function ProgressView() {
+export function ProgressView({ subject = 'MATH' }: { subject?: Subject }) {
   const { api } = useSession();
-  const loader = useCallback((signal: AbortSignal) => api.progress(signal), [api]);
+  const loader = useCallback(
+    (signal: AbortSignal) => api.progress(signal, subject),
+    [api, subject],
+  );
   const state = useResource(loader);
 
   return (
@@ -26,7 +29,7 @@ export function ProgressView() {
         title="学习画像"
         description="查看历次已提交练习的整体表现，以及各知识点的掌握情况。"
         actions={
-          <Link className="btn" href="/history">
+          <Link className="btn" href={subjectPath(subject, '/history')}>
             查看练习记录
           </Link>
         }
@@ -36,13 +39,21 @@ export function ProgressView() {
       ) : state.error ? (
         <ErrorState message={state.error} retry={state.retry} />
       ) : (
-        state.data && <ProgressDetails profile={state.data} />
+        state.data && <ProgressDetails profile={state.data} subject={subject} />
       )}
     </>
   );
 }
 
-function ProgressDetails({ profile }: { profile: StudentProgress }) {
+export function ProgressDetails({
+  profile,
+  studentActions = true,
+  subject = 'MATH',
+}: {
+  profile: StudentProgress | ProgressOverview;
+  studentActions?: boolean;
+  subject?: Subject;
+}) {
   const { overall, points, minimumGradedCount } = profile;
   const [unitFilter, setUnitFilter] = useState('');
   const units = new Map(points.map((point) => [point.unitId, point.unitTitle]));
@@ -72,10 +83,16 @@ function ProgressDetails({ profile }: { profile: StudentProgress }) {
       </section>
       {profile.submissionCount === 0 && (
         <EmptyState title="还没有提交记录">
-          <p>完成一组练习后，这里会显示作答数据。</p>
-          <Link className="btn" href="/practice/new">
-            开始练习
-          </Link>
+          <p>
+            {studentActions
+              ? '完成一组练习后，这里会显示作答数据。'
+              : '这位学生提交练习后，这里会显示作答数据。'}
+          </p>
+          {studentActions && (
+            <Link className="btn" href={subjectPath(subject, '/practice/new')}>
+              开始练习
+            </Link>
+          )}
         </EmptyState>
       )}
       {points.length > 0 && (
@@ -97,12 +114,16 @@ function ProgressDetails({ profile }: { profile: StudentProgress }) {
           <p className="field-hint">
             正确率按已判定题次计算。每个知识点至少需要 {minimumGradedCount} 次判定才达到参考门槛。
           </p>
-          <ul className={styles.points}>
+          <ul className="profile-points">
             {visible.map((point) => {
               const status = evidence[point.status];
+              const recentSubmissionId =
+                'latestSubmissionId' in point && typeof point.latestSubmissionId === 'string'
+                  ? point.latestSubmissionId
+                  : null;
               return (
-                <li key={point.id} className={`panel ${styles.point}`}>
-                  <div className={styles.heading}>
+                <li key={point.id} className="panel profile-point">
+                  <div className="profile-point-heading">
                     <h3>{point.title}</h3>
                     <span className={status.style}>{status.label}</span>
                   </div>
@@ -112,17 +133,20 @@ function ProgressDetails({ profile }: { profile: StudentProgress }) {
                     {point.correctCount} 次
                   </p>
                   {point.accuracy !== null && (
-                    <div className={styles.accuracy}>
+                    <div className="profile-point-accuracy">
                       <span>正确率 {percent.format(point.accuracy)}</span>
                       {point.status === 'ENOUGH_EVIDENCE' && (
                         <progress value={point.accuracy} max={1} aria-label="正确率" />
                       )}
                     </div>
                   )}
-                  {point.latestSubmissionId && (
+                  {studentActions && recentSubmissionId && (
                     <Link
                       className="text-link"
-                      href={`/results/${encodeURIComponent(point.latestSubmissionId)}`}
+                      href={subjectPath(
+                        subject,
+                        `/results/${encodeURIComponent(recentSubmissionId)}`,
+                      )}
                     >
                       查看最近作答
                     </Link>

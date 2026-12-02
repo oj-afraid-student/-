@@ -1,5 +1,5 @@
 import type { Element, ElementContent, Root, RootContent, Text } from 'hast';
-import Markdown from 'react-markdown';
+import Markdown, { defaultUrlTransform } from 'react-markdown';
 import rehypeKatex from 'rehype-katex';
 import remarkBreaks from 'remark-breaks';
 import remarkMath from 'remark-math';
@@ -157,11 +157,13 @@ export function MathText({
   className = '',
   displayFractions = false,
   verbatim = false,
+  allowLinksAndImages = true,
 }: {
   children: string;
   className?: string;
   displayFractions?: boolean;
   verbatim?: boolean;
+  allowLinksAndImages?: boolean;
 }) {
   if (verbatim) return <div className={'math-text math-verbatim ' + className}>{children}</div>;
   return (
@@ -174,6 +176,13 @@ export function MathText({
           rehypeMathVariables,
         ]}
         skipHtml
+        urlTransform={(url, attribute) =>
+          attribute === 'src' && /^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(url)
+            ? url
+            : defaultUrlTransform(url)
+        }
+        disallowedElements={allowLinksAndImages ? undefined : ['a', 'img']}
+        unwrapDisallowed
       >
         {children.replace(/_{4,}/gu, (blank) => '\\_'.repeat(blank.length))}
       </Markdown>

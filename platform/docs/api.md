@@ -4,6 +4,8 @@
 本契约包含接口定义、共享类型、可追溯数据与开发样例；当前已实现 health、四个真实学生认证接口、两个知识接口及下表五个练习/提交/查询接口。实现和验证见[练习服务交接](practice-handoff.md)。
 本契约替代原先固定五道单选题的业务契约；多题型数据库迁移见[存储交接](contracts/storage-handoff.md)，知识内容及正式题库按[数据库说明](../db/README.md)导入。真实认证说明见 [auth-handoff.md](auth-handoff.md)。
 
+教师端初版沿用这组认证接口。正式认证的 `CurrentUser` 包含由服务端配置判定的 `role`（`STUDENT` 或 `TEACHER`）。班级和学情接口见[教师端班级与学情交接](teacher-classroom-handoff.md)。
+
 ## 统一规则
 
 - 前缀 `/api/v1`，JSON；成功 `{ data, error: null }`，失败 `{ data: null, error: { code, message } }`。

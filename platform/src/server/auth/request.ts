@@ -42,8 +42,10 @@ export async function readBody(request: NextRequest): Promise<string> {
   }
 }
 
-export function validateRequest(request: NextRequest): void {
-  if (request.nextUrl.search) invalid('此接口不接受查询参数。');
+export function validateRequest(request: NextRequest, queryKeys: readonly string[] = []): void {
+  if ([...request.nextUrl.searchParams.keys()].some((key) => !queryKeys.includes(key))) {
+    invalid('此接口不接受查询参数。');
+  }
   if (request.method !== 'POST') return;
   const origin = request.headers.get('origin');
   const expected = new URL(request.url);
@@ -90,10 +92,14 @@ export async function requireNoBody(request: NextRequest): Promise<void> {
   if ((await readBody(request)).length) invalid('此接口不接受请求体。');
 }
 
-export async function authResponse(request: NextRequest, work: () => Promise<NextResponse>) {
+export async function authResponse(
+  request: NextRequest,
+  work: () => Promise<NextResponse>,
+  queryKeys?: readonly string[],
+) {
   let response: NextResponse;
   try {
-    validateRequest(request);
+    validateRequest(request, queryKeys);
     response = await work();
   } catch (error) {
     response = failure(error);

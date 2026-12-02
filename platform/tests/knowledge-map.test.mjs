@@ -4,8 +4,17 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-const { radialLayout, validateStructure, ancestors, questionsForNode } =
-  await import('../src/features/knowledge-map/graph-model.ts');
+import { readContentRelease } from '../scripts/lib/content.mjs';
+const {
+  radialLayout,
+  backgroundLayout,
+  validateStructure,
+  ancestors,
+  questionsForNode,
+  withPublishedQuestions,
+  graphFocus,
+  uploadTopicPaths,
+} = await import('../src/features/knowledge-map/graph-model.ts');
 const data = JSON.parse(
   readFileSync(new URL('../public/content/geometry-knowledge-map.json', import.meta.url)),
 ).data;
@@ -19,6 +28,17 @@ test('真实目录39个知识点具有稳定命名空间，E1单元与细分点�
   );
   assert.equal(radialLayout(data.nodes, 'point:G5-04').children.length, 0);
 });
+test('背景坐标覆盖所有节点且按层级由内向外分布', () => {
+  const layout = backgroundLayout(data.nodes);
+  assert.equal(layout.size, data.nodes.length);
+  assert.deepEqual(layout.get('overview'), { x: 0, y: 0 });
+  assert.deepEqual(layout, backgroundLayout(data.nodes));
+  assert.equal(backgroundLayout([]).size, 0);
+  const radius = (id) => Math.hypot(layout.get(id).x, layout.get(id).y);
+  for (const { id, parentId } of data.nodes) {
+    if (parentId) assert.ok(radius(id) > radius(parentId), id);
+  }
+});
 test('题目按实际细分标签去重筛选，包含原题与扩充题，空专题不误配', () => {
   assert.equal(questionsForNode(data, 'overview').length, 86);
   assert.deepEqual(
@@ -31,8 +51,11 @@ test('题目按实际细分标签去重筛选，包含原题与扩充题，空�
   assert.ok(questionsForNode(data, 'unit:SG-01').every((q) => q.unitIds.includes('SG-01')));
   assert.equal(questionsForNode(data, 'missing').length, 0);
 });
-test('原题和扩充题均可练习，Q33保留待核，公开快照不含答案字段', () => {
-  assert.ok(data.questions.every((q) => !q.readingOnly));
+test('公开目录保留Q33阅读标记，公开快照不含答案字段', () => {
+  assert.deepEqual(
+    data.questions.filter((q) => q.readingOnly).map((q) => q.id),
+    ['Q33'],
+  );
   assert.deepEqual(
     data.questions.filter((q) => q.needsReview).map((q) => q.id),
     ['Q33'],
@@ -49,6 +72,70 @@ test('原题和扩充题均可练习，Q33保留待核，公开快照不含答�
   ])
     assert.ok(!text.includes('"' + field + '"'));
   assert.ok(!text.includes('展示'));
+});
+test('正式85题均有图谱入口，单元题目与发布清单一致', () => {
+  const { units, bank } = readContentRelease();
+  const official = bank.map((record) => record.question);
+  assert.equal(official.length, 85);
+  assert.ok(official.every((question) => question.id !== 'Q33'));
+  const live = withPublishedQuestions(data, official);
+  const root = questionsForNode(live, 'overview');
+  assert.deepEqual(
+    root.map((q) => q.id),
+    official.map((q) => q.id),
+  );
+  for (const unit of units) {
+    assert.deepEqual(
+      questionsForNode(live, 'unit:' + unit.id).map((q) => q.id),
+      unit.questionIds,
+    );
+  }
+  for (const q of root) {
+    const focus = graphFocus(live, null, q.id);
+    assert.equal(focus.kind, 'point', q.id);
+    assert.ok(
+      questionsForNode(live, focus.id).some((entry) => entry.id === q.id),
+      q.id,
+    );
+  }
+});
+
+test('图谱以服务端发布结果为准，弃用静态题稿并接收同标签的新题和换版', () => {
+  const original = data.questions.find((q) => q.id === 'Q33');
+  const latest = { ...original, version: 2, stem: '新版题干' };
+  const newQuestion = { ...latest, id: 'Q1000' };
+  const live = withPublishedQuestions(data, [latest, newQuestion]);
+  assert.deepEqual(
+    live.questions.map(({ id, version, stem, needsReview }) => ({
+      id,
+      version,
+      stem,
+      needsReview,
+    })),
+    [
+      { id: 'Q33', version: 2, stem: '新版题干', needsReview: false },
+      { id: 'Q1000', version: 2, stem: '新版题干', needsReview: false },
+    ],
+  );
+  assert.deepEqual(
+    questionsForNode(live, 'point:G8-01').map((q) => q.id),
+    ['Q33', 'Q1000'],
+  );
+  assert.equal(graphFocus(live, null, 'Q01').id, 'overview');
+});
+
+test('上传题定位保留不同分支的叶子和全部祖先，去重且忽略无效或单元标签', () => {
+  const codes = ['G1-01', 'E1', 'G1-01', 'SG-01', 'missing'];
+  const paths = uploadTopicPaths(data.nodes, codes);
+  assert.deepEqual(paths.leafIds, new Set(['point:G1-01', 'point:E1']));
+  assert.deepEqual(
+    paths.nodeIds,
+    new Set(['overview', 'core', 'unit:SG-01', 'point:G1-01', 'extension', 'unit:E1', 'point:E1']),
+  );
+  assert.equal(paths.nodes.filter(({ id }) => id === 'overview').length, 1);
+  assert.equal(paths.partial, true);
+  assert.equal(uploadTopicPaths(data.nodes, ['E1', 'G1-01']).partial, false);
+  assert.deepEqual(uploadTopicPaths(data.nodes, ['missing']).nodes, []);
 });
 test('1至32个邻居等角排布、间距不重叠，父节点占用独立方位', () => {
   for (let count = 1; count <= 32; count++) {

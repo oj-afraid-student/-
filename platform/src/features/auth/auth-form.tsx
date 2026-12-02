@@ -52,7 +52,16 @@ export function AuthForm({
         const user = await api.login({ username: normalized, password });
         setUser(user);
         setPassword('');
-        router.replace(safeReturnPath(new URLSearchParams(window.location.search).get('returnTo')));
+        const landing = user.role === 'TEACHER' ? '/teacher' : '/learn';
+        const destination = safeReturnPath(
+          new URLSearchParams(window.location.search).get('returnTo'),
+          landing,
+        );
+        router.replace(
+          user.role === 'TEACHER' && !/^\/teacher(?:\/|\?|$)/.test(destination)
+            ? landing
+            : destination,
+        );
       }
     } catch (error) {
       setError(errorMessage(error));
@@ -94,7 +103,7 @@ export function AuthForm({
       <section className="auth-form-side">
         <div className="auth-card">
           <span className="tag green">{register ? '建立你的学习空间' : '欢迎回到知序'}</span>
-          <h2>{register ? '注册学生账号' : '登录学习账号'}</h2>
+          <h2>{register ? '注册学生账号' : '登录知序账号'}</h2>
           <p className="muted">
             {register ? '保存每一次作答，让学习有迹可循。' : '继续探索概念、图形与推理之间的联系。'}
           </p>
@@ -105,7 +114,11 @@ export function AuthForm({
           )}
           {user && (
             <p className="notice">
-              已登录为 {user.username}，<Link href="/learn">返回学习空间</Link>。
+              已登录为 {user.username}，
+              <Link href={user.role === 'TEACHER' ? '/teacher' : '/learn'}>
+                {user.role === 'TEACHER' ? '进入教师工作台' : '返回学习空间'}
+              </Link>
+              。
             </p>
           )}
           <form onSubmit={submit} noValidate aria-busy={busy}>
@@ -174,7 +187,7 @@ export function AuthForm({
               </p>
             )}
             <button className="btn primary wide" type="submit" disabled={busy}>
-              {busy ? '正在处理…' : register ? '注册账号' : '进入学习空间'}
+              {busy ? '正在处理…' : register ? '注册账号' : '登录'}
               <Icon name="arrow" />
             </button>
           </form>
@@ -184,7 +197,7 @@ export function AuthForm({
               {register ? '前往登录' : '创建学生账号'}
             </Link>
           </p>
-          <p className="auth-note">账号仅供学生使用。请妥善保管密码，公共设备使用后及时退出。</p>
+          <p className="auth-note">教师请使用已开通教师权限的账号登录。</p>
         </div>
       </section>
     </div>

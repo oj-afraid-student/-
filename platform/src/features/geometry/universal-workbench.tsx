@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 import { Component, useRef, useEffect, useState, useMemo, type ReactNode } from 'react';
 import type { StudyProblem } from '@/shared/study-contract';
 import { request, errorMessage } from '@/shared/api/client';
+import { SCENE_REQUEST_TIMEOUT_MS } from '@/shared/api/timeouts';
 import { MathText } from '@/shared/ui/common';
 import { GEOMETRY_SKILLS } from './skill-library';
 import { evaluateUniversal, type UniversalPlan } from './universal';
@@ -74,7 +75,7 @@ export function UniversalWorkbench({
           method: 'POST',
           body: { problem, ...(photo ? { photo } : {}) },
           signal: controller.signal,
-          timeoutMs: 105000,
+          timeoutMs: SCENE_REQUEST_TIMEOUT_MS,
         });
         setResult(next);
         setValues(Object.fromEntries(next.plan.parameters.map((p) => [p.id, p.initial])));

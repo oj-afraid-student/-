@@ -15,6 +15,7 @@ export async function modelJson(
   options: {
     recoverLength?: boolean;
     timeoutMs?: number;
+    maxOutputTokens?: number;
     lengthRetryInstruction?: string;
     disableThinking?: boolean;
   } = {},
@@ -52,7 +53,9 @@ export async function modelJson(
             { role: 'user', content },
           ],
           response_format: { type: 'json_object' },
-          max_tokens: truncated ? 8000 : Math.min(8000, Math.max(100, maxTokens)),
+          max_tokens: truncated
+            ? 8000
+            : Math.min(options.maxOutputTokens ?? 8000, Math.max(100, maxTokens)),
         }),
         cache: 'no-store',
         redirect: 'error',

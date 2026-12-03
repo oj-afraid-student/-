@@ -20,6 +20,10 @@ import type { StudyProblem } from '@/shared/study-contract';
 import { modelJson, type ModelContent } from './model';
 import { UNIVERSAL_PROMPT, PLANNING_GUIDE, SOLID_GUIDE } from './universal-prompt';
 import { validateUniversal } from '@/features/geometry/universal';
+import { SCENE_MODEL_TIMEOUT_MS } from '@/shared/api/timeouts';
+
+const SCENE_MAX_OUTPUT_TOKENS = 20000;
+
 export async function generateUniversal(
   problem: StudyProblem,
   photo?: string,
@@ -153,7 +157,8 @@ export async function generateUniversal(
           ? '\n本轮只返回 {"repairs":[{"section":"集合名","index":零起始下标,"value":完整修正条目}]}，每个指定位置一次。保持对象id及题设约束。'
           : ''),
       content,
-      7000,
+      SCENE_MAX_OUTPUT_TOKENS,
+      { maxOutputTokens: SCENE_MAX_OUTPUT_TOKENS, timeoutMs: SCENE_MODEL_TIMEOUT_MS },
     );
     let raw: unknown;
     try {

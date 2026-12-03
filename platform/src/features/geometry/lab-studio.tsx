@@ -8,6 +8,7 @@ import { MathText } from '@/shared/ui/common';
 import { studyReturnHref } from '@/shared/api/knowledge-tags';
 import { preparePhoto } from '@/shared/prepare-photo';
 import { request, errorMessage } from '@/shared/api/client';
+import { SCENE_REQUEST_TIMEOUT_MS } from '@/shared/api/timeouts';
 import { evaluateUniversal, validateUniversal, type UniversalPlan } from './universal';
 import { pointDragBindings, buildPointDragPath, planDisplayTransform } from './point-drag';
 import { studioExample } from './studio-examples';
@@ -296,7 +297,7 @@ export function LabStudio({
         body: { problem: p, ...(photo ? { photo } : {}) },
         signal: c.signal,
         generationId: id,
-        timeoutMs: 105000,
+        timeoutMs: SCENE_REQUEST_TIMEOUT_MS,
       });
       stage = 'coverage';
       if (

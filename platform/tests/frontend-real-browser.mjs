@@ -536,22 +536,10 @@ try {
   assert.ok(neighborFloat > 5 && neighborFloat < 8, `neighbor float: ${neighborFloat}`);
   const backgroundFloat = await floatDistance(background.first().locator('.km-bubble'));
   assert.ok(backgroundFloat > 2.5 && backgroundFloat < 4.5, `background float: ${backgroundFloat}`);
-  const visibleCurves = graph.locator('.km-edge[style*="opacity: 1"] path');
-  assert.ok((await visibleCurves.count()) > 0);
-  assert.ok(
-    await visibleCurves.evaluateAll((paths) =>
-      paths.every((curve) => {
-        const length = curve.getTotalLength();
-        const first = curve.getPointAtLength(length * 0.25).y;
-        const second = curve.getPointAtLength(length * 0.75).y;
-        return (
-          first * second < 0 &&
-          [first, second].every((y) => Math.abs(y) > 6 && Math.abs(y) < 13) &&
-          Number.parseFloat(getComputedStyle(curve.ownerSVGElement).width) > 0
-        );
-      }),
-    ),
-  );
+  assert.equal(await graph.locator('.km-world svg').count(), 0);
+  const activeGraphLink = page.locator('.sidebar nav a[aria-current="page"]');
+  assert.equal(await activeGraphLink.getAttribute('href'), '/knowledge-map');
+  assert.equal(await page.locator('header nav[aria-label="主要导航"]').count(), 0);
   assert.equal(
     await bubbleSkin.evaluate((node) => getComputedStyle(node).borderTopColor),
     'rgb(7, 84, 82)',

@@ -278,44 +278,6 @@ function GraphWorkspace({
               transform: `translate(${pan.x}px, ${pan.y}px) scale(${scale})`,
             }}
           >
-            {data.nodes
-              .filter((node) => node.parentId)
-              .map((node, index) => {
-                const from = layout.points.get(node.parentId!);
-                const to = layout.points.get(node.id);
-                const visible =
-                  !!from && !!to && (node.id === focusId || node.parentId === focusId);
-                const x = from?.x ?? 0,
-                  y = from?.y ?? 0;
-                const dx = (to?.x ?? 0) - x,
-                  dy = (to?.y ?? 0) - y;
-                const angle = Math.atan2(dy, dx);
-                // Draw both bends in the visible gap, with each end tucked under its bubble.
-                const startInset = node.id === focusId ? 47 : 82;
-                const gap = Math.max(0, Math.hypot(dx, dy) - 82 - 47);
-                const startX = x + Math.cos(angle) * startInset;
-                const startY = y + Math.sin(angle) * startInset;
-                const bend = index % 2 ? -14 : 14;
-                const onUploadPath =
-                  topicPaths.nodeIds.has(node.parentId!) && topicPaths.nodeIds.has(node.id);
-                return (
-                  <svg
-                    key={'edge-' + node.id}
-                    className={'km-edge' + (onUploadPath ? ' is-upload' : '')}
-                    viewBox="0 -50 100 100"
-                    aria-hidden="true"
-                    style={{
-                      opacity: visible ? 1 : 0,
-                      transform: `translate(${startX}px, ${startY}px) rotate(${angle}rad) scaleX(${gap / 100})`,
-                    }}
-                  >
-                    <path
-                      d={`M 0 0 C 17 ${-bend} 33 ${-bend} 50 0 C 67 ${bend} 83 ${bend} 100 0`}
-                      vectorEffect="non-scaling-stroke"
-                    />
-                  </svg>
-                );
-              })}
             {data.nodes.map((node, index) => {
               const point = layout.points.get(node.id);
               const position = background.get(node.id)!;

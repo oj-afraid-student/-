@@ -109,62 +109,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const switchHref = physics ? '/learn' : '/physics/learn';
   const switchLabel = physics ? '返回数学学习' : '进入物理学习';
   if (pathname === '/geometry' && !teacher) return <>{children}</>;
-  if (learningPath === '/knowledge-map' && !teacher)
-    return (
-      <div className="graph-app" data-theme="graph">
-        <header className="graph-topbar">
-          <Link className="brand" href={subjectPath(subject, '/learn')}>
-            <span className="brandmark">知</span>
-            <strong>知序</strong>
-          </Link>
-          <nav aria-label="主要导航">
-            <Link href={switchHref}>{switchLabel} →</Link>
-            {navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={subjectPath(subject, item.href)}
-                aria-current={item.href === learningPath ? 'page' : undefined}
-              >
-                {physics && item.href === '/geometry' ? '物理实验室' : item.text}
-              </Link>
-            ))}
-          </nav>
-          <div className="graph-user">
-            <span className="avatar">{user?.username.slice(0, 1).toUpperCase() ?? '同'}</span>
-            <strong>{user?.username}</strong>
-            <button
-              className="icon-button"
-              aria-label="退出登录"
-              disabled={busy}
-              onClick={() => void logout()}
-            >
-              <Icon name="exit" />
-            </button>
-          </div>
-        </header>
-        {developmentFixtures && (
-          <div className="development-banner" role="status">
-            开发样例环境 · 账号与练习数据在重启后重置
-          </div>
-        )}
-        {error && (
-          <p className="notice error" role="alert">
-            {error}
-          </p>
-        )}
-        {warning && (
-          <p className="notice amber" role="status">
-            {warning}
-            <button className="btn small" onClick={() => void recheck()}>
-              重新确认登录状态
-            </button>
-          </p>
-        )}
-        <main className="graph-main" id="main-content">
-          {children}
-        </main>
-      </div>
-    );
   const currentPath = learningPath.startsWith('/results')
     ? '/history'
     : learningPath.startsWith('/practice')

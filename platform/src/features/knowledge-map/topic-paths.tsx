@@ -1,13 +1,17 @@
+import type { StudyProblem } from '@/shared/study-contract';
+import { MathText } from '@/shared/ui/common';
 import type { GraphNode } from './graph-model';
 
 export function TopicPaths({
   nodes,
+  uploadedProblem,
   leafIds,
   focusId,
   select,
   partial,
 }: {
   nodes: GraphNode[];
+  uploadedProblem?: StudyProblem;
   leafIds: Set<string>;
   focusId: string;
   select: (id: string) => void;
@@ -47,6 +51,12 @@ export function TopicPaths({
 
   return (
     <section className="km-topic-paths" aria-label="上传题知识点路径">
+      {uploadedProblem && (
+        <details className="km-detail">
+          <summary>{uploadedProblem.title}</summary>
+          <MathText>{uploadedProblem.text}</MathText>
+        </details>
+      )}
       <h3>本题涉及的知识路径</h3>
       {leafIds.size > 0 ? (
         <>

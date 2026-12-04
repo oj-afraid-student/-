@@ -12,6 +12,7 @@ import {
   useSyncExternalStore,
   type CSSProperties,
 } from 'react';
+import type { Subject } from '@/shared/contracts';
 import { useSession } from '@/features/auth/session';
 import { useResource } from '@/shared/api/use-resource';
 import {
@@ -49,12 +50,18 @@ function readLocation() {
   return window.location.search;
 }
 
-export function KnowledgeMap({ initialQuery }: { initialQuery: string }) {
+export function KnowledgeMap({
+  initialQuery,
+  subject = 'MATH',
+}: {
+  initialQuery: string;
+  subject?: Subject;
+}) {
   const { api } = useSession();
   const read = useCallback(
     async (signal: AbortSignal) =>
-      validateStructure(await loadGraphStructure(api.publishedGraphQuestions, signal)),
-    [api],
+      validateStructure(await loadGraphStructure(api, signal, subject)),
+    [api, subject],
   );
   const state = useResource(read);
   if (state.loading) return <LoadingState text="正在整理知识结构…" />;
@@ -63,16 +70,26 @@ export function KnowledgeMap({ initialQuery }: { initialQuery: string }) {
     return (
       <EmptyState title="知识目录尚未准备好">知识内容接入后，可从这里探索上下层关系。</EmptyState>
     );
-  return <GraphWorkspace data={state.data} initialQuery={initialQuery} />;
+  return (
+    <GraphWorkspace key={subject} data={state.data} initialQuery={initialQuery} subject={subject} />
+  );
 }
-function GraphWorkspace({ data, initialQuery }: { data: GraphStructure; initialQuery: string }) {
+function GraphWorkspace({
+  data,
+  initialQuery,
+  subject,
+}: {
+  data: GraphStructure;
+  initialQuery: string;
+  subject: Subject;
+}) {
   const root = data.nodes.find((node) => node.parentId === null)!;
   const location = useSyncExternalStore(observeFocus, readLocation, () => initialQuery);
   const query = new URLSearchParams(location);
   const { user } = useSession();
   const studyReturn = query.get(STUDY_RETURN_PARAM);
-  const returnHref =
-    studyReturn && readStudyReturn(user?.id, studyReturn) ? studyReturnHref(studyReturn) : null;
+  const studyDraft = studyReturn ? readStudyReturn(user?.id, studyReturn, subject) : undefined;
+  const returnHref = studyReturn && studyDraft ? studyReturnHref(studyReturn, subject) : null;
   const questionId = query.get('question');
   const codes = query.getAll(UPLOAD_TOPIC_PARAM).slice(0, UPLOAD_TOPIC_LIMIT);
   const topicPaths = uploadTopicPaths(data.nodes, codes);
@@ -181,7 +198,7 @@ function GraphWorkspace({ data, initialQuery }: { data: GraphStructure; initialQ
       <section className="km-graph" aria-label="知识图谱">
         <header className="km-heading">
           <div>
-            <h1>知识图谱</h1>
+            <h1>{subject === 'PHYSICS' ? '物理知识图谱' : '知识图谱'}</h1>
             <p>点击节点，探索上下层关系</p>
           </div>
           <div className="km-heading-actions">
@@ -425,6 +442,7 @@ function GraphWorkspace({ data, initialQuery }: { data: GraphStructure; initialQ
       <aside className="km-right" aria-label="关联题目与学习助手">
         <KnowledgePanel
           data={data}
+          subject={subject}
           focus={focus}
           questions={questions}
           select={select}
@@ -437,6 +455,7 @@ function GraphWorkspace({ data, initialQuery }: { data: GraphStructure; initialQ
                   onChange: (active) => setShowQuestions(!active),
                   content: (
                     <TopicPaths
+                      uploadedProblem={studyDraft?.problem}
                       nodes={topicPaths.nodes}
                       leafIds={topicPaths.leafIds}
                       partial={topicPaths.partial}
@@ -448,7 +467,12 @@ function GraphWorkspace({ data, initialQuery }: { data: GraphStructure; initialQ
               : undefined
           }
         />
-        <KnowledgeChat key={'chat:' + focusId} focus={focus} question={currentQuestion} />
+        <KnowledgeChat
+          key={'chat:' + focusId}
+          focus={focus}
+          question={uploadActive ? undefined : currentQuestion}
+          subject={subject}
+        />
       </aside>
     </div>
   );

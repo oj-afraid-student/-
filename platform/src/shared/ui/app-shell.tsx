@@ -109,11 +109,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const switchHref = physics ? '/learn' : '/physics/learn';
   const switchLabel = physics ? '返回数学学习' : '进入物理学习';
   if (pathname === '/geometry' && !teacher) return <>{children}</>;
-  if (pathname === '/knowledge-map' && !teacher)
+  if (learningPath === '/knowledge-map' && !teacher)
     return (
       <div className="graph-app" data-theme="graph">
         <header className="graph-topbar">
-          <Link className="brand" href="/learn">
+          <Link className="brand" href={subjectPath(subject, '/learn')}>
             <span className="brandmark">知</span>
             <strong>知序</strong>
           </Link>
@@ -122,10 +122,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {navigation.map((item) => (
               <Link
                 key={item.href}
-                href={item.href}
-                aria-current={item.href === pathname ? 'page' : undefined}
+                href={subjectPath(subject, item.href)}
+                aria-current={item.href === learningPath ? 'page' : undefined}
               >
-                {item.text}
+                {physics && item.href === '/geometry' ? '物理实验室' : item.text}
               </Link>
             ))}
           </nav>
@@ -215,11 +215,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Icon name={item.icon} />
               <span>
                 {physics && item.href === '/geometry' ? '物理实验室' : item.text}
-                <small>
-                  {physics && ['/study', '/knowledge-map', '/geometry'].includes(item.href)
-                    ? '待加入'
-                    : item.hint}
-                </small>
+                <small>{physics && item.href === '/geometry' ? '待加入' : item.hint}</small>
               </span>
             </Link>
           ))}

@@ -3,16 +3,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { errorMessage } from '@/shared/api/client';
 import { requestKnowledgeTags } from '@/shared/api/knowledge-tags';
+import type { Subject } from '@/shared/contracts';
 import type { StudyProblem } from '@/shared/study-contract';
 import { STUDY_KNOWLEDGE_ANCHOR, type StudyKnowledgeSelection } from './study-return';
 
 export function StudyKnowledgeLinks({
   problem,
+  subject,
   disabled,
   initial,
   onLocate,
 }: {
   problem: StudyProblem;
+  subject: Subject;
   disabled: boolean;
   initial?: StudyKnowledgeSelection;
   onLocate: (selection: StudyKnowledgeSelection) => void;
@@ -33,7 +36,12 @@ export function StudyKnowledgeLinks({
     setLoading(true);
     setError('');
     try {
-      const data = await requestKnowledgeTags(problem.text, problem.questions, controller.signal);
+      const data = await requestKnowledgeTags(
+        problem.text,
+        problem.questions,
+        controller.signal,
+        subject,
+      );
       if (!controller.signal.aborted) {
         setResult(data);
         setSelected(data.tags.map((tag) => tag.id));

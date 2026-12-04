@@ -901,7 +901,7 @@ export function LabStudio({
         <section>
           <h2>折叠演示</h2>
           {!allowFold && result && (
-            <small>{result.foldDecision?.reason ?? '本题展示固定构型。'}</small>
+            <small>{result.foldDecision?.reason ?? '本题采用固定构型。'}</small>
           )}
           <fieldset className="studio-fold-controls" disabled={!allowFold || busy}>
             <div className="studio-row">

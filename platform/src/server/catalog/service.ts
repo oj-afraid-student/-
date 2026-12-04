@@ -39,9 +39,21 @@ async function readUnits(subject: Subject, id?: string): Promise<KnowledgeDetail
   });
 }
 
+export function listKnowledgeDetails(subject: Subject) {
+  return readUnits(subject);
+}
+
 export async function listKnowledgeUnits(subject: Subject = 'MATH'): Promise<KnowledgeSummary[]> {
   return (await readUnits(subject)).map(
-    ({ sections: _sections, figures: _figures, ...summary }) => summary,
+    ({ id, title, summary, order, extension, knowledgeIds, questionIds }) => ({
+      id,
+      title,
+      summary,
+      order,
+      extension,
+      knowledgeIds,
+      questionIds,
+    }),
   );
 }
 
@@ -54,10 +66,10 @@ export async function getKnowledgeUnit(
   return unit;
 }
 
-export async function listPublishedQuestions() {
+export async function listPublishedQuestions(subject: Subject = 'MATH') {
   return withTransaction(async (client) =>
     (await practiceCatalog(client).listPublished())
-      .filter(({ question }) => question.subject !== 'PHYSICS')
+      .filter(({ question }) => (question.subject ?? 'MATH') === subject)
       .map(({ question }) => publicQuestion(question)),
   );
 }

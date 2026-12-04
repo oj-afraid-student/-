@@ -5,7 +5,12 @@ import { readFile } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
 import { importContent, readContentRelease } from '../scripts/lib/content.mjs';
 
-const { getKnowledgeUnit, listKnowledgeUnits } = await import('../src/server/catalog/service.ts');
+const { buildPhysicsDirectory } =
+  await import('../src/features/knowledge-map/physics-directory.ts');
+const { questionsForNode, uploadTopicPaths, validateStructure, withPublishedQuestions } =
+  await import('../src/features/knowledge-map/graph-model.ts');
+const { getKnowledgeUnit, listKnowledgeUnits, listKnowledgeDetails, listPublishedQuestions } =
+  await import('../src/server/catalog/service.ts');
 const { searchQuestions } = await import('../src/server/classroom/question-search.ts');
 const { createClassroom, joinClassroom } = await import('../src/server/classroom/service.ts');
 const { publishTask, saveDraft, startTask, studentTasks } =
@@ -50,6 +55,28 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
   assert.equal((await listKnowledgeUnits()).length, 15);
   assert.equal((await getKnowledgeUnit('PH-SG-02', 'PHYSICS')).title, '动量定理');
   await assert.rejects(getKnowledgeUnit('PH-SG-02'), { status: 404 });
+  const directory = validateStructure(buildPhysicsDirectory(await listKnowledgeDetails('PHYSICS')));
+  const published = await listPublishedQuestions('PHYSICS');
+  const graph = withPublishedQuestions(directory, published);
+  assert.equal(graph.nodes.filter((node) => node.kind === 'unit').length, 10);
+  assert.equal(graph.nodes.filter((node) => node.kind === 'point').length, 12);
+  assert.equal(questionsForNode(graph, 'overview').length, 30);
+  assert.equal(questionsForNode(graph, 'point:PH-SG-04').length, 7);
+  assert.equal(graph.nodes.find(({ id }) => id === 'unit:PH-SG-04').label, '弹性碰撞（单元）');
+  assert.equal(graph.nodes.find(({ id }) => id === 'point:PH-SG-04').label, '弹性碰撞');
+  assert.deepEqual(questionsForNode(graph, 'point:PH-E2'), []);
+  assert.ok(published.every(({ subject }) => subject === 'PHYSICS'));
+  assert.ok((await listPublishedQuestions()).every(({ subject }) => subject !== 'PHYSICS'));
+  const paths = uploadTopicPaths(graph.nodes, ['PH-SG-04', 'PH-E1']);
+  assert.deepEqual([...paths.leafIds], ['point:PH-SG-04', 'point:PH-E1']);
+  assert.ok(
+    ['overview', 'core', 'extension', 'unit:PH-SG-04', 'unit:PH-E1'].every((id) =>
+      paths.nodeIds.has(id),
+    ),
+  );
+  assert.ok(
+    graph.nodes.find(({ id }) => id === 'point:PH-SG-04').detailHref.endsWith('#section-PH-SG-04'),
+  );
   const physics = await createPractice(user.id, { mode: 'ALL', subject: 'PHYSICS' });
   assert.equal(physics.totalCount, 30);
   assert.equal(

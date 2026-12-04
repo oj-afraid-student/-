@@ -1,5 +1,6 @@
 'use client';
 
+import type { Subject } from '@/shared/contracts';
 import type { CandidateDiagram } from '@/shared/candidate-diagram';
 import type { StudyGuidance, StudyProblem } from '@/shared/study-contract';
 import type { requestKnowledgeTags } from '@/shared/api/knowledge-tags';
@@ -26,16 +27,27 @@ interface StudyReturnDraft {
 }
 
 // Keep one same-tab snapshot when leaving the study page, scoped to the signed-in user.
-let pendingReturn: { id: string; userId: string; draft: StudyReturnDraft } | undefined;
+let pendingReturn:
+  { id: string; userId: string; draft: StudyReturnDraft; subject: Subject } | undefined;
 
-export function saveStudyReturn(userId: string, draft: StudyReturnDraft) {
+export function saveStudyReturn(
+  userId: string,
+  draft: StudyReturnDraft,
+  subject: Subject = 'MATH',
+) {
   const id = crypto.randomUUID();
-  pendingReturn = { id, userId, draft };
+  pendingReturn = { id, userId, draft, subject };
   return id;
 }
 
-export function readStudyReturn(userId: string | undefined, id: string | null) {
-  return pendingReturn?.id === id && pendingReturn.userId === userId
+export function readStudyReturn(
+  userId: string | undefined,
+  id: string | null,
+  subject: Subject = 'MATH',
+) {
+  return pendingReturn?.id === id &&
+    pendingReturn.userId === userId &&
+    pendingReturn.subject === subject
     ? pendingReturn.draft
     : undefined;
 }

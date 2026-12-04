@@ -6,6 +6,7 @@ import { MathText, PageHead } from '@/shared/ui/common';
 import { request, errorMessage } from '@/shared/api/client';
 import { AI_REQUEST_TIMEOUT_MS, HINT_REQUEST_TIMEOUT_MS } from '@/shared/api/timeouts';
 import { preparePhoto } from '@/shared/prepare-photo';
+import type { Subject } from '@/shared/contracts';
 import type { StudyProblem, StudyGuidance } from '@/shared/study-contract';
 import { useSession } from '@/features/auth/session';
 import {
@@ -24,12 +25,13 @@ import './workbench.css';
 import { VisualizeButton } from '@/features/geometry/visualize-button';
 import { DiagramRedraw } from '@/shared/ui/diagram-redraw';
 import type { CandidateDiagram } from '@/shared/candidate-diagram';
-export function StudyWorkbench() {
+export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
+  const physics = subject === 'PHYSICS';
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user } = useSession();
   const [restored] = useState(() =>
-    readStudyReturn(user?.id, searchParams.get(STUDY_RETURN_PARAM)),
+    readStudyReturn(user?.id, searchParams.get(STUDY_RETURN_PARAM), subject),
   );
   const [text, setText] = useState(restored?.text ?? ''),
     [photo, setPhoto] = useState(restored?.photo ?? ''),
@@ -66,25 +68,29 @@ export function StudyWorkbench() {
   function rememberStudy(knowledge?: StudyKnowledgeSelection) {
     if (!problem || !confirmed || !user) return;
     const anchor = knowledge ? document.getElementById(STUDY_KNOWLEDGE_ANCHOR) : null;
-    const returnId = saveStudyReturn(user.id, {
-      text,
-      photo,
-      photoName,
-      problem,
-      selectedQuestion: selected,
-      answers,
-      followup,
-      guidance,
-      redrawn,
-      knowledge,
-      anchorTop: anchor?.getBoundingClientRect().top,
-    });
-    window.history.replaceState(null, '', studyReturnHref(returnId));
+    const returnId = saveStudyReturn(
+      user.id,
+      {
+        text,
+        photo,
+        photoName,
+        problem,
+        selectedQuestion: selected,
+        answers,
+        followup,
+        guidance,
+        redrawn,
+        knowledge,
+        anchorTop: anchor?.getBoundingClientRect().top,
+      },
+      subject,
+    );
+    window.history.replaceState(null, '', studyReturnHref(returnId, subject));
     return returnId;
   }
   function locateKnowledge(knowledge: StudyKnowledgeSelection) {
     const returnId = rememberStudy(knowledge);
-    if (returnId) router.push(uploadedTopicHref(knowledge.selected, returnId));
+    if (returnId) router.push(uploadedTopicHref(knowledge.selected, returnId, subject));
   }
   async function choose(file: File) {
     setBusy(true);
@@ -132,6 +138,7 @@ export function StudyWorkbench() {
             method: 'POST',
             body: {
               action,
+              ...(physics ? { subject } : {}),
               problem,
               question: selected,
               progress: answers[selected] || '',
@@ -163,7 +170,7 @@ export function StudyWorkbench() {
     <>
       <PageHead
         eyebrow="AI / 自主学题"
-        title="拍照学题"
+        title={physics ? '物理拍照学题' : '拍照学题'}
         description="上传自己的题目，核对条件，再从一个分问开始思考。"
       />
       <div className="study-grid">
@@ -356,6 +363,7 @@ export function StudyWorkbench() {
               {confirmed && (
                 <StudyKnowledgeLinks
                   problem={problem}
+                  subject={subject}
                   disabled={busy}
                   initial={
                     restored && restored.problem === problem ? restored.knowledge : undefined
@@ -414,7 +422,11 @@ export function StudyWorkbench() {
                   value={followup}
                   disabled={busy}
                   onChange={(e) => setFollowup(e.target.value)}
-                  placeholder="例如：为什么可以作这条辅助线？"
+                  placeholder={
+                    physics
+                      ? '例如：这一步为什么可以用动量守恒？'
+                      : '例如：为什么可以作这条辅助线？'
+                  }
                 />
               </label>
               <button
@@ -425,7 +437,7 @@ export function StudyWorkbench() {
                 给我一个下一步提示
               </button>
               {!confirmed && <p>先在左侧核对并确认题目。</p>}
-              {!guidance && (
+              {!physics && !guidance && (
                 <div>
                   <button className="btn" type="button" disabled>
                     AI 可视化 · 前往几何实验室
@@ -439,14 +451,16 @@ export function StudyWorkbench() {
                 <div className="study-guidance" aria-live="polite">
                   <h3>下一步</h3>
                   <MathText>{guidance.hint}</MathText>
-                  <VisualizeButton
-                    photo={photo || undefined}
-                    problem={problem}
-                    hint={guidance.hint}
-                    question={selected}
-                    progress={answers[selected] || ''}
-                    rememberStudy={rememberStudy}
-                  />
+                  {!physics && (
+                    <VisualizeButton
+                      photo={photo || undefined}
+                      problem={problem}
+                      hint={guidance.hint}
+                      question={selected}
+                      progress={answers[selected] || ''}
+                      rememberStudy={rememberStudy}
+                    />
+                  )}
                   <h3>试着想一想</h3>
                   <MathText>{guidance.check}</MathText>
                   {guidance.limitations.map((s, i) => (
@@ -457,9 +471,11 @@ export function StudyWorkbench() {
             </>
           )}
           <p className="field-hint">
-            三维探索按受支持模板生成，不支持的题目保留文字学习；AI 提示可能出错，请结合原题核对。
+            {physics
+              ? 'AI 提示可能出错，请结合原题核对。'
+              : '三维探索按受支持模板生成，不支持的题目保留文字学习；AI 提示可能出错，请结合原题核对。'}
           </p>
-          {problem && confirmed && (
+          {!physics && problem && confirmed && (
             <DiagramRedraw
               key={problem.text}
               text={problem.text}
@@ -471,7 +487,7 @@ export function StudyWorkbench() {
               onRestore={photo ? () => setRedrawn(null) : undefined}
             />
           )}
-          {problem && confirmed && (
+          {!physics && problem && confirmed && (
             <button
               type="button"
               className="btn"

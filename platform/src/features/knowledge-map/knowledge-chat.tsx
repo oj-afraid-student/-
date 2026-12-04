@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import type { Subject } from '@/shared/contracts';
 import { useSession } from '@/features/auth/session';
 import { ApiClientError, errorMessage, request } from '@/shared/api/client';
 import { AI_REQUEST_TIMEOUT_MS } from '@/shared/api/timeouts';
@@ -13,7 +14,15 @@ import {
 import { MathText } from '@/shared/ui/common';
 import type { GraphNode, GraphQuestion } from './graph-model';
 
-export function KnowledgeChat({ focus, question }: { focus: GraphNode; question?: GraphQuestion }) {
+export function KnowledgeChat({
+  focus,
+  question,
+  subject,
+}: {
+  focus: GraphNode;
+  question?: GraphQuestion;
+  subject: Subject;
+}) {
   const [scope, setScope] = useState<GraphChatTarget['kind']>('node');
   const selectedQuestion = scope === 'question' ? question : undefined;
   const target: GraphChatTarget = selectedQuestion
@@ -50,6 +59,7 @@ export function KnowledgeChat({ focus, question }: { focus: GraphNode; question?
       <ChatConversation
         key={contextKey}
         target={target}
+        subject={subject}
         title={
           selectedQuestion ? `${selectedQuestion.id} · ${selectedQuestion.title}` : focus.label
         }
@@ -58,7 +68,15 @@ export function KnowledgeChat({ focus, question }: { focus: GraphNode; question?
   );
 }
 
-function ChatConversation({ target, title }: { target: GraphChatTarget; title: string }) {
+function ChatConversation({
+  target,
+  title,
+  subject,
+}: {
+  target: GraphChatTarget;
+  title: string;
+  subject: Subject;
+}) {
   const { expire } = useSession();
   const [draft, setDraft] = useState('');
   const [turns, setTurns] = useState<{ question: string; answer: string }[]>([]);
@@ -84,7 +102,7 @@ function ChatConversation({ target, title }: { target: GraphChatTarget; title: s
     try {
       const { answer } = await request<GraphChatReply>('/api/v1', '/ai/knowledge-map', {
         method: 'POST',
-        body: { target, question, history: turns.slice(-GRAPH_CHAT_HISTORY_LIMIT) },
+        body: { subject, target, question, history: turns.slice(-GRAPH_CHAT_HISTORY_LIMIT) },
         signal: controller.signal,
         timeoutMs: AI_REQUEST_TIMEOUT_MS,
       });

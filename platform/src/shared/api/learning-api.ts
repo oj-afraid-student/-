@@ -16,6 +16,7 @@ import type {
   SubmitPracticeResult,
 } from '@/shared/contracts';
 import { request } from './client';
+import type { GraphStructure } from '@/features/knowledge-map/graph-model';
 
 export function createLearningApi(base = '/api/v1') {
   const get = <T>(path: string, signal?: AbortSignal) => request<T>(base, path, { signal });
@@ -34,8 +35,10 @@ export function createLearningApi(base = '/api/v1') {
         `/knowledge-points/${encodeURIComponent(id)}` + subjectQuery(subject),
         signal,
       ),
-    publishedGraphQuestions: (signal?: AbortSignal) =>
-      get<PublicQuestion[]>('/knowledge-map/questions', signal),
+    physicsGraphDirectory: (signal?: AbortSignal) =>
+      get<GraphStructure>('/knowledge-map/physics', signal),
+    publishedGraphQuestions: (signal?: AbortSignal, subject: Subject = 'MATH') =>
+      get<PublicQuestion[]>('/knowledge-map/questions' + subjectQuery(subject), signal),
     createPractice: (selection: CreatePracticeRequest) => post<Practice>('/practices', selection),
     practice: (id: string, signal?: AbortSignal) =>
       get<Practice>(`/practices/${encodeURIComponent(id)}`, signal),

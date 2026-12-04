@@ -3,12 +3,15 @@
 import Link from 'next/link';
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useRouter } from 'next/navigation';
+import type { Subject } from '@/shared/contracts';
+import { subjectPath } from '@/shared/subjects';
 import { useSession } from '@/features/auth/session';
 import { ApiClientError, errorMessage } from '@/shared/api/client';
 import { GeometryFigure, MathText } from '@/shared/ui/common';
 import type { GraphNode, GraphQuestion, GraphStructure } from './graph-model';
 
 interface QuestionPanelProps {
+  subject: Subject;
   data: GraphStructure;
   focus: GraphNode;
   questions: GraphQuestion[];
@@ -57,7 +60,7 @@ export function KnowledgePanel({
         ) : (
           <>
             <span aria-current="page">知识点题目</span>
-            <Link href="/study">
+            <Link href={subjectPath(props.subject, '/study')}>
               上传题目 <span aria-hidden="true">→</span>
             </Link>
           </>
@@ -79,6 +82,7 @@ function QuestionPanelContent({
   select,
   questionId,
   selectQuestion,
+  subject,
   panel,
 }: QuestionPanelProps & { panel: RefObject<HTMLElement | null> }) {
   const requestedIndex = questions.findIndex((question) => question.id === questionId);
@@ -107,8 +111,13 @@ function QuestionPanelContent({
     setError('');
     const questionIds = mode === 'one' ? [question.id] : questions.map((entry) => entry.id);
     try {
-      const result = await api.createPractice({ mode: 'EXPLICIT', questionIds });
-      if (active.current) router.push('/practice/' + encodeURIComponent(result.id));
+      const result = await api.createPractice({
+        mode: 'EXPLICIT',
+        questionIds,
+        ...(subject === 'PHYSICS' ? { subject } : {}),
+      });
+      if (active.current)
+        router.push(subjectPath(subject, '/practice/' + encodeURIComponent(result.id)));
     } catch (error) {
       if (!active.current) return;
       if (error instanceof ApiClientError && error.status === 401) expire();
@@ -145,6 +154,11 @@ function QuestionPanelContent({
             {n.label} ›
           </button>
         ))}
+        {focus.detailHref && (
+          <p>
+            <Link href={focus.detailHref}>打开该单元的知识详情</Link>
+          </p>
+        )}
         {focus.figures?.map((f) => (
           <GeometryFigure key={f.id} figure={f} />
         ))}

@@ -47,6 +47,7 @@ export const studyInputSchema = z.discriminatedUnion('action', [
   z
     .object({
       action: z.literal('hint'),
+      subject: z.enum(['MATH', 'PHYSICS']).optional(),
       problem: problemSchema,
       question: z.number().int().min(0).max(14),
       progress: z.string().max(12000),

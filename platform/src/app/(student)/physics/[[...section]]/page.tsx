@@ -1,4 +1,9 @@
 import { notFound, redirect } from 'next/navigation';
+import { Suspense } from 'react';
+import { graphQuery } from '@/features/knowledge-map/graph-query';
+import { KnowledgeMap } from '@/features/knowledge-map/knowledge-map';
+import { StudyWorkbench } from '@/features/study/workbench';
+import '@/features/knowledge-map/knowledge-map.css';
 import { HistoryView } from '@/features/history/history-view';
 import { KnowledgeView, LearningList } from '@/features/learning/learning-view';
 import { PracticeBuilder } from '@/features/practice/practice-builder';
@@ -7,18 +12,12 @@ import { ResultView } from '@/features/practice/result-view';
 import { ProgressView } from '@/features/progress/progress-view';
 import { EmptyState, PageHead } from '@/shared/ui/common';
 
-const pending = new Map([
-  ['study', '拍照学题'],
-  ['knowledge-map', '知识图谱'],
-  ['geometry', '物理实验室'],
-]);
-
 export default async function PhysicsPage({
   params,
   searchParams,
 }: {
   params: Promise<{ section?: string[] }>;
-  searchParams: Promise<{ unit?: string | string[] }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { section = [] } = await params;
   const [area, id] = section;
@@ -36,11 +35,20 @@ export default async function PhysicsPage({
   if (id) notFound();
   if (area === 'history') return <HistoryView subject="PHYSICS" />;
   if (area === 'progress') return <ProgressView subject="PHYSICS" />;
-  const title = pending.get(area);
-  if (!title) notFound();
+  if (area === 'knowledge-map') {
+    return <KnowledgeMap subject="PHYSICS" initialQuery={graphQuery(await searchParams)} />;
+  }
+  if (area === 'study') {
+    return (
+      <Suspense>
+        <StudyWorkbench subject="PHYSICS" />
+      </Suspense>
+    );
+  }
+  if (area !== 'geometry') notFound();
   return (
     <>
-      <PageHead title={title} description="高中物理 · 动量及其守恒定律" />
+      <PageHead title="物理实验室" description="高中物理 · 动量及其守恒定律" />
       <EmptyState title="待加入">目前可在知识学习和自主练习中学习动量专题。</EmptyState>
     </>
   );

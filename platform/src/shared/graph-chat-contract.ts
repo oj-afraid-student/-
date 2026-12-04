@@ -12,6 +12,7 @@ export const graphChatReplySchema = z
 
 export const graphChatInputSchema = z
   .object({
+    subject: z.enum(['MATH', 'PHYSICS']).optional(),
     target: z.discriminatedUnion('kind', [
       z.object({ kind: z.literal('node'), id }).strict(),
       z.object({ kind: z.literal('question'), id, version: z.number().int().positive() }).strict(),

@@ -6,6 +6,8 @@
 
 正式工程入口是 **[platform/](platform/README.md)**，采用 Next.js、TypeScript、Tailwind。根目录 `index.html`、`src/`、`data/` 属于较早的 HTML 原型，不能代表 v2.0 的功能或运行方式。v2.0 需要启动应用服务，不能仅双击 HTML 运行。
 
+教师端个人知识图谱的迁移与使用步骤见[学生个人知识图谱](platform/README.md#学生个人知识图谱)。
+
 ## 2026-11-08 前端接入进展
 
 李梓禾基于 `cfede3e` 完成前端接入与恢复增强：真实账号、24 题八题型、三种组题、原答案重试、手动查询提交状态、固定版本原题回看、换版/下架重练和手机操作已在隔离 PostgreSQL 验收。开发样例回归另行通过。六单元内容和 24 道题的审核见[内容复核记录](platform/docs/catalog-content-review.md)。

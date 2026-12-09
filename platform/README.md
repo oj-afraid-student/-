@@ -55,6 +55,12 @@ export PATH="$HOME/.local/bin:$PATH"
 
 V4 已接通分类选题、组卷双版本预览、草稿与任务发布、学生作答、教师查看答案和人工复核反馈。升级前执行 `pnpm db:migrate` 应用004/005；页面入口、权限、接口与验收步骤见 [V4班级任务交接](docs/v4-classroom-tasks.md)。模型密钥及教师账号配置由各环境维护，不随代码提交。
 
+### 学生个人知识图谱
+
+组员拉取 `feature/platform-init` 后，在 `platform/` 目录使用已配置的 PostgreSQL 连接运行 `pnpm db:migrate`，应用迁移 `006_classroom_member_knowledge_graph.sql`。
+
+用教师账号登录，依次进入「教师工作台 → 班级工作台 → 选择班级 → 班级成员 → 查看知识图谱」。选择数学或物理后可查看学生作答统计，点击「编辑图谱」可修改并保存。学生从「我的班级 → 个人知识图谱」查看本人在该班级的版本。
+
 ## 常用命令
 
 | 命令                     | 用途                                          |

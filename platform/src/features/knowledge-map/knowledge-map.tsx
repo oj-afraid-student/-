@@ -11,6 +11,7 @@ import {
   useState,
   useSyncExternalStore,
   type CSSProperties,
+  type ReactNode,
 } from 'react';
 import type { Subject } from '@/shared/contracts';
 import { useSession } from '@/features/auth/session';
@@ -31,6 +32,7 @@ import {
   radialLayout,
   uploadTopicPaths,
   validateStructure,
+  type GraphNode,
   type GraphStructure,
 } from './graph-model';
 import { loadGraphStructure } from './structure';
@@ -74,24 +76,26 @@ export function KnowledgeMap({
     <GraphWorkspace key={subject} data={state.data} initialQuery={initialQuery} subject={subject} />
   );
 }
-function GraphWorkspace({
+export function GraphWorkspace({
   data,
   initialQuery,
   subject,
+  personalPanel,
 }: {
   data: GraphStructure;
   initialQuery: string;
   subject: Subject;
+  personalPanel?: (focus: GraphNode, select: (id: string) => void) => ReactNode;
 }) {
   const root = data.nodes.find((node) => node.parentId === null)!;
   const location = useSyncExternalStore(observeFocus, readLocation, () => initialQuery);
   const query = new URLSearchParams(location);
   const { user } = useSession();
-  const studyReturn = query.get(STUDY_RETURN_PARAM);
+  const studyReturn = personalPanel ? null : query.get(STUDY_RETURN_PARAM);
   const studyDraft = studyReturn ? readStudyReturn(user?.id, studyReturn, subject) : undefined;
   const returnHref = studyReturn && studyDraft ? studyReturnHref(studyReturn, subject) : null;
-  const questionId = query.get('question');
-  const codes = query.getAll(UPLOAD_TOPIC_PARAM).slice(0, UPLOAD_TOPIC_LIMIT);
+  const questionId = personalPanel ? null : query.get('question');
+  const codes = personalPanel ? [] : query.getAll(UPLOAD_TOPIC_PARAM).slice(0, UPLOAD_TOPIC_LIMIT);
   const topicPaths = uploadTopicPaths(data.nodes, codes);
   const firstTopic = topicPaths.nodes.find((node) => topicPaths.leafIds.has(node.id));
   const requestedNode = query.get('node') ?? firstTopic?.parentId ?? null;
@@ -198,7 +202,11 @@ function GraphWorkspace({
       <section className="km-graph" aria-label="知识图谱">
         <header className="km-heading">
           <div>
-            <h1>{subject === 'PHYSICS' ? '物理知识图谱' : '知识图谱'}</h1>
+            {personalPanel ? (
+              <h2>{subject === 'PHYSICS' ? '物理图谱' : '数学图谱'}</h2>
+            ) : (
+              <h1>{subject === 'PHYSICS' ? '物理知识图谱' : '知识图谱'}</h1>
+            )}
             <p>点击节点，探索上下层关系</p>
           </div>
           <div className="km-heading-actions">
@@ -401,40 +409,49 @@ function GraphWorkspace({
           </div>
         </footer>
       </section>
-      <aside className="km-right" aria-label="关联题目与学习助手">
-        <KnowledgePanel
-          data={data}
-          subject={subject}
-          focus={focus}
-          questions={questions}
-          select={select}
-          questionId={questionId}
-          selectQuestion={(id) => updateLocation(focusId, id, false)}
-          upload={
-            codes.length > 0
-              ? {
-                  active: uploadActive,
-                  onChange: (active) => setShowQuestions(!active),
-                  content: (
-                    <TopicPaths
-                      uploadedProblem={studyDraft?.problem}
-                      nodes={topicPaths.nodes}
-                      leafIds={topicPaths.leafIds}
-                      partial={topicPaths.partial}
-                      focusId={focusId}
-                      select={selectUploadTopic}
-                    />
-                  ),
-                }
-              : undefined
-          }
-        />
-        <KnowledgeChat
-          key={'chat:' + focusId}
-          focus={focus}
-          question={uploadActive ? undefined : currentQuestion}
-          subject={subject}
-        />
+      <aside
+        className="km-right"
+        aria-label={personalPanel ? '个人知识节点详情' : '关联题目与学习助手'}
+      >
+        {personalPanel ? (
+          personalPanel(focus, select)
+        ) : (
+          <>
+            <KnowledgePanel
+              data={data}
+              subject={subject}
+              focus={focus}
+              questions={questions}
+              select={select}
+              questionId={questionId}
+              selectQuestion={(id) => updateLocation(focusId, id, false)}
+              upload={
+                codes.length > 0
+                  ? {
+                      active: uploadActive,
+                      onChange: (active) => setShowQuestions(!active),
+                      content: (
+                        <TopicPaths
+                          uploadedProblem={studyDraft?.problem}
+                          nodes={topicPaths.nodes}
+                          leafIds={topicPaths.leafIds}
+                          partial={topicPaths.partial}
+                          focusId={focusId}
+                          select={selectUploadTopic}
+                        />
+                      ),
+                    }
+                  : undefined
+              }
+            />
+            <KnowledgeChat
+              key={'chat:' + focusId}
+              focus={focus}
+              question={uploadActive ? undefined : currentQuestion}
+              subject={subject}
+            />
+          </>
+        )}
       </aside>
     </div>
   );

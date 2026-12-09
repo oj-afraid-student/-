@@ -169,6 +169,13 @@ function StudentClassrooms() {
                     <strong>{item.name}</strong>
                     <small>{item.memberCount} 名学生</small>
                   </span>
+                  <Link
+                    className="btn small"
+                    href={`/classrooms/${item.id}/knowledge-map`}
+                    aria-label={`查看班级知识图谱：${item.name}`}
+                  >
+                    个人知识图谱
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -298,6 +305,13 @@ export function TeacherClassroomView({ id }: { id: string }) {
                                 aria-label={`查看个人画像：${member.username}`}
                               >
                                 查看个人画像
+                              </Link>
+                              <Link
+                                className="btn small"
+                                href={`/teacher/classes/${id}/members/${member.studentId}/knowledge-map`}
+                                aria-label={`查看知识图谱：${member.username}`}
+                              >
+                                查看知识图谱
                               </Link>
                               {confirm === member.studentId ? (
                                 <div className="classroom-confirm">

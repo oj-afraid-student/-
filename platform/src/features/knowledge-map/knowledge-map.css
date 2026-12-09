@@ -37,7 +37,7 @@
   flex-wrap: wrap;
   gap: 6px 8px;
 }
-.km-heading h1 {
+.km-heading :is(h1, h2) {
   font-size: 25px;
   margin: 0;
   border-left: 4px solid var(--accent);
@@ -600,7 +600,7 @@
   .km-heading {
     padding: 20px 18px 10px;
   }
-  .km-heading h1 {
+  .km-heading :is(h1, h2) {
     font-size: 22px;
   }
   .km-breadcrumb {

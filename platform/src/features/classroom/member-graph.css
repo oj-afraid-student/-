@@ -1,0 +1,67 @@
+.member-graph-navigation,
+.member-graph-subjects,
+.member-graph-edit-actions,
+.member-graph-children {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.member-graph-navigation {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.member-graph-panel {
+  background: linear-gradient(135deg, var(--surface), var(--wash));
+}
+.member-graph-node-title {
+  margin: 4px 0 14px;
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.member-graph-panel h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.member-graph-fields {
+  min-width: 0;
+  margin-bottom: 18px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.member-graph-fields legend {
+  padding: 0 6px;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+.member-graph-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.member-graph-stats div {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.member-graph-stats dt {
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+.member-graph-stats dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+.member-graph-children {
+  margin-top: 14px;
+}
+.member-graph-panel .math-text {
+  overflow-wrap: anywhere;
+}

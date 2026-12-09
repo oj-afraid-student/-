@@ -71,25 +71,35 @@ export async function listClassroomMembers(client: PoolClient, classroomId: stri
   return rows;
 }
 
+export async function requireClassroomMember(
+  client: PoolClient,
+  classroomId: string,
+  studentId: string,
+  lock = false,
+) {
+  const memberId = validate(idSchema, studentId, '无效的成员编号。');
+  const {
+    rows: [student],
+  } = await client.query<ClassroomMemberProgress['student']>(
+    `SELECT m.student_id AS "studentId", u.username
+      FROM classroom_member m JOIN app_user u ON u.id = m.student_id
+      WHERE m.classroom_id = $1 AND m.student_id = $2` + (lock ? ' FOR KEY SHARE OF m' : ''),
+    [classroomId, memberId],
+  );
+  if (!student) throw new ApiError('NOT_FOUND', 404, '没有找到该班级的成员。');
+  return student;
+}
+
 export async function getClassroomMemberProgress(
   user: CurrentUser,
   id: string,
   studentId: string,
 ): Promise<ClassroomMemberProgress> {
   role(user, 'TEACHER');
-  const memberId = validate(idSchema, studentId, '无效的成员编号。');
   return withTransaction(async (client) => {
     await client.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
     const classroom = await requireManagedClassroom(client, user, id);
-    const {
-      rows: [student],
-    } = await client.query<ClassroomMemberProgress['student']>(
-      `SELECT m.student_id AS "studentId", u.username
-        FROM classroom_member m JOIN app_user u ON u.id = m.student_id
-        WHERE m.classroom_id = $1 AND m.student_id = $2`,
-      [classroom.id, memberId],
-    );
-    if (!student) throw new ApiError('NOT_FOUND', 404, '没有找到该班级的成员。');
+    const student = await requireClassroomMember(client, classroom.id, studentId);
 
     const { submissionCount, minimumGradedCount, overall, points } = await readStudentProgress(
       client,

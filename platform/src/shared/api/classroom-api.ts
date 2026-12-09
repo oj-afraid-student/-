@@ -35,10 +35,10 @@ export const classroomApi = {
     request<TeacherClassroom>(api, teacher, { method: 'POST', body: { name } }),
   detail: (id: string, signal: AbortSignal) =>
     request<ClassroomDetail>(api, `${teacher}/${encodeURIComponent(id)}`, { signal }),
-  memberProgress: (id: string, studentId: string, signal: AbortSignal) =>
+  memberProgress: (id: string, studentId: string, subject: Subject, signal: AbortSignal) =>
     request<ClassroomMemberProgress>(
       api,
-      `${teacher}/${encodeURIComponent(id)}/members/${encodeURIComponent(studentId)}/progress`,
+      `${teacher}/${encodeURIComponent(id)}/members/${encodeURIComponent(studentId)}/progress?subject=${subject}`,
       { signal },
     ),
   remove: (id: string, studentId: string) =>

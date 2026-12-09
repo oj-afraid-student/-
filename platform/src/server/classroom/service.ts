@@ -2,7 +2,7 @@ import 'server-only';
 import { randomBytes } from 'node:crypto';
 import type { PoolClient } from 'pg';
 import { z } from 'zod';
-import type { CurrentUser } from '@/shared/contracts';
+import type { CurrentUser, Subject } from '@/shared/contracts';
 import type {
   ClassroomDetail,
   ClassroomMember,
@@ -94,6 +94,7 @@ export async function getClassroomMemberProgress(
   user: CurrentUser,
   id: string,
   studentId: string,
+  subject?: Subject,
 ): Promise<ClassroomMemberProgress> {
   role(user, 'TEACHER');
   return withTransaction(async (client) => {
@@ -104,6 +105,7 @@ export async function getClassroomMemberProgress(
     const { submissionCount, minimumGradedCount, overall, points } = await readStudentProgress(
       client,
       student.studentId,
+      subject,
     );
     return {
       classroomName: classroom.name,

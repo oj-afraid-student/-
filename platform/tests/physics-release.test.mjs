@@ -12,7 +12,8 @@ const { questionsForNode, uploadTopicPaths, validateStructure, withPublishedQues
 const { getKnowledgeUnit, listKnowledgeUnits, listKnowledgeDetails, listPublishedQuestions } =
   await import('../src/server/catalog/service.ts');
 const { searchQuestions } = await import('../src/server/classroom/question-search.ts');
-const { createClassroom, joinClassroom } = await import('../src/server/classroom/service.ts');
+const { createClassroom, getClassroomMemberProgress, joinClassroom } =
+  await import('../src/server/classroom/service.ts');
 const { publishTask, saveDraft, startTask, studentTasks } =
   await import('../src/server/classroom/tasks.ts');
 const { createPractice, getSubmission, listSubmissions, submitPractice } =
@@ -185,4 +186,32 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
   const completed = (await studentTasks(user)).find(({ id }) => id === physicsTask.id);
   assert.equal(completed.subject, 'PHYSICS');
   assert.equal(completed.submissionId, taskResult.data.submissionId);
+
+  const mathPaper = await createPractice(user.id, { mode: 'EXPLICIT', questionIds: ['Q01'] });
+  await submitPractice(user.id, mathPaper.id, {
+    answers: [
+      {
+        practiceItemId: mathPaper.items[0].id,
+        answer: { type: 'SINGLE_CHOICE', selectedOptionId: 'C' },
+      },
+    ],
+  });
+  for (const [subject, expectedCount] of [
+    ['MATH', 1],
+    ['PHYSICS', 2],
+  ]) {
+    const member = await getClassroomMemberProgress(teacher, classroom.id, user.id, subject);
+    const own = await getStudentProgress(user.id, subject);
+    assert.equal(member.progress.submissionCount, expectedCount);
+    assert.deepEqual(member.progress, {
+      ...own,
+      points: own.points.map((point) => {
+        const overview = { ...point };
+        delete overview.latestSubmissionId;
+        return overview;
+      }),
+    });
+  }
+  const legacy = await getClassroomMemberProgress(teacher, classroom.id, user.id);
+  assert.equal(legacy.progress.submissionCount, 3);
 });

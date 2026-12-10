@@ -34,6 +34,21 @@ export function sameIds(actual: unknown[], expected: string[]) {
     actual.every((id) => typeof id === 'string' && expected.includes(id))
   );
 }
+
+export function validateQuestionVersions(expected: unknown, versions: QuestionVersionRecord[]) {
+  if (expected === undefined) return;
+  if (
+    !Array.isArray(expected) ||
+    expected.length !== versions.length ||
+    expected.some((version) => !Number.isSafeInteger(version) || version < 1)
+  ) {
+    return invalid('题目版本需与所选题号一一对应。');
+  }
+  if (versions.some((record, index) => record.question.version !== expected[index])) {
+    throw new ApiError('CONFLICT', 409, '题目已更新，请查看新版推荐后再开始练习。');
+  }
+}
+
 export function selection(
   value: unknown,
   bank: QuestionVersionRecord[],
@@ -44,7 +59,15 @@ export function selection(
   keys(
     value,
     ['mode'],
-    ['knowledgePointId', 'difficulty', 'questionTypes', 'count', 'questionIds', 'subject'],
+    [
+      'knowledgePointId',
+      'difficulty',
+      'questionTypes',
+      'count',
+      'questionIds',
+      'questionVersions',
+      'subject',
+    ],
   );
   if (value.subject !== undefined && !isSubject(value.subject)) invalid('未知学科。');
   const subject = value.subject ?? (value.mode === 'EXPLICIT' ? undefined : 'MATH');
@@ -53,7 +76,7 @@ export function selection(
   );
   if (value.mode === 'ALL') keys(value, ['mode'], ['subject']);
   else if (value.mode === 'EXPLICIT') {
-    keys(value, ['mode', 'questionIds'], ['subject']);
+    keys(value, ['mode', 'questionIds'], ['subject', 'questionVersions']);
     if (
       !Array.isArray(value.questionIds) ||
       !value.questionIds.length ||
@@ -65,6 +88,7 @@ export function selection(
     versions = (value.questionIds as string[]).map(
       (id) => versions.find((record) => record.question.id === id) ?? missing(),
     );
+    validateQuestionVersions(value.questionVersions, versions);
   } else if (value.mode === 'FILTERED') {
     keys(value, ['mode'], ['knowledgePointId', 'difficulty', 'questionTypes', 'count', 'subject']);
     if (value.knowledgePointId !== undefined) {

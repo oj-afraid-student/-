@@ -44,3 +44,56 @@
   width: 100%;
   accent-color: var(--accent);
 }
+
+.profile-feedback {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  align-items: start;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.profile-feedback-panel {
+  min-width: 0;
+}
+
+.profile-feedback-panel h2 {
+  margin: 0 0 8px;
+}
+
+.profile-feedback-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.profile-feedback-list > li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.profile-feedback-list summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.profile-feedback-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profile-feedback-list .muted .tag {
+  margin-inline-start: 6px;
+}
+
+.profile-diagnosis-report {
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+
+.profile-diagnosis-report h3 {
+  margin: 8px 0 4px;
+  font-size: 0.9rem;
+}

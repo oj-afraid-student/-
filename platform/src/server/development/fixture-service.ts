@@ -19,7 +19,10 @@ import type {
 } from '@/shared/contracts';
 import { publicQuestion } from '@/server/practice/catalog';
 import type { QuestionVersionRecord } from '@/server/practice/contracts';
+import { validateQuestionVersions } from '@/server/practice/rules';
+import { generateLearningDiagnosis } from '@/server/progress/diagnosis';
 import { buildStudentProgress } from '@/server/progress/model';
+import { rankedEvidence, recommendPractice } from '@/server/progress/recommendations';
 import { ApiError, success } from '@/server/http';
 import { restoreAnswer, serializeAnswer, validateAnswer } from '@/features/practice/answer-model';
 
@@ -125,12 +128,12 @@ function selection(value: unknown): {
   keys(
     value,
     ['mode'],
-    ['knowledgePointId', 'difficulty', 'questionTypes', 'count', 'questionIds'],
+    ['knowledgePointId', 'difficulty', 'questionTypes', 'count', 'questionIds', 'questionVersions'],
   );
   let versions = [...bank];
   if (value.mode === 'ALL') keys(value, ['mode']);
   else if (value.mode === 'EXPLICIT') {
-    keys(value, ['mode', 'questionIds']);
+    keys(value, ['mode', 'questionIds'], ['questionVersions']);
     if (
       !Array.isArray(value.questionIds) ||
       !value.questionIds.length ||
@@ -142,6 +145,7 @@ function selection(value: unknown): {
     versions = (value.questionIds as string[]).map(
       (id) => bank.find((record) => record.question.id === id) ?? missing(),
     );
+    validateQuestionVersions(value.questionVersions, versions);
   } else if (value.mode === 'FILTERED') {
     keys(value, ['mode'], ['knowledgePointId', 'difficulty', 'questionTypes', 'count']);
     if (value.knowledgePointId !== undefined) {
@@ -483,8 +487,12 @@ export async function handleDevelopment(
       );
     }
   }
-  if (method === 'GET' && path === 'me/progress') {
+  if (
+    (method === 'GET' && ['me/progress', 'me/progress/recommendations'].includes(path)) ||
+    (method === 'POST' && path === 'me/progress/diagnosis')
+  ) {
     if (request.nextUrl.search) invalid('此接口不接受查询参数。');
+    if (method === 'POST') await noBody(request);
     const attempts = [...store.submissions.values()]
       .filter((entry) => entry.owner === user.id)
       .map((entry) => entry.detail)
@@ -497,7 +505,12 @@ export async function handleDevelopment(
           isCorrect: item.evaluation.isCorrect,
         })),
       );
-    return success(buildStudentProgress(units, attempts));
+    const profile = buildStudentProgress(units, attempts);
+    if (path === 'me/progress/recommendations')
+      return success(recommendPractice(rankedEvidence(profile), bank, 'MATH'));
+    if (path === 'me/progress/diagnosis')
+      return success(await generateLearningDiagnosis(profile, 'MATH'));
+    return success(profile);
   }
   if (method === 'GET' && path === 'me/submissions') {
     if (

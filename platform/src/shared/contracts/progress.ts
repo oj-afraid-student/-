@@ -1,3 +1,5 @@
+import type { PublicQuestion } from './learning';
+
 export interface ProgressCounts {
   attemptCount: number;
   gradedCount: number;
@@ -23,4 +25,29 @@ export interface StudentProgress {
   minimumGradedCount: number;
   overall: ProgressCounts;
   points: KnowledgeProgress[];
+}
+
+export interface ProgressEvidence {
+  id: string;
+  title: string;
+  accuracy: number;
+  gradedCount: number;
+  correctCount: number;
+  insufficientEvidence: boolean;
+}
+
+export interface PracticeRecommendation {
+  question: PublicQuestion;
+  evidence: ProgressEvidence;
+}
+
+export interface LearningDiagnosis {
+  overall: ProgressCounts;
+  minimumGradedCount: number;
+  summary: string;
+  suggestions: {
+    evidence: ProgressEvidence;
+    study: string;
+    practice: string;
+  }[];
 }

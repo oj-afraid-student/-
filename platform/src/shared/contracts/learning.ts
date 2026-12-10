@@ -92,7 +92,7 @@ export type CreatePracticeRequest = { subject?: Subject } & (
       questionTypes?: QuestionType[];
       count?: number;
     }
-  | { mode: 'EXPLICIT'; questionIds: string[] }
+  | { mode: 'EXPLICIT'; questionIds: string[]; questionVersions?: number[] }
 );
 export interface PracticeItem {
   id: string;

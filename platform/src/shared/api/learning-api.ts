@@ -6,8 +6,10 @@ import type {
   HistoryQuery,
   KnowledgeDetail,
   KnowledgeSummary,
+  LearningDiagnosis,
   LogoutResult,
   Practice,
+  PracticeRecommendation,
   PublicQuestion,
   StudentProgress,
   Subject,
@@ -15,8 +17,9 @@ import type {
   SubmitPracticeRequest,
   SubmitPracticeResult,
 } from '@/shared/contracts';
-import { request } from './client';
 import type { GraphStructure } from '@/features/knowledge-map/graph-model';
+import { request } from './client';
+import { HINT_REQUEST_TIMEOUT_MS } from './timeouts';
 
 export function createLearningApi(base = '/api/v1') {
   const get = <T>(path: string, signal?: AbortSignal) => request<T>(base, path, { signal });
@@ -46,6 +49,13 @@ export function createLearningApi(base = '/api/v1') {
       post<SubmitPracticeResult>(`/practices/${encodeURIComponent(id)}/submit`, answers),
     progress: (signal?: AbortSignal, subject: Subject = 'MATH') =>
       get<StudentProgress>('/me/progress' + subjectQuery(subject), signal),
+    recommendations: (subject: Subject, signal?: AbortSignal) =>
+      get<PracticeRecommendation[]>('/me/progress/recommendations' + subjectQuery(subject), signal),
+    diagnoseLearning: (subject: Subject) =>
+      request<LearningDiagnosis>(base, '/me/progress/diagnosis' + subjectQuery(subject), {
+        method: 'POST',
+        timeoutMs: HINT_REQUEST_TIMEOUT_MS,
+      }),
     history: ({ page = 1, pageSize = 20, subject }: HistoryQuery = {}, signal?: AbortSignal) =>
       get<HistoryPage>(
         `/me/submissions?page=${page}&pageSize=${pageSize}${subject === 'PHYSICS' ? '&subject=PHYSICS' : ''}`,

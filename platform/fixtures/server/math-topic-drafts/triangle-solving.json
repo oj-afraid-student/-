@@ -1,0 +1,3246 @@
+{
+  "schemaVersion": 1,
+  "subject": "MATH",
+  "topicId": "triangle-solving",
+  "title": "解三角形",
+  "order": 2,
+  "status": "DRAFT",
+  "textFormat": "latex-fragment",
+  "units": [
+    {
+      "id": "JT-01",
+      "title": "正弦定理",
+      "order": 1,
+      "knowledgeIds": [
+        "J1-01",
+        "J1-02",
+        "J1-03"
+      ],
+      "sections": [
+        {
+          "id": "J1-01",
+          "title": "由已知边角求边或角",
+          "scope": "已有至少一组对边与对角，应用比例直接求其他边、角或角的三角值。",
+          "boundary": "给定 sin B 后需系统判断两支的，J2-03 可作主标签。"
+        },
+        {
+          "id": "J1-02",
+          "title": "边角关系的同尺度转换",
+          "scope": "用 a:b:c = sin A:sin B:sin C 消元，把混合等式或角关系变成可处理的边比或边式。",
+          "boundary": "一次正弦比例直接代数值，标 J1-01。"
+        },
+        {
+          "id": "J1-03",
+          "title": "外接圆半径与边角尺度",
+          "scope": "要求外接圆半径，或必须用给定半径及 a = 2R sin A 定尺度。",
+          "boundary": "普通正弦定理写成 2R 且随后约去，不加本标签。"
+        }
+      ],
+      "questionIds": [
+        "JTQ-003",
+        "JTQ-006",
+        "JTQ-007",
+        "JTQ-008",
+        "JTQ-009",
+        "JTQ-010",
+        "JTQ-011",
+        "JTQ-012",
+        "JTQ-013",
+        "JTQ-014",
+        "JTQ-015",
+        "JTQ-020",
+        "JTQ-022",
+        "JTQ-023",
+        "JTQ-024",
+        "JTQ-025",
+        "JTQ-026",
+        "JTQ-029",
+        "JTQ-030",
+        "JTQ-032",
+        "JTQ-034",
+        "JTQ-035",
+        "JTQ-036",
+        "JTQ-037",
+        "JTQ-038",
+        "JTQ-039",
+        "JTQ-040",
+        "JTQ-041",
+        "JTQ-044",
+        "JTQ-045",
+        "JTQ-046",
+        "JTQ-047",
+        "JTQ-051",
+        "JTQ-054",
+        "JTQ-055",
+        "JTQ-056",
+        "JTQ-058",
+        "JTQ-059",
+        "JTQ-060",
+        "JTQ-061",
+        "JTQ-062",
+        "JTQ-065",
+        "JTQ-066",
+        "JTQ-067",
+        "JTQ-071",
+        "JTQ-072",
+        "JTQ-074",
+        "JTQ-075",
+        "JTQ-077",
+        "JTQ-078",
+        "JTQ-080"
+      ]
+    },
+    {
+      "id": "JT-02",
+      "title": "余弦定理",
+      "order": 2,
+      "knowledgeIds": [
+        "J2-01",
+        "J2-02",
+        "J2-03"
+      ],
+      "sections": [
+        {
+          "id": "J2-01",
+          "title": "两边夹角求边与三边求角",
+          "scope": "已给足标准边角组合或直接给出可识别的边平方差，应用余弦定理求边或角。",
+          "boundary": "另有实质性的边比、边差或边长方程时考虑 J2-02。"
+        },
+        {
+          "id": "J2-02",
+          "title": "边比、边长方程与形状",
+          "scope": "由余弦定理联立边比、边积或边和差，确定三角形的形状或尺度。",
+          "boundary": "条件能否构成三角形或根能否保留是关键时，标 J2-03。"
+        },
+        {
+          "id": "J2-03",
+          "title": "条件可行性与多解筛选",
+          "scope": "逐支检查非夹角给定、补角、备选条件或方程根，判断存在性、唯一性和可取解。",
+          "boundary": "只有机械取正值时保留原求解标签。可讨论是否将本点独立成单元。"
+        }
+      ],
+      "questionIds": [
+        "JTQ-001",
+        "JTQ-002",
+        "JTQ-004",
+        "JTQ-005",
+        "JTQ-006",
+        "JTQ-007",
+        "JTQ-008",
+        "JTQ-009",
+        "JTQ-011",
+        "JTQ-014",
+        "JTQ-015",
+        "JTQ-016",
+        "JTQ-017",
+        "JTQ-018",
+        "JTQ-019",
+        "JTQ-021",
+        "JTQ-022",
+        "JTQ-023",
+        "JTQ-024",
+        "JTQ-026",
+        "JTQ-027",
+        "JTQ-029",
+        "JTQ-030",
+        "JTQ-031",
+        "JTQ-032",
+        "JTQ-033",
+        "JTQ-034",
+        "JTQ-035",
+        "JTQ-036",
+        "JTQ-040",
+        "JTQ-042",
+        "JTQ-043",
+        "JTQ-044",
+        "JTQ-045",
+        "JTQ-047",
+        "JTQ-048",
+        "JTQ-049",
+        "JTQ-050",
+        "JTQ-051",
+        "JTQ-052",
+        "JTQ-053",
+        "JTQ-054",
+        "JTQ-056",
+        "JTQ-057",
+        "JTQ-058",
+        "JTQ-063",
+        "JTQ-064",
+        "JTQ-065",
+        "JTQ-068",
+        "JTQ-069",
+        "JTQ-070",
+        "JTQ-073",
+        "JTQ-074",
+        "JTQ-075",
+        "JTQ-076",
+        "JTQ-077",
+        "JTQ-079"
+      ]
+    },
+    {
+      "id": "JT-03",
+      "title": "三角恒等变换",
+      "order": 3,
+      "knowledgeIds": [
+        "J3-01",
+        "J3-02"
+      ],
+      "sections": [
+        {
+          "id": "J3-01",
+          "title": "内角和与和差倍角变形",
+          "scope": "内角和联立和差角、倍角、半角或积和关系，构成独立的化简或计算目标。",
+          "boundary": "常规补一个内角随后直接代公式，一般不单独加标签。"
+        },
+        {
+          "id": "J3-02",
+          "title": "辅助角与内角方程",
+          "scope": "将正余弦线性组合化为辅助角，或解需依赖内角范围的三角方程。",
+          "boundary": "三角形存在性和两个几何构型的分支属于 J2-03。"
+        }
+      ],
+      "questionIds": [
+        "JTQ-005",
+        "JTQ-008",
+        "JTQ-009",
+        "JTQ-010",
+        "JTQ-013",
+        "JTQ-015",
+        "JTQ-017",
+        "JTQ-020",
+        "JTQ-023",
+        "JTQ-025",
+        "JTQ-027",
+        "JTQ-032",
+        "JTQ-037",
+        "JTQ-038",
+        "JTQ-039",
+        "JTQ-043",
+        "JTQ-048",
+        "JTQ-050",
+        "JTQ-052",
+        "JTQ-057",
+        "JTQ-059",
+        "JTQ-060",
+        "JTQ-063",
+        "JTQ-065",
+        "JTQ-074",
+        "JTQ-079"
+      ]
+    },
+    {
+      "id": "JT-04",
+      "title": "面积周长的最值问题",
+      "order": 4,
+      "knowledgeIds": [
+        "J4-01",
+        "J4-02",
+        "J4-03"
+      ],
+      "sections": [
+        {
+          "id": "J4-01",
+          "title": "直接求面积或高",
+          "scope": "用夹角正弦、底高、三边面积公式或面积分割计算。",
+          "boundary": "给定面积后反推边角的，考虑 J4-02。"
+        },
+        {
+          "id": "J4-02",
+          "title": "面积或周长作为边角约束",
+          "scope": "将给定面积或周长与边角关系联立，确定边、角或尺度。",
+          "boundary": "只在最后把三边相加的题，主标签沿用它的实际求解方法。"
+        },
+        {
+          "id": "J4-03",
+          "title": "边角与几何量的范围或最值",
+          "scope": "把变量范围与三角形条件一起转成单变量表达式，算极值并检验取等或端点。",
+          "boundary": "纯函数极值中仅把三角形面积当代数表达式的题，交函数专题。"
+        }
+      ],
+      "questionIds": [
+        "JTQ-002",
+        "JTQ-005",
+        "JTQ-006",
+        "JTQ-007",
+        "JTQ-011",
+        "JTQ-014",
+        "JTQ-016",
+        "JTQ-017",
+        "JTQ-018",
+        "JTQ-019",
+        "JTQ-020",
+        "JTQ-024",
+        "JTQ-025",
+        "JTQ-027",
+        "JTQ-028",
+        "JTQ-029",
+        "JTQ-031",
+        "JTQ-034",
+        "JTQ-037",
+        "JTQ-038",
+        "JTQ-041",
+        "JTQ-042",
+        "JTQ-044",
+        "JTQ-046",
+        "JTQ-050",
+        "JTQ-051",
+        "JTQ-053",
+        "JTQ-054",
+        "JTQ-057",
+        "JTQ-058",
+        "JTQ-060",
+        "JTQ-061",
+        "JTQ-062",
+        "JTQ-063",
+        "JTQ-068",
+        "JTQ-069",
+        "JTQ-070",
+        "JTQ-073",
+        "JTQ-075",
+        "JTQ-076",
+        "JTQ-078"
+      ]
+    },
+    {
+      "id": "JT-05",
+      "title": "平面构造与测量",
+      "order": 5,
+      "knowledgeIds": [
+        "J5-01",
+        "J5-02"
+      ],
+      "sections": [
+        {
+          "id": "J5-01",
+          "title": "中线、角平分线与三角形分割",
+          "scope": "利用分点、角平分线、垂足或中线建立子三角形和边角约束。",
+          "boundary": "若需先从实际方位或多个给定形状建立模型，考虑 J5-02。"
+        },
+        {
+          "id": "J5-02",
+          "title": "多三角形与实际测量",
+          "scope": "需识别共边、对角线、方位角、仰俯角或水平与竖直投影，连解两个以上三角形。",
+          "boundary": "普通单一基线测距可保留此标签作为入门。测量后的纯函数小问可跨专题。"
+        }
+      ],
+      "questionIds": [
+        "JTQ-001",
+        "JTQ-002",
+        "JTQ-013",
+        "JTQ-016",
+        "JTQ-018",
+        "JTQ-019",
+        "JTQ-030",
+        "JTQ-031",
+        "JTQ-033",
+        "JTQ-036",
+        "JTQ-041",
+        "JTQ-045",
+        "JTQ-048",
+        "JTQ-061",
+        "JTQ-062",
+        "JTQ-066",
+        "JTQ-069",
+        "JTQ-071",
+        "JTQ-072",
+        "JTQ-078",
+        "JTQ-079",
+        "JTQ-080"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "JTQ-001",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "两边夹角与延长线构造",
+      "stem": "已知在 \\(\\triangle ABC\\) 中，\\(AB=3\\)，\\(BC=2\\sqrt{3}\\)，\\(\\cos B=\\dfrac{\\sqrt{3}}{3}\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\cos A\\)；\n\\item 设 \\(D\\)，\\(E\\) 两点满足：\\(D\\) 在 \\(BA\\) 的延长线上，\\(DE // BC\\)，\\(AE\\perp AC\\). 若 \\(DE=\\sqrt{6}\\)，求 \\(CE\\)．\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J2-01",
+        "J5-02"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-05"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国I卷 第16题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国I卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L370-L377",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L378-L390"
+      },
+      "review": {
+        "tagRationale": "两次使用余弦关系确定等边长与角余弦，再借平行线把外部线段写成比例。",
+        "priority": "构造或余弦主标签"
+      }
+    },
+    {
+      "id": "JTQ-002",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "SINGLE_CHOICE",
+      "title": "摇杆约束下的角余弦范围",
+      "stem": "摇杆机械装置，如图，\\(A\\)，\\(B\\) 为定点，\\(C\\)，\\(D\\) 是动点，\\( AD=1 \\)，\\( CD=3 \\)，\\( BC=\\frac{5}{2} \\)，\\( AB=4 \\)，则 \\( \\cos \\angle ABC \\) 的取值范围（\\quad）\n\n\\FigureLayoutDeclare{img/2026/beijing/q10_fig1.png}{5.0cm}{0bp 0bp 0bp 0bp}\n\\texfigure[float=auto]{img_repaint/2026/beijing/q10_fig1.tex}",
+      "knowledgeIds": [
+        "J4-03",
+        "J2-01",
+        "J5-02"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-02",
+        "JT-05"
+      ],
+      "figures": [
+        {
+          "id": "jtq-002-figure-1-v1",
+          "file": "figures/jtq-002-figure-1-v1.png",
+          "width": 314,
+          "height": 224,
+          "sha256": "0df019c15178d53045e80fd6e40e9df8eed3667adac57ee7dba3dc309a141440",
+          "alt": "摇杆装置中的四点及连杆示意图",
+          "caption": "摇杆装置中的四点及连杆示意图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2026/beijing/q10_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2026年北京卷 第10题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年北京卷",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/beijing.tex#L175-L186",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/beijing.tex#L187-L197"
+      },
+      "review": {
+        "tagRationale": "先由两根摇杆长限定 AC，再用余弦关系建立单调式并检查端点能否达到。",
+        "independentCheck": "[5/16, 73/80]，选 A",
+        "priority": "范围与建模的主次"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\( \\left[ \\frac{5}{16},\\frac{73}{80} \\right] \\)"
+        },
+        {
+          "id": "B",
+          "text": "\\( \\left[ -\\frac{5}{16},\\frac{73}{80} \\right] \\)"
+        },
+        {
+          "id": "C",
+          "text": "\\( \\left[ \\frac{5}{16},1 \\right] \\)"
+        },
+        {
+          "id": "D",
+          "text": "\\( \\left[ \\frac{5}{16},\\frac{73}{80} \\right) \\)"
+        }
+      ],
+      "reference": {
+        "answerText": "A"
+      }
+    },
+    {
+      "id": "JTQ-003",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "从钝角余弦求另一角正弦",
+      "stem": "在 \\(\\triangle ABC\\) 中，\\(BC=4\\)，\\(AC=3\\)，\\(\\cos A=-\\frac{1}{4}\\)，则 \\(\\sin B=\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "J1-01"
+      ],
+      "unitIds": [
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年天津卷 第12题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年天津卷",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L220-L222",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L223-L232"
+      },
+      "review": {
+        "tagRationale": "先取内角正弦的正根，再按边与对角的比例换算。",
+        "independentCheck": "3√15/16"
+      },
+      "reference": {
+        "answerText": "\\(\\frac{3\\sqrt{15}}{16}\\)"
+      }
+    },
+    {
+      "id": "JTQ-004",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "SINGLE_CHOICE",
+      "title": "由三边确定角 A",
+      "stem": "在 \\(\\triangle ABC\\) 中，\\(BC=2\\)，\\(AC=1+\\sqrt3\\)，\\(AB=\\sqrt6\\)，则 \\(A=\\)（\\quad）",
+      "knowledgeIds": [
+        "J2-01"
+      ],
+      "unitIds": [
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国II卷 第5题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国II卷",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L89-L97",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L98-L111"
+      },
+      "review": {
+        "tagRationale": "用三边求余弦，结合内角取值确定角。",
+        "independentCheck": "45°，选 A"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(45^\\circ\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(60^\\circ\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(120^\\circ\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(135^\\circ\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "A"
+      }
+    },
+    {
+      "id": "JTQ-005",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "MULTIPLE_CHOICE",
+      "title": "正弦平方和与三角形判定",
+      "stem": "已知 \\(\\triangle ABC\\) 的面积为 \\(\\frac{1}{4}\\)，若 \\(\\cos 2A + \\cos 2B + 2\\sin C = 2\\)，\\(\\cos A \\cos B \\sin C = \\frac{1}{4}\\)，则（\\quad）",
+      "knowledgeIds": [
+        "J3-01",
+        "J2-03",
+        "J4-02"
+      ],
+      "unitIds": [
+        "JT-03",
+        "JT-02",
+        "JT-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国I卷 第11题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国I卷",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L382-L390",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L391-L489"
+      },
+      "review": {
+        "tagRationale": "倍角与内角和联立，借角的范围判定直角，再用面积约束边长。",
+        "priority": "多选按考核点合并"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\sin C = \\sin^2 A + \\sin^2 B\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(AB = \\sqrt{2}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\sin A + \\sin B = \\frac{\\sqrt{6}}{2}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(AC^2 + BC^2 = 3\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "ABC"
+      }
+    },
+    {
+      "id": "JTQ-006",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "定一边与边积求面积最大值",
+      "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别为 \\(a\\)，\\(b\\)，\\(c\\)，且 \\(c=5\\).\n\\begin{enumerate}\n\\item 若 \\(\\dfrac{a}{4b}=\\dfrac{\\sin B}{\\sin A}\\)，\\(C=\\dfrac\\pi2\\)，求 \\(a\\)；\n\\item 若 \\(ab=20\\)，求 \\(\\triangle ABC\\) 面积的最大值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J4-03",
+        "J1-02",
+        "J2-01"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-01",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年上海卷（春） 第18题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年上海卷（春）",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex#L253-L259",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex#L260-L266"
+      },
+      "review": {
+        "tagRationale": "先用正弦比例处理第一问。第二问用余弦定理和均值不等式约束夹角，核对等腰取等。"
+      }
+    },
+    {
+      "id": "JTQ-007",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "钝角条件选取与底边高",
+      "stem": "在 \\(\\triangle ABC\\) 中，\\(\\cos A=-\\dfrac13\\)，\\(a\\sin C=4\\sqrt2\\).\n\n\\begin{enumerate}\n\\item 求 \\(c\\)；\n\n\\item 在以下三个条件中选择一个作为已知，使得 \\(\\triangle ABC\\) 存在，求 \\(BC\\) 的高.\n\\end{enumerate}\n\n\\(\\text{\\circled{1}} \\, a=6\\)，\\(\\text{\\circled{2}} \\, b\\sin C= \\frac{10\\sqrt2}{3}\\)，\\(\\text{\\circled{3}} \\, S_{\\triangle ABC}=10\\sqrt2\\)",
+      "knowledgeIds": [
+        "J2-03",
+        "J1-01",
+        "J4-01"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-01",
+        "JT-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年北京卷 第16题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年北京卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/beijing.tex#L288-L298",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/beijing.tex#L299-L325"
+      },
+      "review": {
+        "tagRationale": "先按边角比例算边，再逐支检查所选条件可行性和高，可行条件的高可能不同。",
+        "priority": "条件选取是否单列"
+      }
+    },
+    {
+      "id": "JTQ-008",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "混合边角等式求角、边与复合正弦",
+      "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知 \\(a\\sin B=\\sqrt3\\,b\\cos A\\)，\\(c-2b=1\\)，\\(a=\\sqrt7\\).\n\\begin{enumerate}\n    \\item 求 \\(A\\)；\n    \\item 求 \\(c\\)；\n    \\item 求 \\(\\sin(A+2B)\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J2-02",
+        "J1-02",
+        "J3-01"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-01",
+        "JT-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年天津卷 第16题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年天津卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L250-L257",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L258-L265"
+      },
+      "review": {
+        "tagRationale": "正弦定理化简首问，余弦定理联立线性边关系，最后展开复合角。"
+      }
+    },
+    {
+      "id": "JTQ-009",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "SINGLE_CHOICE",
+      "title": "定角与边积约束求正弦和",
+      "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(B=60^\\circ\\)，\\(b^2=\\dfrac94ac\\)，则 \\(\\sin A+\\sin C=\\)（\\quad）",
+      "knowledgeIds": [
+        "J2-02",
+        "J1-02",
+        "J3-01"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-01",
+        "JT-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年全国甲卷（文） 第12题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年全国甲卷（文）",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_liberal.tex#L280-L287",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_liberal.tex#L288-L321"
+      },
+      "review": {
+        "tagRationale": "余弦关系把已知式改写为两边比约束，再用正弦比例和角关系求正弦和。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\dfrac32\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\sqrt2\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\dfrac{\\sqrt7}{2}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\dfrac{\\sqrt3}{2}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "JTQ-010",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "辅助角确定 A，再求周长",
+      "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\sin A+\\sqrt3\\cos A=2\\).\n\\begin{enumerate}\n\\item 求 \\(A\\)；\n\\item 若 \\(a=2\\)，\\(\\sqrt2 b\\sin C=c\\sin 2B\\)，求 \\(\\triangle ABC\\) 的周长.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J3-02",
+        "J1-02",
+        "J1-01"
+      ],
+      "unitIds": [
+        "JT-03",
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考II卷 第15题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考II卷",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L407-L413",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L414-L446"
+      },
+      "review": {
+        "tagRationale": "把单角的正余弦线性式合成后定角，再以边角替换消去边比并恢复三边。",
+        "independentCheck": "A=π/6，周长=2+3√2+√6",
+        "priority": "内角方程与正弦转换"
+      }
+    },
+    {
+      "id": "JTQ-011",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "由边平方差定角，由面积求边",
+      "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知\n\\(\\sin C=\\sqrt{2}\\cos B\\)，\\(a^2+b^2-c^2=\\sqrt2\\,ab\\).\n\\begin{enumerate}\n\\item 求 \\(B\\)；\n\\item 若 \\(\\triangle ABC\\) 的面积为 \\(3+\\sqrt3\\)，求 \\(c\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J4-02",
+        "J2-01",
+        "J1-01"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-02",
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考I卷 第15题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考I卷",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L414-L421",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L422-L450",
+        "verifiedQuestionUrl": "https://static-gkcx.gaokao.cn/upload/zhenti/20240611/1718078152_5550.pdf#page=3",
+        "correction": "按原卷恢复 sin C=√2 cos B。"
+      },
+      "review": {
+        "tagRationale": "余弦定理识别 C，结合条件定 B，再以正弦比例把面积写成 c 的平方。",
+        "independentCheck": "B=π/3，c=2√2",
+        "priority": "面积约束的主标签"
+      }
+    },
+    {
+      "id": "JTQ-012",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "由两角和一边求另一边",
+      "stem": "三角形 \\(ABC\\) 中，\\(BC=2\\)，\\(A=\\frac{\\pi}{3}\\)，\\(B=\\frac{\\pi}{4}\\)，则 \\(AB=\\)\\fillinblank{} .",
+      "knowledgeIds": [
+        "J1-01"
+      ],
+      "unitIds": [
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年上海卷（春） 第5题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年上海卷（春）",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai_spring.tex#L53-L55",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai_spring.tex#L56-L63"
+      },
+      "review": {
+        "tagRationale": "补出第三角后使用正弦定理确定 AB。",
+        "independentCheck": "(√6+√2)/√3"
+      },
+      "reference": {
+        "answerText": "\\(\\frac{3\\sqrt{2}+\\sqrt{6}}{3}\\)"
+      }
+    },
+    {
+      "id": "JTQ-013",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "两灯塔与船只的方位角",
+      "stem": "海上有灯塔 \\(O\\)，\\(A\\)，\\(B\\) 和船只 \\(T\\)，\\(A\\) 在 \\(O\\) 的正东方向，\\(B\\) 在 \\(O\\) 的正北方向，\\(OA=OB\\)，\\(O\\)，\\(A\\)，\\(T\\)，\\(B\\) 按逆时针排列. 若 \\(\\angle ATO=37^\\circ\\)，\\(\\angle BTO=16.5^\\circ\\)，则 \\(\\angle BOT=\\)\\fillinblank{}（精确到 \\(0.1^\\circ\\)）.\n\n\\texfigure[float=auto]{img_repaint/2024/shanghai/q11_fig1.tex}",
+      "knowledgeIds": [
+        "J5-02",
+        "J1-01",
+        "J3-02"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-01",
+        "JT-03"
+      ],
+      "figures": [
+        {
+          "id": "jtq-013-figure-1-v1",
+          "file": "figures/jtq-013-figure-1-v1.png",
+          "width": 254,
+          "height": 333,
+          "sha256": "9a431b116658535fb9dad5907a1112dd42aadaaffe364b184e9f7d9e5624da24",
+          "alt": "三个灯塔与船只的相对位置图",
+          "caption": "三个灯塔与船只的相对位置图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2024/shanghai/q11_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2024年上海卷（秋） 第11题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年上海卷（秋）",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai.tex#L179-L183",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai.tex#L184-L197"
+      },
+      "review": {
+        "tagRationale": "在共用 OT 的两个三角形中列正弦比例，以相等的基线长度消元。",
+        "priority": "带图方位角"
+      },
+      "reference": {
+        "answerText": "\\(7.8^\\circ\\)"
+      }
+    },
+    {
+      "id": "JTQ-014",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "钝角与备选条件下的面积",
+      "stem": "在 \\(\\triangle ABC\\) 中，内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，\\(\\angle A\\) 为钝角，\\(a=7\\)，\\(\\sin 2B=\\frac{\\sqrt{3}}{7}b\\cos B\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\angle A\\)；\n\\item 从下列三个条件中选择一个作为已知，使得 \\(\\triangle ABC\\) 存在，求 \\(\\triangle ABC\\) 的面积.\n\\begin{circlelist}\n\\item \\(b=7\\)；\n\\item \\(\\cos B=\\frac{13}{14}\\)；\n\\item \\(c\\sin A=\\frac{5\\sqrt{3}}{2}\\).\n\\end{circlelist}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J2-03",
+        "J1-02",
+        "J4-01"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-01",
+        "JT-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年北京卷 第16题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年北京卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/beijing.tex#L260-L272",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/beijing.tex#L273-L279"
+      },
+      "review": {
+        "tagRationale": "用倍角和正弦定理定 A，再判断等边长分支是否冲突并复核可行分支。"
+      }
+    },
+    {
+      "id": "JTQ-015",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "已知边比与夹角连续求边及角值",
+      "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\cos B=\\frac{9}{16}\\)，\\(b=5\\)，\\(\\frac{a}{c}=\\frac23\\).\n\\begin{enumerate}\n    \\item 求 \\(a\\)；\n    \\item 求 \\(\\sin A\\)；\n    \\item 求 \\(\\cos(B-2A)\\) 的值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J2-02",
+        "J1-01",
+        "J3-01"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-01",
+        "JT-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年天津卷 第16题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年天津卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/tianjin.tex#L469-L476",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/tianjin.tex#L477-L516"
+      },
+      "review": {
+        "tagRationale": "用同一尺度设两条边，余弦定理定尺度，再用边角互算与倍角公式。"
+      }
+    },
+    {
+      "id": "JTQ-016",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "已知夹角并以垂线分割面积",
+      "stem": "在 \\(\\triangle ABC\\) 中，已知 \\(\\angle BAC=120^\\circ\\)，\\(AB=2\\)，\\(AC=1\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\sin \\angle ABC\\)；\n\\item 若 \\(D\\) 为 \\(BC\\) 上一点，且 \\(\\angle BAD=90^\\circ\\)，求 \\(\\triangle ADC\\) 的面积.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J5-01",
+        "J2-01",
+        "J4-01"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-02",
+        "JT-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国乙卷（理） 第18题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国乙卷（理）",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_b_science.tex#L301-L308",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_b_science.tex#L309-L312"
+      },
+      "review": {
+        "tagRationale": "先用余弦定理求底边和角值，再用垂直构造求子三角形面积。"
+      }
+    },
+    {
+      "id": "JTQ-017",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "边积及附加分式条件求面积",
+      "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\dfrac{b^2+c^2-a^2}{\\cos A}=2\\).\n\\begin{enumerate}\n\\item 求 \\(bc\\)；\n\\item 若 \\(\\dfrac{a\\cos B-b\\cos A}{a\\cos B+b\\cos A}-\\dfrac{b}{c}=1\\)，求 \\(\\triangle ABC\\) 面积.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J4-01",
+        "J2-02",
+        "J3-01"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-02",
+        "JT-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国甲卷（文） 第17题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国甲卷（文）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_liberal.tex#L281-L287",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_liberal.tex#L288-L294"
+      },
+      "review": {
+        "tagRationale": "先把边平方关系化为边积，再把边角分式化成角关系，代入面积公式。"
+      }
+    },
+    {
+      "id": "JTQ-018",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "求已知夹角的内角平分线长度",
+      "stem": "在 \\( \\triangle ABC \\) 中，\\( \\angle BAC=60^\\circ \\)，\\( AB=2 \\)，\\( BC=\\sqrt{6} \\)，\\( \\angle BAC \\) 的角平分线交 \\(BC\\) 于 \\(D\\)，则 \\( AD= \\)\\fillinblank{}.",
+      "knowledgeIds": [
+        "J5-01",
+        "J2-02",
+        "J4-01"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-02",
+        "JT-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国甲卷（理） 第16题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国甲卷（理）",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L322-L324",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L325-L336"
+      },
+      "review": {
+        "tagRationale": "先列余弦方程取正根，再把两块面积相加并利用平分角求 AD。",
+        "independentCheck": "AD=2",
+        "priority": "构造还是面积"
+      },
+      "reference": {
+        "answerText": "2"
+      }
+    },
+    {
+      "id": "JTQ-019",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "已知中线、面积求切值与两边",
+      "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\triangle ABC\\) 的面积为 \\(\\sqrt3\\)，\\(D\\) 为 \\(BC\\) 的中点，且 \\(AD=1\\).\n\n\\begin{enumerate}\n\\item 若 \\(\\angle ADC=\\dfrac{\\pi}{3}\\)，求 \\(\\tan B\\)；\n\\item 若 \\(b^2+c^2=8\\)，求 \\(b\\)，\\(c\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J5-01",
+        "J4-01",
+        "J2-01"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-04",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考II卷 第17题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考II卷",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L358-L365",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L366-L387"
+      },
+      "review": {
+        "tagRationale": "利用中点得到两块等面积，分别在子三角形中求边和目标角。"
+      }
+    },
+    {
+      "id": "JTQ-020",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "角和倍数与底边高",
+      "stem": "已知在 \\(\\triangle ABC\\) 中，\\(A+B=3C\\)，\\(2\\sin(A-C)=\\sin B\\).\n\\begin{enumerate}\n\\item 求 \\(\\sin A\\)；\n\\item 设 \\(AB=5\\)，求 \\(AB\\) 边上的高.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J3-01",
+        "J1-01",
+        "J4-01"
+      ],
+      "unitIds": [
+        "JT-03",
+        "JT-01",
+        "JT-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考I卷 第17题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考I卷",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L467-L473",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L474-L510"
+      },
+      "review": {
+        "tagRationale": "把两个角都写成 A 的函数，用和差公式求目标角正弦，再用边角比例求高。"
+      }
+    },
+    {
+      "id": "JTQ-021",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "从三边求指定角的正弦",
+      "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边长分别为 \\(a\\)，\\(b\\)，\\(c\\). 若 \\(a=4\\)，\\(b=5\\)，\\(c=6\\)，则 \\(\\sin A=\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "J2-01"
+      ],
+      "unitIds": [
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年上海卷（秋） 第8题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年上海卷（秋）",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai.tex#L92-L94",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai.tex#L95-L102"
+      },
+      "review": {
+        "tagRationale": "先用余弦定理算 cos A，再按内角范围取正弦正值。",
+        "independentCheck": "√7/4"
+      },
+      "reference": {
+        "answerText": "\\(\\frac{\\sqrt7}{4}\\)"
+      }
+    },
+    {
+      "id": "JTQ-022",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "SINGLE_CHOICE",
+      "title": "边与正弦乘积方程确定 C",
+      "stem": "在 \\(\\triangle ABC\\) 中，\\((a+c)(\\sin A-\\sin C)=b(\\sin A-\\sin B)\\)，则 \\(\\angle C=\\)（\\quad）",
+      "knowledgeIds": [
+        "J1-02",
+        "J2-01"
+      ],
+      "unitIds": [
+        "JT-01",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年北京卷 第7题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年北京卷",
+        "number": 7,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/beijing.tex#L139-L147",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/beijing.tex#L148-L165"
+      },
+      "review": {
+        "tagRationale": "用同一正弦比例替换各角正弦，整理为余弦定理可直接识别的平方差。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\dfrac{\\pi}{6}\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\dfrac{\\pi}{3}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\dfrac{2\\pi}{3}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\dfrac{5\\pi}{6}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "JTQ-023",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "三角乘积关系推出平方和并定周长",
+      "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\sin C\\sin \\left( A-B \\right)=\\sin B\\sin \\left( C-A \\right)\\).\n\\begin{enumerate}\n\\item 证明：\\(2a^2=b^2+c^2\\)；\n\\item 若 \\(a=5\\)，\\(\\cos A=\\frac{25}{31}\\)，求 \\(\\triangle ABC\\) 的周长.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J3-01",
+        "J1-02",
+        "J2-02"
+      ],
+      "unitIds": [
+        "JT-03",
+        "JT-01",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国乙卷（理） 第17题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国乙卷（理）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_science.tex#L535-L541",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_science.tex#L542-L570"
+      },
+      "review": {
+        "tagRationale": "将正弦差角式展开，用正弦比例转成边的平方约束，再联立余弦关系。"
+      }
+    },
+    {
+      "id": "JTQ-024",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "外作正三角形的面积关系",
+      "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，分别以 \\(a\\)，\\(b\\)，\\(c\\) 为边长的三个正三角形的面积依次为 \\(S_1\\)，\\(S_2\\)，\\(S_3\\). 已知 \\(S_1-S_2+S_3=\\frac{\\sqrt3}{2}\\)，\\(\\sin B=\\frac13\\).\n\\begin{enumerate}\n\\item 求 \\(\\triangle ABC\\) 的面积；\n\\item 若 \\(\\sin A\\sin C=\\frac{\\sqrt2}{3}\\)，求 \\(b\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J4-01",
+        "J2-02",
+        "J1-02"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-02",
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年新高考II卷 第18题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年新高考II卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_2.tex#L442-L448",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_2.tex#L449-L465"
+      },
+      "review": {
+        "tagRationale": "先把外围正三角形面积差换成边平方差，再借余弦定理求边积与内三角形面积。"
+      }
+    },
+    {
+      "id": "JTQ-025",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "半角式兼边平方比最小值",
+      "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\frac{\\cos A}{1+\\sin A}=\\frac{\\sin 2B}{1+\\cos 2B}\\).\n\n\\begin{enumerate}\n\\item 若 \\(C=\\frac{2\\pi}{3}\\)，求 \\(B\\)；\n\n\\item 求 \\(\\frac{a^2+b^2}{c^2}\\) 的最小值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J4-03",
+        "J3-02",
+        "J1-02"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-03",
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年新高考I卷 第18题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年新高考I卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_1.tex#L314-L322",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_1.tex#L323-L364"
+      },
+      "review": {
+        "tagRationale": "先把角函数分式化为半角关系，再将所求边比化为角的单变量式并验取等。"
+      }
+    },
+    {
+      "id": "JTQ-026",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "已知两边夹角求外接圆半径",
+      "stem": "在 \\(\\triangle ABC\\) 中，\\(\\angle A=\\dfrac\\pi3\\)，\\(AB=2\\)，\\(AC=3\\)，则 \\(\\triangle ABC\\) 的外接圆半径为\\fillinblank{}.",
+      "knowledgeIds": [
+        "J1-03",
+        "J2-01"
+      ],
+      "unitIds": [
+        "JT-01",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年上海卷（春） 第8题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年上海卷（春）",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/shanghai_spring.tex#L95-L97",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/shanghai_spring.tex#L98-L105"
+      },
+      "review": {
+        "tagRationale": "余弦定理先求对边，再用扩展正弦定理得到半径。",
+        "independentCheck": "√21/3",
+        "priority": "半径是否独立成点"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac{\\sqrt{21}}3\\)"
+      }
+    },
+    {
+      "id": "JTQ-027",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "倍角定角后用面积确定周长",
+      "stem": "在 \\(\\triangle ABC\\) 中，\\(\\sin 2C=\\sqrt3\\sin C\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\angle C\\)；\n\n\\item 若 \\(b=6\\)，且 \\(\\triangle ABC\\) 的面积为 \\(6\\sqrt3\\)，求 \\(\\triangle ABC\\) 的周长.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J4-02",
+        "J3-01",
+        "J2-01"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-03",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年北京卷 第16题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年北京卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/beijing.tex#L268-L276",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/beijing.tex#L277-L303"
+      },
+      "review": {
+        "tagRationale": "由倍角确定 C，以面积求另一邻边，再用余弦定理补齐第三边。"
+      }
+    },
+    {
+      "id": "JTQ-028",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "三边代入秦九韶面积式",
+      "stem": "我国南宋著名数学家秦九韶，发现了从三角形三边求面积的公式，他把这种方法称为“三斜求积”，它填补了我国传统数学的一个空白. 如果把这个方法写成公式，就是 \\(S=\\sqrt{\\frac14\\left[c^2a^2-\\left(\\frac{c^2+a^2-b^2}{2}\\right)^2\\right]}\\)，其中 \\(a\\)，\\(b\\)，\\(c\\) 是三角形的三边，\\(S\\) 是三角形的面积. 设某三角形的三边 \\(a=\\sqrt2\\)，\\(b=\\sqrt3\\)，\\(c=2\\)，则该三角形的面积 \\(S=\\)\\fillinblank{}.",
+      "knowledgeIds": [
+        "J4-01"
+      ],
+      "unitIds": [
+        "JT-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年浙江卷 第11题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年浙江卷",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/zhejiang.tex#L197-L199",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/zhejiang.tex#L200-L207"
+      },
+      "review": {
+        "tagRationale": "按题给公式代入三边平方并取非负根，考的是三边求面积。"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac{\\sqrt{23}}{4}\\)"
+      }
+    },
+    {
+      "id": "JTQ-029",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "连续边三角形的钝角整数可行性",
+      "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边长分别为 \\(a\\)，\\(b\\)，\\(c\\)，\\(b=a+1\\)，\\(c=a+2\\).\n\n\\begin{enumerate}\n\\item 若 \\(2\\sin C=3\\sin A\\)，求 \\(\\triangle ABC\\) 的面积；\n\\item 是否存在正整数 \\(a\\)，使得 \\(\\triangle ABC\\) 为钝角三角形？若存在，求出 \\(a\\) 的值；若不存在，说明理由.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J2-03",
+        "J1-02",
+        "J4-01"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-01",
+        "JT-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年新高考II卷 第18题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年新高考II卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/new_gaokao_paper_2.tex#L261-L268",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/new_gaokao_paper_2.tex#L269-L291"
+      },
+      "review": {
+        "tagRationale": "边角互化处理面积支线，用最大边的平方关系和三角不等式筛整数。"
+      }
+    },
+    {
+      "id": "JTQ-030",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "内分点连线与比例约束",
+      "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知 \\(b^2=ac\\)，点 \\(D\\) 在边 \\(AC\\) 上，且 \\(BD\\sin\\angle ABC=a\\sin C\\).\n\n\\begin{enumerate}\n\\item 证明：\\(BD=b\\)；\n\\item 若 \\(AD=2DC\\)，求 \\(\\cos\\angle ABC\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J5-01",
+        "J1-02",
+        "J2-02"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-01",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年新高考I卷 第19题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年新高考I卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/new_gaokao_paper_1.tex#L259-L266",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/new_gaokao_paper_1.tex#L267-L273"
+      },
+      "review": {
+        "tagRationale": "分别在大三角形和子三角形使用边角关系，并用分点比例确定外角余弦。"
+      }
+    },
+    {
+      "id": "JTQ-031",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "选择能唯一确定三角形的条件",
+      "stem": "在 \\(\\triangle ABC\\) 中，\\(c=2b\\cos B\\)，\\(C=\\dfrac{2\\pi}{3}\\).\n\n\\begin{enumerate}\n    \\item 求 \\(B\\) 的大小；\n    \\item 再从下列三个条件中选择一个作为已知，使 \\(\\triangle ABC\\) 存在且唯一确定，求 \\(BC\\) 边上中线的长.\n\\end{enumerate}\n\n\\begin{circlelist}\n\\item \\(c=\\sqrt2b\\)；\n\n\\item \\(\\triangle ABC\\) 的周长为 \\(4+2\\sqrt3\\)；\n\n\\item \\(\\triangle ABC\\) 的面积为 \\(\\dfrac{3\\sqrt3}{4}\\).\n\\end{circlelist}",
+      "knowledgeIds": [
+        "J2-03",
+        "J4-02",
+        "J5-01"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-04",
+        "JT-05"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年北京卷 第16题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年北京卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/beijing.tex#L225-L240",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/beijing.tex#L241-L265"
+      },
+      "review": {
+        "tagRationale": "先确定角和边比，再区分冲突条件与定尺度条件，最后求中线。",
+        "priority": "中线与存在性主次"
+      }
+    },
+    {
+      "id": "JTQ-032",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "由三角正弦比求复合角",
+      "stem": "在 \\( \\triangle ABC \\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别为 \\( a \\)，\\( b \\)，\\( c \\)，已知 \\( \\sin A:\\sin B:\\sin C=2:1:\\sqrt2 \\)，\\( b=\\sqrt2 \\).\n\n\\begin{enumerate}\n\\item 求 \\( a \\) 的值；\n\\item 求 \\( \\cos C \\) 的值；\n\\item 求 \\( \\sin\\left( 2C-\\dfrac{\\pi}{6} \\right) \\) 的值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J1-02",
+        "J2-01",
+        "J3-01"
+      ],
+      "unitIds": [
+        "JT-01",
+        "JT-02",
+        "JT-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年天津卷 第16题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年天津卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/tianjin.tex#L236-L244",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/tianjin.tex#L245-L254"
+      },
+      "review": {
+        "tagRationale": "正弦比确定边比及边长，余弦定理求 C 信息，继而算复合角。"
+      }
+    },
+    {
+      "id": "JTQ-033",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "已知中线求对边与子角",
+      "stem": "在 \\(\\triangle ABC\\) 中，\\(\\angle B=60^\\circ\\)，\\(AB=2\\)，\\(M\\) 是 \\(BC\\) 中点，\\(AM=2\\sqrt{3}\\)，则\n\\(AC=\\fillinblank{}\\)，\\(\\cos\\angle MAC=\\fillinblank{}\\).\n\n\\texfigure[float=auto]{img_repaint/2021/zhejiang/q14_fig1.tex}",
+      "knowledgeIds": [
+        "J5-01",
+        "J2-01"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-02"
+      ],
+      "figures": [
+        {
+          "id": "jtq-033-figure-1-v1",
+          "file": "figures/jtq-033-figure-1-v1.png",
+          "width": 395,
+          "height": 215,
+          "sha256": "7dd9e4c92b8b3c44ff8a195838bad15f7a29ad08176254c3c0cbb66f724c8c57",
+          "alt": "带有边 BC 中点 M 的三角形",
+          "caption": "带有边 BC 中点 M 的三角形",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2021/zhejiang/q14_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2021年浙江卷 第14题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年浙江卷",
+        "number": 14,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/zhejiang.tex#L277-L282",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/zhejiang.tex#L283-L295"
+      },
+      "review": {
+        "tagRationale": "先在含中点的子三角形定半边，再在全三角形和另一子三角形应用余弦定理。"
+      },
+      "reference": {
+        "answerText": "\\(2\\sqrt{13}\\)，\\(\\dfrac{2\\sqrt{39}}{13}\\)"
+      }
+    },
+    {
+      "id": "JTQ-034",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "用正弦平方关系求周长上界",
+      "stem": "\\(\\triangle ABC\\) 中，\\(\\sin^2 A-\\sin^2 B-\\sin^2 C=\\sin B\\sin C\\).\n\n\\begin{enumerate}\n\\item 求 \\(A\\)；\n\\item 若 \\(BC=3\\)，求 \\(\\triangle ABC\\) 周长的最大值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J4-03",
+        "J1-02",
+        "J2-02"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-01",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年全国II卷（理） 第17题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年全国II卷（理）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_2_science.tex#L227-L234",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_2_science.tex#L235-L241"
+      },
+      "review": {
+        "tagRationale": "将正弦平方条件转成余弦定理的边式，固定一边后约束另两边之和。"
+      }
+    },
+    {
+      "id": "JTQ-035",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "三选一条件的存在性",
+      "stem": "在条件\n\\begin{circlelist}\n\\item \\(ac=\\sqrt{3}\\)，\n\\item \\(c\\sin A=3\\)，\n\\item \\(c=\\sqrt{3}b\\)\n\\end{circlelist}\n这三个条件中任选一个，补充在下面问题中，若问题中的三角形存在，求 \\(c\\) 的值；若问题中的三角形不存在，说明理由.\n\n问题：是否存在 \\(\\triangle ABC\\)，它的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，且 \\(\\sin A=\\sqrt{3}\\sin B\\)，\\(C=\\dfrac{\\pi}{6}\\)，\\fillinblank{}？",
+      "knowledgeIds": [
+        "J2-03",
+        "J1-02",
+        "J2-02"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年新高考I卷 第17题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年新高考I卷",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/new_gaokao_paper_1.tex#L222-L232",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/new_gaokao_paper_1.tex#L233-L239"
+      },
+      "review": {
+        "tagRationale": "正弦定理确定边比，再由余弦定理建立 c=b，逐支检验给定条件。"
+      }
+    },
+    {
+      "id": "JTQ-036",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "边上分点与子三角形角",
+      "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(a=3\\)，\\(c=\\sqrt2\\)，\\(B=45^\\circ\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\sin C\\) 的值；\n\\item 在边 \\(BC\\) 上取一点 \\(D\\)，使得 \\(\\cos\\angle ADC=-\\dfrac45\\)，求 \\(\\tan\\angle DAC\\) 的值.\n\\end{enumerate}\n\n\\texfigure[float=auto]{img_repaint/2020/jiangsu/q16_fig1.tex}",
+      "knowledgeIds": [
+        "J5-01",
+        "J2-01",
+        "J1-01"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-02",
+        "JT-01"
+      ],
+      "figures": [
+        {
+          "id": "jtq-036-figure-1-v1",
+          "file": "figures/jtq-036-figure-1-v1.png",
+          "width": 555,
+          "height": 264,
+          "sha256": "f39c2ac026591546be7b8d5b4d3110c23cf04b7fb53731eed80497d5a7b8e30e",
+          "alt": "三角形及边 BC 上的点 D",
+          "caption": "三角形及边 BC 上的点 D",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2020/jiangsu/q16_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2020年江苏卷 第16题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年江苏卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/jiangsu.tex#L247-L256",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/jiangsu.tex#L257-L273"
+      },
+      "review": {
+        "tagRationale": "先解大三角形，再以分点处给定余弦和共用边求子三角形角。"
+      }
+    },
+    {
+      "id": "JTQ-037",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "锐角角域中的余弦和范围",
+      "stem": "在锐角 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，且 \\(2b\\sin A=\\sqrt3\\,a\\).\n\n\\begin{enumerate}\n\\item 求角 \\(B\\)；\n\n\\item 求 \\(\\cos A+\\cos B+\\cos C\\) 的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J4-03",
+        "J1-02",
+        "J3-01"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-01",
+        "JT-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年浙江卷 第18题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年浙江卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/zhejiang.tex#L376-L384",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/zhejiang.tex#L385-L396"
+      },
+      "review": {
+        "tagRationale": "先由正弦比例确定 B，约束 A、C 的范围后将余弦和化成一变量。"
+      }
+    },
+    {
+      "id": "JTQ-038",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "固定边并限制锐角的面积区间",
+      "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知 \\(a\\sin\\dfrac{A+C}{2}=b\\sin A\\).\n\n\\begin{enumerate}\n\\item 求 \\(B\\)；\n\\item 若 \\(\\triangle ABC\\) 为锐角三角形，且 \\(c=1\\)，求 \\(\\triangle ABC\\) 面积的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J4-03",
+        "J1-02",
+        "J3-01"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-01",
+        "JT-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2019年全国III卷（理） 第18题",
+      "source": {
+        "year": 2019,
+        "paper": "2019年全国III卷（理）",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/national_paper_3_science.tex#L262-L269",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/national_paper_3_science.tex#L270-L285"
+      },
+      "review": {
+        "tagRationale": "用半角条件确定 B，在锐角限制下把面积转换为与剩余角有关的表达式。"
+      }
+    },
+    {
+      "id": "JTQ-039",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "混合边角式求钝角 B",
+      "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知 \\(b\\sin A+a\\cos B=0\\)，则 \\(B=\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "J1-02",
+        "J3-02"
+      ],
+      "unitIds": [
+        "JT-01",
+        "JT-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2019年全国II卷（文） 第15题",
+      "source": {
+        "year": 2019,
+        "paper": "2019年全国II卷（文）",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/national_paper_2_liberal.tex#L259-L261",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/national_paper_2_liberal.tex#L262-L269"
+      },
+      "review": {
+        "tagRationale": "将两项中的边替成同尺度正弦，化为 B 的正余弦关系，按内角筛解。"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac{3\\pi}{4}\\)"
+      }
+    },
+    {
+      "id": "JTQ-040",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "正弦平方式与追加边关系",
+      "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 设 \\((\\sin B-\\sin C)^2=\\sin^2A-\\sin B\\sin C\\).\n\n\\begin{enumerate}\n\\item 求 \\(A\\)；\n\n\\item 若 \\(\\sqrt2\\,a+b=2c\\)，求 \\(\\sin C\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J2-02",
+        "J1-02"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2019年全国I卷（理） 第17题",
+      "source": {
+        "year": 2019,
+        "paper": "2019年全国I卷（理）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/national_paper_1_science.tex#L229-L237",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/national_paper_1_science.tex#L238-L244"
+      },
+      "review": {
+        "tagRationale": "用正弦比例把首问化为边平方式、由余弦确定角，再通过边关系求另一角正弦。"
+      }
+    },
+    {
+      "id": "JTQ-041",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "海岸航向、弧长和最短桥位",
+      "stem": "如图，某段海岸线可近似看作一条曲线，该曲线由线段 \\(AB\\) 和四分之一圆弧 \\(\\widehat{BC}\\) 构成，\\(D\\) 为一海岛，\\(B\\) 在 \\(D\\) 的正北方向，且 \\(B\\)，\\(D\\) 相距 \\(39.2\\text{ 千米}\\)，\\(A\\) 在 \\(D\\) 的北偏西 \\(58^\\circ\\) 方向，\\(C\\) 在 \\(D\\) 的北偏东 \\(22^\\circ\\) 方向，\\(C\\) 在 \\(B\\) 的南偏东 \\(68^\\circ\\) 方向.\n\n\\begin{enumerate}\n\\item 若沿弧 \\(\\widehat{BC}\\) 建观光道，计算该观光道的长度；（精确到 \\(0.001\\text{ 千米}\\)）\n\\item 现规划在该海岸线上选取一点 \\(E\\)，修建从 \\(E\\) 直通 \\(D\\) 的公路桥，已知 \\(A\\)，\\(B\\) 相距 \\(40\\text{ 千米}\\)，求公路桥 \\(DE\\) 的最短长度.（精确到 \\(0.001\\text{ 千米}\\)）\n\\end{enumerate}\n\n\\texfigure[float=auto]{img_repaint/2019/shanghai/q19_fig1.tex}\n\\FloatBarrier",
+      "knowledgeIds": [
+        "J5-02",
+        "J1-01",
+        "J4-03"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-01",
+        "JT-04"
+      ],
+      "figures": [
+        {
+          "id": "jtq-041-figure-1-v1",
+          "file": "figures/jtq-041-figure-1-v1.png",
+          "width": 694,
+          "height": 565,
+          "sha256": "ca229f4dd55cdbffc3e0db0c67cbb11ff4961666e9b1c696d93be632d43a2f31",
+          "alt": "包含直线段和圆弧的海岸线示意图",
+          "caption": "包含直线段和圆弧的海岸线示意图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2019/shanghai/q19_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2019年上海卷（秋） 第19题",
+      "source": {
+        "year": 2019,
+        "paper": "2019年上海卷（秋）",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/shanghai.tex#L333-L343",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/shanghai.tex#L344-L361"
+      },
+      "review": {
+        "tagRationale": "从方位建立两个三角形求弧尺度与到直岸距离，再比较弧岸与直岸候选。"
+      }
+    },
+    {
+      "id": "JTQ-042",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "SINGLE_CHOICE",
+      "title": "面积与边平方差合求角",
+      "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 若 \\(\\triangle ABC\\) 的面积为 \\(\\dfrac{a^2+b^2-c^2}{4}\\)，则 \\(C=\\)（\\quad）",
+      "knowledgeIds": [
+        "J4-01",
+        "J2-01"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2018年全国III卷（理） 第9题",
+      "source": {
+        "year": 2018,
+        "paper": "2018年全国III卷（理）",
+        "number": 9,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_3_science.tex#L199-L207",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_3_science.tex#L208-L223"
+      },
+      "review": {
+        "tagRationale": "把同一面积分别写成夹角正弦式和边平方差，比较得到角的关系。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\dfrac{\\pi}{6}\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\dfrac{\\pi}{3}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\dfrac{\\pi}{4}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\dfrac{\\pi}{2}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "JTQ-043",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "SINGLE_CHOICE",
+      "title": "由半角余弦和两边求第三边",
+      "stem": "在 \\(\\triangle ABC\\) 中，\\(\\cos\\dfrac C2=\\dfrac{\\sqrt5}{5}\\)，\\(BC=1\\)，\\(AC=5\\)，则 \\(AB=\\)（\\quad）",
+      "knowledgeIds": [
+        "J2-01",
+        "J3-01"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2018年全国II卷（理） 第6题",
+      "source": {
+        "year": 2018,
+        "paper": "2018年全国II卷（理）",
+        "number": 6,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_2_science.tex#L116-L124",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_2_science.tex#L125-L141"
+      },
+      "review": {
+        "tagRationale": "先用二倍角恢复顶角余弦，再调用余弦定理。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(4\\sqrt2\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\sqrt{30}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\sqrt{29}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(2\\sqrt5\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "A"
+      }
+    },
+    {
+      "id": "JTQ-044",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "由边角比例和边平方差求面积",
+      "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知 \\(b\\sin C+c\\sin B=4a\\sin B\\sin C\\)，\\(b^2+c^2-a^2=8\\)，则 \\(\\triangle ABC\\) 的面积为\\fillinblank{}.",
+      "knowledgeIds": [
+        "J4-01",
+        "J1-02",
+        "J2-02"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-01",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2018年全国I卷（文） 第16题",
+      "source": {
+        "year": 2018,
+        "paper": "2018年全国I卷（文）",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_1_liberal.tex#L318-L320",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_1_liberal.tex#L321-L334"
+      },
+      "review": {
+        "tagRationale": "先用正弦定理消去同角乘积，再经余弦式求出面积所需的边积和角。"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac{2\\sqrt3}{3}\\)"
+      }
+    },
+    {
+      "id": "JTQ-045",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "用对角线分解平面四边形",
+      "stem": "在平面四边形 \\(ABCD\\) 中，\\(\\angle ADC=90^\\circ\\)，\\(\\angle A=45^\\circ\\)，\\(AB=2\\)，\\(BD=5\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\cos\\angle ADB\\)；\n\\item 若 \\(DC=2\\sqrt2\\)，求 \\(BC\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J5-02",
+        "J2-01",
+        "J1-01"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-02",
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2018年全国I卷（理） 第17题",
+      "source": {
+        "year": 2018,
+        "paper": "2018年全国I卷（理）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_1_science.tex#L441-L448",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_1_science.tex#L449-L472"
+      },
+      "review": {
+        "tagRationale": "分两三角形处理直角条件和共用对角线，依次转移角与边。"
+      }
+    },
+    {
+      "id": "JTQ-046",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "钝角约束下的面积关系和边比",
+      "stem": "若 \\(\\triangle ABC\\) 的面积为 \\(\\dfrac{\\sqrt3}{4}(a^2+c^2-b^2)\\)，且 \\(\\angle C\\) 为钝角，则 \\(\\angle B=\\fillinblank{}\\)；\\(\\dfrac ca\\) 的取值范围是\\fillinblank{}.",
+      "knowledgeIds": [
+        "J4-03",
+        "J4-01",
+        "J1-02"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2018年北京卷（文） 第14题",
+      "source": {
+        "year": 2018,
+        "paper": "2018年北京卷（文）",
+        "number": 14,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/beijing_liberal.tex#L245-L247",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/beijing_liberal.tex#L248-L257"
+      },
+      "review": {
+        "tagRationale": "对照面积正弦式与平方差定角，再依据钝角范围限制 c/a。"
+      },
+      "reference": {
+        "answerText": "\\(60^\\circ\\)；\\((2,+\\infty)\\)"
+      }
+    },
+    {
+      "id": "JTQ-047",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "已有角和两边时确定第三角",
+      "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(C=60^\\circ\\)，\\(b=\\sqrt6\\)，\\(c=3\\)，则 \\(A=\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "J1-01",
+        "J2-03"
+      ],
+      "unitIds": [
+        "JT-01",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2017年全国III卷（文） 第15题",
+      "source": {
+        "year": 2017,
+        "paper": "2017年全国III卷（文）",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_3_liberal.tex#L277-L279",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_3_liberal.tex#L280-L289"
+      },
+      "review": {
+        "tagRationale": "用正弦定理求另一角的正弦，再借与已知角的角和限制排除补角。",
+        "independentCheck": "A=75°"
+      },
+      "reference": {
+        "answerText": "\\(75^\\circ\\)"
+      }
+    },
+    {
+      "id": "JTQ-048",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "由正余弦等式和垂直分割求面积",
+      "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\sin A+\\sqrt3\\cos A=0\\)，\\(a=2\\sqrt7\\)，\\(b=2\\).\n\n\\begin{enumerate}\n\\item 求 \\(c\\)；\n\\item 设 \\(D\\) 为 \\(BC\\) 边上一点，且 \\(AD\\perp AC\\)，求 \\(\\triangle ABD\\) 的面积.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J5-01",
+        "J3-02",
+        "J2-02"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-03",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2017年全国III卷（理） 第17题",
+      "source": {
+        "year": 2017,
+        "paper": "2017年全国III卷（理）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_3_science.tex#L317-L324",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_3_science.tex#L325-L332"
+      },
+      "review": {
+        "tagRationale": "先定钝角并求边，再在 D 的垂直构造中算子三角形面积。"
+      }
+    },
+    {
+      "id": "JTQ-049",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "由边的投影相加确定 B",
+      "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，若 \\(2b\\cos B=a\\cos C+c\\cos A\\)，则 \\(B=\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "J2-02"
+      ],
+      "unitIds": [
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2017年全国II卷（文） 第16题",
+      "source": {
+        "year": 2017,
+        "paper": "2017年全国II卷（文）",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_2_liberal.tex#L329-L331",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_2_liberal.tex#L332-L347"
+      },
+      "review": {
+        "tagRationale": "将两项投影和用边 b 表达，比较已知等式得到 cos B。"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac{\\pi}{3}\\)"
+      }
+    },
+    {
+      "id": "JTQ-050",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "由半角关系和边和、面积确定边",
+      "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\sin(A+C)=8\\sin^2\\dfrac B2\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\cos B\\)；\n\\item 若 \\(a+c=6\\)，\\(\\triangle ABC\\) 的面积为 \\(2\\)，求 \\(b\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J4-02",
+        "J3-01",
+        "J2-01"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-03",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2017年全国II卷（理） 第17题",
+      "source": {
+        "year": 2017,
+        "paper": "2017年全国II卷（理）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_2_science.tex#L355-L362",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_2_science.tex#L363-L387"
+      },
+      "review": {
+        "tagRationale": "先用内角和与半角化简定 cos B，再从面积求乘积，最后求对边。"
+      }
+    },
+    {
+      "id": "JTQ-051",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "面积条件与角积约束求周长",
+      "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\triangle ABC\\) 的面积为 \\(\\dfrac{a^2}{3\\sin A}\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\sin B\\sin C\\)；\n\\item 若 \\(6\\cos B\\cos C=1\\)，\\(a=3\\)，求 \\(\\triangle ABC\\) 的周长.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J4-02",
+        "J1-02",
+        "J2-02"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-01",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2017年全国I卷（理） 第17题",
+      "source": {
+        "year": 2017,
+        "paper": "2017年全国I卷（理）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_1_science.tex#L413-L420",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_1_science.tex#L421-L450"
+      },
+      "review": {
+        "tagRationale": "同尺度正弦替边，把面积约束化为角乘积，再结合余弦项恢复周长。"
+      }
+    },
+    {
+      "id": "JTQ-052",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "给定正弦与边序排除无效角",
+      "stem": "在 \\(\\triangle ABC\\) 中，内角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知 \\(a>b\\)，\\(a=5\\)，\\(c=6\\)，\\(\\sin B=\\dfrac{3}{5}\\).\n\n\\begin{enumerate}\n\\item 求 \\(b\\) 和 \\(\\sin A\\) 的值；\n\\item 求 \\(\\sin\\left( 2A+\\dfrac{\\pi}{4} \\right)\\) 的值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J2-03",
+        "J2-02",
+        "J3-01"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2017年天津卷（理） 第15题",
+      "source": {
+        "year": 2017,
+        "paper": "2017年天津卷（理）",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/tianjin_science.tex#L331-L338",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/tianjin_science.tex#L339-L356"
+      },
+      "review": {
+        "tagRationale": "依据 a>b 筛出符合边角顺序的解，再计算复合角正弦。"
+      }
+    },
+    {
+      "id": "JTQ-053",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "面积与向量点积确定夹角",
+      "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(b=3\\)，\\(\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-6\\)，\\(S_{\\triangle ABC}=3\\)，求 \\(A\\) 和 \\(a\\).",
+      "knowledgeIds": [
+        "J4-01",
+        "J2-01"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2017年山东卷（文） 第17题",
+      "source": {
+        "year": 2017,
+        "paper": "2017年山东卷（文）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/shandong_liberal.tex#L331-L333",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/shandong_liberal.tex#L334-L354"
+      },
+      "review": {
+        "tagRationale": "把点积和面积分别写为同两边乘积的余弦式和正弦式，定夹角后求第三边。"
+      }
+    },
+    {
+      "id": "JTQ-054",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "边的投影关系、面积与周长",
+      "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(2\\cos C\\left(a\\cos B+b\\cos A\\right)=c\\).\n\n\\begin{enumerate}\n\\item 求 \\(C\\)；\n\\item 若 \\(c=\\sqrt7\\)，\\(\\triangle ABC\\) 的面积为 \\(\\dfrac{3\\sqrt3}{2}\\)，求 \\(\\triangle ABC\\) 的周长.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J4-02",
+        "J1-02",
+        "J2-02"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-01",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2016年全国I卷（理） 第17题",
+      "source": {
+        "year": 2016,
+        "paper": "2016年全国I卷（理）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/national_paper_1_science.tex#L447-L454",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/national_paper_1_science.tex#L455-L480"
+      },
+      "review": {
+        "tagRationale": "用投影关系化简求角，再从面积得到邻边积与余弦式联立定周长。"
+      }
+    },
+    {
+      "id": "JTQ-055",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "已知两角一边求对边",
+      "stem": "在 \\(\\triangle ABC\\) 中，若 \\(A=30^\\circ\\)，\\(B=45^\\circ\\)，\\(BC=\\sqrt6\\)，则 \\(AC=\\)\\fillinblank{}.",
+      "knowledgeIds": [
+        "J1-01"
+      ],
+      "unitIds": [
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2016年上海卷（春） 第7题",
+      "source": {
+        "year": 2016,
+        "paper": "2016年上海卷（春）",
+        "number": 7,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/shanghai_spring.tex#L79-L81",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/shanghai_spring.tex#L82-L91"
+      },
+      "review": {
+        "tagRationale": "用给定两个角的正弦比计算所求边。"
+      },
+      "reference": {
+        "answerText": "\\(2\\sqrt3\\)"
+      }
+    },
+    {
+      "id": "JTQ-056",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "由三边求外接圆半径",
+      "stem": "已知 \\(\\triangle ABC\\) 的三边长分别为 \\(3\\)，\\(5\\)，\\(7\\)，则该三角形的外接圆半径等于\\fillinblank{}.",
+      "knowledgeIds": [
+        "J1-03",
+        "J2-01"
+      ],
+      "unitIds": [
+        "JT-01",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2016年上海卷（秋理） 第9题",
+      "source": {
+        "year": 2016,
+        "paper": "2016年上海卷（秋理）",
+        "number": 9,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/shanghai_science.tex#L132-L134",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/shanghai_science.tex#L135-L149"
+      },
+      "review": {
+        "tagRationale": "先用三边求最大角的余弦，再由该边与角正弦求外接圆半径。",
+        "independentCheck": "7√3/3"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac{7\\sqrt3}{3}\\)"
+      }
+    },
+    {
+      "id": "JTQ-057",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "边平方关系与角函数最大值",
+      "stem": "在 \\(\\triangle ABC\\) 中，\\(a^2+c^2=b^2+\\sqrt{2}ac\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\angle B\\) 的大小；\n\\item 求 \\(\\sqrt{2}\\cos A+\\cos C\\) 的最大值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J4-03",
+        "J2-01",
+        "J3-01"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-02",
+        "JT-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2016年北京卷（理） 第15题",
+      "source": {
+        "year": 2016,
+        "paper": "2016年北京卷（理）",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/beijing_science.tex#L281-L288",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/beijing_science.tex#L289-L297"
+      },
+      "review": {
+        "tagRationale": "余弦定理先定 B，再把相关角函数合成一变量并检验取极值的角。"
+      }
+    },
+    {
+      "id": "JTQ-058",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "角关系换边和并求余弦下界",
+      "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(2\\left(\\tan A+\\tan B\\right)=\\dfrac{\\tan A}{\\cos B}+\\dfrac{\\tan B}{\\cos A}\\).\n\\begin{enumerate}\n\\item 证明：\\(a+b=2c\\)；\n\\item 求 \\(\\cos C\\) 的最小值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J4-03",
+        "J1-02",
+        "J2-02"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-01",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2016年山东卷（理） 第16题",
+      "source": {
+        "year": 2016,
+        "paper": "2016年山东卷（理）",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/shandong_science.tex#L344-L350",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/shandong_science.tex#L351-L366"
+      },
+      "review": {
+        "tagRationale": "先将正切式化简并转成边和，再用余弦关系和取等条件定最小值。"
+      }
+    },
+    {
+      "id": "JTQ-059",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "从角余弦求边，再算角差",
+      "stem": "在 \\(\\triangle ABC\\) 中，\\(AC=6\\)，\\(\\cos B=\\dfrac45\\)，\\(C=\\dfrac\\pi4\\).\n\n\\begin{enumerate}\n\\item 求 \\(AB\\) 的长；\n\\item 求 \\(\\cos\\left(A-\\dfrac\\pi6\\right)\\) 的值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J1-01",
+        "J3-01"
+      ],
+      "unitIds": [
+        "JT-01",
+        "JT-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2016年江苏卷 第15题",
+      "source": {
+        "year": 2016,
+        "paper": "2016年江苏卷",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/jiangsu.tex#L247-L254",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/jiangsu.tex#L255-L261"
+      },
+      "review": {
+        "tagRationale": "先从 B 的余弦恢复正弦，用边角比例求边，借内角关系求角差余弦。"
+      }
+    },
+    {
+      "id": "JTQ-060",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "边和确定角倍数，面积定 A",
+      "stem": "在 \\( \\triangle ABC \\) 中，内角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\( b+c=2a\\cos B \\).\n\n\\begin{enumerate}\n\\item 证明：\\( A=2B \\)；\n\\item 若 \\( \\triangle ABC \\) 的面积 \\( S=\\dfrac{a^2}{4} \\)，求角 \\(A\\) 的大小.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J3-01",
+        "J1-02",
+        "J4-02"
+      ],
+      "unitIds": [
+        "JT-03",
+        "JT-01",
+        "JT-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2016年浙江卷（理） 第16题",
+      "source": {
+        "year": 2016,
+        "paper": "2016年浙江卷（理）",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/zhejiang_science.tex#L411-L418",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/zhejiang_science.tex#L419-L466"
+      },
+      "review": {
+        "tagRationale": "用正弦比例和和差关系证明 A=2B，再用面积约束求角。"
+      }
+    },
+    {
+      "id": "JTQ-061",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "角平分线、面积比与两线段",
+      "stem": "在 \\(\\triangle ABC\\) 中，\\(D\\) 是 \\(BC\\) 上的点，\\(AD\\) 平分 \\(\\angle BAC\\)，\\(\\triangle ABD\\) 面积是 \\(\\triangle ADC\\) 面积的 \\(2\\) 倍.\n\n\\begin{enumerate}\n\\item 求 \\(\\frac{\\sin B}{\\sin C}\\)；\n\\item 若 \\(AD=1\\)，\\(DC=\\frac{\\sqrt{2}}{2}\\)，求 \\(BD\\) 和 \\(AC\\) 的长.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J5-01",
+        "J4-01",
+        "J1-01"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-04",
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2015年全国II卷（理） 第17题",
+      "source": {
+        "year": 2015,
+        "paper": "2015年全国II卷（理）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/national_paper_2_science.tex#L304-L311",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/national_paper_2_science.tex#L312-L318"
+      },
+      "review": {
+        "tagRationale": "面积比先给出底边分段比，再结合角平分与公共边求剩余长度。"
+      }
+    },
+    {
+      "id": "JTQ-062",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "平面四边形中 AB 的可取区间",
+      "stem": "在平面四边形 \\(ABCD\\) 中，\\(\\angle A = \\angle B = \\angle C = 75^{\\circ}\\)，\\(BC = 2\\)，则 \\(AB\\) 的取值范围是\\fillinblank{}.",
+      "knowledgeIds": [
+        "J4-03",
+        "J5-02",
+        "J1-01"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-05",
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2015年全国I卷（理） 第16题",
+      "source": {
+        "year": 2015,
+        "paper": "2015年全国I卷（理）",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/national_paper_1_science.tex#L312-L314",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/national_paper_1_science.tex#L315-L330"
+      },
+      "review": {
+        "tagRationale": "用辅助三角形把线段写成角的函数，检查端点对应的图形条件。"
+      },
+      "reference": {
+        "answerText": "\\(\\left(\\sqrt{6}-\\sqrt{2},\\sqrt{6}+\\sqrt{2}\\right)\\)"
+      }
+    },
+    {
+      "id": "JTQ-063",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "面积与边差联合求三边量",
+      "stem": "在 \\(\\triangle ABC\\) 中，内角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知 \\(\\triangle ABC\\) 的面积为 \\(3\\sqrt{15}\\)，\\(b - c = 2\\)，\\(\\cos A = -\\frac{1}{4}\\).\n\\begin{enumerate}\n\\item 求 \\(a\\) 和 \\( \\sin C \\) 的值；\n\\item 求 \\( \\cos\\left(2A+\\frac{\\pi}{6}\\right) \\) 的值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J4-02",
+        "J2-02",
+        "J3-01"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-02",
+        "JT-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2015年天津卷（文） 第16题",
+      "source": {
+        "year": 2015,
+        "paper": "2015年天津卷（文）",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/tianjin_liberal.tex#L423-L429",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/tianjin_liberal.tex#L430-L467"
+      },
+      "review": {
+        "tagRationale": "用面积求邻边积，再用边差和余弦式求边，最后求复合角值。"
+      }
+    },
+    {
+      "id": "JTQ-064",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "SINGLE_CHOICE",
+      "title": "用边序筛余弦方程的两根",
+      "stem": "设 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 若 \\(a = 2\\)，\\(c = 2\\sqrt{3}\\)，\\(\\cos A = \\frac{\\sqrt{3}}{2}\\) 且 \\(b < c\\)，则 \\(b =\\)（\\quad）",
+      "knowledgeIds": [
+        "J2-03",
+        "J2-02"
+      ],
+      "unitIds": [
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2015年广东卷（文） 第5题",
+      "source": {
+        "year": 2015,
+        "paper": "2015年广东卷（文）",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/guangdong_liberal.tex#L83-L91",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/guangdong_liberal.tex#L92-L103"
+      },
+      "review": {
+        "tagRationale": "列边长二次式，比较两个候选根与题设边序。",
+        "independentCheck": "b=2，选 C"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(3\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(2\\sqrt{2}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(2\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\sqrt{3}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "JTQ-065",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "两边夹角求第三边与倍角",
+      "stem": "在 \\(\\triangle ABC\\) 中，已知 \\(AB = 2\\)，\\(AC = 3\\)，\\(A = 60^{\\circ}\\).\n\\begin{enumerate}\n\\item 求 \\(BC\\) 的长；\n\\item 求 \\(\\sin 2C\\) 的值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J2-01",
+        "J1-01",
+        "J3-01"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-01",
+        "JT-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2015年江苏卷 第15题",
+      "source": {
+        "year": 2015,
+        "paper": "2015年江苏卷",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/jiangsu.tex#L259-L265",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/jiangsu.tex#L266-L290"
+      },
+      "review": {
+        "tagRationale": "余弦定理定 BC，再以正弦比及角范围求 sin 2C。"
+      }
+    },
+    {
+      "id": "JTQ-066",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "公路方位角和仰角测山高",
+      "stem": "如图，一辆汽车在一条水平的公路上向正西行驶，到 \\(A\\) 处时测得公路北侧一山顶 \\(D\\) 在西偏北 \\(30^\\circ\\) 的方向上，行驶 \\(600\\mathrm{~m}\\) 后到达 \\(B\\) 处，测得此山顶在西偏北 \\(75^\\circ\\) 的方向上，仰角为 \\(30^\\circ\\)，则此山的高度 \\(CD=\\)\\fillinblank{}\\(\\mathrm{~m}\\).\n\n\\texfigure[float=auto]{img_repaint/2015/hubei_liberal/q15_fig1.tex}",
+      "knowledgeIds": [
+        "J5-02",
+        "J1-01"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-01"
+      ],
+      "figures": [
+        {
+          "id": "jtq-066-figure-1-v1",
+          "file": "figures/jtq-066-figure-1-v1.png",
+          "width": 820,
+          "height": 580,
+          "sha256": "07c456a788494ed2200e2b4fd44b6d14ffd376ee5fae59eb5c1da351e4c67a4d",
+          "alt": "公路、两次观测位置及山峰位置的示意图",
+          "caption": "公路、两次观测位置及山峰位置的示意图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img_repaint/2015/hubei_liberal/q15_fig1.tex",
+          "preparation": "由固定版 TikZ 图按坐标重绘"
+        }
+      ],
+      "sourceLabel": "2015年湖北卷（文） 第15题",
+      "source": {
+        "year": 2015,
+        "paper": "2015年湖北卷（文）",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/hubei_liberal.tex#L260-L264",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/hubei_liberal.tex#L265-L274"
+      },
+      "review": {
+        "tagRationale": "先在水平投影中用方位角与正弦定理求距离，再用竖直直角三角形得高。"
+      },
+      "reference": {
+        "answerText": "\\(100\\sqrt{6}\\)"
+      }
+    },
+    {
+      "id": "JTQ-067",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "由双角和一边求目标对边",
+      "stem": "若 \\(\\triangle ABC\\) 中，\\(AC = \\sqrt{3}\\)，\\(A = 45^{\\circ}\\)，\\(C = 75^{\\circ}\\)，则 \\(BC =\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "J1-01"
+      ],
+      "unitIds": [
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2015年福建卷（文） 第14题",
+      "source": {
+        "year": 2015,
+        "paper": "2015年福建卷（文）",
+        "number": 14,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/fujian_liberal.tex#L276-L278",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/fujian_liberal.tex#L279-L287"
+      },
+      "review": {
+        "tagRationale": "用内角和补足比例所需的角，再按正弦定理计算 BC。"
+      },
+      "reference": {
+        "answerText": "\\(\\sqrt{2}\\)"
+      }
+    },
+    {
+      "id": "JTQ-068",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "锐角条件消除面积反解的分支",
+      "stem": "若锐角 \\(\\triangle ABC\\) 的面积为 \\(10\\sqrt{3}\\)，且 \\(AB = 5\\)，\\(AC = 8\\)，则 \\(BC\\) 等于\\fillinblank{}.",
+      "knowledgeIds": [
+        "J2-03",
+        "J4-01",
+        "J2-01"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2015年福建卷（理） 第12题",
+      "source": {
+        "year": 2015,
+        "paper": "2015年福建卷（理）",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/fujian_science.tex#L248-L250",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/fujian_science.tex#L251-L264"
+      },
+      "review": {
+        "tagRationale": "先由面积得夹角正弦，使用锐角条件定余弦符号，再求第三边。"
+      },
+      "reference": {
+        "answerText": "7"
+      }
+    },
+    {
+      "id": "JTQ-069",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "用对角线分别解四边形两侧",
+      "stem": "四边形 \\(ABCD\\) 的内角 \\(A\\) 与 \\(C\\) 互补，\\(AB=1\\)，\\(BC=3\\)，\\(CD=DA=2\\).\n\\begin{enumerate}\n\\item 求 \\(\\angle C\\) 和 \\(BD\\)；\n\\item 求四边形 \\(ABCD\\) 的面积.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J5-02",
+        "J2-01",
+        "J4-01"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-02",
+        "JT-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2014年新课标II卷（文） 第17题",
+      "source": {
+        "year": 2014,
+        "paper": "2014年新课标II卷（文）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/new_curriculum_paper_2_liberal.tex#L311-L317",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/new_curriculum_paper_2_liberal.tex#L318-L329"
+      },
+      "review": {
+        "tagRationale": "利用一对角互补，把对角线的余弦表达式联立，再加两块面积。"
+      }
+    },
+    {
+      "id": "JTQ-070",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "SINGLE_CHOICE",
+      "title": "给面积和两边筛钝角构型",
+      "stem": "钝角三角形 \\(ABC\\) 的面积是 \\(\\frac{1}{2}\\)，\\(AB=1\\)，\\(BC=\\sqrt{2}\\)，则 \\(AC=\\)（\\quad）",
+      "knowledgeIds": [
+        "J2-03",
+        "J4-01",
+        "J2-01"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2014年新课标II卷（理） 第4题",
+      "source": {
+        "year": 2014,
+        "paper": "2014年新课标II卷（理）",
+        "number": 4,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/new_curriculum_paper_2_science.tex#L66-L74",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/new_curriculum_paper_2_science.tex#L75-L89"
+      },
+      "review": {
+        "tagRationale": "由面积给出两种夹角候选，须排除不构成钝角三角形的一支。",
+        "priority": "面积反解的钝角筛选"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(5\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\sqrt{5}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(2\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(1\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "JTQ-071",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "两观测点仰角求另一座山高",
+      "stem": "如图，为测量山高 \\(MN\\)，选择 \\(A\\) 和另一座山的山顶 \\(C\\) 为测量观测点. 从 \\(A\\) 点测得 \\(M\\) 点的仰角 \\(\\angle MAN = 60^\\circ\\)，\\(C\\) 点的仰角 \\(\\angle CAB = 45^\\circ\\) 以及 \\(\\angle MAC = 75^\\circ\\)；从 \\(C\\) 点测得 \\(\\angle MCA = 60^\\circ\\). 已知山高 \\(BC = 100 \\mathrm{~m}\\)，则山高 \\(MN =\\)\\fillinblank{}\\(\\mathrm{m}\\).\n\n\\texfigure[float=auto]{img_repaint/2014/new_curriculum_paper_1_liberal/q16_fig1.tex}",
+      "knowledgeIds": [
+        "J5-02",
+        "J1-01"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-01"
+      ],
+      "figures": [
+        {
+          "id": "jtq-071-figure-1-v1",
+          "file": "figures/jtq-071-figure-1-v1.png",
+          "width": 513,
+          "height": 502,
+          "sha256": "b83037aa3399f0124328a50f061a2deef31ac331c9b308426e8d78396f2494d3",
+          "alt": "两个观测点及山高的示意图",
+          "caption": "两个观测点及山高的示意图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2014/new_curriculum_paper_1_liberal/q16_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2014年新课标I卷（文） 第16题",
+      "source": {
+        "year": 2014,
+        "paper": "2014年新课标I卷（文）",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/new_curriculum_paper_1_liberal.tex#L285-L289",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/new_curriculum_paper_1_liberal.tex#L290-L297"
+      },
+      "review": {
+        "tagRationale": "用观测角确定斜视线所在三角形，再转到竖直投影求山高。"
+      },
+      "reference": {
+        "answerText": "\\(150\\)"
+      }
+    },
+    {
+      "id": "JTQ-072",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "从航速、航时和两次方位求距离",
+      "stem": "某货船在 \\(O\\) 处看灯塔 \\(M\\) 在北偏东 \\(30^{\\circ}\\) 方向，它以每小时 \\(18\\text{ 海里}\\) 的速度向正北方向航行，经过 \\(40\\text{ 分钟}\\) 到达 \\(B\\) 处，看到灯塔 \\(M\\) 在北偏东 \\(75^{\\circ}\\) 方向，此时货船到灯塔 \\(M\\) 的距离为\\fillinblank{}\\(\\text{海里}\\).",
+      "knowledgeIds": [
+        "J5-02",
+        "J1-01"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2014年上海卷（春） 第11题",
+      "source": {
+        "year": 2014,
+        "paper": "2014年上海卷（春）",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/shanghai_spring.tex#L157-L159",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/shanghai_spring.tex#L160-L172"
+      },
+      "review": {
+        "tagRationale": "把移动距离作为基线，把方位转换为三角形内角后用正弦定理。"
+      },
+      "reference": {
+        "answerText": "\\(6\\sqrt{2}\\)"
+      }
+    },
+    {
+      "id": "JTQ-073",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "两边夹角求边与另一角正弦",
+      "stem": "在 \\(\\triangle ABC\\) 中，\\(a = 1\\)，\\(b = 2\\)，\\(\\cos C = \\frac{1}{4}\\)，则 \\(c =\\)\\fillinblank{}；\\(\\sin A =\\)\\fillinblank{}.",
+      "knowledgeIds": [
+        "J2-01",
+        "J4-01"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2014年北京卷（文） 第12题",
+      "source": {
+        "year": 2014,
+        "paper": "2014年北京卷（文）",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/beijing_liberal.tex#L253-L255",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/beijing_liberal.tex#L256-L281"
+      },
+      "review": {
+        "tagRationale": "先用余弦定理求第三边，再将同一面积用不同邻边与夹角表达。",
+        "independentCheck": "c=2，sin A=√15/8"
+      },
+      "reference": {
+        "answerText": "\\(2\\)；\\(\\frac{\\sqrt{15}}{8}\\)"
+      }
+    },
+    {
+      "id": "JTQ-074",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "角倍数与两边确定边长",
+      "stem": "设 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 所对边的长分别是 \\(a\\)，\\(b\\)，\\(c\\)，且 \\(b = 3\\)，\\(c = 1\\)，\\(A = 2B\\).\n\n\\begin{enumerate}\n\\item 求 \\(a\\) 的值；\n\\item 求 \\(\\sin\\left(A+\\frac{\\pi}{4}\\right)\\) 的值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J2-02",
+        "J1-02",
+        "J3-01"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-01",
+        "JT-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2014年安徽卷（理） 第16题",
+      "source": {
+        "year": 2014,
+        "paper": "2014年安徽卷（理）",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/anhui_science.tex#L240-L247",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/anhui_science.tex#L248-L254"
+      },
+      "review": {
+        "tagRationale": "将倍角和正弦比例联系起来，得到边角约束后求 a 与复合角正弦。"
+      }
+    },
+    {
+      "id": "JTQ-075",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "线性正弦条件下的角余弦最小值",
+      "stem": "若 \\(\\triangle ABC\\) 的内角满足 \\(\\sin A + \\sqrt{2}\\sin B = 2\\sin C\\)，则 \\(\\cos C\\) 的最小值是\\fillinblank{}.",
+      "knowledgeIds": [
+        "J4-03",
+        "J1-02",
+        "J2-02"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-01",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2014年江苏卷 第14题",
+      "source": {
+        "year": 2014,
+        "paper": "2014年江苏卷",
+        "number": 14,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/jiangsu.tex#L279-L281",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/jiangsu.tex#L282-L315"
+      },
+      "review": {
+        "tagRationale": "将正弦线性式化成边关系，再把余弦式写成比值函数求下界。"
+      },
+      "reference": {
+        "answerText": "\\(\\frac{\\sqrt{6}-\\sqrt{2}}{4}\\)"
+      }
+    },
+    {
+      "id": "JTQ-076",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "SINGLE_CHOICE",
+      "title": "边差和定角推得面积",
+      "stem": "在 \\(\\triangle ABC\\) 中，内角 \\(A\\)，\\(B\\)，\\(C\\) 所对应的边分别为 \\(a\\)，\\(b\\)，\\(c\\). 若 \\(c^2 = (a - b)^2 + 6\\)，\\(C = \\frac{\\pi}{3}\\)，则 \\(\\triangle ABC\\) 的面积是（\\quad）",
+      "knowledgeIds": [
+        "J4-01",
+        "J2-01"
+      ],
+      "unitIds": [
+        "JT-04",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2014年江西卷（理） 第4题",
+      "source": {
+        "year": 2014,
+        "paper": "2014年江西卷（理）",
+        "number": 4,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/jiangxi_science.tex#L60-L68",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/jiangxi_science.tex#L69-L84"
+      },
+      "review": {
+        "tagRationale": "把边差平方展开与余弦式联立求边积，再用正弦面积式。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "\\( \\frac{9\\sqrt{3}}{2} \\)"
+        },
+        {
+          "id": "C",
+          "text": "\\( \\frac{3\\sqrt{3}}{2} \\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(3\\sqrt{3}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "JTQ-077",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "两边与非夹角确定两个 B",
+      "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(A = \\frac{\\pi}{6}\\)，\\(a = 1\\)，\\(b = \\sqrt{3}\\)，则 \\(B =\\fillinblank{} \\).",
+      "knowledgeIds": [
+        "J2-03",
+        "J1-01"
+      ],
+      "unitIds": [
+        "JT-02",
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2014年湖北卷（文） 第13题",
+      "source": {
+        "year": 2014,
+        "paper": "2014年湖北卷（文）",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/hubei_liberal.tex#L283-L285",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2014/hubei_liberal.tex#L286-L301"
+      },
+      "review": {
+        "tagRationale": "由正弦定理得到 sin B，逐一代回角和，两支都留下。",
+        "independentCheck": "B=π/3 或 2π/3",
+        "priority": "真实两解"
+      },
+      "reference": {
+        "answerText": "\\(\\frac{\\pi}{3}\\) 或 \\(\\frac{2\\pi}{3}\\)"
+      }
+    },
+    {
+      "id": "JTQ-078",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "索道路线长度与移动距离最小值",
+      "stem": "如图，游客从某旅游景区的景点 \\(A\\) 处下山至 \\(C\\) 处有两种路径. 一种是从 \\(A\\) 沿直线步行到 \\(C\\)，另一种是先从 \\(A\\) 沿索道乘缆车到 \\(B\\)，然后从 \\(B\\) 沿直线步行到 \\(C\\). 现有甲，乙两位游客从 \\(A\\) 处下山，甲沿 \\(AC\\) 匀速步行，速度为 \\(50\\mathrm{~m/min}\\). 在甲出发 \\(2\\mathrm{~min}\\) 后，乙从 \\(A\\) 乘缆车到 \\(B\\)，在 \\(B\\) 处停留 \\(1\\mathrm{~min}\\) 后，再从 \\(B\\) 匀速步行到 \\(C\\). 假设缆车匀速直线运动的速度为 \\(130\\mathrm{~m/min}\\)，山路 \\(AC\\) 长为 \\(1260\\mathrm{~m}\\)，经测量，\\(\\cos A=\\frac{12}{13}\\)，\\(\\cos C=\\frac{3}{5}\\).\n\n\\begin{enumerate}\n\\item 求索道 \\(AB\\) 的长；\n\\item 问乙出发多少分钟后，乙在缆车上与甲的距离最短？\n\\item 为使两位游客在 \\(C\\) 处互相等待的时间不超过 \\(3\\mathrm{~min}\\)，乙步行的速度应控制在什么范围内？\n\\end{enumerate}\n\n\\texfigure[float=auto]{img_repaint/2013/jiangsu/q18_fig1.tex}",
+      "knowledgeIds": [
+        "J5-02",
+        "J1-01",
+        "J4-03"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-01",
+        "JT-04"
+      ],
+      "figures": [
+        {
+          "id": "jtq-078-figure-1-v1",
+          "file": "figures/jtq-078-figure-1-v1.png",
+          "width": 760,
+          "height": 284,
+          "sha256": "8fe413cc0ff488e74577c0e08d7c583956020c216ef8e31c58de7caa08466643",
+          "alt": "步行路线与索道路线示意图",
+          "caption": "步行路线与索道路线示意图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2013/jiangsu/q18_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2013年江苏卷 第18题",
+      "source": {
+        "year": 2013,
+        "paper": "2013年江苏卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2013/jiangsu.tex#L308-L318",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2013/jiangsu.tex#L319-L340"
+      },
+      "review": {
+        "tagRationale": "先从内角正弦确定路线长度，再建时间和位置模型并检查分段范围。"
+      }
+    },
+    {
+      "id": "JTQ-079",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "COMPREHENSIVE",
+      "title": "内角恒等式与指定中线长度",
+      "stem": "设 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边为 \\(a\\)，\\(b\\)，\\(c\\)，且有 \\(2\\sin B\\cos A = \\sin A\\cos C + \\cos A\\sin C\\).\n\n\\begin{enumerate}\n\\item 求角 \\(A\\) 的大小；\n\\item 若 \\(b = 2\\)，\\(c = 1\\)，\\(D\\) 为 \\(BC\\) 的中点，求 \\(AD\\) 的长.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "J5-01",
+        "J3-01",
+        "J2-01"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-03",
+        "JT-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2012年安徽卷（文） 第16题",
+      "source": {
+        "year": 2012,
+        "paper": "2012年安徽卷（文）",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2012/anhui_liberal.tex#L292-L299",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2012/anhui_liberal.tex#L300-L307"
+      },
+      "review": {
+        "tagRationale": "用内角和压缩和角式求 A，再求底边并应用中线关系。"
+      }
+    },
+    {
+      "id": "JTQ-080",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "triangle-solving",
+      "type": "FILL_BLANK",
+      "title": "双测点测目标距离",
+      "stem": "在相距 \\(2\\mathrm{~km}\\) 的 \\(A\\)，\\(B\\) 两点处测量目标点 \\(C\\)，若 \\(\\angle CAB = 75^{\\circ}\\)，\\(\\angle CBA = 60^{\\circ}\\)，则 \\(A\\)，\\(C\\) 两点之间的距离是\\fillinblank{}\\(\\mathrm{~km}\\).",
+      "knowledgeIds": [
+        "J5-02",
+        "J1-01"
+      ],
+      "unitIds": [
+        "JT-05",
+        "JT-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2011年上海卷（秋文） 第8题",
+      "source": {
+        "year": 2011,
+        "paper": "2011年上海卷（秋文）",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2011/shanghai_liberal.tex#L92-L94",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2011/shanghai_liberal.tex#L95-L103"
+      },
+      "review": {
+        "tagRationale": "把基线和两观测角形成的三角形补齐，按正弦定理求目标边。"
+      },
+      "reference": {
+        "answerText": "\\(\\sqrt{6}\\)"
+      }
+    }
+  ]
+}

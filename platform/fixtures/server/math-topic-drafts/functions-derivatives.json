@@ -1,0 +1,3507 @@
+{
+  "schemaVersion": 1,
+  "subject": "MATH",
+  "topicId": "functions-derivatives",
+  "title": "函数与导数",
+  "order": 6,
+  "status": "DRAFT",
+  "textFormat": "latex-fragment",
+  "units": [
+    {
+      "id": "FD-01",
+      "title": "函数基础",
+      "order": 1,
+      "knowledgeIds": [
+        "F101",
+        "F102",
+        "F103",
+        "F104",
+        "F105"
+      ],
+      "sections": [
+        {
+          "id": "F101",
+          "title": "定义域、分段与函数值",
+          "scope": "由分母、根式、对数或分段条件确定输入范围，或按分段规则求值、解方程。",
+          "boundary": "若目标是值域或取到最值，优先 F303。"
+        },
+        {
+          "id": "F102",
+          "title": "基本初等函数与大小比较",
+          "scope": "利用幂、指数、对数等函数的性质化到同一底数、同一函数或共同参照值。",
+          "boundary": "需要证明整个区间单调时，优先 F301。"
+        },
+        {
+          "id": "F103",
+          "title": "奇偶性、对称性与周期性",
+          "scope": "由函数等式、中心或对称轴建立关系，或用周期、奇偶性化简取值。",
+          "boundary": "由图判解析式时，主标签用 F104。"
+        },
+        {
+          "id": "F104",
+          "title": "图象变换与识别",
+          "scope": "处理平移和伸缩，或由图中的对称性、关键点、渐近行为判断函数。",
+          "boundary": "若变换只为后续数交点服务，主标签用 F402。"
+        },
+        {
+          "id": "F105",
+          "title": "抽象函数与新定义",
+          "scope": "以函数递推、函数恒等式、新定义、集合表示或反例为题眼。",
+          "boundary": "若新定义只是包装，且主要工作是常规最值或参数计算，主标签按实际任务选取。"
+        }
+      ],
+      "questionIds": [
+        "FDQ-001",
+        "FDQ-006",
+        "FDQ-007",
+        "FDQ-008",
+        "FDQ-010",
+        "FDQ-011",
+        "FDQ-012",
+        "FDQ-013",
+        "FDQ-015",
+        "FDQ-018",
+        "FDQ-021",
+        "FDQ-022",
+        "FDQ-024",
+        "FDQ-026",
+        "FDQ-027",
+        "FDQ-031",
+        "FDQ-033",
+        "FDQ-035",
+        "FDQ-038",
+        "FDQ-039",
+        "FDQ-040",
+        "FDQ-041",
+        "FDQ-045",
+        "FDQ-046",
+        "FDQ-047",
+        "FDQ-048",
+        "FDQ-050",
+        "FDQ-053",
+        "FDQ-055",
+        "FDQ-057",
+        "FDQ-058",
+        "FDQ-059",
+        "FDQ-060",
+        "FDQ-062",
+        "FDQ-070",
+        "FDQ-073",
+        "FDQ-079"
+      ]
+    },
+    {
+      "id": "FD-02",
+      "title": "导数与切线",
+      "order": 2,
+      "knowledgeIds": [
+        "F201",
+        "F202",
+        "F203"
+      ],
+      "sections": [
+        {
+          "id": "F201",
+          "title": "求导与导函数",
+          "scope": "直接求导，或对导函数再求导、从原函数恒等式推导导函数性质。",
+          "boundary": "求导只是得到斜率、极值或参数的常规一步时，由后续目标决定主标签。"
+        },
+        {
+          "id": "F202",
+          "title": "切线方程与斜率",
+          "scope": "由切点求斜率、方程或截距，或由给定斜率、截距反求函数参数。",
+          "boundary": "给定一点在线上而切点未知，或两条曲线共用切线时，用 F203。"
+        },
+        {
+          "id": "F203",
+          "title": "公切线与过定点切线",
+          "scope": "通过未知切点参数建立相切条件，并核对不同切点是否给出不同切线。",
+          "boundary": "曲线与任意直线交点个数用 F402，切点已指定的普通求切线用 F202。"
+        }
+      ],
+      "questionIds": [
+        "FDQ-003",
+        "FDQ-004",
+        "FDQ-009",
+        "FDQ-014",
+        "FDQ-019",
+        "FDQ-025",
+        "FDQ-029",
+        "FDQ-034",
+        "FDQ-037",
+        "FDQ-040",
+        "FDQ-043",
+        "FDQ-044",
+        "FDQ-046",
+        "FDQ-054",
+        "FDQ-058",
+        "FDQ-061",
+        "FDQ-063",
+        "FDQ-066",
+        "FDQ-067",
+        "FDQ-069",
+        "FDQ-070",
+        "FDQ-071",
+        "FDQ-074",
+        "FDQ-076",
+        "FDQ-080"
+      ]
+    },
+    {
+      "id": "FD-03",
+      "title": "单调性与极值",
+      "order": 3,
+      "knowledgeIds": [
+        "F301",
+        "F302",
+        "F303"
+      ],
+      "sections": [
+        {
+          "id": "F301",
+          "title": "单调区间与单调性",
+          "scope": "判定增减性、讨论含参单调区间，或同时验证分段内与分段之间的顺序。",
+          "boundary": "局部极值由驻点和导数变号决定，归 F302。直接研究某个差值的全域符号时用 F502。"
+        },
+        {
+          "id": "F302",
+          "title": "极值点与参数",
+          "scope": "判定局部极大、极小及极值点数，含驻点重合和反求参数。",
+          "boundary": "若目标为全区间的最大值、最小值或值域，优先 F303，另检查端点。"
+        },
+        {
+          "id": "F303",
+          "title": "最大值、最小值与值域",
+          "scope": "求全局最值、值域和取得条件，或由给定的全局最值反求参数。",
+          "boundary": "若全局最值是恒成立参数题的一步，用 F502 为主。"
+        }
+      ],
+      "questionIds": [
+        "FDQ-002",
+        "FDQ-005",
+        "FDQ-006",
+        "FDQ-007",
+        "FDQ-008",
+        "FDQ-009",
+        "FDQ-011",
+        "FDQ-015",
+        "FDQ-016",
+        "FDQ-017",
+        "FDQ-020",
+        "FDQ-021",
+        "FDQ-023",
+        "FDQ-025",
+        "FDQ-027",
+        "FDQ-030",
+        "FDQ-032",
+        "FDQ-033",
+        "FDQ-034",
+        "FDQ-035",
+        "FDQ-036",
+        "FDQ-041",
+        "FDQ-042",
+        "FDQ-046",
+        "FDQ-048",
+        "FDQ-049",
+        "FDQ-051",
+        "FDQ-052",
+        "FDQ-054",
+        "FDQ-056",
+        "FDQ-059",
+        "FDQ-061",
+        "FDQ-064",
+        "FDQ-065",
+        "FDQ-066",
+        "FDQ-067",
+        "FDQ-072",
+        "FDQ-075",
+        "FDQ-076",
+        "FDQ-077",
+        "FDQ-078"
+      ]
+    },
+    {
+      "id": "FD-04",
+      "title": "零点与方程",
+      "order": 4,
+      "knowledgeIds": [
+        "F401",
+        "F402",
+        "F403"
+      ],
+      "sections": [
+        {
+          "id": "F401",
+          "title": "零点的存在与定位",
+          "scope": "通过连续性、端点异号、单调性等证明零点存在或把它定位在具体区间。",
+          "boundary": "从参数判断根数或用极值控制多处分支时，优先 F402。"
+        },
+        {
+          "id": "F402",
+          "title": "零点个数与图象交点",
+          "scope": "讨论根数、交点数和参数，核对开区间端点、极值处重合或分母挖点。",
+          "boundary": "已有多根，重点在于根间等式、不等式或等高点比较时，用 F403。"
+        },
+        {
+          "id": "F403",
+          "title": "多个零点之间的关系",
+          "scope": "通过同值、换元、镜像或消参，证明根之间或根与极值点之间的关系。",
+          "boundary": "单纯判断某区间有没有根用 F401，确定有几个根用 F402。"
+        }
+      ],
+      "questionIds": [
+        "FDQ-002",
+        "FDQ-009",
+        "FDQ-017",
+        "FDQ-027",
+        "FDQ-028",
+        "FDQ-031",
+        "FDQ-033",
+        "FDQ-040",
+        "FDQ-043",
+        "FDQ-048",
+        "FDQ-052",
+        "FDQ-060",
+        "FDQ-064",
+        "FDQ-065",
+        "FDQ-068",
+        "FDQ-071",
+        "FDQ-072",
+        "FDQ-076",
+        "FDQ-077",
+        "FDQ-078"
+      ]
+    },
+    {
+      "id": "FD-05",
+      "title": "不等式与参数",
+      "order": 5,
+      "knowledgeIds": [
+        "F501",
+        "F502",
+        "F503"
+      ],
+      "sections": [
+        {
+          "id": "F501",
+          "title": "构造函数与不等式证明",
+          "scope": "构造差函数、比较函数或改写不等式，证明给定范围内的不等式。",
+          "boundary": "设问是确定全域成立的参数范围，则 F502 为主。"
+        },
+        {
+          "id": "F502",
+          "title": "恒成立与参数分离",
+          "scope": "把全称条件转成上确界、下确界或差函数的符号，检查严格性与端点。",
+          "boundary": "同时有存在量词且选取的变量须共同满足多条约束时，优先 F503。"
+        },
+        {
+          "id": "F503",
+          "title": "存在性与多变量约束",
+          "scope": "处理固定参数下另择变量、先存在后任意、或多个变量同时满足的条件。",
+          "boundary": "单方程的有解、交点计数和普通零点定位分别按 F401 或 F402 标注。"
+        }
+      ],
+      "questionIds": [
+        "FDQ-003",
+        "FDQ-005",
+        "FDQ-010",
+        "FDQ-014",
+        "FDQ-020",
+        "FDQ-022",
+        "FDQ-025",
+        "FDQ-028",
+        "FDQ-030",
+        "FDQ-032",
+        "FDQ-034",
+        "FDQ-038",
+        "FDQ-042",
+        "FDQ-043",
+        "FDQ-044",
+        "FDQ-049",
+        "FDQ-051",
+        "FDQ-054",
+        "FDQ-056",
+        "FDQ-058",
+        "FDQ-063",
+        "FDQ-068",
+        "FDQ-072",
+        "FDQ-074",
+        "FDQ-075",
+        "FDQ-078"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "FDQ-001",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "偶函数相隔 2 取相反值，从部分二次式反求系数。",
+      "stem": "已知 \\(f\\left( x \\right)\\) 是定义域为 \\(\\R\\) 的偶函数，\\(f\\left( x \\right)+f\\left( x-2 \\right)=0\\)，且当 \\(x\\in \\left[ \\frac{3}{2},3 \\right]\\) 时，\\(f\\left( x \\right)=x^2+ax+b\\)，则",
+      "knowledgeIds": [
+        "F103",
+        "F105"
+      ],
+      "unitIds": [
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国II卷 第8题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国II卷",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L136-L144",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L145-L155"
+      },
+      "review": {
+        "tagRationale": "先用奇偶性推出 f(1)=0，再用平移等式得到 f(3)=0、f(3/2)=f(5/2)，建立两个方程。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(a=-2\\)，\\(b=-3\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(a=-2\\)，\\(b=3\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(a=-4\\)，\\(b=-3\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(a=-4\\)，\\(b=3\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "FDQ-002",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "FILL_BLANK",
+      "title": "两个相向变化的指数项相加，讨论平移后是否有两个零点。",
+      "stem": "若函数 \\(f\\left( x \\right)=2^x+2^{2-x}-m\\) 有两个零点，则 \\(m\\) 的取值范围是\\fillinblank{}.",
+      "knowledgeIds": [
+        "F402",
+        "F303"
+      ],
+      "unitIds": [
+        "FD-04",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国II卷 第13题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国II卷",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L248-L250",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L251-L259"
+      },
+      "review": {
+        "tagRationale": "令 t=2ˣ>0，解 t+4/t=m。最低值为 4，最小值两侧各有一个原像时才有两个不同零点。",
+        "independentCheck": "m>4"
+      },
+      "reference": {
+        "answerText": "\\(\\left( 4,+\\infty \\right)\\)"
+      }
+    },
+    {
+      "id": "FDQ-003",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "由原点横坐标处的切线定系数，再求平移差及对称差恒为正的参数。",
+      "stem": "已知函数 \\(f\\left( x \\right)=x\\e^x+ax+b\\)，曲线 \\(y=f\\left( x \\right)\\) 在点 \\(\\left( 0,f\\left( 0 \\right) \\right)\\) 处的切线方程为 \\(y=-2x+1\\).\n\n\\begin{enumerate}\n\\item 求 \\(a\\)，\\(b\\)；\n\\item 当 \\(x>0\\) 时，\\(f\\left( x+m \\right)-f\\left( x \\right)>m\\)，求 \\(m\\) 的取值范围；\n\\item 当 \\(x>0\\) 时，\\(f\\left( k+x \\right)+f\\left( k-x \\right)>2f\\left( k \\right)\\)，求 \\(k\\) 的最小值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F502",
+        "F501",
+        "F202"
+      ],
+      "unitIds": [
+        "FD-05",
+        "FD-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国II卷 第19题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国II卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L408-L416",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L417-L447"
+      },
+      "review": {
+        "tagRationale": "截距和斜率给出系数。第二问检查 x→0⁺ 及 m≤0，第三问将对称差化为单变量下界，分别核实等号边界。",
+        "independentCheck": "a=−3、b=1；m≥ln4；k 最小为 −2",
+        "priority": "严格不等式与开区间端点，核对 m=ln4、k=−2。"
+      }
+    },
+    {
+      "id": "FDQ-004",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "在 (1,5) 处求一次项与对数项之和的切线。",
+      "stem": "曲线 \\(y=5x+8\\ln x\\) 在点 \\((1,5)\\) 处的切线方程为（\\quad）",
+      "knowledgeIds": [
+        "F202"
+      ],
+      "unitIds": [
+        "FD-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国I卷 第4题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国I卷",
+        "number": 4,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L63-L71",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L72-L79"
+      },
+      "review": {
+        "tagRationale": "由 f′(1)=13 得斜率，再用切点代入点斜式。",
+        "independentCheck": "y=13x−8"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(y=3x+2\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(y=5x\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(y=8x-3\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(y=13x-8\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "FDQ-005",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "已知指数分式的全局最大值为 1，反求分母参数。",
+      "stem": "已知函数 \\(f(x)=\\dfrac{x+2}{\\e^x+a}\\) 的最大值为 \\(1\\)，则 \\(a=\\)（\\quad）",
+      "knowledgeIds": [
+        "F303",
+        "F502"
+      ],
+      "unitIds": [
+        "FD-03",
+        "FD-05"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国I卷 第6题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国I卷",
+        "number": 6,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L101-L109",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L110-L118"
+      },
+      "review": {
+        "tagRationale": "备选参数均为正，可乘以正分母，化成 x+2−eˣ≤a 且取等。辅助函数在 x=0 达到最大值 1。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\dfrac{1}{2}\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(1\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\dfrac{3}{2}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(2\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "FDQ-006",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "从函数值增加的位移集合出发，研究集合包含与单调性。",
+      "stem": "已知函数 \\(f(x)\\) 的定义域为 \\(\\R\\)，且当 \\(x<0\\) 时，\\(f(x)=2^x\\). 对任意 \\(x_0\\in\\R\\)，定义集合 \\(D(x_0)=\\{d\\in\\R \\mid f(x_0+d)>f(x_0)\\}\\).\n\n\\begin{enumerate}\n\\item 若当 \\(x\\ge 0\\) 时，\\(f(x)=1-x\\)，求 \\(D(-1)\\)；\n\\item 若 \\(f(x)\\) 是奇函数，\\(f(x_1)\\le f(x_2)\\)，且 \\(x_1x_2\\ne 0\\)，证明：\\(D(x_2)\\subseteq D(x_1)\\)；\n\\item 设 \\(f(x)\\) 满足：\\circled{1} 若 \\(f(x_1)\\le f(x_2)\\)，则 \\(D(x_2)\\subseteq D(x_1)\\)；\\circled{2} 当 \\(0<x<1\\) 时，\\(f(x)<f(0)\\).\n\\begin{enumerate}\n\\item 证明：\\(f(0)\\ge 1\\)；\n\\item 证明：\\(f(x)\\) 在区间 \\((0,+\\infty)\\) 单调递增．\n\\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F105",
+        "F301",
+        "F103"
+      ],
+      "unitIds": [
+        "FD-01",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国I卷 第19题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国I卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L473-L485",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L486-L566"
+      },
+      "review": {
+        "tagRationale": "按位移后自变量的正负求集合，奇性决定正半轴分支，末问将集合包含还原为函数值顺序并反证。",
+        "independentCheck": "第（1）问 D(−1)=(0,3/2)",
+        "priority": "用位移集合刻画函数，抽查新定义与单调性的主辅边界。"
+      }
+    },
+    {
+      "id": "FDQ-007",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "用函数图象上方点集的并、交，推断最小纵坐标能否取到。",
+      "stem": "对于函数 \\(y=f(x)\\)，\\(x\\in D\\)，设 \\(A_f=\\{(x,y)\\mid y\\ge f(x),x\\in D\\}\\). 对于点集 \\(M\\)，若存在 \\((x_0,y_0)\\in M\\)，使得任取 \\((x,y)\\in M\\)，总有 \\(y\\ge y_0\\)，则称 \\((x_0,y_0)\\) 为“最低点”. 对于函数 \\(y=f(x)\\) 和 \\(y=g(x)\\)，以下说法中正确的是（\\quad）.",
+      "knowledgeIds": [
+        "F105",
+        "F303"
+      ],
+      "unitIds": [
+        "FD-01",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年上海卷（春） 第16题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年上海卷（春）",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai_spring.tex#L235-L243",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai_spring.tex#L244-L251"
+      },
+      "review": {
+        "tagRationale": "分别对定义域错开、交集降低有效定义域等情形构造反例。对并集最低点，利用其归属和同横坐标的曲线点证明。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "若 \\(y=f(x)\\) 和 \\(y=g(x)\\) 都有最小值，则 \\(A_f\\cap A_g\\) 有最低点"
+        },
+        {
+          "id": "B",
+          "text": "若 \\(A_f\\cap A_g\\) 有最低点，则 \\(y=f(x)\\) 和 \\(y=g(x)\\) 都有最小值"
+        },
+        {
+          "id": "C",
+          "text": "若 \\(y=f(x)\\) 或 \\(y=g(x)\\) 有最小值，则 \\(A_f\\cup A_g\\) 有最低点"
+        },
+        {
+          "id": "D",
+          "text": "若 \\(A_f\\cup A_g\\) 有最低点，则 \\(y=f(x)\\) 或 \\(y=g(x)\\) 有最小值"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "FDQ-008",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "按自变量绝对值比较函数值，再判定分段参数和偶性的等价条件。",
+      "stem": "设 \\(f(x)\\) 是定义在 \\(\\R\\) 上的函数. 定义性质 \\(P\\)：若对任意 \\(x_1\\)，\\(x_2\\in\\R\\)，当 \\(|x_1|<|x_2|\\) 时，\\(f(x_1)<f(x_2)\\)，则称函数 \\(f(x)\\) 具有“性质 \\(P\\)”.\n\n\\begin{enumerate}\n\\item 判断函数 \\(f(x)=\\e^x\\) 是否具有“性质 \\(P\\)”；\n\\item 若分段函数\n\\(\nf(x)=\n\\begin{cases}\nax,&x\\le0,\\\\\nx+b,&x>0\n\\end{cases}\n\\)\n具有“性质 \\(P\\)”，求所有满足条件的实数 \\(a\\)，\\(b\\)；\n\\item 已知 \\(f(x)\\) 的值域为 \\([0,1)\\)，且在 \\([0,+\\infty)\\) 上是严格增函数，证明：\\(f(x)\\) 是偶函数的充要条件是 \\(f(x)\\) 具有“性质 \\(P\\)”.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F105",
+        "F103",
+        "F303"
+      ],
+      "unitIds": [
+        "FD-01",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年上海卷（春） 第21题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年上海卷（春）",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai_spring.tex#L379-L395",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai_spring.tex#L396-L417"
+      },
+      "review": {
+        "tagRationale": "分段比较先确定 b=0、a=−1。末问若同一 |x| 的两点取值不同，中间值无法落入值域，形成反证。"
+      }
+    },
+    {
+      "id": "FDQ-009",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "抛物线的一条切线及其垂线都与另一曲线在第一象限无交点。",
+      "stem": "已知 \\( a\\in \\R \\)，函数 \\( f(x)=x^2+ax+3 \\)，\\( g(x)=4x+\\frac{1}{x^2} \\).\n\n\\begin{enumerate}\n\\item 解不等式 \\( f(x)+\\frac{1}{x^2}>g(x) \\)；\n\\item \\( a\\neq 0 \\). \\( l_1 \\) 是 \\( f(x) \\) 在点 \\( \\left( 0,3 \\right) \\) 处的切线，\\( l_2 \\) 是过点 \\( \\left( 0,3 \\right) \\) 且垂直于 \\( l_1 \\) 的直线. \\( g(x) \\) 与 \\( l_1 \\)，\\( l_2 \\) 在第一象限内均无公共点，求 \\( a \\) 的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F402",
+        "F202",
+        "F303"
+      ],
+      "unitIds": [
+        "FD-04",
+        "FD-02",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年上海卷（秋） 第19题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年上海卷（秋）",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai.tex#L306-L313",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai.tex#L314-L328"
+      },
+      "review": {
+        "tagRationale": "先确定两条直线斜率。再把正半轴上的每个交点方程转为三次式，用最小值严格大于 0 检查两组参数。"
+      }
+    },
+    {
+      "id": "FDQ-010",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "三函数的区间排列计数，并选取使排列数满足条件的区间起点。",
+      "stem": "\\( \\left( i,j,k \\right) \\) 是 \\(1\\)，\\(2\\)，\\(3\\) 的一个排列. 对函数 \\( f_1(x) \\)，\\( f_2(x) \\)，\\( f_3(x) \\)，对于任意 \\( x\\in I \\)，都有 \\( f_1(x)\\le f_i(x) \\) 且 \\( f_1(x)+f_2(x)\\le f_i(x)+f_j(x) \\)，则称 \\( \\left( i,j,k \\right) \\) 是关于 \\( f_1(x) \\)，\\( f_2(x) \\)，\\( f_3(x) \\) 的一个 \\(I\\) 排列. 关于 \\( f_1(x) \\)，\\( f_2(x) \\)，\\( f_3(x) \\) 的 \\(I\\) 排列总数记为 \\( n_I \\).\n\n\\begin{enumerate}\n\\item 对 \\( I=\\left[ 3,+\\infty \\right) \\)，\\( f_1(x)=x \\)，\\( f_2(x)=0 \\)，\\( f_3(x)=x^2+1 \\)，判断 \\( \\left( 3,1,2 \\right) \\) 是否为 \\(I\\) 排列；\n\\item 对 \\( I=\\left( 0,+\\infty \\right) \\)，\\( f_1(x)=x-1 \\)，\\( f_2(x)=x+m \\)，\\( f_3(x)=x^2 \\) 满足条件的 \\( n_I=6 \\)，求 \\( m \\) 的取值范围；\n\\item 对任意 \\( x\\in \\left[ 0,+\\infty \\right) \\)，都有 \\( 0<F'(x)<1 \\). 令 \\( I=\\left[ a,+\\infty \\right) \\)，\\( f_1(x)=F'(x) \\)，\\( f_2(x)=\\frac{1}{2}\\left( F'\\left( x+a \\right)+F'\\left( x-a \\right) \\right) \\)，\\( f_3(x)=1-\\e^{-x} \\). 证明：若 \\( F'(x) \\) 严格减，则存在 \\( a>0 \\)，使 \\( n_I\\ge 4 \\)；若 \\( F'(x) \\) 严格增，则存在 \\( a\\in \\left( 0,1 \\right) \\)，\\( n_I\\neq 2 \\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F503",
+        "F105",
+        "F502"
+      ],
+      "unitIds": [
+        "FD-05",
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年上海卷（秋） 第21题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年上海卷（秋）",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai.tex#L370-L378",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai.tex#L379-L411"
+      },
+      "review": {
+        "tagRationale": "展开排列条件为若干函数序关系。末问按导函数的增减性构造 a，以端点次序和单调性控制整段。",
+        "priority": "先选区间起点再要求全区间成立，抽查量词次序。"
+      }
+    },
+    {
+      "id": "FDQ-011",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "从给出的解析式中找出既为奇函数又在定义域上严格递增的一个。",
+      "stem": "下列函数 \\( f(x) \\) 是奇函数且在定义域上单调递增的是（\\quad）",
+      "knowledgeIds": [
+        "F103",
+        "F301"
+      ],
+      "unitIds": [
+        "FD-01",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年北京卷 第5题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年北京卷",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/beijing.tex#L77-L85",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/beijing.tex#L86-L94"
+      },
+      "review": {
+        "tagRationale": "先检查定义域关于原点对称及 f(−x)=−f(x)，再核对严格递增和跨分支的顺序。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\( f(x)=\\frac{1}{x^2+1} \\)"
+        },
+        {
+          "id": "B",
+          "text": "\\( f(x)=\\sin x \\)"
+        },
+        {
+          "id": "C",
+          "text": "\\( f(x)=2^{-x}-2^x \\)"
+        },
+        {
+          "id": "D",
+          "text": "\\( f(x)=\\ln \\frac{5+x}{5-x} \\)"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "FDQ-012",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "由带三角振荡的部分图象判断解析式。",
+      "stem": "函数 \\(f(x)\\) 的部分图象如图所示，则 \\(f(x)\\) 的解析式可能为（\\quad）\n\n\\texfigure[float=auto]{img_repaint/2026/tianjin/q4_fig1.tex}",
+      "knowledgeIds": [
+        "F104",
+        "F102"
+      ],
+      "unitIds": [
+        "FD-01"
+      ],
+      "figures": [
+        {
+          "id": "fdq-012-figure-1-v1",
+          "file": "figures/fdq-012-figure-1-v1.png",
+          "width": 476,
+          "height": 425,
+          "sha256": "a8ed4f27a618aba53803f32e7ee2e196b2f38be0e58a09889314096a52e4509c",
+          "alt": "2026年天津卷 第4题配图",
+          "caption": "题图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2026/tianjin/q4_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2026年天津卷 第4题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年天津卷",
+        "number": 4,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L63-L73",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L74-L83"
+      },
+      "review": {
+        "tagRationale": "图上 x 在原点右侧时先取正值，在接近 1 时取负值。核对各候选函数在这两处的符号。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(x+\\sin \\pi x\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(x-\\sin \\pi x\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(-x+\\sin \\pi x\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(x\\cdot \\sin \\pi x\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "FDQ-013",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "比较绝对值对数作用于三个幂后的大小。",
+      "stem": "已知函数 \\(f(x)=|\\ln x|\\)，若 \\(a=f\\left( 2^{0.3} \\right)\\)，\\(b=f\\left( 3^{0.3} \\right)\\)，\\(c=f\\left( 3^{-0.5} \\right)\\)，则 \\(a\\)，\\(b\\)，\\(c\\) 的大小关系为（\\quad）",
+      "knowledgeIds": [
+        "F102"
+      ],
+      "unitIds": [
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年天津卷 第6题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年天津卷",
+        "number": 6,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L108-L116",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L117-L128"
+      },
+      "review": {
+        "tagRationale": "把三项化为 0.3ln2、0.3ln3、0.5ln3，按底数和正系数比较。",
+        "independentCheck": "a<b<c"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(a<b<c\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(b<a<c\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(c<b<a\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(c<a<b\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "A"
+      }
+    },
+    {
+      "id": "FDQ-014",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "由切线下界控制一串函数值的乘积，再求适用于所有 n 的最大指数。",
+      "stem": "已知 \\(f(x)=\\e^x-\\frac{2}{3}\\sin x\\).\n\n\\begin{enumerate}\n\\item 求曲线 \\(y=f(x)\\) 在点 \\((0,f(0))\\) 处的切线方程；\n\\item 当 \\(x\\in \\left[ -\\frac{1}{3},+\\infty \\right)\\) 时，证明 \\(f(x)\\ge 1+\\frac{x}{3}\\)；\n\\item 求实数 \\(a\\) 的最大可能值，使得 \\(f\\left( \\frac{1}{1} \\right)\\cdot f\\left( \\frac{1}{2} \\right)\\cdot f\\left( \\frac{1}{3} \\right)\\cdots f\\left( \\frac{1}{n} \\right)\\ge (n+1)^a\\) 对任意的 \\(n\\in \\N^*\\) 都成立.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F502",
+        "F501",
+        "F202"
+      ],
+      "unitIds": [
+        "FD-05",
+        "FD-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年天津卷 第20题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年天津卷",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L454-L462",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L463-L507"
+      },
+      "review": {
+        "tagRationale": "先求切线并对切线差求导。乘积下界验证 a=1/3，利用同阶上界排除更大的 a。"
+      }
+    },
+    {
+      "id": "FDQ-015",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "MULTIPLE_CHOICE",
+      "title": "由正半轴解析式和奇性判断负半轴的取值与局部极大值。",
+      "stem": "已知 \\(f(x)\\) 是定义在 \\(\\R\\) 上的奇函数，且当 \\(x>0\\) 时，\\(f(x)=(x^2-3)\\e^x+2\\)，则（\\quad）",
+      "knowledgeIds": [
+        "F103",
+        "F302",
+        "F101"
+      ],
+      "unitIds": [
+        "FD-01",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国II卷 第10题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国II卷",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L233-L241",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L242-L267"
+      },
+      "review": {
+        "tagRationale": "由奇性确定 f(0) 和负支，再在负支用导数变号检验 x=−1。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(f(0)=0\\)"
+        },
+        {
+          "id": "B",
+          "text": "当 \\(x<0\\) 时，\\(f(x)=-(x^2-3)\\e^{-x}-2\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(f(x)\\ge 2\\) 当且仅当 \\(x\\ge \\sqrt3\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(x=-1\\) 是 \\(f(x)\\) 的极大值点"
+        }
+      ],
+      "reference": {
+        "answerText": "ABD"
+      }
+    },
+    {
+      "id": "FDQ-016",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "FILL_BLANK",
+      "title": "含参三次式在 x=2 有极值点，据此求 f(0)。",
+      "stem": "若 \\(x=2\\) 是函数 \\(f(x)=(x-1)(x-2)(x-a)\\) 的极值点，则 \\(f(0)=\\)\\fillinblank{}.",
+      "knowledgeIds": [
+        "F302"
+      ],
+      "unitIds": [
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国II卷 第13题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国II卷",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L333-L335",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L336-L349"
+      },
+      "review": {
+        "tagRationale": "在已有因子 x−2 的条件下，驻点方程给出 a=2，回代验证二重根附近变号。",
+        "independentCheck": "f(0)=−4"
+      },
+      "reference": {
+        "answerText": "\\(-4\\)"
+      }
+    },
+    {
+      "id": "FDQ-017",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "含对数和三次项的函数，比较正零点与两倍极值点。",
+      "stem": "已知函数 \\(f(x)=\\ln(1+x)-x+\\frac12x^2-kx^3\\)，其中 \\(0<k<\\frac13\\).\n\\begin{enumerate}\n\\item 证明：\\(f(x)\\) 在区间 \\((0,+\\infty)\\) 存在唯一的极值点和唯一的零点；\n\\item 设 \\(x_1\\)，\\(x_2\\) 分别为 \\(f(x)\\) 在区间 \\((0,+\\infty)\\) 的极值点和零点.\n    \\begin{enumerate}\n    \\item 设函数 \\(g(t)=f(x_1+t)-f(x_1-t)\\)，证明：\\(g(t)\\) 在区间 \\((0,x_1)\\) 单调递减；\n    \\item 比较 \\(2x_1\\) 与 \\(x_2\\) 的大小，并证明你的结论.\n    \\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F403",
+        "F401",
+        "F301"
+      ],
+      "unitIds": [
+        "FD-04",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国II卷 第18题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国II卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L496-L506",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L507-L569"
+      },
+      "review": {
+        "tagRationale": "先确定唯一正极值点和正零点。构造极值点两侧的函数值差，借其严格递减确定 x₂<2x₁。",
+        "priority": "零点与极值点的位置比较，抽查它和单纯数根的区别。"
+      }
+    },
+    {
+      "id": "FDQ-018",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "用周期 2 和偶性，把负半轴函数值转入给定区间。",
+      "stem": "设 \\(f(x)\\) 是定义在 \\(\\R\\) 上且周期为2的偶函数，当 \\(2 \\le x \\le 3\\) 时，\\(f(x)=5-2x\\)，则 \\(f\\left(-\\frac{3}{4}\\right)=\\)（\\quad）",
+      "knowledgeIds": [
+        "F103",
+        "F101"
+      ],
+      "unitIds": [
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国I卷 第5题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国I卷",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L81-L89",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L90-L98"
+      },
+      "review": {
+        "tagRationale": "把 −3/4 先反射再平移到 11/4，代入已知分支。",
+        "independentCheck": "−1/2"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(-\\frac{1}{2}\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(-\\frac{1}{4}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\frac{1}{4}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\frac{1}{2}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "A"
+      }
+    },
+    {
+      "id": "FDQ-019",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "FILL_BLANK",
+      "title": "给定指数曲线的一条切线，求曲线的竖直平移量。",
+      "stem": "若直线 \\(y = 2x + 5\\) 是曲线 \\(y = \\e^x + x + a\\) 的一条切线，则 \\(a =\\)\\fillinblank{}.",
+      "knowledgeIds": [
+        "F202"
+      ],
+      "unitIds": [
+        "FD-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国I卷 第12题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国I卷",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L492-L494",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L495-L509"
+      },
+      "review": {
+        "tagRationale": "由斜率 2 解得切点横坐标 0，再把切点代入 y=2x+5。",
+        "independentCheck": "a=4"
+      },
+      "reference": {
+        "answerText": "4"
+      }
+    },
+    {
+      "id": "FDQ-020",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "五倍角余弦差的区间最大值，以及选取相位后的全域最优上界。",
+      "stem": "\\begin{enumerate}\n\\item 设函数 \\(f(x) = 5\\cos x - \\cos 5x\\)，求 \\(f(x)\\) 在 \\(\\left[0, \\frac{\\pi}{4}\\right]\\) 的最大值；\n\\item 给定 \\(\\theta \\in (0,\\pi)\\) 和 \\(a \\in \\R\\)，证明：存在 \\(y \\in [a - \\theta, a + \\theta]\\)，使得 \\(\\cos y \\le \\cos \\theta\\)；\n\\item 设 \\(b \\in \\R\\)，若存在 \\(\\varphi \\in \\R\\) 使得 \\(5\\cos x - \\cos (5x + \\varphi) \\le b\\) 对 \\(x \\in \\R\\) 恒成立，求 \\(b\\) 的最小值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F503",
+        "F502",
+        "F303"
+      ],
+      "unitIds": [
+        "FD-05",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国I卷 第19题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国I卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L831-L838",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L839-L916"
+      },
+      "review": {
+        "tagRationale": "第一问求驻点。末问先固定相位，利用中间一问的区间存在性给出统一下界，再给出可取相位。",
+        "priority": "三角函数与解三角形的专题边界，核对相位与全域上界。"
+      }
+    },
+    {
+      "id": "FDQ-021",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "由幂函数经过 (−1,−1) 且在正半轴递减筛选指数。",
+      "stem": "幂函数 \\(y=x^\\alpha\\) 在 \\((0,+\\infty)\\) 上是严格减函数，且经过 \\((-1,-1)\\)，则 \\(\\alpha\\) 的值可能是（\\quad）.",
+      "knowledgeIds": [
+        "F102",
+        "F301"
+      ],
+      "unitIds": [
+        "FD-01",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年上海卷（春） 第14题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年上海卷（春）",
+        "number": 14,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex#L180-L187",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex#L188-L195"
+      },
+      "review": {
+        "tagRationale": "先用正半轴严格递减排除非负指数，再验证负自变量处有实值且函数值为 −1。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(-\\dfrac23\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(-\\dfrac13\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\dfrac13\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(3\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "FDQ-022",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "用上水平集的对称性和嵌套表达偶性及增减性。",
+      "stem": "已知函数 \\(y=f(x)\\) 的定义域是 \\(D\\). 对于 \\(t\\in D\\)，定义集合 \\(S_f(t)=\\{x\\mid f(x)\\ge f(t)\\}\\).\n\\begin{enumerate}\n\\item \\(f(x)=\\log_2x\\)，求 \\(S_f(16)\\)；\n\\item 对于集合 \\(A\\)，若对任意 \\(x\\in A\\) 都有 \\(-x\\in A\\)，则称 \\(A\\) 是对称集. 若 \\(D\\) 是对称集，证明：“函数 \\(y=f(x)\\) 是偶函数”的充要条件是“对任意 \\(t\\in D\\)，\\(S_f(t)\\) 是对称集”；\n\\item 若 \\(x\\in\\R\\)，\\(f(x)=\\e^x-\\dfrac12mx^2\\). 求 \\(m\\) 的取值范围，使得对于任意 \\(t_1<t_2\\in D\\)，都有 \\(S_f(t_2)\\subseteq S_f(t_1)\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F105",
+        "F502",
+        "F103"
+      ],
+      "unitIds": [
+        "FD-01",
+        "FD-05"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年上海卷（春） 第21题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年上海卷（春）",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex#L319-L326",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex#L327-L334"
+      },
+      "review": {
+        "tagRationale": "用 t 自身在上水平集中的事实双向推出偶性和单调性。末问按 x 的正负分离 m 并检查界限。",
+        "sourceNote": "x<0 时 eˣ/x 的上确界为 0，由 x→−∞ 得到，末问范围 [0,e]。"
+      }
+    },
+    {
+      "id": "FDQ-023",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "含对数参数函数何时有局部极大值。",
+      "stem": "已知 \\(f(x)=x^2-(m+2)x+m\\ln x\\)，\\(m\\in\\R\\).\n\\begin{enumerate}\n\\item 若 \\(f(1)=0\\)，求不等式 \\(f(x)\\le x^2-1\\) 的解集；\n\\item 若 \\(f(x)\\) 在 \\((0,+\\infty)\\) 上存在极大值，求 \\(m\\) 的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F302",
+        "F301"
+      ],
+      "unitIds": [
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年上海卷（秋） 第19题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年上海卷（秋）",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai.tex#L381-L387",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai.tex#L388-L414"
+      },
+      "review": {
+        "tagRationale": "导数分子分解为 (2x−m)(x−1)，按两驻点的次序、重合及定义域判断是否由正变负。"
+      }
+    },
+    {
+      "id": "FDQ-024",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "将 3ˣ 的曲线经过横向变换得到 9ˣ 的曲线。",
+      "stem": "为得到函数 \\(y=9^x\\) 的图象，只需把函数 \\(y=3^x\\) 的图象上的所有点",
+      "knowledgeIds": [
+        "F104",
+        "F102"
+      ],
+      "unitIds": [
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年北京卷 第4题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年北京卷",
+        "number": 4,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/beijing.tex#L56-L64",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/beijing.tex#L65-L72"
+      },
+      "review": {
+        "tagRationale": "9ˣ=3²ˣ，故纵坐标保持，对应点横坐标乘以 1/2。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(x\\) 变成原来的 \\(\\dfrac12\\) 倍，\\(y\\) 不变"
+        },
+        {
+          "id": "B",
+          "text": "\\(x\\) 变成原来的 \\(2\\) 倍，\\(y\\) 不变"
+        },
+        {
+          "id": "C",
+          "text": "\\(y\\) 变成原来的 \\(\\dfrac13\\) 倍，\\(x\\) 不变"
+        },
+        {
+          "id": "D",
+          "text": "\\(y\\) 变成原来的 \\(3\\) 倍，\\(x\\) 不变"
+        }
+      ],
+      "reference": {
+        "answerText": "A"
+      }
+    },
+    {
+      "id": "FDQ-025",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "给定导函数，求导函数最值、证明切线位置并求截点表达式的范围。",
+      "stem": "函数 \\(f:(-1,+\\infty)\\to\\R\\)，\\(f(0)=0\\)，\\(f'(x)=\\dfrac{\\ln(1+x)}{1+x}\\)，\\(l_1\\) 为点 \\(A(a,f(a))\\)（\\(a\\ne0\\)）处切线.\n\n\\begin{enumerate}\n    \\item \\(f'(x)\\) 的最大值；\n    \\item 证明：当 \\(-1<a<0\\) 时，除点 \\(A\\) 外曲线 \\(y=f(x)\\) 在 \\(l_1\\) 上方；\n    \\item 若 \\(a>0\\) 时，过 \\(A\\) 且与 \\(l_1\\) 垂直的 \\(l_2\\) 与 \\(l_1\\) 分别交 \\(x\\) 轴于 \\(x_1\\)，\\(x_2\\)，求 \\(\\dfrac{2a-x_1-x_2}{x_2-x_1}\\) 的范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F303",
+        "F202",
+        "F501"
+      ],
+      "unitIds": [
+        "FD-03",
+        "FD-02",
+        "FD-05"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年北京卷 第20题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年北京卷",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/beijing.tex#L432-L440",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/beijing.tex#L441-L495"
+      },
+      "review": {
+        "tagRationale": "先研究 f′ 的大小。用切线差的符号比较位置，末问用 f′ 的取值控制截点比式。"
+      }
+    },
+    {
+      "id": "FDQ-026",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "从关于 y 轴对称、在 x=±1 两侧分支异号的图象选解析式。",
+      "stem": "已知函数 \\(y=f(x)\\) 的图象如下，则 \\(f(x)\\) 的解析式可能为（\\quad）\n\n\\texfigure[float=auto]{img_repaint/2025/tianjin/q3_fig1.tex}",
+      "knowledgeIds": [
+        "F104",
+        "F103",
+        "F101"
+      ],
+      "unitIds": [
+        "FD-01"
+      ],
+      "figures": [
+        {
+          "id": "fdq-026-figure-1-v1",
+          "file": "figures/fdq-026-figure-1-v1.png",
+          "width": 669,
+          "height": 602,
+          "sha256": "7aca7505629da8887e47ef295da15e87e58777b556ca85bcebeb5e25cfd9e187",
+          "alt": "2025年天津卷 第3题配图",
+          "caption": "题图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2025/tianjin/q3_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2025年天津卷 第3题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年天津卷",
+        "number": 3,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L41-L51",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L52-L59"
+      },
+      "review": {
+        "tagRationale": "先排除奇函数，再以 0<x<1 与 x>1 的符号区分剩余两个绝对值分式。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(f(x)=\\frac{x}{1-|x|}\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(f(x)=\\frac{x}{|x|-1}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(f(x)=\\frac{|x|}{1-x^2}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(f(x)=\\frac{|x|}{x^2-1}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "FDQ-027",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "定位递减指数项与平方根之差的唯一零点。",
+      "stem": "函数 \\(f(x)=0.3^x-\\sqrt{x}\\) 的零点所在区间是（\\quad）",
+      "knowledgeIds": [
+        "F401",
+        "F301",
+        "F102"
+      ],
+      "unitIds": [
+        "FD-04",
+        "FD-03",
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年天津卷 第7题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年天津卷",
+        "number": 7,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L115-L123",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L124-L131"
+      },
+      "review": {
+        "tagRationale": "两项单调方向相反，差函数严格递减。直接比较 f(0.3)>0 与 f(0.5)<0，锁定所给区间。",
+        "independentCheck": "唯一零点在 (0.3,0.5)",
+        "priority": "在 (0.3,0.5) 定位根，抽查 F401 的边界。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\((0,0.3)\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\((0.3,0.5)\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\((0.5,1)\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\((1,2)\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "FDQ-028",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "三零点条件下，用对数换元证明三个根的组合满足上界。",
+      "stem": "已知 \\(f(x)=ax-(\\ln x)^2\\).\n\\begin{enumerate}\n\\item 当 \\(a=1\\) 时，求 \\(f(x)\\) 在点 \\((1,f(1))\\) 处的切线方程；\n\\item 当 \\(f(x)\\) 有三个零点 \\(x_1<x_2<x_3\\) 时，\n\\begin{enumerate}\n    \\item 求 \\(a\\) 的取值范围；\n    \\item 证明 \\((\\ln x_2-\\ln x_1)\\cdot \\ln x_3<\\frac{4\\e}{\\e-1}\\).\n\\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F403",
+        "F402",
+        "F501"
+      ],
+      "unitIds": [
+        "FD-04",
+        "FD-05"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年天津卷 第20题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年天津卷",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L327-L337",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L338-L350"
+      },
+      "review": {
+        "tagRationale": "把零点改写为 a=(ln x)²/x 的等高点并分段定位。令 tᵢ=ln xᵢ 后消 a，对根乘积作界。"
+      }
+    },
+    {
+      "id": "FDQ-029",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "求指数三角分式的切线与两坐标轴围成的三角形面积。",
+      "stem": "设函数 \\( f(x)=\\dfrac{\\e^x+2\\sin x}{1+x^2} \\)，则曲线 \\( y=f(x) \\) 在 \\( (0,1) \\) 处的切线与两坐标轴围成的三角形的面积为（\\quad）",
+      "knowledgeIds": [
+        "F202"
+      ],
+      "unitIds": [
+        "FD-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年全国甲卷（理） 第6题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年全国甲卷（理）",
+        "number": 6,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_science.tex#L133-L141",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_science.tex#L142-L168"
+      },
+      "review": {
+        "tagRationale": "求 f(0)=1 与 f′(0)=3，再用横、纵截距的绝对值求面积。",
+        "independentCheck": "面积 1/6"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\( \\dfrac{1}{6} \\)"
+        },
+        {
+          "id": "B",
+          "text": "\\( \\dfrac{1}{3} \\)"
+        },
+        {
+          "id": "C",
+          "text": "\\( \\dfrac{1}{2} \\)"
+        },
+        {
+          "id": "D",
+          "text": "\\( \\dfrac{2}{3} \\)"
+        }
+      ],
+      "reference": {
+        "answerText": "A"
+      }
+    },
+    {
+      "id": "FDQ-030",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "含对数的表达式在 x≥0 上恒非负，求参数可取范围。",
+      "stem": "已知函数 \\( f(x)=(1-ax)\\ln(1+x)-x \\).\n\n\\begin{enumerate}\n\\item 当 \\( a=-2 \\) 时，求 \\( f(x) \\) 的极值；\n\\item 当 \\( x\\ge 0 \\) 时，\\( f(x)\\ge 0 \\) 恒成立，求 \\( a \\) 的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F502",
+        "F302",
+        "F501"
+      ],
+      "unitIds": [
+        "FD-05",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年全国甲卷（理） 第21题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年全国甲卷（理）",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_science.tex#L712-L719",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_science.tex#L720-L765"
+      },
+      "review": {
+        "tagRationale": "固定参数先求极值。恒成立部分考查 f′(0)=0 附近的二阶符号，结合 f′ 的单调性判定边界。"
+      }
+    },
+    {
+      "id": "FDQ-031",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "两曲线在对称开区间内恰有一个交点，据此求参数。",
+      "stem": "设函数 \\(f(x)=a(x+1)^2-1\\)，\\(g(x)=\\cos x+2ax\\)，当 \\(x\\in(-1,1)\\) 时，曲线 \\(y=f(x)\\) 与 \\(y=g(x)\\) 恰有一个交点，则 \\(a=\\)（\\quad）",
+      "knowledgeIds": [
+        "F402",
+        "F103"
+      ],
+      "unitIds": [
+        "FD-04",
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考II卷 第6题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考II卷",
+        "number": 6,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L142-L150",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L151-L177"
+      },
+      "review": {
+        "tagRationale": "消去共同的一次项，交点方程为偶函数等式，唯一交点只能在 x=0，最后回代验证。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(-1\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\frac12\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(1\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(2\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "FDQ-032",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "线性因子与对数因子的乘积在定义域恒非负，再最小化参数平方和。",
+      "stem": "设函数 \\(f(x)=(x+a)\\ln(x+b)\\)，若 \\(f(x)\\ge 0\\)，则 \\(a^2+b^2\\) 的最小值为（\\quad）",
+      "knowledgeIds": [
+        "F502",
+        "F303"
+      ],
+      "unitIds": [
+        "FD-05",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考II卷 第8题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考II卷",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L212-L220",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L221-L242"
+      },
+      "review": {
+        "tagRationale": "对数因子在 x=1−b 变号，线性因子须在同一点由负变正，由 b=a+1 得平方和最小值。",
+        "independentCheck": "最小值 1/2"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\frac18\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\frac14\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\frac12\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(1\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "FDQ-033",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "MULTIPLE_CHOICE",
+      "title": "含参三次函数的局部极值、三个零点与对称中心判断。",
+      "stem": "设函数 \\(f(x)=2x^3-3ax^2+1\\)，则（\\quad）",
+      "knowledgeIds": [
+        "F302",
+        "F402",
+        "F103"
+      ],
+      "unitIds": [
+        "FD-03",
+        "FD-04",
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考II卷 第11题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考II卷",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L303-L311",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L312-L330"
+      },
+      "review": {
+        "tagRationale": "导数分解给出驻点 0、a。用驻点函数值和端点符号数根，再用平移后的三次式检查对称性。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "当 \\(a>1\\) 时，\\(f(x)\\) 有三个零点"
+        },
+        {
+          "id": "B",
+          "text": "当 \\(a<0\\) 时，\\(x=0\\) 是 \\(f(x)\\) 的极大值点"
+        },
+        {
+          "id": "C",
+          "text": "存在 \\(a\\)，\\(b\\)，使得 \\(x=b\\) 为曲线 \\(y=f(x)\\) 的对称轴"
+        },
+        {
+          "id": "D",
+          "text": "存在 \\(a\\)，使得点 \\((1,f(1))\\) 为曲线 \\(y=f(x)\\) 的对称中心"
+        }
+      ],
+      "reference": {
+        "answerText": "AD"
+      }
+    },
+    {
+      "id": "FDQ-034",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "指数函数须有极小值且该值为负，求参数。",
+      "stem": "已知函数 \\(f(x)=\\e^x-ax-a^3\\).\n\\begin{enumerate}\n\\item 当 \\(a=1\\) 时，求曲线 \\(y=f(x)\\) 在点 \\((1,f(1))\\) 处的切线方程；\n\\item 若 \\(f(x)\\) 有极小值，且极小值小于 0，求 \\(a\\) 的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F302",
+        "F202",
+        "F501"
+      ],
+      "unitIds": [
+        "FD-03",
+        "FD-02",
+        "FD-05"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考II卷 第16题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考II卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L448-L454",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L455-L490"
+      },
+      "review": {
+        "tagRationale": "由 eˣ=a 确定驻点存在且导数变号，再将极小值的符号化为参数函数的单调问题。"
+      }
+    },
+    {
+      "id": "FDQ-035",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "使二次式与指数对数式拼接后在整个实轴递增。",
+      "stem": "已知函数\n\\(f(x)=\\begin{cases}\n-x^2-2ax-a, & x<0,\\\\\n\\e^x+\\ln(x+1), & x\\ge 0\n\\end{cases}\\)\n在 \\(\\R\\) 上单调递增，则 \\(a\\) 取值范围为（\\quad）",
+      "knowledgeIds": [
+        "F301",
+        "F101"
+      ],
+      "unitIds": [
+        "FD-03",
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考I卷 第6题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考I卷",
+        "number": 6,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L139-L152",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L153-L174"
+      },
+      "review": {
+        "tagRationale": "既要检查左支的导数符号，也要比较左极限 −a 与右端点值 1，联立得到闭区间。",
+        "independentCheck": "a∈[−1,0]",
+        "priority": "分段内部递增之外，还要核对拼接点的左右值。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\((-\\infty,0]\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\([-1,0]\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\([-1,1]\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\([0,+\\infty)\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "FDQ-036",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "MULTIPLE_CHOICE",
+      "title": "判断因式分解三次函数的极值和两个变形自变量的函数值关系。",
+      "stem": "设函数\n\\(f(x)=(x-1)^2(x-4)\\)\n，则（\\quad）",
+      "knowledgeIds": [
+        "F302",
+        "F301"
+      ],
+      "unitIds": [
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考I卷 第10题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考I卷",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L270-L280",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L281-L294"
+      },
+      "review": {
+        "tagRationale": "驻点 x=1、3 划分单调区间。对落在不同分支的一组自变量直接计算函数值差。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(x=3\\) 是 \\(f(x)\\) 的极小值点"
+        },
+        {
+          "id": "B",
+          "text": "当 \\(0<x<1\\) 时，\\(f(x)<f(x^2)\\)"
+        },
+        {
+          "id": "C",
+          "text": "当 \\(1<x<2\\) 时，\\(-4<f(2x-1)<0\\)"
+        },
+        {
+          "id": "D",
+          "text": "当 \\(-1<x<0\\) 时，\\(f(2-x)>f(x)\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "ACD"
+      }
+    },
+    {
+      "id": "FDQ-037",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "FILL_BLANK",
+      "title": "两条曲线共用一条切线，第一条曲线的切点给定。",
+      "stem": "若曲线 \\(y=\\e^x+x\\) 在点 \\((0,1)\\) 处的切线也是曲线 \\(y=\\ln(x+1)+a\\) 的切线，则 \\(a=\\)\\fillinblank{}.",
+      "knowledgeIds": [
+        "F203",
+        "F202"
+      ],
+      "unitIds": [
+        "FD-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考I卷 第13题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考I卷",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L363-L365",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L366-L379",
+        "verifiedQuestionUrl": "https://gaokaohub.com/q/item/140030500426860.html",
+        "correction": "按原卷恢复公切线条件。给出的点是第一条曲线的切点。"
+      },
+      "review": {
+        "tagRationale": "先在 (0,1) 求得 y=2x+1，再在对数曲线上按斜率 2 另求切点，并令其落在该直线上。",
+        "independentCheck": "a=ln2，第二切点为 (−1/2,0)",
+        "priority": "对照原卷，分别标出两条曲线各自的切点。"
+      },
+      "reference": {
+        "answerText": "\\(\\ln2\\)"
+      }
+    },
+    {
+      "id": "FDQ-038",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "对数分式加多项式满足指定的严格阈值区间，求参数。",
+      "stem": "已知函数\n\\(f(x)=\\ln\\frac{x}{2-x}+ax+b(x-1)^3\\)（\\(x\\in(0,2)\\)）.\n\\begin{enumerate}\n\\item 若 \\(b=0\\) 且 \\(f'(x)\\ge0\\)，求 \\(a\\) 的最小值；\n\\item 证明：曲线 \\(y=f(x)\\) 关于点 \\((1,a)\\) 中心对称；\n\\item 若 \\(f(x)>-2\\) 当且仅当 \\(1<x<2\\)，求 \\(b\\) 的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F502",
+        "F103",
+        "F501"
+      ],
+      "unitIds": [
+        "FD-05",
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考I卷 第18题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考I卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L540-L548",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L549-L570"
+      },
+      "review": {
+        "tagRationale": "平移到 x=1 后用奇对称和连续性固定 a。把正半段的严格条件化为 b 的下界，并验证边界可取。"
+      }
+    },
+    {
+      "id": "FDQ-039",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "FILL_BLANK",
+      "title": "确定底数为 2 的对数函数的定义域。",
+      "stem": "函数 \\(y=\\log_2 x\\) 的定义域为\\fillinblank{} .",
+      "knowledgeIds": [
+        "F101"
+      ],
+      "unitIds": [
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年上海卷（春） 第1题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年上海卷（春）",
+        "number": 1,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai_spring.tex#L5-L7",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai_spring.tex#L8-L15"
+      },
+      "review": {
+        "tagRationale": "真数须为正，直接得到 x>0。"
+      },
+      "reference": {
+        "answerText": "\\(\\left(0,+\\infty\\right)\\)"
+      }
+    },
+    {
+      "id": "FDQ-040",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "依据逐段求导的规则延展指数函数和幂函数，再判断和斜直线的无限交点。",
+      "stem": "现定义如下：当 \\(x\\in(n,n+1)\\) 时（\\(n\\in \\N\\)），若 \\(f(x+1)=f'(x)\\)，则称 \\(f(x)\\) 为延展函数. 已知当 \\(x\\in(0,1)\\) 时，\\(g(x)=\\e^x\\)，且 \\(h(x)=x^{10}\\)，且 \\(g(x)\\)，\\(h(x)\\) 均为延展函数，则以下结论（\\quad）.\n\n\\begin{circlelist}\n\\item 存在 \\(y=kx+b\\)（\\(k\\)，\\(b\\in\\R\\)，\\(k\\)，\\(b\\ne 0\\)）与 \\(y=g(x)\\) 有无穷多个交点；\n\\item 存在 \\(y=kx+b\\)（\\(k\\)，\\(b\\in\\R\\)，\\(k\\)，\\(b\\ne 0\\)）与 \\(y=h(x)\\) 有无穷多个交点.\n\\end{circlelist}",
+      "knowledgeIds": [
+        "F201",
+        "F105",
+        "F402"
+      ],
+      "unitIds": [
+        "FD-02",
+        "FD-01",
+        "FD-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年上海卷（春） 第16题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年上海卷（春）",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai_spring.tex#L209-L222",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai_spring.tex#L223-L230"
+      },
+      "review": {
+        "tagRationale": "每延展一段就多求一阶导数。指数段同形且有界，幂函数在第九次延展后成为非水平直线段。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "（1）（2）都成立"
+        },
+        {
+          "id": "B",
+          "text": "（1）（2）都不成立"
+        },
+        {
+          "id": "C",
+          "text": "（1）成立（2）不成立"
+        },
+        {
+          "id": "D",
+          "text": "（1）不成立（2）成立"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "FDQ-041",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "比较自变量在分界点左右时的差值集合，并由集合关系反推偶性。",
+      "stem": "记 \\(M(a)=\\{t\\mid t=f(x)-f(a),x\\ge a\\}\\)，\\(L(a)=\\{t\\mid t=f(x)-f(a),x\\le a\\}\\).\n\n\\begin{enumerate}\n\\item 若 \\(f(x)=x^2+1\\)，求 \\(M(1)\\) 和 \\(L(1)\\)；\n\\item 若 \\(f(x)=x^3-3x^2\\)，求证：对于任意 \\(a\\in\\R\\)，都有 \\(M(a)\\subseteq[-4,+\\infty)\\)，且存在 \\(a\\)，使得 \\(-4\\in M(a)\\).\n\\item 已知定义在 \\(\\R\\) 上的 \\(f(x)\\) 有最小值，求证“\\(f(x)\\) 是偶函数”的充要条件是“对于任意正实数 \\(c\\)，均有 \\(M(-c)=L(c)\\)”.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F105",
+        "F303",
+        "F103"
+      ],
+      "unitIds": [
+        "FD-01",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年上海卷（春） 第21题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年上海卷（春）",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai_spring.tex#L305-L313",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai_spring.tex#L314-L335"
+      },
+      "review": {
+        "tagRationale": "把集合看作单侧区间的值域。第二问用三次函数极值给出下界，末问借全域最小值联系两侧集合。"
+      }
+    },
+    {
+      "id": "FDQ-042",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "用距离平方定义最近点，并研究一对动点是否可有共同的最近点。",
+      "stem": "设 \\(D\\) 是 \\(\\R\\) 的一个非空子集，\\(y=f(x)\\) 是定义在 \\(D\\) 上的函数. 对于点 \\(M(a,b)\\)，记 \\(s(x)=(x-a)^2+\\left( f(x)-b \\right)^2\\). 若对于点 \\(P(x_0,f(x_0))\\)，函数 \\(y=s(x)\\) 在 \\(x=x_0\\) 处取得最小值，则称 \\(P\\) 是 \\(M\\) 的 \\(f\\) 最近点.\n\n\\begin{enumerate}\n\\item 对于 \\(f(x)=\\frac{1}{x}\\)，\\(M(0,0)\\)，\\(D=(0,+\\infty)\\)，求证：存在 \\(M\\) 的 \\(f\\) 最近点；\n\\item 对于 \\(f(x)=\\e^x\\)，\\(M(1,0)\\)，\\(D=\\R\\)，若曲线 \\(y=f(x)\\) 上一点 \\(P\\) 满足 \\(MP\\) 垂直于 \\(y=f(x)\\) 在点 \\(P(x_0,f(x_0))\\) 处的切线，则 \\(P\\) 是否为 \\(M\\) 的 \\(f\\) 最近点？\n\\item 已知 \\(D=\\R\\)，\\(y=f(x)\\) 的导函数为 \\(y=f'(x)\\)，且 \\(y=g(x)\\) 在 \\(\\R\\) 上的函数值恒正. 对任意 \\(t\\in \\R\\)，点 \\(M_1\\) 的坐标为 \\((t-1,f(t)-g(t))\\)，点 \\(M_2\\) 的坐标为 \\((t+1,f(t)+g(t))\\). 若对任意的 \\(t\\in \\R\\)，总存在 \\(y=f(x)\\) 上一点 \\(P\\)，使得 \\(P\\) 既是 \\(M_1\\) 的 \\(f\\) 最近点，又是 \\(M_2\\) 的 \\(f\\) 最近点，试求 \\(y=f(x)\\) 的单调性.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F503",
+        "F303",
+        "F301"
+      ],
+      "unitIds": [
+        "FD-05",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年上海卷（秋） 第21题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年上海卷（秋）",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai.tex#L587-L595",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai.tex#L596-L656"
+      },
+      "review": {
+        "tagRationale": "先判定最小值和驻点。对共同最近点把两条最小性不等式相加锁定横坐标，再由两条驻点等式推出单调性。"
+      }
+    },
+    {
+      "id": "FDQ-043",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "利用切线截距构造面积比方程并确定满足条件的点数。",
+      "stem": "设函数 \\(f(x)=x+k\\ln(1+x)\\)（\\(k\\ne 0\\)），直线 \\(l\\) 是曲线 \\(y=f(x)\\) 在点 \\((t,f(t))\\)（\\(t>0\\)）处的切线.\n\n\\begin{enumerate}\n\\item 当 \\(k=-1\\) 时，求 \\(f(x)\\) 的单调区间；\n\\item 求证：\\(l\\) 不经过点 \\((0,0)\\)；\n\\item 当 \\(k=1\\) 时，设点 \\(A(t,f(t))\\)（\\(t>0\\)），\\(C(0,f(t))\\)，\\(O(0,0)\\)，\\(B\\) 为 \\(l\\) 与 \\(y\\) 轴的交点，\\(S_{\\triangle ACO}\\) 与 \\(S_{\\triangle ABO}\\) 分别表示 \\(\\triangle ACO\\) 与 \\(\\triangle ABO\\) 的面积. 是否存在点 \\(A\\) 使得 \\(2S_{\\triangle ACO}=15S_{\\triangle ABO}\\) 成立？若存在，这样的点 \\(A\\) 有几个？\n\\end{enumerate}\n\n（参考数据：\\(1.09<\\ln 3<1.10\\)，\\(1.60<\\ln 5<1.61\\)，\\(1.94<\\ln 7<1.95\\)）",
+      "knowledgeIds": [
+        "F402",
+        "F202",
+        "F501"
+      ],
+      "unitIds": [
+        "FD-04",
+        "FD-02",
+        "FD-05"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年北京卷 第20题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年北京卷",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/beijing.tex#L351-L361",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/beijing.tex#L362-L369"
+      },
+      "review": {
+        "tagRationale": "求出切线纵截距，用辅助函数排除过原点。末问把面积比化为正 t 的零点问题，并分段判定根数。"
+      }
+    },
+    {
+      "id": "FDQ-044",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "对数函数在区间内恒压住含参表达式，再证明两个函数值间的界。",
+      "stem": "设函数 \\(f(x)=x\\ln x\\).\n\\begin{enumerate}\n    \\item 求 \\(f(x)\\) 图象上点 \\((1,f(1))\\) 处的切线方程；\n    \\item 若 \\(f(x)\\ge a(x-\\sqrt{x})\\) 在 \\(x\\in(0,+\\infty)\\) 时恒成立，求 \\(a\\) 的值；\n    \\item 若 \\(x_1\\)，\\(x_2\\in(0,1)\\)，证明 \\(|f(x_1)-f(x_2)|\\le |x_1-x_2|^{\\frac{1}{2}}\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F502",
+        "F501",
+        "F202"
+      ],
+      "unitIds": [
+        "FD-05",
+        "FD-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年天津卷 第20题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年天津卷",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/tianjin.tex#L682-L689",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/tianjin.tex#L690-L790"
+      },
+      "review": {
+        "tagRationale": "先求 x=1 的切线，利用 x−√x 在 1 两侧变号锁定系数。另构造差函数刻画任意两点的变化。"
+      }
+    },
+    {
+      "id": "FDQ-045",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "含参数的指数分式为偶函数，求指数参数。",
+      "stem": "已知 \\(f(x)=\\frac{x \\e^x}{\\e^{ax}-1}\\)，若 \\(f(x)\\) 为偶函数，则 \\(a=\\)（\\quad）",
+      "knowledgeIds": [
+        "F103",
+        "F102"
+      ],
+      "unitIds": [
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国乙卷（理） 第4题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国乙卷（理）",
+        "number": 4,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_b_science.tex#L64-L72",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_b_science.tex#L73-L80"
+      },
+      "review": {
+        "tagRationale": "将 f(−x) 通分成与 f(x) 同一分母，再由分子指数相等求参数并回验定义域。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(-2\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(-1\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(1\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(2\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "FDQ-046",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "带对数因子的函数含参极值，另求倒数换元后的对称轴。",
+      "stem": "已知\n\\(f(x)=\\left( \\frac1x+a \\right)\\ln(1+x)\\).\n\n\\begin{enumerate}\n\\item 当 \\(a=-1\\) 时，求曲线 \\(y=f(x)\\) 在点 \\((1,f(1))\\) 处的切线方程；\n\\item 是否存在 \\(a\\)，\\(b\\)，使得曲线 \\(y=f\\left( \\frac1x \\right)\\) 关于直线 \\(x=b\\) 对称，若存在，求 \\(a\\)，\\(b\\) 的值，若不存在，说明理由；\n\\item 若 \\(f(x)\\) 在 \\((0,+\\infty)\\) 存在极值，求 \\(a\\) 的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F302",
+        "F103",
+        "F202"
+      ],
+      "unitIds": [
+        "FD-03",
+        "FD-01",
+        "FD-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国乙卷（理） 第21题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国乙卷（理）",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_b_science.tex#L346-L355",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_b_science.tex#L356-L359"
+      },
+      "review": {
+        "tagRationale": "先使用导数给出切线，换元时检查对称定义域，再把极值条件写成导数变号与参数界。"
+      }
+    },
+    {
+      "id": "FDQ-047",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "比较三个自变量代入以平方差作指数的函数后的大小。",
+      "stem": "已知函数 \\(f(x)=\\e^{-\\left(x-1\\right)^2}\\). 记 \\(a=f\\left(\\dfrac{\\sqrt{2}}{2}\\right)\\)，\\(b=f\\left(\\dfrac{\\sqrt{3}}{2}\\right)\\)，\\(c=f\\left(\\dfrac{\\sqrt{6}}{2}\\right)\\)，则（\\quad）",
+      "knowledgeIds": [
+        "F102"
+      ],
+      "unitIds": [
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国甲卷（文） 第11题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国甲卷（文）",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_liberal.tex#L187-L195",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_liberal.tex#L196-L203"
+      },
+      "review": {
+        "tagRationale": "比较三个自变量到 1 的距离。因指数为距离平方的相反数，距离顺序决定函数值。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(b>c>a\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(b>a>c\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(c>b>a\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(c>a>b\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "A"
+      }
+    },
+    {
+      "id": "FDQ-048",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "平移余弦函数后，计算图象与斜直线的交点数。",
+      "stem": "函数 \\( y=f(x) \\) 的图象由函数 \\( y=\\cos\\left( 2x+\\frac{\\pi}{6} \\right) \\) 的图象向左平移 \\( \\frac{\\pi}{6} \\) 个单位长度得到，则 \\( y=f(x) \\) 的图象与直线 \\( y=\\frac12x-\\frac12 \\) 的交点个数为（\\quad）",
+      "knowledgeIds": [
+        "F402",
+        "F104",
+        "F301"
+      ],
+      "unitIds": [
+        "FD-04",
+        "FD-01",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国甲卷（理） 第10题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国甲卷（理）",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L196-L204",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L205-L226"
+      },
+      "review": {
+        "tagRationale": "先化为 −sin2x。用振幅把交点限制在有限区间，再对差函数分段验证根的个数。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "FDQ-049",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "三角分式中的线性系数使严格不等式在开区间恒成立。",
+      "stem": "已知函数 \\( f(x)=ax-\\frac{\\sin x}{\\cos^3x} \\)，\\( x\\in\\left( 0,\\frac{\\pi}{2} \\right) \\).\n\n\\begin{enumerate}\n\\item 当 \\( a=8 \\) 时，讨论 \\( f(x) \\) 的单调性；\n\\item 若 \\( f(x)<\\sin2x \\) 恒成立，求 \\( a \\) 的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F502",
+        "F301",
+        "F501"
+      ],
+      "unitIds": [
+        "FD-05",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国甲卷（理） 第21题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国甲卷（理）",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L537-L544",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L545-L571"
+      },
+      "review": {
+        "tagRationale": "用 cos²x 换元判断导数符号，先证明临界参数 a=3 可行，再用 x→0⁺ 排除更大的值。"
+      }
+    },
+    {
+      "id": "FDQ-050",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "根据对数商的定义域和倒数关系确定偶函数参数。",
+      "stem": "若函数 \\(f(x)=(x+a)\\ln\\frac{2x-1}{2x+1}\\) 为偶函数，则 \\(a=\\)（\\quad）",
+      "knowledgeIds": [
+        "F103",
+        "F101"
+      ],
+      "unitIds": [
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考II卷 第4题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考II卷",
+        "number": 4,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L65-L73",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L74-L82"
+      },
+      "review": {
+        "tagRationale": "定义域为 |x|>1/2，x 换成 −x 时对数变号。乘积为偶函数须有 a=0。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(-1\\)"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\dfrac12\\)"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "FDQ-051",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "要求指数项与负对数项之和在开区间严格递增，求参数下界。",
+      "stem": "已知函数 \\(f(x)=a\\e^x-\\ln x\\) 在区间 \\((1,2)\\) 单调递增，则 \\(a\\) 的最小值为（\\quad）",
+      "knowledgeIds": [
+        "F301",
+        "F502"
+      ],
+      "unitIds": [
+        "FD-03",
+        "FD-05"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考II卷 第6题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考II卷",
+        "number": 6,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L106-L114",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L115-L122"
+      },
+      "review": {
+        "tagRationale": "使导数在整个 (1,2) 非负，将 a 与 1/(xeˣ) 比较，左端上确界为 1/e。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\e^2\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\e\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\e^{-1}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\e^{-2}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "FDQ-052",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "MULTIPLE_CHOICE",
+      "title": "判断含三个参数的对数有理式同时存在局部极大值和极小值的必要条件。",
+      "stem": "若函数 \\(f(x)=a\\ln x+\\frac{b}{x}+\\frac{c}{x^2}\\)（\\(a\\ne 0\\)） 既有极大值也有极小值，则（\\quad）",
+      "knowledgeIds": [
+        "F302",
+        "F402"
+      ],
+      "unitIds": [
+        "FD-03",
+        "FD-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考II卷 第11题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考II卷",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L229-L237",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L238-L251"
+      },
+      "review": {
+        "tagRationale": "乘去正分母后，要求导数分子二次式有两个不同正根，用判别式及根的和、积判断。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(bc>0\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(ab>0\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(b^2+8ac>0\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(ac<0\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "BCD"
+      }
+    },
+    {
+      "id": "FDQ-053",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "FILL_BLANK",
+      "title": "由正弦曲线和水平线的交点间距、图中标注的零点确定函数取值。",
+      "stem": "已知函数 \\(f(x)=\\sin(\\omega x+\\varphi)\\)，如图，\\(A\\)，\\(B\\) 是直线 \\(y=\\frac12\\) 与曲线 \\(y=f(x)\\) 的两个交点，若 \\(|AB|=\\frac{\\pi}{6}\\)，则 \\(f(\\pi)=\\fillinblank{}\\).\n\n\\texfigure[float=auto]{img_repaint/2023/new_gaokao_paper_2/q16_fig1.tex}",
+      "knowledgeIds": [
+        "F104",
+        "F103",
+        "F101"
+      ],
+      "unitIds": [
+        "FD-01"
+      ],
+      "figures": [
+        {
+          "id": "fdq-053-figure-1-v1",
+          "file": "figures/fdq-053-figure-1-v1.png",
+          "width": 598,
+          "height": 389,
+          "sha256": "2719cfabcaa4fe4e288eb0094a90099e8a1130a6c46f5bbfdef2c3b7acd768f1",
+          "alt": "2023年新高考II卷 第16题配图",
+          "caption": "题图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2023/new_gaokao_paper_2/q16_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2023年新高考II卷 第16题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考II卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L336-L340",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L341-L355"
+      },
+      "review": {
+        "tagRationale": "同一波峰两侧的相位相差 2π/3，用间距求 ω，再用递增侧零点确定相位。",
+        "independentCheck": "−√3/2",
+        "priority": "从题图读出零点和分支，再检查相位计算。"
+      },
+      "reference": {
+        "answerText": "\\(-\\dfrac{\\sqrt3}{2}\\)"
+      }
+    },
+    {
+      "id": "FDQ-054",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "先证明正弦与多项式的不等式，再判 x=0 为局部极大点的参数。",
+      "stem": "\\begin{enumerate}\n    \\item 证明：当 \\(0<x<1\\) 时，\\(x-x^2<\\sin x<x\\).\n    \\item 已知函数 \\(f(x)=\\cos ax-\\ln(1-x^2)\\)，若 \\(x=0\\) 是 \\(f(x)\\) 的极大值点，求 \\(a\\) 的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F302",
+        "F501",
+        "F201"
+      ],
+      "unitIds": [
+        "FD-03",
+        "FD-05",
+        "FD-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考II卷 第22题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考II卷",
+        "number": 22,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L527-L532",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L533-L558"
+      },
+      "review": {
+        "tagRationale": "用正弦估计比较导数，并在临界参数处单独判局部符号，排除仅有驻点但无极大的情形。"
+      }
+    },
+    {
+      "id": "FDQ-055",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "MULTIPLE_CHOICE",
+      "title": "从抽象乘法恒等式推断特殊点函数值、偶性及能否强制局部极值。",
+      "stem": "已知函数 \\(f(x)\\) 的定义域为 \\(\\R\\)，且 \\(f(xy)=y^2f(x)+x^2f(y)\\)，则（\\quad）",
+      "knowledgeIds": [
+        "F105",
+        "F103"
+      ],
+      "unitIds": [
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考I卷 第11题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考I卷",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L300-L308",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L309-L330"
+      },
+      "review": {
+        "tagRationale": "代入 0、1、−1 找到不变量，再把 −x 写成 x 乘以 −1。可构造非平凡反例核对局部极值选项。",
+        "sourceNote": "取 f(0)=0，x≠0 时 f(x)=x²ln|x| 可否定 D。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(f(0)=0\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(f(1)=0\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(f(x)\\) 是偶函数"
+        },
+        {
+          "id": "D",
+          "text": "\\(x=0\\) 为 \\(f(x)\\) 的极小值点"
+        }
+      ],
+      "reference": {
+        "answerText": "ABC"
+      }
+    },
+    {
+      "id": "FDQ-056",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "先讨论指数含参函数的增减性，再证明含对数参数的全域下界。",
+      "stem": "已知函数 \\(f(x)=a(\\e^x+a)-x\\).\n\\begin{enumerate}\n\\item 讨论 \\(f(x)\\) 的单调性；\n\\item 证明：当 \\(a>0\\) 时，\\(f(x)>2\\ln a+\\frac32\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F501",
+        "F301",
+        "F303"
+      ],
+      "unitIds": [
+        "FD-05",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考I卷 第19题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考I卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L554-L560",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L561-L588"
+      },
+      "review": {
+        "tagRationale": "按 a 的正负确定导数符号。正参数时求出关于 x 的最小值，再对只含 a 的差函数求最小值。"
+      }
+    },
+    {
+      "id": "FDQ-057",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "FILL_BLANK",
+      "title": "求由指数和对数组成的分段函数达到指定值时的自变量。",
+      "stem": "已知函数 \\(f(x)=2^{-x}+1\\)，且 \\(g(x)= \\begin{cases}\n\\log_2(x+1),  &x\\ge 0,\\\\\nf(-x),  &x<0,\n\\end{cases}\\)\n则方程 \\(g(x)=2\\) 的解为\\fillinblank{} .",
+      "knowledgeIds": [
+        "F101",
+        "F102"
+      ],
+      "unitIds": [
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年上海卷（春） 第9题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年上海卷（春）",
+        "number": 9,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai_spring.tex#L101-L107",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai_spring.tex#L108-L115"
+      },
+      "review": {
+        "tagRationale": "分开求解并回查分支定义域，负半轴指数分支达不到 2，非负分支给出唯一解。"
+      },
+      "reference": {
+        "answerText": "\\(x=3\\)"
+      }
+    },
+    {
+      "id": "FDQ-058",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "满足全区间上界的直线可以变化，确定控制函数的最小可能值与接触点。",
+      "stem": "设函数 \\(f(x)=ax^3-(a+1)x^2+x\\)，\\(g(x)=kx+m\\)，其中 \\(a\\ge 0\\)，\\(k\\)，\\(m\\in \\R\\)，若任意 \\(x\\in[0,1]\\) 均有 \\(f(x)\\le g(x)\\)，则称函数 \\(y=g(x)\\) 是函数 \\(y=f(x)\\) 的控制函数，且对于所有满足条件的函数 \\(y=g(x)\\) 在 \\(x\\) 处取得的最小值记为 \\(\\bar f(x)\\).\n\n\\begin{enumerate}\n\\item 若 \\(a=2\\)，\\(g(x)=x\\)，试问 \\(y=g(x)\\) 是否为 \\(y=f(x)\\) 的控制函数；\n\\item 若 \\(a=0\\)，使得直线 \\(y=h(x)\\) 是曲线 \\(y=f(x)\\) 在 \\(x=\\frac14\\) 处的切线，证明：函数 \\(y=h(x)\\) 为函数 \\(y=f(x)\\) 的控制函数，并求 \\(\\bar f\\left(\\frac14\\right)\\) 的值；\n\\item 若曲线 \\(y=f(x)\\) 在 \\(x=x_0\\)（\\(x_0\\in(0,1)\\)）处的切线过点 \\((1,0)\\)，且 \\(c\\in[x_0,1]\\)，证明：当且仅当 \\(c=x_0\\) 或 \\(c=1\\) 时，\\(\\bar f(c)=f(c)\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F503",
+        "F105",
+        "F203"
+      ],
+      "unitIds": [
+        "FD-05",
+        "FD-01",
+        "FD-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年上海卷（春） 第21题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年上海卷（春）",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai_spring.tex#L304-L312",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai_spring.tex#L313-L320"
+      },
+      "review": {
+        "tagRationale": "通过切线构造一个可行上界，再用任意可行直线在两端的高度控制中间值，确认严格与取等位置。"
+      }
+    },
+    {
+      "id": "FDQ-059",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "FILL_BLANK",
+      "title": "求正半轴指数式与非正半轴常数拼接后函数的值域。",
+      "stem": "函数 \\(y=\\begin{cases}\n2^x,&x>0,\\\\\n1,&x\\le 0,\n\\end{cases}\\) 的值域为\\fillinblank{}.",
+      "knowledgeIds": [
+        "F303",
+        "F101"
+      ],
+      "unitIds": [
+        "FD-03",
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年上海卷（秋） 第5题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年上海卷（秋）",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai.tex#L53-L58",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai.tex#L59-L66"
+      },
+      "review": {
+        "tagRationale": "指数分支给出 (1,+∞)，另一支恰好补入 1。"
+      },
+      "reference": {
+        "answerText": "\\(\\left[1,+\\infty\\right)\\)"
+      }
+    },
+    {
+      "id": "FDQ-060",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "含参有理函数通过定点，并与负半轴有两个不同交点。",
+      "stem": "设函数 \\(f(x)=\\frac{x^2+(3a+1)x+c}{x+a}\\)，\\(a\\)，\\(c\\in\\R\\)\n\\begin{enumerate}\n\\item 当 \\(a=0\\) 时，是否存在实数 \\(c\\)，使得 \\(y=f(x)\\) 为奇函数，请说明理由；\n\\item 若函数 \\(y=f(x)\\) 的图像过点 \\((1,3)\\)，且其与 \\(x\\) 轴的负半轴有两个不同的交点，求 \\(c\\) 的值及 \\(a\\) 的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F402",
+        "F101",
+        "F103"
+      ],
+      "unitIds": [
+        "FD-04",
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年上海卷（秋） 第19题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年上海卷（秋）",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai.tex#L304-L310",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai.tex#L311-L322"
+      },
+      "review": {
+        "tagRationale": "用定点固定分子常数项，用二次方程根的符号限制参数，最后排除分子和分母公共根。",
+        "independentCheck": "第（2）问 c=1，a>1/3 且 a≠1/2",
+        "priority": "有理式分母产生挖点，剔除使公共因子约去的参数。"
+      }
+    },
+    {
+      "id": "FDQ-061",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "由切线反推参数，用二阶导数和导函数图象数出原函数的极值点。",
+      "stem": "设函数 \\(f(x)=x-x^3\\e^{ax+b}\\)，曲线 \\(y=f(x)\\) 在点 \\((1,f(1))\\) 处的切线方程为 \\(y=-x+1\\).\n\n\\begin{enumerate}\n\\item 求 \\(a\\)，\\(b\\) 的值；\n\\item 设函数 \\(g(x)=f'(x)\\)，求 \\(g(x)\\) 的单调区间；\n\\item 求 \\(f(x)\\) 的极值点个数.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F302",
+        "F201",
+        "F202"
+      ],
+      "unitIds": [
+        "FD-03",
+        "FD-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年北京卷 第20题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年北京卷",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/beijing.tex#L627-L635",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/beijing.tex#L636-L691"
+      },
+      "review": {
+        "tagRationale": "先解切点与斜率方程，再划分 f′ 的单调区间，结合试值找 f′ 的变号根。"
+      }
+    },
+    {
+      "id": "FDQ-062",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "从振荡衰减曲线的对称性和关键点符号筛选式子。",
+      "stem": "函数 \\(f(x)\\) 的图象如下图所示，则 \\(f(x)\\) 的解析式可能为（\\quad）\n\n\\texfigure[float=auto]{img_repaint/2023/tianjin/q4_fig1.tex}",
+      "knowledgeIds": [
+        "F104",
+        "F103"
+      ],
+      "unitIds": [
+        "FD-01"
+      ],
+      "figures": [
+        {
+          "id": "fdq-062-figure-1-v1",
+          "file": "figures/fdq-062-figure-1-v1.png",
+          "width": 584,
+          "height": 376,
+          "sha256": "4f1e51fa1af53a045e1e1696ed7c158d0a460f6963ccdffb71a80eb48c8e43a0",
+          "alt": "2023年天津卷 第4题配图",
+          "caption": "题图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2023/tianjin/q4_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2023年天津卷 第4题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年天津卷",
+        "number": 4,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/tianjin.tex#L74-L84",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/tianjin.tex#L85-L92"
+      },
+      "review": {
+        "tagRationale": "图象关于 y 轴对称，且在正半轴存在负值，可排除奇函数及在正半轴恒正的选项。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\dfrac{5(\\e^x-\\e^{-x})}{x^2+2}\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\dfrac{5\\sin x}{x^2+1}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\dfrac{5(\\e^x+\\e^{-x})}{x^2+2}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\dfrac{5\\cos x}{x^2+1}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "FDQ-063",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "求对数分式的切线斜率，再放缩相邻整数之间的对数差。",
+      "stem": "已知函数 \\(f(x)=\\left( \\frac{1}{x}+\\frac{1}{2} \\right)\\ln(x+1)\\).\n\n\\begin{enumerate}\n\\item 求曲线 \\(y=f(x)\\) 在 \\(x=2\\) 处切线的斜率；\n\\item 当 \\(x>0\\) 时，证明：\\(f(x)>1\\)；\n\\item 证明：\n\\(\\frac{5}{6}<\\ln(n!)-\\left( n+\\frac{1}{2} \\right)\\ln n+n\\le 1\\)\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F501",
+        "F202"
+      ],
+      "unitIds": [
+        "FD-05",
+        "FD-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年天津卷 第20题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年天津卷",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/tianjin.tex#L533-L542",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/tianjin.tex#L543-L614"
+      },
+      "review": {
+        "tagRationale": "先作乘积求导并证明辅助函数大于 1，末问把含阶乘的式子写成相邻项差来比较。"
+      }
+    },
+    {
+      "id": "FDQ-064",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "含倒数和对数的参数函数在正半轴上恰有一个零点。",
+      "stem": "已知函数 \\(f(x)=ax-\\dfrac{1}{x}-(a+1)\\ln x\\)，\\(x>0\\).\n\n\\begin{enumerate}\n    \\item 当 \\(a=0\\) 时，求 \\(f(x)\\) 的最大值；\n    \\item 若 \\(f(x)\\) 恰有一个零点，求 \\(a\\) 的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F402",
+        "F302",
+        "F301"
+      ],
+      "unitIds": [
+        "FD-04",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国乙卷（文） 第20题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国乙卷（文）",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_liberal.tex#L665-L672",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_liberal.tex#L673-L723"
+      },
+      "review": {
+        "tagRationale": "导数因子给出 1 和 1/a 两个可能驻点，按参数分类，结合驻点值与无穷远行为数根。"
+      }
+    },
+    {
+      "id": "FDQ-065",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "要求含对数、指数的函数在原点左右各有且仅有一个额外零点。",
+      "stem": "已知函数 \\(f(x)=\\ln(1+x)+ax\\e^{-x}\\).\n\\begin{enumerate}\n\\item 当 \\(a=1\\) 时，求曲线 \\(y=f(x)\\) 在点 \\(\\left( 0,f(0) \\right)\\) 处的切线方程；\n\\item 若 \\(f(x)\\) 在区间 \\((-1,0)\\)，\\((0,+\\infty)\\) 各恰有一个零点，求 \\(a\\) 的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F402",
+        "F401",
+        "F301"
+      ],
+      "unitIds": [
+        "FD-04",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国乙卷（理） 第21题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国乙卷（理）",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_science.tex#L756-L762",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_science.tex#L763-L835"
+      },
+      "review": {
+        "tagRationale": "先利用 f(0)=0，从导数符号排除参数范围，再用左右极限、异号和单调分支验证唯一性。"
+      }
+    },
+    {
+      "id": "FDQ-066",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "三次曲线在某点的切线同时与另一抛物线相切，求参数范围。",
+      "stem": "已知函数 \\(f(x)=x^3-x\\)，\\(g(x)=x^2+a\\)，曲线 \\(y=f(x)\\) 在点 \\(\\left(x_1,f(x_1)\\right)\\) 处的切线也是曲线 \\(y=g(x)\\) 的切线.\n\n\\begin{enumerate}\n\\item 若 \\(x_1=-1\\)，求 \\(a\\)；\n\\item 求 \\(a\\) 的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F203",
+        "F303",
+        "F202"
+      ],
+      "unitIds": [
+        "FD-02",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国甲卷（文） 第20题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国甲卷（文）",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_liberal.tex#L377-L384",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_liberal.tex#L385-L394"
+      },
+      "review": {
+        "tagRationale": "先写出三次曲线切线，令它与抛物线联立所得二次式有重根，再求切点参数对应式的值域。"
+      }
+    },
+    {
+      "id": "FDQ-067",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "SINGLE_CHOICE",
+      "title": "在 x=1 取得给定全局最大值的对数有理式，求另一点导数。",
+      "stem": "当 \\(x=1\\) 时，函数 \\(f(x)=a\\ln x+\\frac b x\\) 取得最大值 \\(-2\\)，则 \\(f'(2)=\\)（\\quad）",
+      "knowledgeIds": [
+        "F303",
+        "F201",
+        "F302"
+      ],
+      "unitIds": [
+        "FD-03",
+        "FD-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国甲卷（理） 第6题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国甲卷（理）",
+        "number": 6,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_science.tex#L103-L111",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_science.tex#L112-L119"
+      },
+      "review": {
+        "tagRationale": "将最大值和驻点条件联立得到两系数，再计算 f′(2)，同时确认 x=1 的确取得全局最大值。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(-1\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(-\\frac12\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\frac12\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(1\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "FDQ-068",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "先求含指数有理式的全域下界，再证明两个零点的乘积小于 1。",
+      "stem": "已知函数 \\(f(x)=\\frac{\\e^x}{x}-\\ln x+x-a\\).\n\n\\begin{enumerate}\n\\item 若 \\(f(x)\\ge 0\\)，求 \\(a\\) 的取值范围；\n\\item 证明：若 \\(f(x)\\) 有两个零点 \\(x_1\\)，\\(x_2\\)，则 \\(x_1x_2<1\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F403",
+        "F502",
+        "F501"
+      ],
+      "unitIds": [
+        "FD-04",
+        "FD-05"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国甲卷（理） 第21题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国甲卷（理）",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_science.tex#L486-L493",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_science.tex#L494-L526"
+      },
+      "review": {
+        "tagRationale": "确定辅助函数在 1 两侧的单调性，比较 f(x₁) 与 f(1/x₁)，从等高点关系推出乘积界。"
+      }
+    },
+    {
+      "id": "FDQ-069",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "FILL_BLANK",
+      "title": "求对数绝对值曲线过原点的两条切线。",
+      "stem": "曲线 \\(y=\\ln|x|\\) 过坐标原点的两条切线的方程为\\fillinblank{}，\\fillinblank{}.",
+      "knowledgeIds": [
+        "F203",
+        "F202"
+      ],
+      "unitIds": [
+        "FD-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年新高考II卷 第14题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年新高考II卷",
+        "number": 14,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_2.tex#L341-L343",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_2.tex#L344-L355"
+      },
+      "review": {
+        "tagRationale": "设切点横坐标 t，代入过原点条件得到 ln|t|=1。两处斜率相反，得到两条不同直线。",
+        "independentCheck": "y=±x/e"
+      },
+      "reference": {
+        "answerText": "\\(y=\\frac{1}{\\e}x\\)，\\(y=-\\frac{1}{\\e}x\\)"
+      }
+    },
+    {
+      "id": "FDQ-070",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "MULTIPLE_CHOICE",
+      "title": "从函数和导函数的不同对称轴，推导导函数的反对称与周期。",
+      "stem": "已知函数 \\(f(x)\\) 及其导函数 \\(f'(x)\\) 的定义域均为 \\(\\R\\)，记 \\(g(x)=f'(x)\\). 若 \\(f\\left(\\frac32-2x\\right)\\)，\\(g(2+x)\\) 均为偶函数，则（\\quad）",
+      "knowledgeIds": [
+        "F201",
+        "F103"
+      ],
+      "unitIds": [
+        "FD-02",
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年新高考I卷 第12题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年新高考I卷",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_1.tex#L211-L219",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_1.tex#L220-L227"
+      },
+      "review": {
+        "tagRationale": "对平移后的对称恒等式求导，注意链式法则的负号，再和导函数自身的对称式联立。",
+        "priority": "对对称恒等式求导，核对链式法则负号。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(f(0)=0\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(g\\left(-\\frac12\\right)=0\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(f(-1)=f(4)\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(g(-1)=g(2)\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "BC"
+      }
+    },
+    {
+      "id": "FDQ-071",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "FILL_BLANK",
+      "title": "参数指数曲线恰有两条过原点的切线。",
+      "stem": "若曲线 \\(y=(x+a)\\e^x\\) 有两条过坐标原点的切线，则 \\(a\\) 的取值范围是\\fillinblank{}.",
+      "knowledgeIds": [
+        "F203",
+        "F402"
+      ],
+      "unitIds": [
+        "FD-02",
+        "FD-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年新高考I卷 第15题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年新高考I卷",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_1.tex#L256-L258",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_1.tex#L259-L266"
+      },
+      "review": {
+        "tagRationale": "把过原点条件化为切点横坐标的二次方程，并进一步核对两根给出的切线斜率不同。",
+        "priority": "二次式有两个根后，再核对是否为两条不同切线。"
+      },
+      "reference": {
+        "answerText": "\\((-\\infty,-4)\\cup(0,+\\infty)\\)"
+      }
+    },
+    {
+      "id": "FDQ-072",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "两函数有相同最小值，并要求一条水平线的三个交点横坐标成等差数列。",
+      "stem": "已知函数 \\(f(x)=\\e^x-ax\\)，\\(g(x)=ax-\\ln x\\) 有相同的最小值.\n\n\\begin{enumerate}\n\\item 求 \\(a\\)；\n\n\\item 证明：存在直线 \\(y=b\\)，其与两条曲线 \\(y=f(x)\\) 和 \\(y=g(x)\\) 共有三个不同的交点，并且从左到右的三个交点的横坐标成等差数列.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F503",
+        "F303",
+        "F402"
+      ],
+      "unitIds": [
+        "FD-05",
+        "FD-03",
+        "FD-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年新高考I卷 第22题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年新高考I卷",
+        "number": 22,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_1.tex#L519-L527",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_1.tex#L528-L569"
+      },
+      "review": {
+        "tagRationale": "先由等最小值锁定参数，再把共线等距条件转成一个中点位置上的连续函数等式，给出存在性。"
+      }
+    },
+    {
+      "id": "FDQ-073",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "FILL_BLANK",
+      "title": "由有理项和含根式项的限制确定定义域。",
+      "stem": "函数 \\(f(x)=\\dfrac{1}{x}+\\sqrt{1-x}\\) 的定义域是\\fillinblank{}.",
+      "knowledgeIds": [
+        "F101"
+      ],
+      "unitIds": [
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年北京卷 第11题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年北京卷",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/beijing.tex#L191-L193",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/beijing.tex#L194-L201"
+      },
+      "review": {
+        "tagRationale": "联合 x≠0 与 1−x≥0，检查是否包含 x=1。"
+      },
+      "reference": {
+        "answerText": "\\((-\\infty,0)\\cup(0,1]\\)"
+      }
+    },
+    {
+      "id": "FDQ-074",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "研究导函数的增减性，并证明函数对两个正自变量的超可加不等式。",
+      "stem": "已知函数 \\(f(x)=\\e^x\\ln(1+x)\\).\n\n\\begin{enumerate}\n\\item 求曲线 \\(y=f(x)\\) 在点 \\((0,f(0))\\) 处的切线方程；\n\n\\item 设 \\(g(x)=f'(x)\\)，讨论函数 \\(g(x)\\) 在 \\([0,+\\infty)\\) 上的单调性；\n\n\\item 证明：对任意的 \\(s\\)，\\(t\\in(0,+\\infty)\\)，有 \\(f(s+t)>f(s)+f(t)\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F501",
+        "F201",
+        "F202"
+      ],
+      "unitIds": [
+        "FD-05",
+        "FD-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年北京卷 第20题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年北京卷",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/beijing.tex#L460-L470",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/beijing.tex#L471-L501"
+      },
+      "review": {
+        "tagRationale": "先求切线与 f″。固定一个正数 t，把 f(x+t)−f(x) 视为关于 x 的函数，用 f′ 的严格递增比较。"
+      }
+    },
+    {
+      "id": "FDQ-075",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "两曲线有公共点时，约束两个参数平方和并求特殊情形的范围。",
+      "stem": "已知 \\(a\\)，\\(b\\in\\R\\)，函数 \\(f(x)=\\e^x-a\\sin x\\)，\\(g(x)=b\\sqrt{x}\\).\n\n\\begin{enumerate}\n\\item 求函数 \\(y=f(x)\\) 在点 \\((0,f(0))\\) 处的切线方程；\n\\item 若 \\(y=f(x)\\) 和 \\(y=g(x)\\) 有公共点，\n\\begin{enumerate}\n\\item 当 \\(a=0\\) 时，求 \\(b\\) 的取值范围；\n\\item 求证：\\(a^2+b^2>\\e\\).\n\\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F503",
+        "F501",
+        "F303"
+      ],
+      "unitIds": [
+        "FD-05",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年天津卷 第20题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年天津卷",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/tianjin.tex#L524-L535",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/tianjin.tex#L536-L558"
+      },
+      "review": {
+        "tagRationale": "先以 eˣ/√x 的最小值处理 a=0，再从同一点的函数值相等出发用柯西不等式消去 a、b。"
+      }
+    },
+    {
+      "id": "FDQ-076",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "三条不同切线都经过给定点，推得高度及切点横坐标倒数的界。",
+      "stem": "设函数 \\(f(x)=\\frac{\\e}{2x}+\\ln x\\)（\\(x>0\\)）.\n\n\\begin{enumerate}\n\\item 求 \\(f(x)\\) 的单调区间；\n\n\\item 已知 \\(a\\)，\\(b\\in\\R\\)，曲线 \\(y=f(x)\\) 上不同的三点 \\((x_1,f(x_1))\\)，\\((x_2,f(x_2))\\)，\\((x_3,f(x_3))\\) 处的切线都经过点 \\((a,b)\\). 证明：\n\n\\begin{enumerate}\n\\item 若 \\(a>\\e\\)，则 \\(0<b-f(a)<\\frac12\\left(\\frac{a}{\\e}-1\\right)\\)；\n\n\\item 若 \\(0<a<\\e\\)，\\(x_1<x_2<x_3\\)，则 \\(\\frac{2}{\\e}+\\frac{\\e-a}{6\\e^2}<\\frac1{x_1}+\\frac1{x_3}<\\frac2a-\\frac{\\e-a}{6\\e^2}\\).\n\\end{enumerate}\n\\end{enumerate}\n\n（注：\\(\\e=2.71828\\cdots\\) 是自然对数的底数）",
+      "knowledgeIds": [
+        "F203",
+        "F403",
+        "F301"
+      ],
+      "unitIds": [
+        "FD-02",
+        "FD-04",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年浙江卷 第22题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年浙江卷",
+        "number": 22,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/zhejiang.tex#L360-L376",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/zhejiang.tex#L377-L427"
+      },
+      "review": {
+        "tagRationale": "把过点条件写为 G(t)=b，通过 G 的三段单调性定位切点，再用等高关系比较两外侧切点。"
+      }
+    },
+    {
+      "id": "FDQ-077",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "在可选的两组参数条件下，根据符号和单调性证明零点存在。",
+      "stem": "已知函数 \\(f(x)=(x-1)\\e^x-ax^2+b\\).\n\n\\begin{enumerate}\n\\item 讨论 \\(f(x)\\) 的单调性；\n\\item 从下面两个条件中任选一个作为已知条件，证明：\\(f(x)\\) 有一个零点.\n\\begin{circlelist}\n\\item \\(\\dfrac12<a\\le\\dfrac{\\e^2}{2}\\)，\\(b>2a\\)；\n\\item \\(0<a<\\dfrac12\\)，\\(b\\le2a\\).\n\\end{circlelist}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F401",
+        "F301",
+        "F402"
+      ],
+      "unitIds": [
+        "FD-04",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年新高考II卷 第22题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年新高考II卷",
+        "number": 22,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/new_gaokao_paper_2.tex#L421-L432",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/new_gaokao_paper_2.tex#L433-L456"
+      },
+      "review": {
+        "tagRationale": "导数为 x(eˣ−2a)，正负半轴的局部极值可排除一侧，用连续性和严格单调在另一侧定位唯一根。"
+      }
+    },
+    {
+      "id": "FDQ-078",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "COMPREHENSIVE",
+      "title": "根据两个倒数是同一高度的原像，证明它们的和落在开区间内。",
+      "stem": "已知函数 \\(f(x)=x\\left( 1-\\ln x \\right)\\).\n\n\\begin{enumerate}\n\\item 讨论 \\(f(x)\\) 的单调性；\n\\item 设 \\(a\\)，\\(b\\) 为两个不相等的正数，且 \\(b\\ln a-a\\ln b=a-b\\)，证明 \\(2<\\frac{1}{a}+\\frac{1}{b}<\\e\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "F403",
+        "F501",
+        "F301"
+      ],
+      "unitIds": [
+        "FD-04",
+        "FD-05",
+        "FD-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年新高考I卷 第22题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年新高考I卷",
+        "number": 22,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/new_gaokao_paper_1.tex#L319-L326",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/new_gaokao_paper_1.tex#L327-L337"
+      },
+      "review": {
+        "tagRationale": "取 u=1/a、v=1/b 得 f(u)=f(v)。用关于 x=1 的镜像比较证明下界，再用比值换元证明上界。"
+      }
+    },
+    {
+      "id": "FDQ-079",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "FILL_BLANK",
+      "title": "按分段定义嵌套计算 f(f(√6)) 并反求参数。",
+      "stem": "已知 \\(a\\in\\R\\)，函数 \\(f(x)=\\begin{cases}\nx^{2}-4,&x>2,\\\\\n|x-3|+a,&x\\le 2,\n\\end{cases}\\) 若 \\(f\\left[f(\\sqrt{6})\\right]=3\\)，则 \\(a=\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "F101"
+      ],
+      "unitIds": [
+        "FD-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年浙江卷 第12题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年浙江卷",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/zhejiang.tex#L246-L251",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/zhejiang.tex#L252-L259"
+      },
+      "review": {
+        "tagRationale": "内层 √6>2，对应函数值 2 恰在边界，外层需代入 x≤2 的分支。"
+      },
+      "reference": {
+        "answerText": "2"
+      }
+    },
+    {
+      "id": "FDQ-080",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "functions-derivatives",
+      "type": "FILL_BLANK",
+      "title": "直接求指数与对数乘积的导数在 1 处的值。",
+      "stem": "已知函数 \\(f(x)=\\e^x\\ln x\\)，\\(f'(x)\\) 为 \\(f(x)\\) 的导函数，则 \\(f'(1)\\) 的值为\\fillinblank{}.",
+      "knowledgeIds": [
+        "F201"
+      ],
+      "unitIds": [
+        "FD-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2018年天津卷（文） 第10题",
+      "source": {
+        "year": 2018,
+        "paper": "2018年天津卷（文）",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/tianjin_liberal.tex#L197-L199",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/tianjin_liberal.tex#L200-L208"
+      },
+      "review": {
+        "tagRationale": "按乘积法则同时对 eˣ 和 ln x 求导，再代入 x=1。"
+      },
+      "reference": {
+        "answerText": "\\(\\e\\)"
+      }
+    }
+  ]
+}

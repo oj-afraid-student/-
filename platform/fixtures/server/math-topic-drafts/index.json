@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "subject": "MATH",
+  "source": {
+    "compilationUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation",
+    "compilationRelease": "20261123",
+    "compilationCommit": "eb6a0f156948155093f0cc2e5344e03bbb764856",
+    "compilationLicenseUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/LICENSE",
+    "upstreamArchiveUrl": "https://github.com/deekur/gaokaomath"
+  },
+  "topics": [
+    {
+      "topicId": "solid-geometry",
+      "title": "立体几何",
+      "status": "PUBLISHED",
+      "sourceFiles": [
+        "../question-bank.json",
+        "../geometry-release.json"
+      ],
+      "releaseManifest": "../../../db/content-release.json"
+    },
+    {
+      "topicId": "triangle-solving",
+      "title": "解三角形",
+      "status": "DRAFT",
+      "file": "triangle-solving.json",
+      "unitCount": 5,
+      "knowledgePointCount": 13,
+      "questionCount": 80,
+      "figureCount": 8
+    },
+    {
+      "topicId": "sequences",
+      "title": "数列",
+      "status": "DRAFT",
+      "file": "sequences.json",
+      "unitCount": 5,
+      "knowledgePointCount": 16,
+      "questionCount": 80,
+      "figureCount": 1
+    },
+    {
+      "topicId": "probability-statistics",
+      "title": "概率与统计",
+      "status": "DRAFT",
+      "file": "probability-statistics.json",
+      "unitCount": 2,
+      "knowledgePointCount": 17,
+      "questionCount": 80,
+      "figureCount": 12
+    },
+    {
+      "topicId": "conic-sections",
+      "title": "圆锥曲线",
+      "status": "DRAFT",
+      "file": "conic-sections.json",
+      "unitCount": 5,
+      "knowledgePointCount": 16,
+      "questionCount": 80,
+      "figureCount": 8
+    },
+    {
+      "topicId": "functions-derivatives",
+      "title": "函数与导数",
+      "status": "DRAFT",
+      "file": "functions-derivatives.json",
+      "unitCount": 5,
+      "knowledgePointCount": 17,
+      "questionCount": 80,
+      "figureCount": 4
+    }
+  ]
+}

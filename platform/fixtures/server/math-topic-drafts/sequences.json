@@ -1,0 +1,3266 @@
+{
+  "schemaVersion": 1,
+  "subject": "MATH",
+  "topicId": "sequences",
+  "title": "数列",
+  "order": 3,
+  "status": "DRAFT",
+  "textFormat": "latex-fragment",
+  "units": [
+    {
+      "id": "SL-01",
+      "title": "等差数列",
+      "order": 1,
+      "knowledgeIds": [
+        "L1-01",
+        "L1-02",
+        "L1-03"
+      ],
+      "sections": [
+        {
+          "id": "L1-01",
+          "title": "等差判定与基本量",
+          "scope": "由相邻差、中项条件求首项、公差或证明等差。",
+          "boundary": "若主要在计算指定项或推导项间关系，用 L1-02。"
+        },
+        {
+          "id": "L1-02",
+          "title": "等差通项与项的性质",
+          "scope": "用下标与项的线性关系，处理等距项和、子列和指定项。",
+          "boundary": "若所求是原等差数列的前缀和，优先 L1-03。"
+        },
+        {
+          "id": "L1-03",
+          "title": "等差数列前 n 项和",
+          "scope": "用首末项、中项或二次式求等差前缀和及连续一段的和。",
+          "boundary": "若还要额外分奇偶、正负或以分段量计数，看 L4-01。"
+        }
+      ],
+      "questionIds": [
+        "SLQ-002",
+        "SLQ-003",
+        "SLQ-005",
+        "SLQ-007",
+        "SLQ-008",
+        "SLQ-010",
+        "SLQ-013",
+        "SLQ-014",
+        "SLQ-015",
+        "SLQ-016",
+        "SLQ-019",
+        "SLQ-021",
+        "SLQ-023",
+        "SLQ-024",
+        "SLQ-029",
+        "SLQ-031",
+        "SLQ-033",
+        "SLQ-035",
+        "SLQ-036",
+        "SLQ-037",
+        "SLQ-039",
+        "SLQ-041",
+        "SLQ-042",
+        "SLQ-045",
+        "SLQ-046",
+        "SLQ-049",
+        "SLQ-053",
+        "SLQ-054",
+        "SLQ-055",
+        "SLQ-056",
+        "SLQ-060",
+        "SLQ-064",
+        "SLQ-066",
+        "SLQ-068",
+        "SLQ-069",
+        "SLQ-070",
+        "SLQ-072",
+        "SLQ-077",
+        "SLQ-078"
+      ]
+    },
+    {
+      "id": "SL-02",
+      "title": "等比数列",
+      "order": 2,
+      "knowledgeIds": [
+        "L2-01",
+        "L2-02",
+        "L2-03"
+      ],
+      "sections": [
+        {
+          "id": "L2-01",
+          "title": "等比判定与基本量",
+          "scope": "由连续项的比或等比中项确定首项、公比，检查非零项、公比的符号和 q=1。",
+          "boundary": "若主要靠等距项积、指数和下标关系，优先 L2-02。"
+        },
+        {
+          "id": "L2-02",
+          "title": "等比通项与项的性质",
+          "scope": "用幂指数表示指定项、分段平移倍率、等距项积或抽取子列。",
+          "boundary": "若主问求整段等比项之和，看 L2-03。"
+        },
+        {
+          "id": "L2-03",
+          "title": "等比数列前 n 项和",
+          "scope": "直接求有限等比和，或利用等长块的和按公比的幂缩放。",
+          "boundary": "整段已成等比可直接求和。系数随 n 线性变化时再考虑 L4-03。"
+        }
+      ],
+      "questionIds": [
+        "SLQ-001",
+        "SLQ-004",
+        "SLQ-005",
+        "SLQ-006",
+        "SLQ-009",
+        "SLQ-011",
+        "SLQ-012",
+        "SLQ-014",
+        "SLQ-016",
+        "SLQ-020",
+        "SLQ-025",
+        "SLQ-026",
+        "SLQ-027",
+        "SLQ-028",
+        "SLQ-030",
+        "SLQ-032",
+        "SLQ-034",
+        "SLQ-039",
+        "SLQ-040",
+        "SLQ-041",
+        "SLQ-043",
+        "SLQ-044",
+        "SLQ-046",
+        "SLQ-053",
+        "SLQ-057",
+        "SLQ-061",
+        "SLQ-062",
+        "SLQ-063",
+        "SLQ-066",
+        "SLQ-067",
+        "SLQ-068",
+        "SLQ-070",
+        "SLQ-071",
+        "SLQ-073",
+        "SLQ-076",
+        "SLQ-078",
+        "SLQ-079"
+      ]
+    },
+    {
+      "id": "SL-03",
+      "title": "数列递推",
+      "order": 3,
+      "knowledgeIds": [
+        "L3-01",
+        "L3-02",
+        "L3-03",
+        "L3-04"
+      ],
+      "sections": [
+        {
+          "id": "L3-01",
+          "title": "通项与前缀和互化",
+          "scope": "用 aₙ=Sₙ−Sₙ₋₁ 得到通项或递推，必要时单列并验证首项。",
+          "boundary": "若作差后还需累加、累乘才能求通项，可加 L3-02。"
+        },
+        {
+          "id": "L3-02",
+          "title": "相邻项的累加与累乘",
+          "scope": "已知相邻差或相邻比，将连续等式相加或相乘以求通项。",
+          "boundary": "从已知前缀和直接还原单项归 L3-01。对新通项求和时的裂项归 L4-02。"
+        },
+        {
+          "id": "L3-03",
+          "title": "构造辅助数列",
+          "scope": "乘除含下标因子、加减两列、拆子列或换元，将递推化成可直接求解的形式。",
+          "boundary": "若重点在证明性质在递推中保持、构造反例或判周期，看 L3-04。"
+        },
+        {
+          "id": "L3-04",
+          "title": "递推证明与周期",
+          "scope": "用归纳法证明通项、保持区间等性质，或分析重复取值的周期。",
+          "boundary": "若界的精确估计是主要任务，看 L5-02。周期样题可以来自等差角映射。"
+        }
+      ],
+      "questionIds": [
+        "SLQ-004",
+        "SLQ-013",
+        "SLQ-017",
+        "SLQ-020",
+        "SLQ-022",
+        "SLQ-029",
+        "SLQ-033",
+        "SLQ-036",
+        "SLQ-038",
+        "SLQ-040",
+        "SLQ-044",
+        "SLQ-047",
+        "SLQ-048",
+        "SLQ-052",
+        "SLQ-055",
+        "SLQ-058",
+        "SLQ-059",
+        "SLQ-066",
+        "SLQ-067",
+        "SLQ-068",
+        "SLQ-069",
+        "SLQ-071",
+        "SLQ-074",
+        "SLQ-075",
+        "SLQ-079",
+        "SLQ-080"
+      ]
+    },
+    {
+      "id": "SL-04",
+      "title": "数列求和",
+      "order": 4,
+      "knowledgeIds": [
+        "L4-01",
+        "L4-02",
+        "L4-03"
+      ],
+      "sections": [
+        {
+          "id": "L4-01",
+          "title": "分组与分段求和",
+          "scope": "按奇偶、符号、特定下标或区间拆和，再分别计算或配对。可用于对前缀和再求和。",
+          "boundary": "若整列已成等差或等比，不额外标 L4-01。"
+        },
+        {
+          "id": "L4-02",
+          "title": "裂项相消",
+          "scope": "将被加项写成相邻或等距两项之差，消去中间项。",
+          "boundary": "若乘公比再整体错位，归 L4-03。相邻差已知并用于求通项时看 L3-02。"
+        },
+        {
+          "id": "L4-03",
+          "title": "错位相减",
+          "scope": "处理类似 kqᵏ 的有限和，乘公比后指数对齐，使用系数差求和。",
+          "boundary": "若相邻项的比本身恒定，通常直接用 L2-03。"
+        }
+      ],
+      "questionIds": [
+        "SLQ-009",
+        "SLQ-013",
+        "SLQ-017",
+        "SLQ-018",
+        "SLQ-020",
+        "SLQ-022",
+        "SLQ-028",
+        "SLQ-033",
+        "SLQ-035",
+        "SLQ-039",
+        "SLQ-047",
+        "SLQ-051",
+        "SLQ-055",
+        "SLQ-058",
+        "SLQ-059",
+        "SLQ-061",
+        "SLQ-063",
+        "SLQ-065",
+        "SLQ-067",
+        "SLQ-073",
+        "SLQ-074",
+        "SLQ-075",
+        "SLQ-077",
+        "SLQ-079",
+        "SLQ-080"
+      ]
+    },
+    {
+      "id": "SL-05",
+      "title": "数列综合",
+      "order": 5,
+      "knowledgeIds": [
+        "L5-01",
+        "L5-02",
+        "L5-03"
+      ],
+      "sections": [
+        {
+          "id": "L5-01",
+          "title": "单调性、最值与项数",
+          "scope": "用逐项比较或离散下标条件，求最值、首个可行下标或符合条件的项数。",
+          "boundary": "精确证明统一上下界主要靠估计时，优先 L5-02。"
+        },
+        {
+          "id": "L5-02",
+          "title": "数列不等式与放缩",
+          "scope": "通过逐项放缩、边界分析、反证或恒成立条件确定界或参数范围。",
+          "boundary": "若只是解出一个确定的整数阈值，优先 L5-01。"
+        },
+        {
+          "id": "L5-03",
+          "title": "新定义与数列结构",
+          "scope": "根据新规则分析可行分组、子集和、排列、项之间的对应关系等。",
+          "boundary": "新名称能直接化成常规递推或分段求和时，主标签取实际用到的方法。"
+        }
+      ],
+      "questionIds": [
+        "SLQ-003",
+        "SLQ-004",
+        "SLQ-007",
+        "SLQ-008",
+        "SLQ-009",
+        "SLQ-018",
+        "SLQ-024",
+        "SLQ-025",
+        "SLQ-027",
+        "SLQ-035",
+        "SLQ-038",
+        "SLQ-041",
+        "SLQ-044",
+        "SLQ-046",
+        "SLQ-048",
+        "SLQ-049",
+        "SLQ-050",
+        "SLQ-052",
+        "SLQ-053",
+        "SLQ-054",
+        "SLQ-057",
+        "SLQ-058",
+        "SLQ-063",
+        "SLQ-070"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "SLQ-001",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "MULTIPLE_CHOICE",
+      "title": "负公比与前缀和判断",
+      "stem": "设等比数列 \\(\\{a_n\\}\\) 的公比 \\(q\\ne 1\\)，\\(a_1>0\\)，\\(2a_3=a_1+a_2\\)，记其前 \\(n\\) 项和为 \\(S_n\\)，则（\\quad）",
+      "knowledgeIds": [
+        "L2-01",
+        "L2-03"
+      ],
+      "unitIds": [
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国II卷 第10题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国II卷",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L183-L191",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L192-L206"
+      },
+      "review": {
+        "tagRationale": "由二次方程筛出 q=−1/2，再用奇偶性和等比求和式逐项判定。",
+        "priority": "负公比和交错项是否优先落在等比判定。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(q=-\\frac{1}{2}\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(S_n>\\frac{2a_1}{3}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(2S_{n+2}=S_{n+1}+S_n\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\sum_{k=1}^{n} S_k>\\frac{2na_1}{3}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "ACD"
+      }
+    },
+    {
+      "id": "SLQ-002",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "已知首项和第三项求 S₆",
+      "stem": "记 \\(S_n\\) 为等差数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和. 若 \\(a_1=-1\\)，\\(a_3=5\\)，则 \\(S_6=\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "L1-03",
+        "L1-01"
+      ],
+      "unitIds": [
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国II卷 第12题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国II卷",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L235-L237",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L238-L246"
+      },
+      "review": {
+        "tagRationale": "先由两项的下标差求公差，再代入前六项和公式。",
+        "independentCheck": "S₆=39"
+      },
+      "reference": {
+        "answerText": "39"
+      }
+    },
+    {
+      "id": "SLQ-003",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "一百零八塔的分组公差",
+      "stem": "一百零八塔位于宁夏回族自治区青铜峡市，以其独特的建筑格局和深邃的历史文化闻名遐迩. 该塔群共有 \\(108\\) 座塔，依山势自上而下排成 \\(12\\) 行，将第 \\(i\\) 行中塔的座数记为 \\(a_i\\)（\\(i=1\\)，\\(2\\)，\\(\\cdots\\)，\\(12\\)），其中 \\(a_1=1\\)，\\(a_2=a_3=3\\)，\\(a_4=a_5=5\\)，且 \\(a_6\\)，\\(a_7\\)，\\(\\cdots\\)，\\(a_{12}\\) 是一个首项为 \\(7\\)，公差为 \\(2\\) 的等差数列. 将 \\(a_1\\)，\\(a_2\\)，\\(\\cdots\\)，\\(a_{12}\\) 分为 \\(6\\) 组，每组 \\(2\\) 个数，使得每组的 \\(2\\) 个数之和可构成一个项数为 \\(6\\) 且公差为 \\(d\\)（\\(d>0\\)）的等差数列，则 \\(d=\\)（\\quad）",
+      "knowledgeIds": [
+        "L5-03",
+        "L1-03"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国I卷 第7题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国I卷",
+        "number": 7,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L120-L128",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L129-L148"
+      },
+      "review": {
+        "tagRationale": "组和总数不变。由组和平均值与奇偶性排除选项，并构造一组可行配对。",
+        "independentCheck": "d=4，选 B",
+        "priority": "有实际分组构造，核对与等差公式题的边界。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(2\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(4\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(6\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(8\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "SLQ-004",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "连续九项成等比的最大公比",
+      "stem": "设实数 \\(q\\) 满足：存在数列 \\(\\{a_n\\}\\)，使得对于任意 \\(n\\in\\N^*\\)，均有 \\(a_1+a_2+\\cdots+a_{3n}=n^2+n\\)，且 \\(\\{a_n\\}\\) 中有某连续 \\(9\\) 项 \\(a_k\\)，\\(a_{k+1}\\)，\\(\\cdots\\)，\\(a_{k+8}\\) 是公比为 \\(q\\) 的等比数列，则 \\(q\\) 的最大值为\\fillinblank{}．",
+      "knowledgeIds": [
+        "L5-01",
+        "L3-01",
+        "L2-02"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-03",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国I卷 第14题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国I卷",
+        "number": 14,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L315-L317",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L318-L344"
+      },
+      "review": {
+        "tagRationale": "相邻三项块的和由前缀差确定。分类讨论九项起点的余数，再比较公比并验证取等可行。",
+        "priority": "前缀块、比值与最大值，核对主标签的优先级。"
+      },
+      "reference": {
+        "answerText": "\\(\\sqrt[3]{\\dfrac{3}{2}}\\)"
+      }
+    },
+    {
+      "id": "SLQ-005",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "同时等差且等比",
+      "stem": "下列数列中是等差数列也是等比数列的是（\\quad）.",
+      "knowledgeIds": [
+        "L1-01",
+        "L2-01"
+      ],
+      "unitIds": [
+        "SL-01",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年上海卷（春） 第13题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年上海卷（春）",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai_spring.tex#L181-L189",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai_spring.tex#L190-L197"
+      },
+      "review": {
+        "tagRationale": "用相邻差与相邻比辨别选项，注意可同时成立的非零常数列。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "1，\\(-1\\)，1，\\(-1\\)，1"
+        },
+        {
+          "id": "B",
+          "text": "1，2，3，4，5"
+        },
+        {
+          "id": "C",
+          "text": "5，5，5，5，5"
+        },
+        {
+          "id": "D",
+          "text": "1，2，3，5，7"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "SLQ-006",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "由首两项求第四项",
+      "stem": "已知数列 \\( \\left\\{ a_n \\right\\} \\) 是等比数列，且 \\( a_1=2 \\)，\\( a_2=6 \\)，则 \\( a_4=\\fillinblank{} \\).",
+      "knowledgeIds": [
+        "L2-02",
+        "L2-01"
+      ],
+      "unitIds": [
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年上海卷（秋） 第2题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年上海卷（秋）",
+        "number": 2,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai.tex#L17-L19",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai.tex#L20-L27"
+      },
+      "review": {
+        "tagRationale": "从两项求出公比，再用指数下标求第四项。",
+        "independentCheck": "a₄=54"
+      },
+      "reference": {
+        "answerText": "\\(54\\)"
+      }
+    },
+    {
+      "id": "SLQ-007",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "至少两个前缀和落在指定区间",
+      "stem": "已知等差数列 \\( \\left\\{ a_n \\right\\} \\) 中，\\( a_1=0 \\)，\\( d \\) 为公差，\\( S_n \\) 为前 \\( n \\) 项和. 至少有两项 \\( S_n \\) 介于 \\( \\left( 0,1 \\right) \\)，则 \\( d \\) 的取值范围为 \\(\\fillinblank{} \\).",
+      "knowledgeIds": [
+        "L5-01",
+        "L1-03"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年上海卷（秋） 第9题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年上海卷（秋）",
+        "number": 9,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai.tex#L102-L104",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai.tex#L105-L116"
+      },
+      "review": {
+        "tagRationale": "先由正值要求判定 d>0，再用 Sₙ 的单调性把条件缩成对 S₂、S₃ 的限制。"
+      },
+      "reference": {
+        "answerText": "\\(\\left( 0,\\frac{1}{3} \\right)\\)"
+      }
+    },
+    {
+      "id": "SLQ-008",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "第五个前缀和取全局最大",
+      "stem": "已知等差数列 \\( \\left\\{ a_n \\right\\} \\) 的前 \\( n \\) 项和为 \\( S_n \\)，且 \\( S_6=6a_6+30 \\)，则公差 \\( d=\\fillinblank{} \\)，若 \\( S_n\\le S_5 \\) 恒成立，则符合条件的 \\( a_1 \\) 的一个取值为 \\(\\fillinblank{} \\).",
+      "knowledgeIds": [
+        "L5-01",
+        "L1-03"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年北京卷 第12题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年北京卷",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/beijing.tex#L213-L215",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/beijing.tex#L216-L225"
+      },
+      "review": {
+        "tagRationale": "用 S₆ 与第六项的关系确定公差，再用 a₅≥0≥a₆ 确定首项范围。"
+      },
+      "reference": {
+        "answerText": "\\(-2\\)，\\(8\\)（第二空答案不唯一）"
+      }
+    },
+    {
+      "id": "SLQ-009",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "两数列合并后的计数与交错求和",
+      "stem": "已知等差数列 \\(\\{a_n\\}\\) 与等比数列 \\(\\{b_n\\}\\) 满足：\\(a_1=2\\)，\\(b_1=1\\)，\\(a_2=b_1+b_2\\)，\\(a_4=b_3-b_1\\).\n\n\\begin{enumerate}\n\\item 求数列 \\(\\{a_n\\}\\)，\\(\\{b_n\\}\\) 的通项公式；\n\\item 记 \\(E_n=\\left\\{ x\\in \\R\\mid x\\le n,\\ \\exists k\\in \\N^*,\\ x=a_k\\text{\\ 或\\ }x=b_k \\right\\}\\)，记 \\(c_n\\) 为 \\(E_n\\) 中的元素个数.\n\n    \\begin{enumerate}\n    \\item 求 \\(c_{3^n}\\)；\n    \\item 求 \\(\\sum_{m=1}^{3^n-1}(-1)^m\\cdot a_m\\cdot c_m\\).\n    \\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L5-03",
+        "L4-01",
+        "L2-02"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-04",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年天津卷 第19题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年天津卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L386-L398",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L399-L452"
+      },
+      "review": {
+        "tagRationale": "等差项全偶、等比项全奇，分别计数。末问按奇偶配对，并按三的幂分段处理取整项。"
+      }
+    },
+    {
+      "id": "SLQ-010",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "从两个前缀和反求第三个",
+      "stem": "记 \\(S_n\\) 为等差数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和，若 \\(S_3=6\\)，\\(S_5=-5\\)，则 \\(S_6=\\)（\\quad）",
+      "knowledgeIds": [
+        "L1-03",
+        "L1-01"
+      ],
+      "unitIds": [
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国II卷 第7题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国II卷",
+        "number": 7,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L144-L152",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L153-L165"
+      },
+      "review": {
+        "tagRationale": "将 S₃、S₅ 写成首项和公差的线性方程，再计算 S₆。",
+        "independentCheck": "S₆=−15"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(-20\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(-15\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(-10\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(-5\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "SLQ-011",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "MULTIPLE_CHOICE",
+      "title": "正公比下项与前缀和的恒等式",
+      "stem": "记 \\(S_n\\) 为等比数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和，\\(q\\) 为 \\(\\{a_n\\}\\) 的公比，\\(q>0\\). 若 \\(S_3=7\\)，\\(a_3=1\\)，则（\\quad）",
+      "knowledgeIds": [
+        "L2-03",
+        "L2-01"
+      ],
+      "unitIds": [
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国II卷 第9题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国II卷",
+        "number": 9,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L201-L209",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L210-L231"
+      },
+      "review": {
+        "tagRationale": "用 S₃、a₃ 求首项与公比，再分别检验指定项、前缀和和恒等式。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(q=\\frac12\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(a_5=\\frac19\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(S_5=8\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(a_n+S_n=8\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "AD"
+      }
+    },
+    {
+      "id": "SLQ-012",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "由两段四项和求公比",
+      "stem": "若一个等比数列的各项均为正数，且前4项和为4，前8项和为68，则该等比数列的公比为\\fillinblank{}.",
+      "knowledgeIds": [
+        "L2-03",
+        "L2-02"
+      ],
+      "unitIds": [
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国I卷 第13题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国I卷",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L511-L513",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L514-L542"
+      },
+      "review": {
+        "tagRationale": "后四项和是前四项和的 q⁴ 倍，结合各项为正确定 q。",
+        "independentCheck": "q=2"
+      },
+      "reference": {
+        "answerText": "2"
+      }
+    },
+    {
+      "id": "SLQ-013",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "构造 n aₙ 并求多项式的导数值",
+      "stem": "设数列 \\(\\{a_n\\}\\) 满足 \\(a_1 = 3\\)，\\(\\frac{a_{n+1}}{n} = \\frac{a_n}{n+1} + \\frac{1}{n(n+1)}\\).\n\n\\begin{enumerate}\n\\item 证明：\\(\\{na_n\\}\\) 为等差数列；\n\\item 给定正整数 \\(m\\)，设函数 \\(f(x) = a_1x + a_2x^2 + \\cdots + a_mx^m\\)，求 \\(f'(-2)\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L3-03",
+        "L4-03",
+        "L1-01"
+      ],
+      "unitIds": [
+        "SL-03",
+        "SL-04",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国I卷 第16题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国I卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L633-L640",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L641-L656"
+      },
+      "review": {
+        "tagRationale": "清分母后，n aₙ 的相邻差恒定。求导得到线性系数乘幂的有限和，可错位相减。",
+        "independentCheck": "有限和式按 m=1 至 14 代验",
+        "priority": "求导是中间步骤，核对构造辅助数列与错位相减。"
+      }
+    },
+    {
+      "id": "SLQ-014",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "两数列逐项乘积的前三项和",
+      "stem": "已知 \\(\\{a_n\\}\\) 是首项为 \\(1\\)，公差为 \\(1\\) 的等差数列，\\(\\{b_n\\}\\) 是首项为 \\(1\\)，公比为 \\(q\\)（\\(q>0\\)） 的等比数列. 若数列 \\(\\{a_nb_n\\}\\) 的前三项和为 \\(2\\)，则 \\(q=\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "L2-01",
+        "L1-02"
+      ],
+      "unitIds": [
+        "SL-02",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年上海卷（春） 第7题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年上海卷（春）",
+        "number": 7,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex#L78-L80",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex#L81-L88"
+      },
+      "review": {
+        "tagRationale": "列出前三个乘积得到关于 q 的二次方程，用正公比条件筛根。"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac13\\)"
+      }
+    },
+    {
+      "id": "SLQ-015",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "直接求等差数列前六项和",
+      "stem": "已知等差数列 \\(\\{a_n\\}\\) 的首项 \\(a_1 = -3\\)，公差 \\(d = 2\\)，则该数列的前 \\(6\\) 项和为\\fillinblank{}.",
+      "knowledgeIds": [
+        "L1-03"
+      ],
+      "unitIds": [
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年上海卷（秋） 第3题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年上海卷（秋）",
+        "number": 3,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai.tex#L29-L31",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai.tex#L32-L39"
+      },
+      "review": {
+        "tagRationale": "由首项、公差算出第六项，再用首末两项之和计算。",
+        "independentCheck": "S₆=12"
+      },
+      "reference": {
+        "answerText": "\\(12\\)"
+      }
+    },
+    {
+      "id": "SLQ-016",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "等差数列的三项恰成等比",
+      "stem": "已知 \\(\\{a_n\\}\\) 是公差不为 0 的等差数列，\\(a_1=-2\\)，若 \\(a_3\\)，\\(a_4\\)，\\(a_6\\) 成等比数列，则 \\(a_{10}=\\)（\\quad）",
+      "knowledgeIds": [
+        "L1-01",
+        "L2-01",
+        "L1-02"
+      ],
+      "unitIds": [
+        "SL-01",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年北京卷 第5题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年北京卷",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/beijing.tex#L74-L81",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/beijing.tex#L82-L89"
+      },
+      "review": {
+        "tagRationale": "写出三个指定下标的等差通项，用等比中项列式，再用公差非零筛根。",
+        "independentCheck": "a₁₀=16"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(-20\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(-18\\)"
+        },
+        {
+          "id": "C",
+          "text": "16"
+        },
+        {
+          "id": "D",
+          "text": "18"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "SLQ-017",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "由前缀和求绝对值数列的和",
+      "stem": "记 \\(S_n\\) 为数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和. 已知 \\(S_n=-n^2+8n\\)，则数列 \\(\\{|a_n|\\}\\) 的前 12 项和为（\\quad）",
+      "knowledgeIds": [
+        "L4-01",
+        "L3-01"
+      ],
+      "unitIds": [
+        "SL-04",
+        "SL-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年天津卷 第6题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年天津卷",
+        "number": 6,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L97-L105",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L106-L113"
+      },
+      "review": {
+        "tagRationale": "相邻前缀作差得到 aₙ，按 aₙ 的符号分段，每段是一段等差项。",
+        "independentCheck": "绝对值和=80"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "112"
+        },
+        {
+          "id": "B",
+          "text": "48"
+        },
+        {
+          "id": "C",
+          "text": "80"
+        },
+        {
+          "id": "D",
+          "text": "64"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "SLQ-018",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "0 与 1 选项形成的子集和",
+      "stem": "已知数列 \\(\\{a_n\\}\\) 为等差数列，\\(\\{b_n\\}\\) 为等比数列，\\(a_1=b_1=2\\)，\\(a_2=b_2+1\\)，\\(a_3=b_3\\).\n\\begin{enumerate}\n\\item 求 \\(\\{a_n\\}\\)，\\(\\{b_n\\}\\) 的通项；\n\\item \\(\\forall n\\in\\N^*\\)，\\(I=\\{0,1\\}\\)，定义 \\(T_n=\\{p_1a_1b_1+p_2a_2b_2+\\cdots+p_na_nb_n\\mid p_i\\in I,i=1,\\dots,n\\}\\).\n\\begin{enumerate}\n\\item 求证：对任意 \\(t\\in T_n\\)，有 \\(t<a_{n+1}b_{n+1}\\)；\n\\item 求 \\(T_n\\) 的所有元素之和.\n\\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L5-03",
+        "L4-03",
+        "L5-02"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年天津卷 第19题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年天津卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L304-L314",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L315-L325"
+      },
+      "review": {
+        "tagRationale": "先求权重的错位加权和，再严格上界证明不同选法不会碰撞，最后按权重出现次数计和。",
+        "priority": "求和上界服务于不重合证明，核对新定义的主次。"
+      }
+    },
+    {
+      "id": "SLQ-019",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "由 S₉ 求对称两项之和",
+      "stem": "记 \\(S_n\\) 为等差数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和. 已知 \\(S_9=1\\)，则 \\(a_3+a_7=\\)（\\quad）",
+      "knowledgeIds": [
+        "L1-02",
+        "L1-03"
+      ],
+      "unitIds": [
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年全国甲卷（文） 第5题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年全国甲卷（文）",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_liberal.tex#L93-L100",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_liberal.tex#L101-L116"
+      },
+      "review": {
+        "tagRationale": "S₉ 等于中间项的九倍，而第三、七项之和等于中间项的两倍。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\dfrac19\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\dfrac29\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\dfrac13\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\dfrac23\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "SLQ-020",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "等比数列的前缀和再求和",
+      "stem": "记 \\(S_n\\) 为等比数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和，已知 \\(2S_n=3a_{n+1}-3\\).\n\\begin{enumerate}\n\\item 求 \\(\\{a_n\\}\\) 的通项公式；\n\\item 求数列 \\(\\{S_n\\}\\) 的前 \\(n\\) 项和.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L4-01",
+        "L3-01",
+        "L2-03"
+      ],
+      "unitIds": [
+        "SL-04",
+        "SL-03",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年全国甲卷（文） 第17题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年全国甲卷（文）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_liberal.tex#L425-L431",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_liberal.tex#L432-L454"
+      },
+      "review": {
+        "tagRationale": "对原条件作差可定公比。Sₙ 为指数项加常数，二次求和分别处理两部分。"
+      }
+    },
+    {
+      "id": "SLQ-021",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "两个前缀和相等时反求首项",
+      "stem": "等差数列 \\( \\{a_n\\} \\) 的前 \\( n \\) 项和为 \\( S_n \\)，若 \\( S_5=S_{10} \\)，\\( a_5=1 \\)，则 \\( a_1= \\)（\\quad）",
+      "knowledgeIds": [
+        "L1-03",
+        "L1-02"
+      ],
+      "unitIds": [
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年全国甲卷（理） 第4题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年全国甲卷（理）",
+        "number": 4,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_science.tex#L86-L94",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_science.tex#L95-L105"
+      },
+      "review": {
+        "tagRationale": "相同的两前缀和意味着第六至第十项和为零，取中项定位零点，再回求首项。",
+        "independentCheck": "a₁=7/3"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\( \\dfrac{7}{2} \\)"
+        },
+        {
+          "id": "B",
+          "text": "\\( \\dfrac{7}{3} \\)"
+        },
+        {
+          "id": "C",
+          "text": "\\( -\\dfrac{1}{3} \\)"
+        },
+        {
+          "id": "D",
+          "text": "\\( -\\dfrac{7}{11} \\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "SLQ-022",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "从前缀和关系到错位相减",
+      "stem": "记 \\( S_n \\) 为数列 \\( \\{a_n\\} \\) 的前 \\( n \\) 项和，且 \\( 4S_n=3a_n+4 \\).\n\n\\begin{enumerate}\n\\item 求 \\( \\{a_n\\} \\) 的通项公式；\n\\item 设 \\( b_n=\\left( -1 \\right)^{n-1}na_n \\)，求数列 \\( \\{b_n\\} \\) 的前 \\( n \\) 项和 \\( T_n \\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L4-03",
+        "L3-01"
+      ],
+      "unitIds": [
+        "SL-04",
+        "SL-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年全国甲卷（理） 第18题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年全国甲卷（理）",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_science.tex#L556-L563",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_science.tex#L564-L604"
+      },
+      "review": {
+        "tagRationale": "相邻前缀作差得到公比为负的通项，交错符号抵消后形成线性系数乘幂。"
+      }
+    },
+    {
+      "id": "SLQ-023",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "由项间线性关系求 S₁₀",
+      "stem": "记 \\(S_n\\) 为等差数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和，若 \\(a_3+a_4=7\\)，\\(3a_2+a_5=5\\)，则 \\(S_{10}=\\)\\fillinblank{}.",
+      "knowledgeIds": [
+        "L1-03",
+        "L1-01"
+      ],
+      "unitIds": [
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考II卷 第12题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考II卷",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L333-L335",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L336-L350"
+      },
+      "review": {
+        "tagRationale": "将两组项间关系化为首项与公差的联立方程，再求前十项和。",
+        "independentCheck": "S₁₀=95"
+      },
+      "reference": {
+        "answerText": "95"
+      }
+    },
+    {
+      "id": "SLQ-024",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "删除两项后的可分数列",
+      "stem": "设 \\(m\\) 为正整数，数列 \\(a_1\\)，\\(a_2\\)，\\(\\dots\\)，\\(a_{4m+2}\\) 为公差不为 \\(0\\) 的等差数列，若删去两项 \\(a_i\\)，\\(a_j\\)（\\(i<j\\)） 后剩余 \\(4m\\) 项可平均分为 \\(m\\) 组且每组 4 个数都成等差，则称该数列为 \\((i,j)\\)-可分数列.\n\\begin{enumerate}\n\\item 写出所有 \\((i,j)\\)，\\(1\\le i<j\\le6\\)，使 \\(a_1\\)，\\(\\dots\\)，\\(a_6\\) 是 \\((i,j)\\)-可分数列；\n\\item 当 \\(m\\ge3\\) 时，证明 \\(a_1\\)，\\(\\dots\\)，\\(a_{4m+2}\\) 是 \\((2,13)\\)-可分数列；\n\\item 从 \\(1\\)，\\(2\\)，\\(\\dots\\)，\\(4m+2\\) 中不放回任取 \\(i<j\\)，设 \\(a_1\\)，\\(\\dots\\)，\\(a_{4m+2}\\) 是 \\((i,j)\\)-可分数列的概率为 \\(P_m\\)，证明 \\(P_m>\\frac18\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L5-03",
+        "L1-02"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考I卷 第19题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考I卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L572-L579",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L580-L597"
+      },
+      "review": {
+        "tagRationale": "非零公差允许把等差条件完全转成下标条件，核心是构造可分组方式和计数。",
+        "independentCheck": "第（1）问的三个下标对",
+        "priority": "按下标分组与概率计数，核对专题归属。"
+      }
+    },
+    {
+      "id": "SLQ-025",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "等比端点的差集无间隙",
+      "stem": "等比数列 \\(\\{a_n\\}\\) 满足首项 \\(a_1>0\\)，公比 \\(q>1\\)，记 \\(I_n=\\{x-y\\mid x,y\\in [a_1,a_2]\\cup [a_n,a_{n+1}]\\}\\)，若对任意正整数 \\(n\\)，集合 \\(I_n\\) 都是闭区间，则 \\(q\\) 的取值范围是\\fillinblank{}.",
+      "knowledgeIds": [
+        "L5-02",
+        "L2-02"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年上海卷（秋） 第12题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年上海卷（秋）",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai.tex#L199-L201",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai.tex#L202-L228"
+      },
+      "review": {
+        "tagRationale": "比较两个差值区间的端点，把无间隙写成对所有 n 恒成立的公比不等式。"
+      },
+      "reference": {
+        "answerText": "\\(q\\ge 2\\)"
+      }
+    },
+    {
+      "id": "SLQ-026",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "铜嘉量的容积与高度",
+      "stem": "汉代刘歆设计的“铜嘉量”是龠，合，升，斗，斛五量合一的标准量器，其中升量器，斗量器，斛量器的形状均可视为圆柱. 若升，斗，斛量器的容积成公比为 10 的等比数列，底面直径依次为 \\(65\\mathrm{~mm}\\)，\\(325\\mathrm{~mm}\\)，\\(325\\mathrm{~mm}\\)，且斛量器的高为 \\(230\\mathrm{~mm}\\)，则斗量器的高为\\fillinblank{}\\(\\mathrm{~mm}\\)，升量器的高为\\fillinblank{}\\(\\mathrm{~mm}\\).（不计量器的厚度）",
+      "knowledgeIds": [
+        "L2-02"
+      ],
+      "unitIds": [
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年北京卷 第14题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年北京卷",
+        "number": 14,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/beijing.tex#L225-L227",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/beijing.tex#L228-L235"
+      },
+      "review": {
+        "tagRationale": "先按等比关系回推容积，再按不同底面面积把容积换成高度。",
+        "independentCheck": "斗 23 mm，升 57.5 mm"
+      },
+      "reference": {
+        "answerText": "\\(23\\)，\\(57.5\\)"
+      }
+    },
+    {
+      "id": "SLQ-027",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "两类数列的同下标相等次数",
+      "stem": "设 \\(\\{a_n\\}\\) 与 \\(\\{b_n\\}\\) 是两个不同的无穷数列，且都不是常数列. 记集合 \\(M=\\{k\\mid a_k=b_k,\\ k\\in \\N^*\\}\\)，给出下列 4 个结论：\n\n\\begin{circlelist}\n\\item 若 \\(\\{a_n\\}\\) 与 \\(\\{b_n\\}\\) 均为等差数列，则 \\(M\\) 中最多有 1 个元素；\n\\item 若 \\(\\{a_n\\}\\) 与 \\(\\{b_n\\}\\) 均为等比数列，则 \\(M\\) 中最多有 2 个元素；\n\\item 若 \\(\\{a_n\\}\\) 为等差数列，\\(\\{b_n\\}\\) 为等比数列，则 \\(M\\) 中最多有 3 个元素；\n\\item 若 \\(\\{a_n\\}\\) 为递增数列，\\(\\{b_n\\}\\) 为递减数列，则 \\(M\\) 中最多有 1 个元素.\n\\end{circlelist}\n\n其中正确结论的序号是\\fillinblank{}.",
+      "knowledgeIds": [
+        "L5-03",
+        "L2-02",
+        "L5-01"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年北京卷 第15题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年北京卷",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/beijing.tex#L237-L248",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/beijing.tex#L249-L256"
+      },
+      "review": {
+        "tagRationale": "比较同下标相等的结构。负公比时需分奇偶或用反例，不能把两支指数项当成同一支。",
+        "priority": "转写解析的混合情形漏论负公比，见来源表补注。",
+        "sourceNote": "源解析的③遗漏负公比情形，需按奇偶分支验证。"
+      },
+      "reference": {
+        "answerText": "\\(\\circled{1}\\circled{3}\\circled{4}\\)"
+      }
+    },
+    {
+      "id": "SLQ-028",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "按二的幂分段定义的求和",
+      "stem": "已知数列 \\(\\{a_n\\}\\) 是公比大于 0 的等比数列，其前 \\(n\\) 项和为 \\(S_n\\). 若 \\(a_1=1\\)，\\(S_2=a_3-1\\).\n\\begin{enumerate}\n    \\item 求数列 \\(\\{a_n\\}\\) 前 \\(n\\) 项和 \\(S_n\\)；\n    \\item 设 \\(b_n=k\\)（\\(n=a_k\\)），\\(b_n=b_{n-1}+2k\\)（\\(a_k<n<a_{k+1}\\)），其中 \\(k\\in \\mathbb N^*\\).\n    \\begin{enumerate}\n        \\item 当 \\(k\\ge 2\\)，\\(n=a_{k+1}\\) 时，求证：\\(b_{n-1}\\ge a_k b_n\\)；\n        \\item 求 \\(\\displaystyle \\sum_{i=1}^{S_n}b_i\\).\n    \\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L4-01",
+        "L4-02",
+        "L2-03"
+      ],
+      "unitIds": [
+        "SL-04",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年天津卷 第19题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年天津卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/tianjin.tex#L629-L639",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/tianjin.tex#L640-L680"
+      },
+      "review": {
+        "tagRationale": "用等比前缀和定出上限，把各段改写为等差块和，再将块和表示成相邻项的差。"
+      }
+    },
+    {
+      "id": "SLQ-029",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "等差角的余弦周期",
+      "stem": "已知等差数列 \\(\\{a_n\\}\\) 的公差为 \\(\\frac{2\\pi}{3}\\)，集合 \\(S=\\{\\cos a_n\\mid n\\in\\N^*\\}=\\{a,b\\}\\)，则 \\(ab=\\)（\\quad）",
+      "knowledgeIds": [
+        "L3-04",
+        "L1-02"
+      ],
+      "unitIds": [
+        "SL-03",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国乙卷（理） 第10题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国乙卷（理）",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_b_science.tex#L172-L180",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_b_science.tex#L181-L188"
+      },
+      "review": {
+        "tagRationale": "利用角度公差确定余弦每三项循环，再用恰有两个值约束一个周期内的重复项。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(-1\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(-\\frac12\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(0\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\frac12\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "SLQ-030",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "用项积关系求第七项",
+      "stem": "已知等比数列 \\(\\{a_n\\}\\) 满足 \\(a_2a_4a_5=a_3a_6\\)，\\(a_9a_{10}=-8\\)，则 \\(a_7=\\)\\fillinblank{}.",
+      "knowledgeIds": [
+        "L2-02",
+        "L2-01"
+      ],
+      "unitIds": [
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国乙卷（理） 第15题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国乙卷（理）",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_b_science.tex#L251-L253",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_b_science.tex#L254-L261"
+      },
+      "review": {
+        "tagRationale": "把各项积写成首项和公比的幂，先约去得到 a₂=1，再由负项积锁定 q⁵。"
+      },
+      "reference": {
+        "answerText": "\\(-2\\)"
+      }
+    },
+    {
+      "id": "SLQ-031",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "由对称项和及项积求 S₅",
+      "stem": "记 \\(S_n\\) 为等差数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和. 若 \\(a_2+a_6=10\\)，\\(a_4a_8=45\\)，则 \\(S_5=\\)（\\quad）",
+      "knowledgeIds": [
+        "L1-02",
+        "L1-03"
+      ],
+      "unitIds": [
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国甲卷（文） 第5题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国甲卷（文）",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_liberal.tex#L77-L85",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_liberal.tex#L86-L93"
+      },
+      "review": {
+        "tagRationale": "第二、六项的平均给出第四项，由项积还原第八项并求第三项，最后用中项求和。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(25\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(22\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(20\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(15\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "SLQ-032",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "两个三项块的和之比",
+      "stem": "记 \\(S_n\\) 为等比数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和. 若 \\(8S_6=7S_3\\)，则 \\(\\{a_n\\}\\) 的公比为\\fillinblank{}.",
+      "knowledgeIds": [
+        "L2-03",
+        "L2-02"
+      ],
+      "unitIds": [
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国甲卷（文） 第13题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国甲卷（文）",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_liberal.tex#L225-L227",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_liberal.tex#L228-L235"
+      },
+      "review": {
+        "tagRationale": "S₆=(1+q³)S₃，三项和非零，因此可消去它并求实公比。"
+      },
+      "reference": {
+        "answerText": "\\(-\\dfrac{1}{2}\\)"
+      }
+    },
+    {
+      "id": "SLQ-033",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "由 2Sₙ=n aₙ 导出加权和",
+      "stem": "设 \\( S_n \\) 为数列 \\( \\{a_n\\} \\) 的前 \\( n \\) 项和，已知 \\( a_2=1 \\)，\\( 2S_n=na_n \\).\n\n\\begin{enumerate}\n\\item 求 \\( \\{a_n\\} \\) 的通项公式；\n\\item 求数列 \\( \\left\\{ \\frac{a_{n+1}}{2^n} \\right\\} \\) 的前 \\( n \\) 项和 \\( T_n \\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L4-03",
+        "L3-01",
+        "L1-02"
+      ],
+      "unitIds": [
+        "SL-04",
+        "SL-03",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国甲卷（理） 第17题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国甲卷（理）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L340-L347",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L348-L360"
+      },
+      "review": {
+        "tagRationale": "前缀差给出 aₙ=n−1。将第二问化为 ∑k/2ᵏ，再乘公比错位相减。"
+      }
+    },
+    {
+      "id": "SLQ-034",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "用两个前缀条件求 S₈",
+      "stem": "记 \\(S_n\\) 为等比数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和，若 \\(S_4=-5\\)，\\(S_6=21S_2\\)，则 \\(S_8=\\)（\\quad）",
+      "knowledgeIds": [
+        "L2-03",
+        "L2-02"
+      ],
+      "unitIds": [
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考II卷 第8题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考II卷",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L142-L150",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L151-L164"
+      },
+      "review": {
+        "tagRationale": "以每两项为一块，以 q² 表示块和公比，先求 q² 再求四块之和。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "120"
+        },
+        {
+          "id": "B",
+          "text": "85"
+        },
+        {
+          "id": "C",
+          "text": "\\(-85\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(-120\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "SLQ-035",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "按奇偶定义的新数列比较前缀和",
+      "stem": "已知 \\(\\{a_n\\}\\) 为等差数列，\\(b_n=a_n-6\\)（\\(n\\) 为奇数），\\(b_n=2a_n\\)（\\(n\\) 为偶数）. 记 \\(S_n\\)，\\(T_n\\) 分别为 \\(\\{a_n\\}\\)，\\(\\{b_n\\}\\) 的前 \\(n\\) 项和，且 \\(S_4=32\\)，\\(T_3=16\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\{a_n\\}\\) 的通项公式；\n\\item 证明：当 \\(n>5\\) 时，\\(T_n>S_n\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L4-01",
+        "L1-03",
+        "L5-02"
+      ],
+      "unitIds": [
+        "SL-04",
+        "SL-01",
+        "SL-05"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考II卷 第18题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考II卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L389-L396",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L397-L422"
+      },
+      "review": {
+        "tagRationale": "先确定等差通项，再按奇偶拆开 Tₙ，分别化简 Tₙ−Sₙ 并证明正性。"
+      }
+    },
+    {
+      "id": "SLQ-036",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "前缀平均也成等差的充要条件",
+      "stem": "记 \\(S_n\\) 为数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和. 设甲：\\(\\{a_n\\}\\) 为等差数列，乙：\\(\\left\\{\\frac{S_n}{n}\\right\\}\\) 为等差数列，则（\\quad）",
+      "knowledgeIds": [
+        "L3-01",
+        "L1-01",
+        "L1-03"
+      ],
+      "unitIds": [
+        "SL-03",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考I卷 第7题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考I卷",
+        "number": 7,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L161-L169",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L170-L187"
+      },
+      "review": {
+        "tagRationale": "正向应用前缀和公式，逆向由前缀平均得二次式，再作差还原线性通项。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "甲是乙的充分条件但不是必要条件"
+        },
+        {
+          "id": "B",
+          "text": "甲是乙的必要条件但不是充分条件"
+        },
+        {
+          "id": "C",
+          "text": "甲是乙的充要条件"
+        },
+        {
+          "id": "D",
+          "text": "甲既不是乙的充分条件也不是乙的必要条件"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "SLQ-037",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "分式新通项何时仍成等差",
+      "stem": "设等差数列 \\(\\{a_n\\}\\) 的公差为 \\(d\\)，且 \\(d>1\\). 令 \\(b_n=\\frac{n^2+n}{a_n}\\)，记 \\(S_n\\)，\\(T_n\\) 分别为数列 \\(\\{a_n\\}\\)，\\(\\{b_n\\}\\) 的前 \\(n\\) 项和.\n\\begin{enumerate}\n\\item 若 \\(3a_2=3a_1+a_3\\)，\\(S_3+T_3=21\\)，求 \\(\\{a_n\\}\\) 的通项公式；\n\\item 若 \\(\\{b_n\\}\\) 为等差数列，且 \\(S_{99}-T_{99}=99\\)，求 \\(d\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L1-01",
+        "L1-03"
+      ],
+      "unitIds": [
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考I卷 第20题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考I卷",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L590-L596",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L597-L645"
+      },
+      "review": {
+        "tagRationale": "先用 b₁、b₂、b₃ 的中项关系筛出两种首项，逐一核对分式简化与前缀和差条件。"
+      }
+    },
+    {
+      "id": "SLQ-038",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "三次递推在不同初值下的走势",
+      "stem": "已知数列 \\(\\{a_n\\}\\) 满足 \\(a_{n+1}=\\frac{1}{4}(a_n-6)^3+6\\)（\\(n=1\\)，\\(2\\)，\\(3\\)，\\(\\dots\\)），则（\\quad）",
+      "knowledgeIds": [
+        "L3-04",
+        "L5-01",
+        "L5-02"
+      ],
+      "unitIds": [
+        "SL-03",
+        "SL-05"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年北京卷 第10题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年北京卷",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/beijing.tex#L235-L243",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/beijing.tex#L244-L275"
+      },
+      "review": {
+        "tagRationale": "对相邻项差因式分解，用递推保持区间和逐步增长量判断有界性。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "当 \\(a_1=3\\) 时，\\(\\{a_n\\}\\) 为递减数列，且存在常数 \\(M\\le 0\\)，使得 \\(a_n>M\\) 恒成立"
+        },
+        {
+          "id": "B",
+          "text": "当 \\(a_1=5\\) 时，\\(\\{a_n\\}\\) 为递增数列，且存在常数 \\(M\\le 6\\)，使得 \\(a_n<M\\) 恒成立"
+        },
+        {
+          "id": "C",
+          "text": "当 \\(a_1=7\\) 时，\\(\\{a_n\\}\\) 为递减数列，且存在常数 \\(M>6\\)，使得 \\(a_n>M\\) 恒成立"
+        },
+        {
+          "id": "D",
+          "text": "当 \\(a_1=9\\) 时，\\(\\{a_n\\}\\) 为递增数列，且存在常数 \\(M>0\\)，使得 \\(a_n<M\\) 恒成立"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "SLQ-039",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "环权的前段等差与后段等比",
+      "stem": "我国度量衡的发展有着悠久的历史，战国时期就已经出现了类似于砝码的，用来测量物体质量的“环权”. 已知 9 枚环权的质量（单位：铢）从小到大构成项数为 9 的数列 \\(\\{a_n\\}\\)，该数列的前 3 项成等差数列，后 7 项成等比数列，且 \\(a_1=1\\)，\\(a_5=12\\)，\\(a_9=192\\)，则 \\(a_7=\\fillinblank{}\\)；数列 \\(\\{a_n\\}\\) 所有项的和为 \\(\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "L4-01",
+        "L2-03",
+        "L1-01"
+      ],
+      "unitIds": [
+        "SL-04",
+        "SL-02",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年北京卷 第14题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年北京卷",
+        "number": 14,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/beijing.tex#L335-L337",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/beijing.tex#L338-L361"
+      },
+      "review": {
+        "tagRationale": "由后段已知项确定公比，利用重叠的第三项接回前段，求和时第三项只计一次。"
+      },
+      "reference": {
+        "answerText": "48；384"
+      }
+    },
+    {
+      "id": "SLQ-040",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "由下一项与前缀和反求第四项",
+      "stem": "已知 \\(\\{a_n\\}\\) 为等比数列，\\(S_n\\) 为数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和，\\(a_{n+1}=2S_n+2\\)，则 \\(a_4=\\)（\\quad）",
+      "knowledgeIds": [
+        "L3-01",
+        "L2-02"
+      ],
+      "unitIds": [
+        "SL-03",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年天津卷 第6题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年天津卷",
+        "number": 6,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/tianjin.tex#L112-L120",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/tianjin.tex#L121-L129"
+      },
+      "review": {
+        "tagRationale": "相邻等式作差得到 q=3，再用 n=1 的原式确定首项。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "18"
+        },
+        {
+          "id": "C",
+          "text": "54"
+        },
+        {
+          "id": "D",
+          "text": "152"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "SLQ-041",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "用等差块的边界夹定等比通项",
+      "stem": "已知 \\(\\{a_n\\}\\) 是等差数列，\\(a_2+a_5=16\\)，\\(a_5-a_3=4\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\{a_n\\}\\) 的通项公式和 \\(\\displaystyle\\sum_{i=2^{n-1}}^{2^n-1}a_i\\)；\n\\item 已知 \\(\\{b_n\\}\\) 为等比数列，对于任意 \\(k\\in \\N^*\\)，若 \\(2^{k-1}\\le n\\le 2^k-1\\)，则 \\(b_k<a_n<b_{k+1}\\).\n\n    \\begin{enumerate}\n    \\item 当 \\(k\\ge 2\\) 时，求证：\\(2^k-1<b_k<2^k+1\\)；\n    \\item 求 \\(\\{b_n\\}\\) 的通项公式及其前 \\(n\\) 项和.\n    \\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L5-02",
+        "L1-03",
+        "L2-02"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-01",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年天津卷 第19题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年天津卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/tianjin.tex#L468-L480",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/tianjin.tex#L481-L531"
+      },
+      "review": {
+        "tagRationale": "用相邻块端点夹出 bₖ 的上下界，再缩紧公比与首项的可行区间。"
+      }
+    },
+    {
+      "id": "SLQ-042",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "由两段和的线性关系求公差",
+      "stem": "记 \\(S_n\\) 为等差数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和. 若 \\(2S_3=3S_2+6\\)，则公差 \\(d=\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "L1-03",
+        "L1-01"
+      ],
+      "unitIds": [
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国乙卷（文） 第13题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国乙卷（文）",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_liberal.tex#L368-L370",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_liberal.tex#L371-L388"
+      },
+      "review": {
+        "tagRationale": "展开 S₃、S₂ 并消去首项，再直接求公差。"
+      },
+      "reference": {
+        "answerText": "2"
+      }
+    },
+    {
+      "id": "SLQ-043",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "从三项和与跨项差确定第六项",
+      "stem": "已知等比数列 \\(\\{a_n\\}\\) 的前 \\(3\\) 项和为 \\(168\\)，\\(a_2-a_5=42\\)，则 \\(a_6=\\)（\\quad）",
+      "knowledgeIds": [
+        "L2-01",
+        "L2-03",
+        "L2-02"
+      ],
+      "unitIds": [
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国乙卷（理） 第8题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国乙卷（理）",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_science.tex#L193-L201",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_science.tex#L202-L218"
+      },
+      "review": {
+        "tagRationale": "将 a₂−a₅ 写成 a₁q(1−q³)，结合前三项和缩成关于 q 的方程。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(14\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(12\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(6\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(3\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "SLQ-044",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "求全体前缀和的最小值",
+      "stem": "记 \\(S_n\\) 为数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和. 已知 \\(\\frac{2S_n}{n}+n=2a_n+1\\).\n\n\\begin{enumerate}\n\\item 证明：\\(\\{a_n\\}\\) 是等差数列；\n\\item 若 \\(a_4\\)，\\(a_7\\)，\\(a_9\\) 成等比数列，求 \\(S_n\\) 的最小值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L5-01",
+        "L3-01",
+        "L2-01"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-03",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国甲卷（理） 第17题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国甲卷（理）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_science.tex#L283-L290",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_science.tex#L291-L321"
+      },
+      "review": {
+        "tagRationale": "作差证明等差，再用三项成等比求首项，最后对整数 n 比较前缀和并检查并列最小。",
+        "priority": "核对同题去重，以及两个并列整数最小点。"
+      }
+    },
+    {
+      "id": "SLQ-045",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "古建筑举架中的三段比值",
+      "stem": "图 1 是中国古代建筑中的举架结构，\\(AA'\\)，\\(BB'\\)，\\(CC'\\)，\\(DD'\\) 是桁，相邻桁的水平距离称为步，垂直距离称为举. 图 2 是某古代建筑屋顶截面的示意图，其中 \\(DD_1\\)，\\(CC_1\\)，\\(BB_1\\)，\\(AA_1\\) 是举，\\(OD_1\\)，\\(DC_1\\)，\\(CB_1\\)，\\(BA_1\\) 是相等的步，相邻桁的举步之比分别为 \\(\\frac{DD_1}{OD_1}=0.5\\)，\\(\\frac{CC_1}{DC_1}=k_1\\)，\\(\\frac{BB_1}{CB_1}=k_2\\)，\\(\\frac{AA_1}{BA_1}=k_3\\).\n已知 \\(k_1\\)，\\(k_2\\)，\\(k_3\\) 成公差为 \\(0.1\\) 的等差数列，且直线 \\(OA\\) 的斜率为 \\(0.725\\)，则 \\(k_3=\\)（\\quad）\n\n\\texfigure[float=auto]{img_repaint/2022/new_gaokao_paper_2/q3_fig1.tex}",
+      "knowledgeIds": [
+        "L1-03",
+        "L1-02"
+      ],
+      "unitIds": [
+        "SL-01"
+      ],
+      "figures": [
+        {
+          "id": "slq-045-figure-1-v1",
+          "file": "figures/slq-045-figure-1-v1.png",
+          "width": 1260,
+          "height": 489,
+          "sha256": "a1807ae1f59992cc1dbbac28710c7deaecbe76fce022812f8d000003a00e5d79",
+          "alt": "中国古代建筑举架及屋顶截面示意图",
+          "caption": "中国古代建筑举架及屋顶截面示意图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2022/new_gaokao_paper_2/q3_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2022年新高考II卷 第3题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年新高考II卷",
+        "number": 3,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_2.tex#L50-L61",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_2.tex#L62-L76"
+      },
+      "review": {
+        "tagRationale": "把相等步长消去，以总斜率确定三项和，再由等差中项关系求末项。",
+        "priority": "带图样例，等距离步长将总斜率转化为项和。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(0.75\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(0.8\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(0.85\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(0.9\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "SLQ-046",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "两种数列交叉关系中的项数",
+      "stem": "已知 \\(\\{a_n\\}\\) 为等差数列，\\(\\{b_n\\}\\) 是公比为 2 的等比数列，且 \\(a_2-b_2=a_3-b_3=b_4-a_4\\).\n\\begin{enumerate}\n\\item 证明：\\(a_1=b_1\\)；\n\\item 求集合 \\(\\{k\\mid b_k=a_m+a_1,\\ 1\\le m\\le 500\\}\\) 中元素个数.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L5-01",
+        "L2-02",
+        "L1-02"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-02",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年新高考II卷 第17题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年新高考II卷",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_2.tex#L409-L415",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_2.tex#L416-L439"
+      },
+      "review": {
+        "tagRationale": "通项转为二的幂与整数下标的对应，按 m≤500 的限制数有效指数。"
+      }
+    },
+    {
+      "id": "SLQ-047",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "由前缀比值累乘并求倒数和",
+      "stem": "记 \\(S_n\\) 为数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和，已知 \\(a_1=1\\)，数列 \\(\\left\\{\\frac{S_n}{a_n}\\right\\}\\) 是公差为 \\(\\frac13\\) 的等差数列.\n\n\\begin{enumerate}\n\\item 求 \\(\\{a_n\\}\\) 的通项公式；\n\n\\item 证明：\\(\\frac1{a_1}+\\frac1{a_2}+\\cdots+\\frac1{a_n}<2\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L3-02",
+        "L3-01",
+        "L4-02"
+      ],
+      "unitIds": [
+        "SL-03",
+        "SL-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年新高考I卷 第17题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年新高考I卷",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_1.tex#L281-L289",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_1.tex#L290-L312"
+      },
+      "review": {
+        "tagRationale": "相邻前缀相减得到 aₙ/aₙ₋₁，再累乘消去中间因子，倒数和用裂项得到严格上界。",
+        "independentCheck": "通项及倒数和按 n=1 至 20 代验",
+        "priority": "前缀差、累乘、裂项三步，核对递推标签边界。"
+      }
+    },
+    {
+      "id": "SLQ-048",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "从任一已有项选取的递推",
+      "stem": "在数列 \\(\\{a_n\\}\\) 中，\\(a_1=1\\)，\\(a_2=3\\)，对任意 \\(n\\in\\N^*\\) 且 \\(n\\ge2\\)，均存在正整数 \\(i\\in[1,n-1]\\)，满足 \\(a_{n+1}=2a_n-a_i\\).\n\\begin{enumerate}\n\\item 求 \\(a_4\\) 所有可能的值；\n\\item 命题 \\(p\\)：若 \\(a_1\\)，\\(a_2\\)，\\ldots，\\(a_8\\) 成等差数列，则 \\(a_9<30\\)，证明 \\(p\\) 是真命题，同时写出 \\(p\\) 的逆命题 \\(q\\)，并判断命题 \\(q\\) 是真命题还是假命题，说明理由；\n\\item 若 \\(a_{2m}=3^m\\)（\\(m\\in\\N^*\\)），求数列 \\(\\{a_n\\}\\) 的通项公式.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L5-03",
+        "L3-04"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年上海卷（秋） 第21题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年上海卷（秋）",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/shanghai.tex#L411-L418",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/shanghai.tex#L419-L510"
+      },
+      "review": {
+        "tagRationale": "关键是枚举可选下标、证明递增，并用模三与归纳在已知偶数项时限制奇数项。"
+      }
+    },
+    {
+      "id": "SLQ-049",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "递增与最终为正的关系",
+      "stem": "设 \\(\\{a_n\\}\\) 是公差不为 0 的无穷等差数列，则“\\(\\{a_n\\}\\) 为递增数列”是“存在正整数 \\(N_0\\)，当 \\(n>N_0\\) 时，\\(a_n>0\\)”的（\\quad）.",
+      "knowledgeIds": [
+        "L5-01",
+        "L1-02"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年北京卷 第6题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年北京卷",
+        "number": 6,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/beijing.tex#L95-L103",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/beijing.tex#L104-L111"
+      },
+      "review": {
+        "tagRationale": "由通项的斜率判定严格递增，再分别论证正负公差下后段各项的符号。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "充分而不必要条件"
+        },
+        {
+          "id": "B",
+          "text": "必要而不充分条件"
+        },
+        {
+          "id": "C",
+          "text": "充分必要条件"
+        },
+        {
+          "id": "D",
+          "text": "既不充分也不必要条件"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "SLQ-050",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "项与前缀和乘积不变时的性质",
+      "stem": "已知数列 \\(\\{a_n\\}\\) 各项均为正数，其前 \\(n\\) 项和 \\(S_n\\) 满足 \\(a_nS_n=9\\)（\\(n=1\\)，\\(2\\)，\\(\\dots\\)）. 给出下列四个结论：\n\n\\begin{circlelist}\n\\item \\(\\{a_n\\}\\) 的第 2 项小于 3；\n\n\\item \\(\\{a_n\\}\\) 为等比数列；\n\n\\item \\(\\{a_n\\}\\) 为递减数列；\n\n\\item \\(\\{a_n\\}\\) 中存在小于 \\(\\dfrac{1}{100}\\) 的项.\n\\end{circlelist}\n\n其中所有正确结论的序号是\\fillinblank{}.",
+      "knowledgeIds": [
+        "L5-02",
+        "L5-01"
+      ],
+      "unitIds": [
+        "SL-05"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年北京卷 第15题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年北京卷",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/beijing.tex#L242-L256",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/beijing.tex#L257-L264"
+      },
+      "review": {
+        "tagRationale": "由前缀和递增推出 aₙ 递减，再用正下界会导致前缀和无界的反证处理小项是否存在。"
+      },
+      "reference": {
+        "answerText": "\\(\\circled{1}\\circled{3}\\circled{4}\\)"
+      }
+    },
+    {
+      "id": "SLQ-051",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "交错加权和与相邻差恒等式",
+      "stem": "设 \\(\\{a_n\\}\\) 为等差数列，\\(\\{b_n\\}\\) 为等比数列，且 \\(a_1=b_1=a_2-b_2=a_3-b_3=1\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\{a_n\\}\\) 和 \\(\\{b_n\\}\\) 的通项公式；\n\\item 记 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和为 \\(S_n\\)，求证：\\(\\left(S_{n+1}+a_{n+1}\\right)b_n=S_{n+1}b_{n+1}-S_nb_n\\)；\n\\item 求 \\(\\displaystyle\\sum_{k=1}^{2n}\\left[a_{k+1}-(-1)^ka_k\\right]b_k\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L4-01",
+        "L4-02",
+        "L4-03"
+      ],
+      "unitIds": [
+        "SL-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年天津卷 第18题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年天津卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/tianjin.tex#L456-L464",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/tianjin.tex#L465-L492"
+      },
+      "review": {
+        "tagRationale": "第二问建立可相消的相邻差。末问可把奇偶项配对，再将线性项乘幂错位相减。"
+      }
+    },
+    {
+      "id": "SLQ-052",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "SINGLE_CHOICE",
+      "title": "二次递推的第百项范围",
+      "stem": "已知数列 \\(\\{a_n\\}\\) 满足 \\(a_1=1\\)，\\(a_{n+1}=a_n-\\frac13a_n^2\\)（\\(n\\in\\N^*\\)），则（\\quad）",
+      "knowledgeIds": [
+        "L5-02",
+        "L3-04",
+        "L3-02"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年浙江卷 第10题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年浙江卷",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/zhejiang.tex#L177-L185",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/zhejiang.tex#L186-L193"
+      },
+      "review": {
+        "tagRationale": "归纳建立正性和上界，再对倒数差双向估计并累加，得到两侧界。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(2<100a_{100}<\\dfrac52\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\dfrac52<100a_{100}<3\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(3<100a_{100}<\\dfrac72\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\dfrac72<100a_{100}<4\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "SLQ-053",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "每个下标都能调成等比",
+      "stem": "已知等差数列 \\(\\{a_n\\}\\) 的首项 \\(a_1=-1\\)，公差 \\(d>1\\). 记 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和为 \\(S_n\\)（\\(n\\in\\N^*\\)）.\n\n\\begin{enumerate}\n\\item 若 \\(S_4-2a_2a_3+6=0\\)，求 \\(S_n\\)；\n\n\\item 若对于每个 \\(n\\in\\N^*\\)，存在实数 \\(c_n\\)，使 \\(a_n+c_n\\)，\\(a_{n+1}+4c_n\\)，\\(a_{n+2}+15c_n\\) 成等比数列，求 \\(d\\) 的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L5-02",
+        "L2-01",
+        "L1-03"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-02",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年浙江卷 第20题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年浙江卷",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/zhejiang.tex#L324-L332",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/zhejiang.tex#L333-L339"
+      },
+      "review": {
+        "tagRationale": "把等比中项条件化为关于 cₙ 的方程，再考察对所有下标有可用解的参数范围。"
+      }
+    },
+    {
+      "id": "SLQ-054",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "前缀和首次大于对应项",
+      "stem": "记 \\(S_n\\) 是公差不为 \\(0\\) 的等差数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和，若 \\(a_3=S_5\\)，\\(a_2a_4=S_4\\).\n\n\\begin{enumerate}\n\\item 求数列 \\(\\{a_n\\}\\) 的通项公式 \\(a_n\\)；\n\\item 求使 \\(S_n>a_n\\) 成立的 \\(n\\) 的最小值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L5-01",
+        "L1-03",
+        "L1-01"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年新高考II卷 第17题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年新高考II卷",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/new_gaokao_paper_2.tex#L231-L238",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/new_gaokao_paper_2.tex#L239-L258"
+      },
+      "review": {
+        "tagRationale": "由 S₅ 与中项的关系解出通项，再把严格不等式转换为正整数下标的最小值。"
+      }
+    },
+    {
+      "id": "SLQ-055",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "奇偶不同递推下的偶数子列",
+      "stem": "已知数列 \\(\\{a_n\\}\\) 满足 \\(a_1=1\\)，且\n\\(a_{n+1}=\\begin{cases}\na_n+1, & n\\text{为奇数},\\\\\na_n+2, & n\\text{为偶数}.\n\\end{cases}\\)\n\n\\begin{enumerate}\n\\item 记 \\(b_n=a_{2n}\\)，写出 \\(b_1\\)，\\(b_2\\)，并求数列 \\(\\{b_n\\}\\) 的通项公式；\n\\item 求 \\(\\{a_n\\}\\) 的前 \\(20\\) 项和.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L3-03",
+        "L4-01",
+        "L1-02"
+      ],
+      "unitIds": [
+        "SL-03",
+        "SL-04",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年新高考I卷 第17题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年新高考I卷",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/new_gaokao_paper_1.tex#L216-L227",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/new_gaokao_paper_1.tex#L228-L234"
+      },
+      "review": {
+        "tagRationale": "合并两步递推得到固定间隔的等差通项，再将奇偶相邻项成对计算总和。",
+        "independentCheck": "bₙ=3n−1，S₂₀=300"
+      }
+    },
+    {
+      "id": "SLQ-056",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "等差通项的直接代值",
+      "stem": "等差数列 \\(\\{a_n\\}\\) 中，\\(a_1=3\\)，\\(d=2\\)，则 \\(a_{10}=\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "L1-02"
+      ],
+      "unitIds": [
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年上海卷（春） 第1题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年上海卷（春）",
+        "number": 1,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/shanghai_spring.tex#L5-L7",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/shanghai_spring.tex#L8-L15"
+      },
+      "review": {
+        "tagRationale": "用首项、公差和九次增量计算第十项。"
+      },
+      "reference": {
+        "answerText": "\\(21\\)"
+      }
+    },
+    {
+      "id": "SLQ-057",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "由等比构造得到的根式和上界",
+      "stem": "已知 \\( \\{a_n\\} \\) 是公差为 \\( 2 \\) 的等差数列，其前 \\( 8 \\) 项和为 \\( 64 \\). \\( \\{b_n\\} \\) 是公比大于 \\( 0 \\) 的等比数列，\\( b_1=4 \\)，\\( b_3-b_2=48 \\).\n\n\\begin{enumerate}\n\\item 求 \\( \\{a_n\\} \\) 和 \\( \\{b_n\\} \\) 的通项公式；\n\\item 记 \\( c_n=b_{2n}+\\dfrac{1}{b_n} \\)，\\( n\\in \\N^* \\)，\n\\begin{enumerate}\n\\item 证明 \\( \\{c_n^2-c_{2n}\\} \\) 是等比数列；\n\\item 证明 \\( \\sum_{k=1}^n \\sqrt{\\dfrac{a_ka_{k+1}}{c_k^2-c_{2k}}}<2\\sqrt2 \\)（\\(n\\in \\N^*\\)）.\n\\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L5-02",
+        "L2-02"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年天津卷 第19题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年天津卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/tianjin.tex#L299-L310",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/tianjin.tex#L311-L323"
+      },
+      "review": {
+        "tagRationale": "展开 cₙ²−c₂ₙ 得到等比通项，再对每个根式估计并用有限和压出上界。"
+      }
+    },
+    {
+      "id": "SLQ-058",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "带符号权重下的不等式恒成立",
+      "stem": "已知数列 \\(\\{a_n\\}\\) 前 \\(n\\) 项和为 \\(S_n\\)，\\(a_1=-\\frac{9}{4}\\)，且\n\\(4S_{n+1}=3S_n-9\\).\n\n\\begin{enumerate}\n\\item 求数列 \\(\\{a_n\\}\\) 的通项；\n\n\\item 设 \\(\\{b_n\\}\\) 满足\n\\(3b_n+(n-4)a_n=0\\)（\\(n\\in\\N^*\\)），记其前 \\(n\\) 项和为 \\(T_n\\). 若\n\\(T_n\\le\\lambda b_n\\) 对任意 \\(n\\in\\N^*\\) 恒成立，求 \\(\\lambda\\) 的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L5-02",
+        "L3-01",
+        "L4-03"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-03",
+        "SL-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年浙江卷 第20题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年浙江卷",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/zhejiang.tex#L415-L426",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/zhejiang.tex#L427-L444"
+      },
+      "review": {
+        "tagRationale": "由相邻前缀得等比通项。有限加权和可错位求出，再按 n−4 的符号分别定参数界。"
+      }
+    },
+    {
+      "id": "SLQ-059",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "猜测通项并证明后求加权和",
+      "stem": "设数列 \\(\\{a_n\\}\\) 满足 \\(a_1=3\\)，\\(a_{n+1}=3a_n-4n\\).\n\n\\begin{enumerate}\n\\item 计算 \\(a_2\\)，\\(a_3\\)，猜想 \\(\\{a_n\\}\\) 的通项公式并加以证明；\n\\item 求数列 \\(\\{2^na_n\\}\\) 的前 \\(n\\) 项和 \\(S_n\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L3-04",
+        "L4-03"
+      ],
+      "unitIds": [
+        "SL-03",
+        "SL-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年全国III卷（理） 第17题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年全国III卷（理）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_3_science.tex#L450-L457",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_3_science.tex#L458-L484"
+      },
+      "review": {
+        "tagRationale": "先由前几项猜出线性式，再代回递推归纳验证，最后处理线性项乘幂。"
+      }
+    },
+    {
+      "id": "SLQ-060",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "由两个后续项之和求 S₁₀",
+      "stem": "记 \\(S_n\\) 为等差数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和. 若 \\(a_1=-2\\)，\\(a_2+a_6=2\\)，则 \\(S_{10}=\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "L1-03",
+        "L1-01"
+      ],
+      "unitIds": [
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年全国II卷（文） 第14题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年全国II卷（文）",
+        "number": 14,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_2_liberal.tex#L244-L246",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_2_liberal.tex#L247-L254"
+      },
+      "review": {
+        "tagRationale": "用 a₂+a₆ 与首项求公差，再算等差前十项和。"
+      },
+      "reference": {
+        "answerText": "\\(25\\)"
+      }
+    },
+    {
+      "id": "SLQ-061",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "首项成中项时的 n 倍加权和",
+      "stem": "设 \\(\\{a_n\\}\\) 是公比不为 \\(1\\) 的等比数列，\\(a_1\\) 为 \\(a_2\\)，\\(a_3\\) 的等差中项.\n\n\\begin{enumerate}\n\\item 求 \\(\\{a_n\\}\\) 的公比；\n\n\\item 若 \\(a_1=1\\)，求数列 \\(\\{na_n\\}\\) 的前 \\(n\\) 项和.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L4-03",
+        "L2-01"
+      ],
+      "unitIds": [
+        "SL-04",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年全国I卷（理） 第17题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年全国I卷（理）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_1_science.tex#L223-L231",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_1_science.tex#L232-L254"
+      },
+      "review": {
+        "tagRationale": "用等差中项条件取得负公比，再将 n aₙ 的有限和错位相减。"
+      }
+    },
+    {
+      "id": "SLQ-062",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "相邻项乘积交错求和",
+      "stem": "已知公比大于 \\(1\\) 的等比数列 \\(\\{a_n\\}\\) 满足 \\(a_2+a_4=20\\)，\\(a_3=8\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\{a_n\\}\\) 的通项公式；\n\\item 求 \\(a_1a_2-a_2a_3+\\cdots+(-1)^{n-1}a_na_{n+1}\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L2-03",
+        "L2-02"
+      ],
+      "unitIds": [
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年新高考II卷 第18题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年新高考II卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/new_gaokao_paper_2.tex#L246-L253",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/new_gaokao_paper_2.tex#L254-L264"
+      },
+      "review": {
+        "tagRationale": "原通项为二的幂。带交错符号的相邻项乘积本身成公比 −4 的等比数列。",
+        "priority": "交错乘积仍是等比，和下一题是同首问、异末问。"
+      }
+    },
+    {
+      "id": "SLQ-063",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "二的幂在整数区间内的分段计数和",
+      "stem": "已知公比大于 1 的等比数列 \\(\\{a_n\\}\\) 满足 \\(a_2+a_4=20\\)，\\(a_3=8\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\{a_n\\}\\) 的通项公式；\n\\item 记 \\(b_m\\) 为 \\(\\{a_n\\}\\) 在区间 \\((0,m]\\)（\\(m\\in\\N^*\\)）中的项的个数，求数列 \\(\\{b_m\\}\\) 的前 100 项和 \\(S_{100}\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L4-01",
+        "L5-01",
+        "L2-02"
+      ],
+      "unitIds": [
+        "SL-04",
+        "SL-05",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年新高考I卷 第18题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年新高考I卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/new_gaokao_paper_1.tex#L241-L248",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/new_gaokao_paper_1.tex#L249-L255"
+      },
+      "review": {
+        "tagRationale": "m 在两个相邻的二的幂之间时，项数保持不变，把前一百项和拆成常值区间。"
+      }
+    },
+    {
+      "id": "SLQ-064",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "等差前九项和与第十项的比",
+      "stem": "已知数列 \\(\\{a_n\\}\\) 是公差不为零的等差数列，且 \\(a_1+a_{10}=a_9\\)，则\n\\(\\frac{a_1+a_2+\\cdots+a_9}{a_{10}}\\)=\\fillinblank{}.",
+      "knowledgeIds": [
+        "L1-02",
+        "L1-03"
+      ],
+      "unitIds": [
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年上海卷（秋） 第8题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年上海卷（秋）",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/shanghai.tex#L103-L106",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/shanghai.tex#L107-L114"
+      },
+      "review": {
+        "tagRationale": "用通项将条件化成首项与公差的关系，再以同一公差表示分子与分母。"
+      },
+      "reference": {
+        "answerText": "\\(\\frac{27}{8}\\)"
+      }
+    },
+    {
+      "id": "SLQ-065",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "奇项裂项、偶项错位的综合求和",
+      "stem": "已知 \\(\\{a_n\\}\\) 为等差数列，\\(\\{b_n\\}\\) 为等比数列，\\(a_1=b_1=1\\)，\\(a_5=5\\left( a_4-a_3 \\right)\\)，\\(b_5=4\\left( b_4-b_3 \\right)\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\{a_n\\}\\) 和 \\(\\{b_n\\}\\) 的通项公式；\n\\item 记 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和为 \\(S_n\\)，求证：\\(S_nS_{n+2}<S_{n+1}^2\\)（\\(n\\in\\N^*\\)）；\n\\item 对任意的正整数 \\(n\\)，设 \\(c_n=\\dfrac{(3a_n-2)b_n}{a_na_{n+2}}\\)（\\(n\\) 为奇数），\\(c_n=\\dfrac{a_{n-1}}{b_{n+1}}\\)（\\(n\\) 为偶数），求数列 \\(\\{c_n\\}\\) 的前 \\(2n\\) 项和.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L4-01",
+        "L4-02",
+        "L4-03"
+      ],
+      "unitIds": [
+        "SL-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年天津卷 第19题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年天津卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/tianjin.tex#L496-L504",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/tianjin.tex#L505-L564"
+      },
+      "review": {
+        "tagRationale": "按奇偶拆开，奇数项写成连续差，偶数项是线性系数乘固定幂。",
+        "independentCheck": "第（3）问总和式按 n=1 至 14 代验",
+        "priority": "同题出现三种求和方法，核对主辅标签顺序。"
+      }
+    },
+    {
+      "id": "SLQ-066",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "由混合序列的前缀和求 d+q",
+      "stem": "设 \\(\\{a_n\\}\\) 是公差为 \\(d\\) 的等差数列，\\(\\{b_n\\}\\) 是公比为 \\(q\\) 的等比数列. 已知数列 \\(\\{a_n+b_n\\}\\) 的前 \\(n\\) 项和 \\(S_n=n^2-n+2^n-1\\)（\\(n\\in\\N^*\\)），则 \\(d+q\\) 的值是\\fillinblank{}.",
+      "knowledgeIds": [
+        "L3-01",
+        "L1-01",
+        "L2-01"
+      ],
+      "unitIds": [
+        "SL-03",
+        "SL-01",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年江苏卷 第11题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年江苏卷",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/jiangsu.tex#L135-L137",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/jiangsu.tex#L138-L155"
+      },
+      "review": {
+        "tagRationale": "前缀差得到两数列逐项和，再用第二次差分消去等差项的影响。"
+      },
+      "reference": {
+        "answerText": "\\(4\\)"
+      }
+    },
+    {
+      "id": "SLQ-067",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "多数列递推的累加与相消",
+      "stem": "已知数列 \\(\\{a_n\\}\\)，\\(\\{b_n\\}\\)，\\(\\{c_n\\}\\) 中，\\(a_1=b_1=c_1=1\\)，\\(c_{n+1}=a_{n+1}-a_n\\)，\\(c_{n+1}=\\dfrac{b_n}{b_{n+2}}\\,c_n\\)（\\(n\\in\\N^*\\)）.\n\n\\begin{enumerate}\n\\item 若数列 \\(\\{b_n\\}\\) 为等比数列，且公比 \\(q>0\\)，且 \\(b_1+b_2=6b_3\\)，求 \\(q\\) 与 \\(a_n\\) 的通项公式；\n\n\\item 若数列 \\(\\{b_n\\}\\) 为等差数列，且公差 \\(d>0\\)，证明：\\(c_1+c_2+\\cdots+c_n<1+\\dfrac1d\\)，\\(n\\in\\N^*\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L3-02",
+        "L4-02",
+        "L2-01"
+      ],
+      "unitIds": [
+        "SL-03",
+        "SL-04",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年浙江卷 第20题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年浙江卷",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/zhejiang.tex#L441-L449",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/zhejiang.tex#L450-L462"
+      },
+      "review": {
+        "tagRationale": "第一问逐项累加已知差。第二问递推给出 bₙbₙ₊₁cₙ 为常数，再裂项求和。"
+      }
+    },
+    {
+      "id": "SLQ-068",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "耦合递推中的和数列与差数列",
+      "stem": "已知数列 \\(\\{a_n\\}\\) 和 \\(\\{b_n\\}\\) 满足 \\(a_1=1\\)，\\(b_1=0\\)，\\(4a_{n+1}=3a_n-b_n+4\\)，\\(4b_{n+1}=3b_n-a_n-4\\).\n\n\\begin{enumerate}\n\\item 证明：\\(\\{a_n+b_n\\}\\) 是等比数列，\\(\\{a_n-b_n\\}\\) 是等差数列；\n\\item 求 \\(\\{a_n\\}\\) 和 \\(\\{b_n\\}\\) 的通项公式.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L3-03",
+        "L1-01",
+        "L2-01"
+      ],
+      "unitIds": [
+        "SL-03",
+        "SL-01",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2019年全国II卷（理） 第19题",
+      "source": {
+        "year": 2019,
+        "paper": "2019年全国II卷（理）",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/national_paper_2_science.tex#L356-L363",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/national_paper_2_science.tex#L364-L384"
+      },
+      "review": {
+        "tagRationale": "分别相加、相减使两条递推解耦，一条成为等比，一条成为等差，最后解回原序列。"
+      }
+    },
+    {
+      "id": "SLQ-069",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "等差角的正弦取值与周期",
+      "stem": "已知等差数列 \\(\\{a_n\\}\\) 的公差 \\(d\\in(0,\\pi]\\)，数列 \\(\\{b_n\\}\\) 满足 \\(b_n=\\sin(a_n)\\)，集合 \\(S=\\{x\\mid x=b_n,n\\in\\N^*\\}\\).\n\n\\begin{enumerate}\n\\item 若 \\(a_1=0\\)，\\(d=\\dfrac{2\\pi}{3}\\)，求集合 \\(S\\)；\n\\item 若 \\(a_1=\\dfrac{\\pi}{2}\\)，求 \\(d\\) 使得集合 \\(S\\) 恰好有两个元素；\n\\item 若集合 \\(S\\) 恰好有三个元素：\\(b_{n+T}=b_n\\)，\\(T\\) 是不超过 7 的正整数，求 \\(T\\) 的所有可能的值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L3-04",
+        "L1-02"
+      ],
+      "unitIds": [
+        "SL-03",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2019年上海卷（春） 第20题",
+      "source": {
+        "year": 2019,
+        "paper": "2019年上海卷（春）",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/shanghai_spring.tex#L351-L359",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/shanghai_spring.tex#L360-L374"
+      },
+      "review": {
+        "tagRationale": "用固定步长分析模 2π 的角度轨道，再由正弦值重复次数限制可行周期。"
+      }
+    },
+    {
+      "id": "SLQ-070",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "由等比约束求等差前缀和最小值",
+      "stem": "设 \\(\\{a_n\\}\\) 是等差数列，\\(a_1=-10\\)，且 \\(a_2+10\\)，\\(a_3+8\\)，\\(a_4+6\\) 成等比数列.\n\n\\begin{enumerate}\n\\item 求 \\(\\{a_n\\}\\) 的通项公式；\n\n\\item 记 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和为 \\(S_n\\)，求 \\(S_n\\) 的最小值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L5-01",
+        "L2-01",
+        "L1-03"
+      ],
+      "unitIds": [
+        "SL-05",
+        "SL-02",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2019年北京卷（文） 第16题",
+      "source": {
+        "year": 2019,
+        "paper": "2019年北京卷（文）",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/beijing_liberal.tex#L220-L228",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/beijing_liberal.tex#L229-L247"
+      },
+      "review": {
+        "tagRationale": "用等比中项关系定公差，再用二次式的顶点与整数下标确定最小值。"
+      }
+    },
+    {
+      "id": "SLQ-071",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "以 aₙ/n 消除递推中的下标因子",
+      "stem": "已知数列 \\(\\{a_n\\}\\) 满足 \\(a_1=1\\)，\\(na_{n+1}=2(n+1)a_n\\)，设 \\(b_n=\\dfrac{a_n}{n}\\).\n\n\\begin{enumerate}\n\\item 求 \\(b_1\\)，\\(b_2\\)，\\(b_3\\)；\n\\item 判断数列 \\(\\{b_n\\}\\) 是否为等比数列，并说明理由；\n\\item 求 \\(\\{a_n\\}\\) 的通项公式.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L3-03",
+        "L2-01",
+        "L2-02"
+      ],
+      "unitIds": [
+        "SL-03",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2018年全国I卷（文） 第17题",
+      "source": {
+        "year": 2018,
+        "paper": "2018年全国I卷（文）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_1_liberal.tex#L338-L346",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_1_liberal.tex#L347-L356"
+      },
+      "review": {
+        "tagRationale": "把关系两边按各自下标同除，将 aₙ/n 化成公比为 2 的等比数列。"
+      }
+    },
+    {
+      "id": "SLQ-072",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "用等距离下标求三个等差项之和",
+      "stem": "已知 \\(\\{a_n\\}\\) 是等差数列，若 \\(a_2+a_8=10\\)，则 \\(a_3+a_5+a_7=\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "L1-02"
+      ],
+      "unitIds": [
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2018年上海卷（春） 第5题",
+      "source": {
+        "year": 2018,
+        "paper": "2018年上海卷（春）",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/shanghai_spring.tex#L60-L62",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/shanghai_spring.tex#L63-L73"
+      },
+      "review": {
+        "tagRationale": "第二、八项的和等于两倍第五项，第三、五、七项之和等于三倍第五项。"
+      },
+      "reference": {
+        "answerText": "\\(15\\)"
+      }
+    },
+    {
+      "id": "SLQ-073",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "等比前缀再求和与分式裂项",
+      "stem": "设 \\(\\{a_n\\}\\) 是等比数列，公比大于 \\(0\\)，其前 \\(n\\) 项和为 \\(S_n\\) （\\(n\\in\\N^*\\)），\\(\\{b_n\\}\\) 是等差数列. 已知 \\(a_1=1\\)，\\(a_3=a_2+2\\)，\\(a_4=b_3+b_5\\)，\\(a_5=b_4+2b_6\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\{a_n\\}\\) 和 \\(\\{b_n\\}\\) 的通项公式；\n\\item 设数列 \\(\\{S_n\\}\\) 的前 \\(n\\) 项和为 \\(T_n\\) （\\(n\\in\\N^*\\)），\n\\begin{enumerate}\n\\item 求 \\(T_n\\)；\n\\item 证明 \\(\\displaystyle \\sum_{k=1}^n \\frac{(T_k+b_k+2)b_k}{(k+1)(k+2)}=\\frac{2^{n+2}}{n+2}-2\\) （\\(n\\in\\N^*\\)）.\n\\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L4-02",
+        "L4-01",
+        "L2-03"
+      ],
+      "unitIds": [
+        "SL-04",
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2018年天津卷（理） 第18题",
+      "source": {
+        "year": 2018,
+        "paper": "2018年天津卷（理）",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/tianjin_science.tex#L519-L531",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/tianjin_science.tex#L532-L588"
+      },
+      "review": {
+        "tagRationale": "先将二层前缀和拆开，代入末问后将通项写成相邻指数分式的差。"
+      }
+    },
+    {
+      "id": "SLQ-074",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "由加权差的前缀和求通项",
+      "stem": "已知等比数列 \\(\\{a_n\\}\\) 的公比 \\(q>1\\)，且 \\(a_3+a_4+a_5=28\\)，\\(a_4+2\\) 是 \\(a_3\\)，\\(a_5\\) 的等差中项. 数列 \\(\\{b_n\\}\\) 满足 \\(b_1=1\\)，数列 \\(\\{(b_{n+1}-b_n)a_n\\}\\) 的前 \\(n\\) 项和为 \\(2n^2+n\\).\n\n\\begin{enumerate}\n  \\item 求 \\(q\\) 的值；\n  \\item 求数列 \\(\\{b_n\\}\\) 的通项公式.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L3-02",
+        "L3-01",
+        "L4-02"
+      ],
+      "unitIds": [
+        "SL-03",
+        "SL-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2018年浙江卷 第20题",
+      "source": {
+        "year": 2018,
+        "paper": "2018年浙江卷",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/zhejiang.tex#L267-L274",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/zhejiang.tex#L275-L281"
+      },
+      "review": {
+        "tagRationale": "先作前缀差，从积中解出 bₙ₊₁−bₙ，再把该差拆成相邻指数项相减并累加。"
+      }
+    },
+    {
+      "id": "SLQ-075",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "由加权前缀差构造裂项和",
+      "stem": "设数列 \\(\\{a_n\\}\\) 满足 \\(a_1+3a_2+\\cdots+(2n-1)a_n=2n\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\{a_n\\}\\) 的通项公式；\n\\item 求数列 \\(\\left\\{\\dfrac{a_n}{2n+1}\\right\\}\\) 的前 \\(n\\) 项和.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L4-02",
+        "L3-01"
+      ],
+      "unitIds": [
+        "SL-04",
+        "SL-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2017年全国III卷（文） 第17题",
+      "source": {
+        "year": 2017,
+        "paper": "2017年全国III卷（文）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_3_liberal.tex#L313-L320",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_3_liberal.tex#L321-L331"
+      },
+      "review": {
+        "tagRationale": "先对加权和作差求出原项，再把两个相邻奇数因子的倒数乘积拆成差。"
+      }
+    },
+    {
+      "id": "SLQ-076",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "从首两项和与跨项差求公比",
+      "stem": "设等比数列 \\(\\{a_n\\}\\) 满足 \\(a_1+a_2=-1\\)，\\(a_1-a_3=-3\\)，则 \\(a_4=\\)\\fillinblank{}",
+      "knowledgeIds": [
+        "L2-01",
+        "L2-02"
+      ],
+      "unitIds": [
+        "SL-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2017年全国III卷（理） 第14题",
+      "source": {
+        "year": 2017,
+        "paper": "2017年全国III卷（理）",
+        "number": 14,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_3_science.tex#L266-L268",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_3_science.tex#L269-L276"
+      },
+      "review": {
+        "tagRationale": "两条件可约去共同因子 a₁(1+q)，得到负公比并推到第四项。"
+      },
+      "reference": {
+        "answerText": "\\(-8\\)"
+      }
+    },
+    {
+      "id": "SLQ-077",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "FILL_BLANK",
+      "title": "等差前缀和的倒数求和",
+      "stem": "等差数列 \\(\\{a_n\\}\\) 的前 \\(n\\) 项和为 \\(S_n\\)，\\(a_3=3\\)，\\(S_4=10\\)，则 \\(\\displaystyle \\sum_{k=1}^n \\frac1{S_k}=\\)\\fillinblank{}",
+      "knowledgeIds": [
+        "L4-02",
+        "L1-03"
+      ],
+      "unitIds": [
+        "SL-04",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2017年全国II卷（理） 第15题",
+      "source": {
+        "year": 2017,
+        "paper": "2017年全国II卷（理）",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_2_science.tex#L316-L318",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_2_science.tex#L319-L335"
+      },
+      "review": {
+        "tagRationale": "先确定 Sₖ 为三角数，将其倒数拆为相邻倒数的差，消去中间项。"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac{2n}{n+1}\\)"
+      }
+    },
+    {
+      "id": "SLQ-078",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "公比符号未定时求奇数项和",
+      "stem": "已知等差数列 \\(\\{a_n\\}\\) 和等比数列 \\(\\{b_n\\}\\) 满足 \\(a_1=b_1=1\\)，\\(a_2+a_4=10\\)，\\(b_2b_4=a_5\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\{a_n\\}\\) 的通项公式；\n\\item 求和： \\(b_1+b_3+b_5+\\cdots+b_{2n-1}\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L2-02",
+        "L2-03",
+        "L1-01"
+      ],
+      "unitIds": [
+        "SL-02",
+        "SL-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2017年北京卷（文） 第15题",
+      "source": {
+        "year": 2017,
+        "paper": "2017年北京卷（文）",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/beijing_liberal.tex#L269-L277",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/beijing_liberal.tex#L278-L289"
+      },
+      "review": {
+        "tagRationale": "原公比有两种符号，奇数子列只依赖 q²，因此可确定子列公比与前缀和。"
+      }
+    },
+    {
+      "id": "SLQ-079",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "利用等比前缀差消去分式",
+      "stem": "已知数列 \\(\\{a_{n}\\}\\) 是递增的等比数列，且 \\(a_{1} + a_{4} = 9\\)，\\(a_{2}a_{3} = 8\\).\n\\begin{enumerate}\n\\item 求数列 \\( \\{a_{n}\\} \\) 的通项公式；\n\\item 设 \\(S_{n}\\) 为数列 \\(\\{a_{n}\\}\\) 的前 \\(n\\) 项和，\\(b_{n} = \\frac{a_{n+1}}{S_{n} S_{n+1}}\\)，求数列 \\(\\{b_{n}\\}\\) 的前 \\(n\\) 项和 \\(T_{n}\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L4-02",
+        "L2-02",
+        "L3-01"
+      ],
+      "unitIds": [
+        "SL-04",
+        "SL-02",
+        "SL-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2015年安徽卷（文） 第18题",
+      "source": {
+        "year": 2015,
+        "paper": "2015年安徽卷（文）",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/anhui_liberal.tex#L424-L430",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/anhui_liberal.tex#L431-L462"
+      },
+      "review": {
+        "tagRationale": "用等距项积及递增性定通项，再把分子写成相邻前缀和之差并裂项。"
+      }
+    },
+    {
+      "id": "SLQ-080",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "sequences",
+      "type": "COMPREHENSIVE",
+      "title": "局部等差块的累加与分段通项",
+      "stem": "在数列 \\(\\{a_n\\}\\) 中，\\(a_1 = 0\\)，且对任意 \\(k \\in \\mathbf{N}^{*}\\)，\\(a_{2k-1}\\)，\\(a_{2k}\\)，\\(a_{2k+1}\\) 成等差数列，其公差为 \\(2k\\).\n\n\\begin{enumerate}\n\\item 证明 \\(a_4\\)，\\(a_5\\)，\\(a_6\\) 成等比数列；\n\\item 求数列 \\(\\{a_n\\}\\) 的通项公式；\n\\item 记 \\(T_n = \\frac{2^2}{a_2} + \\frac{3^2}{a_3} + \\cdots + \\frac{n^2}{a_n}\\)，证明 \\(\\frac{3}{2} < 2n - T_n \\leqslant 2\\)（\\(n \\geqslant 2\\)）.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "L3-02",
+        "L4-01",
+        "L4-02"
+      ],
+      "unitIds": [
+        "SL-03",
+        "SL-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2010年天津卷（文） 第22题",
+      "source": {
+        "year": 2010,
+        "paper": "2010年天津卷（文）",
+        "number": 22,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2010/tianjin_liberal.tex#L805-L813",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2010/tianjin_liberal.tex#L814-L874"
+      },
+      "review": {
+        "tagRationale": "逐块相加求出奇数项，再还原偶数项。末问仅奇数项多出的倒数部分需要裂项。"
+      }
+    }
+  ]
+}

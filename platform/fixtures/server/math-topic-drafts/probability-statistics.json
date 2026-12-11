@@ -1,0 +1,3255 @@
+{
+  "schemaVersion": 1,
+  "subject": "MATH",
+  "topicId": "probability-statistics",
+  "title": "概率与统计",
+  "order": 4,
+  "status": "DRAFT",
+  "textFormat": "latex-fragment",
+  "units": [
+    {
+      "id": "PS-01",
+      "title": "概率",
+      "order": 1,
+      "knowledgeIds": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "sections": [
+        {
+          "id": "P01",
+          "title": "古典概型",
+          "scope": "在有限等可能样本空间内，用列举、排列或组合计算事件的概率。",
+          "boundary": "排列组合仅在服务概率时入选。若固定总体、不放回且研究指定类别个数，优先 P08。"
+        },
+        {
+          "id": "P02",
+          "title": "事件运算与概率公式",
+          "scope": "处理交、并、对立和互斥事件，使用加法公式、容斥或取补。",
+          "boundary": "将事件按完整的原因分支加权时，优先 P05。"
+        },
+        {
+          "id": "P03",
+          "title": "独立事件与独立试验",
+          "scope": "用联合概率的乘积或条件概率判断独立，沿独立试验路径计算概率。",
+          "boundary": "同一成功率下求固定次数内的成功数，优先 P07。统计检验看 S07。"
+        },
+        {
+          "id": "P04",
+          "title": "条件概率",
+          "scope": "在给定事件发生时重定样本范围，计算或比较条件概率。",
+          "boundary": "若由结果推原因或按原因加权求结果，优先 P05。"
+        },
+        {
+          "id": "P05",
+          "title": "全概率与贝叶斯公式",
+          "scope": "按完备分支加权、由总概率反推分支权重，或从已知条件反推逆向条件。",
+          "boundary": "仅在已给定的范围内求概率时，优先 P04。"
+        },
+        {
+          "id": "P06",
+          "title": "分布列、期望与方差",
+          "scope": "列举取值并合并对应事件，求离散随机变量的期望、方差，含指示变量与期望线性。",
+          "boundary": "典型模型可加 P07 或 P08。直接读样本均值与方差归 S03 或 S04。"
+        },
+        {
+          "id": "P07",
+          "title": "二项分布",
+          "scope": "固定次数、同一成功概率、相互独立，计算成功次数的点概率、尾概率、期望或方差。",
+          "boundary": "试验成功率不同、抽样不放回或试验次数由结果决定时，需另外建模。"
+        },
+        {
+          "id": "P08",
+          "title": "超几何分布",
+          "scope": "有限总体中成功类个数固定，不放回抽样，计算抽到指定类别的个数及其概率。",
+          "boundary": "考查按总体比例分配抽样名额时，归 S01。"
+        },
+        {
+          "id": "P09",
+          "title": "正态分布",
+          "scope": "识别均值和标准差，用正态曲线对称性、标准差区间求概率。",
+          "boundary": "核对各卷第二参数的定义。若只计算样本方差而没建立正态模型，归 S04。"
+        },
+        {
+          "id": "P10",
+          "title": "随机过程与概率递推",
+          "scope": "处理状态依赖、停止时刻、吸收或代际转移，写概率递推或分类计算路径。",
+          "boundary": "固定次数独立试验的成功数优先 P07。等比求和只是收尾时，可以在理由里注明。"
+        }
+      ],
+      "questionIds": [
+        "PSQ-001",
+        "PSQ-003",
+        "PSQ-004",
+        "PSQ-005",
+        "PSQ-006",
+        "PSQ-007",
+        "PSQ-008",
+        "PSQ-009",
+        "PSQ-011",
+        "PSQ-012",
+        "PSQ-013",
+        "PSQ-014",
+        "PSQ-015",
+        "PSQ-017",
+        "PSQ-018",
+        "PSQ-019",
+        "PSQ-020",
+        "PSQ-023",
+        "PSQ-024",
+        "PSQ-025",
+        "PSQ-026",
+        "PSQ-027",
+        "PSQ-028",
+        "PSQ-030",
+        "PSQ-031",
+        "PSQ-032",
+        "PSQ-035",
+        "PSQ-036",
+        "PSQ-037",
+        "PSQ-039",
+        "PSQ-041",
+        "PSQ-043",
+        "PSQ-044",
+        "PSQ-046",
+        "PSQ-048",
+        "PSQ-049",
+        "PSQ-050",
+        "PSQ-051",
+        "PSQ-052",
+        "PSQ-053",
+        "PSQ-054",
+        "PSQ-056",
+        "PSQ-058",
+        "PSQ-060",
+        "PSQ-062",
+        "PSQ-064",
+        "PSQ-065",
+        "PSQ-066",
+        "PSQ-067",
+        "PSQ-069",
+        "PSQ-072",
+        "PSQ-078"
+      ]
+    },
+    {
+      "id": "PS-02",
+      "title": "统计",
+      "order": 2,
+      "knowledgeIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07"
+      ],
+      "sections": [
+        {
+          "id": "S01",
+          "title": "抽样方法与分层分配",
+          "scope": "选择简单随机或分层抽样，计算各层名额。系统抽样保留历年样例。",
+          "boundary": "抽样仅作题目背景时，按实际要算的统计量或概率标注。"
+        },
+        {
+          "id": "S02",
+          "title": "统计图表与频率估计",
+          "scope": "读取频数表、茎叶图、频率分布直方图。用柱面积还原频率并估计总体比例。",
+          "boundary": "单一数字特征是主要问题时，用 S03 或 S04；成对数据散点图用 S05。"
+        },
+        {
+          "id": "S03",
+          "title": "平均数、中位数与百分位数",
+          "scope": "计算集中位置、加权平均和分组分位数。用组中值或组内均匀的近似要据题说明。",
+          "boundary": "合并方差、离群值对离散度的影响归 S04。"
+        },
+        {
+          "id": "S04",
+          "title": "方差、标准差与极差",
+          "scope": "度量样本离散程度，处理合并、变换、删点和不同分组代表值。",
+          "boundary": "按概率分布求随机变量方差归 P06 或具体分布。"
+        },
+        {
+          "id": "S05",
+          "title": "散点图与相关系数",
+          "scope": "判断成对数据相关方向与程度，计算相关系数或识别相关性随样本变化。",
+          "boundary": "求回归系数、比较预测模型或用回归预测时，优先 S06。"
+        },
+        {
+          "id": "S06",
+          "title": "线性回归与预测",
+          "scope": "用最小二乘或样本中心确定参数，代入预测及检查误差，含换元后线性回归。",
+          "boundary": "仅判断相关强弱，或按题设正比例直接估计时，可用 S05 或 S03。"
+        },
+        {
+          "id": "S07",
+          "title": "卡方独立性检验",
+          "scope": "建立或合并 2×2 列联表，确定零假设和临界值，计算统计量并解释判断。",
+          "boundary": "给定总体概率用乘法或条件概率判独立归 P03、P04。样本比率不同本身不能替代检验。"
+        }
+      ],
+      "questionIds": [
+        "PSQ-001",
+        "PSQ-002",
+        "PSQ-005",
+        "PSQ-007",
+        "PSQ-008",
+        "PSQ-010",
+        "PSQ-013",
+        "PSQ-015",
+        "PSQ-016",
+        "PSQ-017",
+        "PSQ-020",
+        "PSQ-021",
+        "PSQ-022",
+        "PSQ-024",
+        "PSQ-026",
+        "PSQ-029",
+        "PSQ-031",
+        "PSQ-033",
+        "PSQ-034",
+        "PSQ-038",
+        "PSQ-040",
+        "PSQ-042",
+        "PSQ-045",
+        "PSQ-047",
+        "PSQ-050",
+        "PSQ-055",
+        "PSQ-057",
+        "PSQ-059",
+        "PSQ-061",
+        "PSQ-063",
+        "PSQ-065",
+        "PSQ-068",
+        "PSQ-070",
+        "PSQ-071",
+        "PSQ-073",
+        "PSQ-074",
+        "PSQ-075",
+        "PSQ-076",
+        "PSQ-077",
+        "PSQ-079",
+        "PSQ-080"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "PSQ-001",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "故障时间的分位数与故障件数",
+      "stem": "从某厂生产的某种电子产品中随机抽取了若干件进行试验，测试它们首次出现故障的时间（单位：天），由试验结果得到如下频率分布直方图：\n\n\\begin{enumerate}\n\\item 估计这种电子产品首次出现故障的时间的第一四分位数及中位数（假设数据在组内均匀分布）；\n\\item 记 \\(\\hat{p}\\) 为 \\(1\\) 件这种电子产品首次出现故障的时间小于 \\(365\\) 天的概率的估计值.\n    \\begin{enumerate}\n    \\item 求 \\(\\hat{p}\\)；\n    \\item 该厂向某用户销售 \\(100\\) 件这种电子产品，记 \\(X\\) 为这 \\(100\\) 件电子产品中首次出现故障的时间小于 \\(365\\) 天的件数，假设 \\(X\\sim B\\left( 100,\\hat{p} \\right)\\)，求 \\(E\\left( X \\right)\\)，\\(D\\left( X \\right)\\).\n    \\end{enumerate}\n\\end{enumerate}\n\n\\texfigure{img_repaint/2026/national_paper_2/q15_fig1.tex}",
+      "knowledgeIds": [
+        "S03",
+        "S02",
+        "P07"
+      ],
+      "unitIds": [
+        "PS-02",
+        "PS-01"
+      ],
+      "figures": [
+        {
+          "id": "psq-001-figure-1-v1",
+          "file": "figures/psq-001-figure-1-v1.png",
+          "width": 1105,
+          "height": 565,
+          "sha256": "701c19962581d33925ba5112934cd1e9f3517f841b6634af58d3f9ca2e53ad7c",
+          "alt": "首次故障时间的频率分布直方图",
+          "caption": "首次故障时间的频率分布直方图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2026/national_paper_2/q15_fig1.png",
+          "preparation": "固定版源 PNG，文件字节未改动"
+        }
+      ],
+      "sourceLabel": "2026年全国II卷 第15题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国II卷",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L277-L290",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L291-L307"
+      },
+      "review": {
+        "tagRationale": "由柱面积累加定位分位区间，组内插值。再用样本频率估计故障概率，代入二项分布求期望和方差。",
+        "independentCheck": "分位数约 370、381 天，p̂=0.15，E=15，D=12.75",
+        "priority": "同时涉及分位数、频率估计与二项分布，核对主辅标签。"
+      }
+    },
+    {
+      "id": "PSQ-002",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "五个样本值的中位数",
+      "stem": "样本数据 \\(6\\)，\\(8\\)，\\(4\\)，\\(5\\)，\\(12\\) 的中位数为（\\quad）",
+      "knowledgeIds": [
+        "S03"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国I卷 第1题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国I卷",
+        "number": 1,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L5-L13",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L14-L21"
+      },
+      "review": {
+        "tagRationale": "先排序，取中间的第三个数。",
+        "independentCheck": "中位数 6"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(5\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(6\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(8\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(9\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "PSQ-003",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "删去一个格点后的坐标和期望",
+      "stem": "设 \\(U=\\{(x_1,x_2,x_3)\\mid x_i\\in\\{-2,-1,1,2\\},i=1,2,3\\}\\) 为空间中 \\(64\\) 个点构成的集合. 点 \\(P(1,1,1)\\)，记样本空间 \\(\\Omega=\\complement_U \\{P\\}\\). 从 \\(\\Omega\\) 中随机取一个点，定义随机变量 \\(X\\) 如下：对 \\(\\Omega\\) 中的每个点 \\(A(x_1,x_2,x_3)\\)，令 \\(X(A)=x_1+x_2+x_3\\)，则 \\(X\\) 的数学期望为（\\quad）",
+      "knowledgeIds": [
+        "P06",
+        "P01"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国I卷 第8题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国I卷",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L150-L158",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L159-L167"
+      },
+      "review": {
+        "tagRationale": "全部等可能点的坐标和因对称性相消。删去一点后，用剩余点的坐标总和除以点数。",
+        "independentCheck": "期望 −1/21"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(-\\dfrac{1}{21}\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(-\\dfrac{1}{63}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(0\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\dfrac{1}{7}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "A"
+      }
+    },
+    {
+      "id": "PSQ-004",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "首次投中即停的有上限投篮",
+      "stem": "设整数 \\(N\\ge 2\\). 某同学用一个球进行投篮练习，至多投篮 \\(N\\) 次，当且仅当投中 \\(1\\) 次时或 \\(N\\) 次均未投中时，停止练习. 设该同学每次投中的概率为 \\(p\\)（\\(0<p<1\\)），各次投中与否相互独立. 记 \\(X\\) 为停止练习时该同学的投篮次数.\n\n\\begin{enumerate}\n\\item 当 \\(N=4\\)，\\(p=\\dfrac{1}{3}\\) 时，求 \\(X\\) 的分布列；\n\\item 设 \\(k\\)，\\(m\\) 均为自然数.\n\\begin{enumerate}\n\\item 当 \\(k\\le N-1\\) 时，求 \\(P(X>k)\\)；\n\\item 当 \\(k+m\\le N-1\\) 时，证明：\\(P(X>k+m\\mid X>k)=P(X>m)\\)．\n\\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "P10",
+        "P04",
+        "P06"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国I卷 第17题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国I卷",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L392-L403",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L404-L430"
+      },
+      "review": {
+        "tagRationale": "按首次成功的位置写分布，末次合并投中和未中两种情况，再由尾概率的比值验证条件式。",
+        "independentCheck": "第（1）问，1/3、2/9、4/27、8/27",
+        "priority": "核对停止时刻与固定次数的二项分布边界。"
+      }
+    },
+    {
+      "id": "PSQ-005",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "兴趣班的分层抽样与事件判定",
+      "stem": "某兴趣班共\\(150\\text{ 人}\\)，年龄分布及兴趣爱好统计如下：\n\n\\begin{center}\n\\renewcommand{\\arraystretch}{1.25}\n\\begin{tabular}{|c|c|c|c|c|}\n\\hline\n年龄 & 剪纸 & 摄影 & 画画 & 人数 \\\\\n\\hline\n\\([25,35)\\) & & 8 & & 45 \\\\\n\\hline\n\\([35,45)\\) & & 10 & & 55 \\\\\n\\hline\n\\([45,55)\\) & & 6 & & 50 \\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n\\begin{enumerate}\n\\item 现采用分层抽样抽取\\(30\\text{ 人}\\)，其中抽到年龄在\\([25,35)\\text{ 岁}\\)的有多少人？\n\\item 该兴趣班\\(150\\text{ 人}\\)的平均年龄是多少？\n\\item 现从\\(150\\text{ 人}\\)中任意抽选\\(1\\text{ 人}\\)，记抽到的学员年龄在\\([35,45)\\)为事件\\(A\\)，记抽到学员爱好摄影为事件\\(B\\). 事件\\(A\\)与\\(B\\)是否独立？请说明理由.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "S01",
+        "S03",
+        "P03"
+      ],
+      "unitIds": [
+        "PS-02",
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年上海卷（春） 第17题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年上海卷（春）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai_spring.tex#L255-L278",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai_spring.tex#L279-L291"
+      },
+      "review": {
+        "tagRationale": "按年龄组所占人数分配名额，以组中值估计平均年龄。末问比较联合概率与边缘概率之积。",
+        "priority": "有分层抽样和概率独立判定，组中值仅给出均值估计。"
+      }
+    },
+    {
+      "id": "PSQ-006",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "由分布归一与期望反求概率",
+      "stem": "已知随机变量 \\(X\\) 的分布为 \\( \\left( \\begin{smallmatrix} -1 & 0 & 1 \\\\ a & 0.3 & b \\end{smallmatrix} \\right) \\)，\\( E\\left( X \\right)=0.5 \\)，则 \\( b=\\fillinblank{} \\).",
+      "knowledgeIds": [
+        "P06"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年上海卷（秋） 第8题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年上海卷（秋）",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai.tex#L90-L92",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai.tex#L93-L100"
+      },
+      "review": {
+        "tagRationale": "用各状态概率合计为一、概率加权平均等于给定期望两个条件解参数。"
+      },
+      "reference": {
+        "answerText": "\\(0.6\\)"
+      }
+    },
+    {
+      "id": "PSQ-007",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "颗粒物密度的两种预测模型",
+      "stem": "工厂为了保护和改善环境，记录了颗粒物密度和二氧化硫密度. 下表是 \\( 2023 \\) 年前九年数据：\n\n\\begin{center}\n\\renewcommand{\\arraystretch}{1.25}\n\\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}\n\\hline\n颗粒物密度 & \\(101.02\\) & \\(87.02\\) & \\(57.46\\) & \\(21.85\\) & \\(11.76\\) & \\(8.86\\) & \\(5.03\\) & \\(4.63\\) & \\(3.86\\) \\\\\n\\hline\n二氧化硫密度 & \\(119.47\\) & \\(81.94\\) & \\(53.20\\) & \\(9.16\\) & \\(6.60\\) & \\(4.40\\) & \\(3.31\\) & \\(3.35\\) & \\(3.86\\) \\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n\\begin{enumerate}\n\\item 从九年中任意抽取一年，该年份颗粒物密度比二氧化硫密度高的概率是多少？\n\\item 想要研究颗粒物密度和二氧化硫密度的线性关系，你准备选择扇形图，茎叶图还是散点图？研究颗粒物密度和二氧化硫密度的相关系数，你认为在区间 \\((-1,0)\\)，\\((0,1)\\) 还是 \\((1,2)\\) 内？直接写出答案；\n\\item 九年中的平均年份是 \\( 2018 \\) 年. 设 \\( x \\) 为年份，颗粒物密度为 \\( y \\)，现在有两个选择：\\( y_1=106.55\\e^{-0.461\\left( x-2014 \\right)} \\)，\\( y_2=a\\left( x-2014 \\right)+83.743 \\)（\\( a\\in\\R \\)），其中 \\( y_1 \\) 是回归方程，\\( y_2 \\) 是线性回归方程. 通过预测值与实际值之差的绝对值来比较精确度，已知在 \\( 2023 \\) 年实际颗粒物密度为 \\( 3.88 \\)，预测值与实际值之差的绝对值哪个更小（精确到 \\( 0.01 \\)）？\n\\end{enumerate}",
+      "knowledgeIds": [
+        "S06",
+        "S05",
+        "P01"
+      ],
+      "unitIds": [
+        "PS-02",
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年上海卷（秋） 第17题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年上海卷（秋）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai.tex#L248-L267",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai.tex#L268-L277"
+      },
+      "review": {
+        "tagRationale": "用散点图识别相关方向，再用样本中心补出直线参数，并比较留出年份的绝对预测误差。",
+        "independentCheck": "第（3）问，绝对误差约 2.20 与 33.19",
+        "priority": "核对散点图、样本中心与两类模型预测的标签顺序。"
+      }
+    },
+    {
+      "id": "PSQ-008",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "分组成绩的频率与端点方差",
+      "stem": "现从全校学生中随机抽取 200 人统计数学成绩，成绩分组及对应人数如下：\n\n\\begin{center}\n\\renewcommand{\\arraystretch}{1.35}\n\\begin{tabular}{|c|c|c|c|c|c|}\n\\hline\n成绩分组 & {\\([81,94)\\)} & {\\([94,107)\\)} & {\\([107,120)\\)} & {\\([120,135)\\)} & {\\([135,150]\\)} \\\\\n\\hline\n人数 & 40 & 60 & 60 & 32 & 8 \\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n以频率估计概率，完成下列问题：\n\n\\begin{enumerate}\n\\item 求数学成绩低于 120 分的概率；\n\\item 从学校随机抽取 4 人，求 2 人不低于 120 且 2 人小于 94 的概率；\n\\item 每组数据取左端，中间，右端，比较 \\( s_{\\text{左}}^2 \\)，\\( s_{\\text{中}}^2 \\)，\\( s_{\\text{右}}^2 \\) 的大小关系.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "S04",
+        "S02",
+        "P03"
+      ],
+      "unitIds": [
+        "PS-02",
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年北京卷 第17题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年北京卷",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/beijing.tex#L312-L333",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/beijing.tex#L334-L355"
+      },
+      "review": {
+        "tagRationale": "由组频数估计比例，第二问按独立抽取近似。末问比较左端、中点、右端代表值的加权方差。",
+        "independentCheck": "第（3）问，左端方差＜中点方差＜右端方差",
+        "priority": "分组方差有实质步骤，第二问使用独立抽取近似。"
+      }
+    },
+    {
+      "id": "PSQ-009",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "三次都无黄球时出现红球",
+      "stem": "箱子里有一个红球，两个黄球，三个白球，有放回的取三次，三次都没取到黄球的概率是\\fillinblank{}；在三次都没取到黄球的条件下，至少取到一次红球的概率是\\fillinblank{}.",
+      "knowledgeIds": [
+        "P04",
+        "P03",
+        "P02"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年天津卷 第13题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年天津卷",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L234-L236",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L237-L248"
+      },
+      "review": {
+        "tagRationale": "用有放回的独立性先求无黄球概率。给定每次都无黄球后，以重新归一的单次概率求补集。",
+        "independentCheck": "8/27，37/64"
+      },
+      "reference": {
+        "answerText": "\\(\\frac{8}{27}\\)，\\(\\frac{37}{64}\\)"
+      }
+    },
+    {
+      "id": "PSQ-010",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "五个样本值的平均数",
+      "stem": "样本数据 \\(2\\)，\\(8\\)，\\(14\\)，\\(16\\)，\\(20\\) 的平均数为（\\quad）",
+      "knowledgeIds": [
+        "S03"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国II卷 第1题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国II卷",
+        "number": 1,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L5-L13",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L14-L23"
+      },
+      "review": {
+        "tagRationale": "求样本值之和，再除以样本容量。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(8\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(9\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(12\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(18\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "PSQ-011",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "乒乓球领先概率的奇偶变化",
+      "stem": "甲，乙两人进行乒乓球练习，每个球胜者得 1 分，负者得 0 分. 设每个球甲胜的概率为 \\(p\\)（\\(\\frac12<p<1\\)），乙胜的概率为 \\(q\\)，\\(p+q=1\\)，且各球的胜负相互独立. 对正整数 \\(k\\ge 2\\)，记 \\(p_k\\) 为打完 \\(k\\) 个球后甲比乙至少多得 2 分的概率，\\(q_k\\) 为打完 \\(k\\) 个球后乙比甲至少多得 2 分的概率.\n\\begin{enumerate}\n\\item 求 \\(p_3\\)，\\(p_4\\)（用 \\(p\\) 表示）；\n\\item 若 \\(\\frac{p_4-p_3}{q_4-q_3}=4\\)，求 \\(p\\)；\n\\item 证明：对任意正整数 \\(m\\)，\\(p_{2m+1}-q_{2m+1}<p_{2m}-q_{2m}<p_{2m+2}-q_{2m+2}\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "P07",
+        "P10"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国II卷 第19题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国II卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L571-L578",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L579-L666"
+      },
+      "review": {
+        "tagRationale": "用二项尾概率表达领先，再比较增加一球或两球后跨过领先门槛的概率。",
+        "priority": "二项尾概率搭配奇偶步长，核对随机过程的副标签。"
+      }
+    },
+    {
+      "id": "PSQ-012",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "有放回抽取中的不同号码数期望",
+      "stem": "有5个相同的球，分别标有数字 \\(1\\)，\\(2\\)，\\(3\\)，\\(4\\)，\\(5\\)，从中有放回地随机取3次，每次取1个球，记 \\(X\\) 为这5个球中至少被取出1次的球的个数，则数学期望 \\(E(X) =\\)\\fillinblank{}.",
+      "knowledgeIds": [
+        "P06",
+        "P03"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国I卷 第14题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国I卷",
+        "number": 14,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L544-L546",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L547-L580"
+      },
+      "review": {
+        "tagRationale": "为每个号码设置是否出现的指示变量，对从未抽中的概率取补，再把五个期望相加。",
+        "independentCheck": "期望 61/25"
+      },
+      "reference": {
+        "answerText": "\\(\\frac{61}{25}\\)"
+      }
+    },
+    {
+      "id": "PSQ-013",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "超声波结果与患病的列联表",
+      "stem": "为研究某疾病与超声波检查结果的关系，从做过超声波检查的人群中随机调查了1000人，得到如下列联表：\n\n\\begin{center}\n\\begin{tabular}{|c|c|c|c|}\n\\hline\n\\multicolumn{1}{|c|}{组别} & \\multicolumn{3}{c|}{超声波检查结果} \\\\\n\\cline{2-4}\n & 正常 & 不正常 & 合计 \\\\\n\\hline\n患该疾病 & 20 & 180 & 200 \\\\\n\\hline\n未患该疾病 & 780 & 20 & 800 \\\\\n\\hline\n合计 & 800 & 200 & 1000 \\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n\\begin{enumerate}\n\\item 记超声波检查结果不正常者患该疾病的概率为 \\(p\\)，求 \\(p\\) 的估计值；\n\\item 根据小概率值 \\(\\alpha = 0.001\\) 的独立性检验，分析超声波检查结果是否与患该疾病有关.\n\\end{enumerate}\n\n附：\\(\\chi^2 = \\frac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}\\)\n\n\\begin{center}\n\\begin{tabular}{|c|c|c|c|}\n\\hline\n\\(P(\\chi^2 \\ge k)\\) & 0.050 & 0.010 & 0.001 \\\\\n\\hline\n\\(k\\) & 3.841 & 6.635 & 10.828 \\\\\n\\hline\n\\end{tabular}\n\\end{center}",
+      "knowledgeIds": [
+        "S07",
+        "P04",
+        "S02"
+      ],
+      "unitIds": [
+        "PS-02",
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国I卷 第15题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国I卷",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L583-L618",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L619-L631"
+      },
+      "review": {
+        "tagRationale": "先在检查异常人群内读出患病率，再将四格频数代入卡方统计量，按显著性水平作判断。",
+        "independentCheck": "p̂=0.9，χ²=765.625",
+        "priority": "先条件频率，再做检验。显著性水平的表述见来源页。"
+      }
+    },
+    {
+      "id": "PSQ-014",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "抛硬币擦边后四边形仍连通",
+      "stem": "有一四边形 \\(ABCD\\)，对其四边 \\(AB\\)，\\(BC\\)，\\(CD\\)，\\(DA\\) 按顺序分别抛掷一枚质量均匀的硬币：如硬币正面朝上，则将其擦去；如硬币反面朝上，则不擦去. 最后，以 \\(A\\) 为起点沿着尚未擦去的边出发，可以到达 \\(C\\) 点的概率为（\\quad）.",
+      "knowledgeIds": [
+        "P02",
+        "P03"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年上海卷（春） 第15题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年上海卷（春）",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex#L197-L204",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex#L205-L212"
+      },
+      "review": {
+        "tagRationale": "把两条可达路径写成事件的并，用各边独立性计算各路径和交集的概率。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\dfrac12\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\dfrac7{16}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\dfrac14\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\dfrac3{16}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "PSQ-015",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "茎叶图的百分位数与调人后的均值",
+      "stem": "甲，乙是两个体育社团的小组，给出两组组员身高的茎叶图（单位：厘米），以身高的百位数和十位数作为“茎”排列在中间，个位数作为“叶”分列在两边.\n\n\n\n\\begin{enumerate}\n\\item 分别求甲，乙两组组员身高的第 \\(60\\) 百分位数；\n\\item 从甲，乙两组各选取一个组员，求两人身高均在 \\(170\\text{ 厘米}\\) 以上的概率；\n\\item 为使两组人数相同，从甲组中调派一个队员到乙组. 是否存在甲组的一个组员，将他调派至乙组后，甲，乙两组的平均身高都增大？\n\\end{enumerate}\n\\examfiguregroup{content/2025/shanghai_spring.tex}{%\n\\begin{tabular}{rrrrrr|c|llllllll}\n\\multicolumn{6}{r|}{甲队} & & \\multicolumn{8}{l}{乙队}\\\\\n\\hline\n & & & & & & \\(15\\) & \\(9\\) & & & & & & &\\\\\n & \\(7\\) & \\(7\\) & \\(5\\) & \\(5\\) & \\(4\\) & \\(16\\) & \\(0\\) & \\(3\\) & \\(5\\) & \\(5\\) & \\(6\\) & \\(7\\) & \\(8\\) & \\(8\\)\\\\\n\\(8\\) & \\(5\\) & \\(4\\) & \\(3\\) & \\(2\\) & \\(2\\) & \\(17\\) & \\(2\\) & & & & & & &\\\\\n & & & & & \\(3\\) & \\(18\\) & & & & & & & &\n\\end{tabular}\n}",
+      "knowledgeIds": [
+        "S03",
+        "S02",
+        "P03"
+      ],
+      "unitIds": [
+        "PS-02",
+        "PS-01"
+      ],
+      "figures": [
+        {
+          "id": "psq-015-figure-1-v1",
+          "file": "figures/psq-015-figure-1-v1.png",
+          "width": 940,
+          "height": 345,
+          "sha256": "078db15f0a88907ff8b11f584b7cee9ec98e308d949e540311be4e4c82ded8e6",
+          "alt": "两组组员身高分布茎叶图",
+          "caption": "两组组员身高分布茎叶图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex",
+          "preparation": "按题源中原始数据重绘茎叶图"
+        }
+      ],
+      "sourceLabel": "2025年上海卷（春） 第19题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年上海卷（春）",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex#L268-L288",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex#L289-L298"
+      },
+      "review": {
+        "tagRationale": "还原两组有序样本并按百分位定位。转组后两均值同增，须选身高介于两组原均值之间的人。"
+      }
+    },
+    {
+      "id": "PSQ-016",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "奥运冠军成绩与回归预测",
+      "stem": "2024 年巴黎奥运会，中国获得了男子 \\(4\\times100\\) 米混合泳接力金牌，以下是历届奥运会男子 \\(4\\times100\\) 米混合泳接力项目冠军成绩（单位：秒），数据按照升序排列.\n\n\\begin{center}\n\\begin{tabular}{|c|c|c|c|c|}\n\\hline\n206.78 & 207.46 & 207.95 & 209.34 & 209.35 \\\\\n\\hline\n210.68 & 213.73 & 214.84 & 216.93 & 216.93 \\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n\\begin{enumerate}\n\\item 求这组数据的极差与中位数；\n\\item 从这 10 个数据中任选 3 个，求恰有 2 个数据大于 \\(211\\) 的概率；\n\\item 若比赛成绩 \\(y\\) 关于年份 \\(x\\) 的回归方程为 \\(y=-0.311x+\\hat b\\)，年份 \\(x\\) 的平均数为 \\(2006\\)，预测 \\(2028\\) 年男子 \\(4\\times100\\) 米混合泳接力项目冠军队的成绩（精确到 \\(0.01\\) 秒）.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "S06",
+        "S03",
+        "S04"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年上海卷（秋） 第17题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年上海卷（秋）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai.tex#L308-L326",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai.tex#L327-L352"
+      },
+      "review": {
+        "tagRationale": "用有序数据求极差、中位数和样本均值，再由样本中心定回归截距，代入预测年份。",
+        "independentCheck": "极差 10.15，中位数 210.015，概率 0.3，预测 204.56"
+      }
+    },
+    {
+      "id": "PSQ-017",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "从答对率反推两校的知识掌握率",
+      "stem": "有一道选择题考查某知识点. 甲，乙两校各随机抽取 \\(100\\) 人，甲校有 \\(80\\) 人答对，乙校有 \\(75\\) 人答对，用频率估计概率.\n\n\\begin{enumerate}\n    \\item 从甲校随机抽取 1 人，求这个人做对该题目的概率；\n    \\item 从甲乙两校各随机抽取 1 人，设 \\(X\\) 为做对人数，求 \\(P(X=1)\\) 与 \\(E(X)\\)；\n    \\item 若甲校同学掌握该知识点，则有 \\(100\\%\\) 的概率做对该题目；乙校同学掌握该知识点，则有 \\(85\\%\\) 的概率做对该题目；未掌握该知识点的同学都是从四个选项里面随机选择一个. 设甲校学生掌握该知识点的概率为 \\(p_1\\)，乙校学生掌握该知识点的概率为 \\(p_2\\)，比较 \\(p_1\\) 与 \\(p_2\\) 的大小.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "P05",
+        "P06",
+        "S02"
+      ],
+      "unitIds": [
+        "PS-01",
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年北京卷 第18题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年北京卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/beijing.tex#L351-L359",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/beijing.tex#L360-L372"
+      },
+      "review": {
+        "tagRationale": "样本正确率先用于计算不同成功率下的答对人数。末问按掌握与未掌握两种状态加权，反解掌握率。"
+      }
+    },
+    {
+      "id": "PSQ-018",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "两次跑步圈数的混合概率",
+      "stem": "小桐一周跑 \\(2\\) 次，一次 \\(5\\) 圈或 \\(6\\) 圈. 第一次跑 \\(5\\) 圈或 \\(6\\) 圈概率各为 \\(0.5\\)；若第一次跑 \\(5\\) 圈，则第二次分别跑 \\(5\\) 圈，\\(6\\) 圈的概率为 \\(0.4\\)，\\(0.6\\)；若第一次跑 \\(6\\) 圈，则第二次分别跑 \\(5\\) 圈，\\(6\\) 圈的概率为 \\(0.6\\)，\\(0.4\\).\n则一周跑 \\(11\\) 圈的概率为 \\(\\fillinblank{}\\)；若一周至少跑 \\(11\\) 圈为达标，则连续跑 \\(4\\) 周，记合格周数为 \\(X\\)，则 \\(E(X)=\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "P05",
+        "P04"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年天津卷 第13题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年天津卷",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L208-L211",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L212-L219"
+      },
+      "review": {
+        "tagRationale": "按第一次的圈数分支求第二次发生的联合概率，合计到同一总圈数或达标事件。",
+        "independentCheck": "一周恰好 11 圈概率 0.6，期望 3.2"
+      },
+      "reference": {
+        "answerText": "\\(0.6\\)；\\(3.2\\)"
+      }
+    },
+    {
+      "id": "PSQ-019",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "随机出场的首末位限制",
+      "stem": "某独唱比赛的决赛阶段共有甲，乙，丙，丁四人参加，每人出场一次，出场次序由随机抽签确定. 则丙不是第一个出场，且甲或乙最后出场的概率是（\\quad）",
+      "knowledgeIds": [
+        "P01",
+        "P02"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年全国甲卷（文） 第4题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年全国甲卷（文）",
+        "number": 4,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_liberal.tex#L72-L79",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_liberal.tex#L80-L91"
+      },
+      "review": {
+        "tagRationale": "从等可能的全部排列出发，按最后出场者分类，再计数排除丙第一的安排。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\dfrac16\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\dfrac14\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\dfrac13\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\dfrac12\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "PSQ-020",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "两次和三次取球均值的差",
+      "stem": "有 \\( 6\\text{ 个} \\) 相同的球，分别标有数字 \\(1\\)，\\(2\\)，\\(3\\)，\\(4\\)，\\(5\\)，\\(6\\)，从中不放回地随机抽取 \\( 3\\text{ 次} \\)，每次取 \\( 1\\text{ 个} \\) 球. 记 \\( m \\) 为前两次取出的球上数字的平均值，\\( n \\) 为取出的三个球上数字的平均值，则 \\( m \\) 与 \\( n \\) 差的绝对值不超过 \\( \\dfrac{1}{2} \\) 的概率是\\fillinblank{}.",
+      "knowledgeIds": [
+        "P01",
+        "S03"
+      ],
+      "unitIds": [
+        "PS-01",
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年全国甲卷（理） 第16题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年全国甲卷（理）",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_science.tex#L428-L430",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_science.tex#L431-L474"
+      },
+      "review": {
+        "tagRationale": "把两个均值之差化为前三个数字的条件，在等可能的有序不放回取法中枚举。"
+      },
+      "reference": {
+        "answerText": "\\( \\dfrac{7}{15} \\)"
+      }
+    },
+    {
+      "id": "PSQ-021",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "优级品率的列联表检验",
+      "stem": "某工厂进行生产线智能化升级改造，升级改造后，从该工厂甲，乙两个车间的产品中随机抽取 \\( 150\\text{ 件} \\) 进行检验，数据如下：\n\n\\begin{center}\n\\renewcommand{\\arraystretch}{1.3}\n\\begin{tabular}{c|c|c|c|c}\n & 优级品 & 合格品 & 不合格品 & 总计 \\\\\n\\hline\n甲车间 & 26 & 24 & 0 & 50 \\\\\n\\hline\n乙车间 & 70 & 28 & 2 & 100 \\\\\n\\hline\n总计 & 96 & 52 & 2 & 150\n\\end{tabular}\n\\end{center}\n\n\\begin{enumerate}\n\\item 填写如下列联表：\n\n\\begin{center}\n\\renewcommand{\\arraystretch}{1.3}\n\\begin{tabular}{c|c|c}\n & 优级品 & 非优级品 \\\\\n\\hline\n甲车间 &\\fillinblank{}&\\fillinblank{} \\\\\n\\hline\n乙车间 &\\fillinblank{}&\\fillinblank{}\n\\end{tabular}\n\\end{center}\n\n能否有 \\( 95\\% \\) 的把握认为甲，乙两车间产品的优级品率存在差异？能否有 \\( 99\\% \\) 的把握认为甲，乙两车间产品的优级品率存在差异？\n\\item 已知升级改造前该工厂产品的优级品率 \\( p=0.5 \\)，设 \\( \\bar p \\) 为升级改造后抽取的 \\( n\\text{ 件} \\) 产品的优级品率. 如果 \\( \\bar p>p+1.65\\sqrt{\\frac{p(1-p)}{n}} \\)，则认为该工厂产品的优级品率提高了. 根据抽取的 \\( 150\\text{ 件} \\) 产品的数据，能否认为生产线智能化升级改造后，该工厂产品的优级品率提高了？（\\( \\sqrt{150}\\approx 12.247 \\)）\n\\end{enumerate}\n\n附：\\( K^2=\\frac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)} \\)\n\n\\begin{center}\n\\renewcommand{\\arraystretch}{1.3}\n\\begin{tabular}{c|c|c|c}\n\\( P\\left( K^2\\ge k \\right) \\) & 0.050 & 0.010 & 0.001 \\\\\n\\hline\n\\( k \\) & 3.841 & 6.635 & 10.828\n\\end{tabular}\n\\end{center}",
+      "knowledgeIds": [
+        "S07",
+        "S02"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年全国甲卷（理） 第17题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年全国甲卷（理）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_science.tex#L477-L521",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_science.tex#L522-L554"
+      },
+      "review": {
+        "tagRationale": "先合并合格与不合格栏，再把同一个卡方统计量与两个临界值比较。末问按题给规则判断优级品率变化。",
+        "independentCheck": "K²=4.6875；5% 拒绝，1% 不拒绝",
+        "priority": "同一统计量在两个显著性水平下结论不同。"
+      }
+    },
+    {
+      "id": "PSQ-022",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "分组亩产数据允许判断什么",
+      "stem": "某农业研究部门在面积相等的 \\(100\\text{ 块}\\)稻田上种植一种新型水稻，得到各块稻田的亩产量（单位：\\(\\mathrm{kg}\\)）并整理得如下表. 根据表中数据，结论中正确的是（\\quad）\n\n\\begin{center}\n\\begin{tabular}{|c|c|c|c|}\n\\hline\n亩产量 & \\([900,950)\\) & \\([950,1000)\\) & \\([1000,1050)\\) \\\\\n\\hline\n频数 & \\(6\\) & \\(12\\) & \\(18\\) \\\\\n\\hline\n亩产量 & \\([1050,1100)\\) & \\([1100,1150)\\) & \\([1150,1200)\\) \\\\\n\\hline\n频数 & \\(30\\) & \\(24\\) & \\(10\\) \\\\\n\\hline\n\\end{tabular}\n\\end{center}",
+      "knowledgeIds": [
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考II卷 第4题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考II卷",
+        "number": 4,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L72-L94",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L95-L116"
+      },
+      "review": {
+        "tagRationale": "累加频数确定中位数所在组和比例，再用首尾组的端点范围限制极差。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(100\\text{ 块}\\)稻田亩产量的中位数小于 \\(1050 \\mathrm{~kg}\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(100\\text{ 块}\\)稻田中亩产量低于 \\(1100 \\mathrm{~kg}\\) 的稻田所占比例超过 \\(80\\%\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(100\\text{ 块}\\)稻田亩产量的极差介于 \\(200 \\mathrm{~kg}\\) 至 \\(300 \\mathrm{~kg}\\) 之间"
+        },
+        {
+          "id": "D",
+          "text": "\\(100\\text{ 块}\\)稻田亩产量的平均值介于 \\(900 \\mathrm{~kg}\\) 至 \\(1000 \\mathrm{~kg}\\) 之间"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "PSQ-023",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "两阶段投篮的出场顺序",
+      "stem": "某投篮比赛分为两个阶段，每个参赛队由两名队员组成，比赛具体规则如下：第一阶段由参赛队中一名队员投篮 \\(3\\text{ 次}\\)，若 \\(3\\text{ 次}\\)都未投中，则该队被淘汰，比赛成绩为 \\(0\\text{ 分}\\)；若至少投中一次，则该队进入第二阶段，由该队的另一名队员投篮 \\(3\\text{ 次}\\)，每次投中得 \\(5\\text{ 分}\\)，未投中得 \\(0\\text{ 分}\\)，该队的比赛成绩为第二阶段的得分总和. 某参赛队由甲，乙两名队员组成，设甲每次投中的概率为 \\(p\\)，乙每次投中的概率为 \\(q\\)，各次投中与否相互独立.\n\\begin{enumerate}\n\\item 若 \\(p=0.4\\)，\\(q=0.5\\)，甲参加第一阶段比赛，求甲，乙所在队的比赛成绩不少于 5 分的概率；\n\\item 假设 \\(0<p<q\\)，\n\\begin{enumerate}\n\\item 为使得甲，乙所在队的比赛成绩为 15 分的概率最大，应该由谁参加第一阶段比赛？\n\\item 为使得甲，乙所在队的比赛成绩的数学期望最大，应该由谁参加第一阶段比赛？\n\\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "P07",
+        "P03",
+        "P06"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考II卷 第18题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考II卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L557-L567",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L568-L597"
+      },
+      "review": {
+        "tagRationale": "以独立命中构造晋级事件和第二阶段二项得分，分别比较满分概率和期望。"
+      }
+    },
+    {
+      "id": "PSQ-024",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "MULTIPLE_CHOICE",
+      "title": "两个正态收入模型的尾概率比较",
+      "stem": "为了解推动出口后的亩收入（单位：万元）情况，从该种植区抽取样本，得到推动出口后亩收入样本均值 \\(x=2.1\\)，样本方差 \\(s^2=0.01\\). 已知该种植区以往亩收入 \\(X\\sim N(1.8,0.1)\\)，假设推动出口后的亩收入 \\(Y\\sim N(x,s)\\)，则（\\quad）（若 \\(Z\\sim N(u,\\sigma)\\)，则 \\(P(Z<u+\\sigma)\\approx0.8413\\)）",
+      "knowledgeIds": [
+        "P09",
+        "S03",
+        "S04"
+      ],
+      "unitIds": [
+        "PS-01",
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考I卷 第9题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考I卷",
+        "number": 9,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L242-L250",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L251-L268"
+      },
+      "review": {
+        "tagRationale": "从样本方差开方得到标准差，按本题的正态记号与对称性比较两组右尾概率。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(P(X>2)>0.2\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(P(X>2)<0.5\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(P(Y>2)>0.5\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(P(Y>2)<0.8\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "BC"
+      }
+    },
+    {
+      "id": "PSQ-025",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "四轮不放回出牌的得分概率",
+      "stem": "甲，乙两人各有四张卡片，甲为 \\(\\{1,3,5,7\\}\\)，乙为 \\(\\{2,4,6,8\\}\\). 每轮各出一张牌比较大小，先大者得 \\(1\\) 分，先小者得 \\(0\\) 分，弃置该轮牌. 四轮后甲总得分不少于 \\(2\\) 的概率是\\fillinblank{}.",
+      "knowledgeIds": [
+        "P01",
+        "P02"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考I卷 第14题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考I卷",
+        "number": 14,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L381-L383",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L384-L411"
+      },
+      "review": {
+        "tagRationale": "固定甲的出牌次序，将乙的排列作为等可能配对，计数至少两次胜出的情形。"
+      },
+      "reference": {
+        "answerText": "\\(\\frac12\\)"
+      }
+    },
+    {
+      "id": "PSQ-026",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "两类水果的分层配额与合并方差",
+      "stem": "水果分为一级果和二级果，共 \\(136\\) 箱，其中一级果 \\(102\\) 箱，二级果 \\(34\\) 箱.\n\n\\begin{enumerate}\n\\item 随机挑选两箱水果，求恰好一级果和二级果各一箱的概率；\n\\item 进行分层抽样，共抽 \\(8\\) 箱水果，求一级果和二级果各几箱；\n\\item 抽取若干箱水果，其中一级果共 \\(120\\) 个，单果质量平均数为 \\(303.45\\) 克，方差为 \\(603.46\\)；二级果 \\(48\\) 个，单果质量平均数为 \\(240.41\\) 克，方差为 \\(648.21\\)；求 \\(168\\) 个水果的方差和平均数，并预估果园中单果的质量.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "S04",
+        "S01",
+        "P08"
+      ],
+      "unitIds": [
+        "PS-02",
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年上海卷（春） 第19题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年上海卷（春）",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai_spring.tex#L268-L276",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai_spring.tex#L277-L284"
+      },
+      "review": {
+        "tagRationale": "按箱数比例分配样本，合并单果样本时按个数加权并计入组间均值差。第一问按不放回抽取计数。",
+        "priority": "箱数用于分层配额，合并样本均值和方差需用果实个数。"
+      }
+    },
+    {
+      "id": "PSQ-027",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "随机跨题组选题的答对率",
+      "stem": "小王参加知识竞赛，题库中 A 组题有 \\(5000\\) 道，B 组题有 \\(4000\\) 道，C 组题有 \\(3000\\) 道，若小王做对这三组题的概率依次为 \\(0.92\\)，\\(0.86\\)，\\(0.72\\)，则随机从题库中抽取一道题，小王做对的概率是\\fillinblank{}.",
+      "knowledgeIds": [
+        "P05"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年上海卷（秋） 第8题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年上海卷（秋）",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai.tex#L119-L121",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai.tex#L122-L134"
+      },
+      "review": {
+        "tagRationale": "以各题组占总题量的比例为权重，对分组答对率求加权和。"
+      },
+      "reference": {
+        "answerText": "0.85"
+      }
+    },
+    {
+      "id": "PSQ-028",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "已参加一项比赛时再参加另一项",
+      "stem": "某校组织学生参加农业实践活动，期间安排了劳动技能比赛，比赛共 5 个项目，分别为整地做畦，旱田播种，作物移栽，田间灌溉，藤架搭建，规定每人参加其中 3 个项目. 假设每人参加每个项目的可能性相同，则甲同学参加“整地做畦”项目的概率为\\fillinblank{}；已知乙同学参加的 3 个项目中有“整地做畦”，则他还参加“田间灌溉”项目的概率为\\fillinblank{}.",
+      "knowledgeIds": [
+        "P04",
+        "P01"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年天津卷 第13题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年天津卷",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/tianjin.tex#L307-L309",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/tianjin.tex#L310-L336"
+      },
+      "review": {
+        "tagRationale": "条件改变可选的项目组合。固定一项后，从余下项目中重新计数。"
+      },
+      "reference": {
+        "answerText": "\\begin{enumerate}\n\\item \\(\\dfrac35\\)\n\\item \\(\\dfrac12\\)\n\\end{enumerate}"
+      }
+    },
+    {
+      "id": "PSQ-029",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "配对工艺差的均值、方差与阈值",
+      "stem": "某厂为比较甲乙两种工艺对橡胶产品伸缩率的处理效应，进行 10 次配对试验，每次配对试验选用材质相同的两个橡胶产品，随机地选其中一个用甲工艺处理，另一个用乙工艺处理，测量处理后的橡胶产品的伸缩率. 甲，乙两种工艺处理后的橡胶产品的伸缩率分别记为 \\(x_i\\)，\\(y_i\\)（\\(i=1\\)，\\(2\\)，\\(\\cdots\\)，\\(10\\)）. 试验结果如下：\n\n\\begin{center}\n\\begin{tabular}{c|cccccccccc}\ni&1&2&3&4&5&6&7&8&9&10\\\\\\hline\n\\(x_i\\)&545&533&551&522&575&544&541&568&596&548\\\\\n\\(y_i\\)&536&527&543&530&560&533&522&550&576&536\n\\end{tabular}\n\\end{center}\n\n\\(z_i=x_i-y_i\\)（\\(i=1\\)，\\(2\\)，\\(\\cdots\\)，\\(10\\)），记 \\(z_1\\)，\\(z_2\\)，\\(\\cdots\\)，\\(z_{10}\\) 的样本平均数为 \\(\\bar z\\)，样本方差为 \\(s^2\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\bar z\\)，\\(s^2\\)；\n\\item 判断甲工艺处理后的橡胶产品的伸缩率较乙工艺处理后的橡胶产品的伸缩率是否有显著提高（如果 \\(\\bar z\\ge 2\\sqrt{\\frac{s^2}{10}}\\)，则认为甲工艺处理后的橡胶产品的伸缩率较乙工艺处理后的橡胶产品的伸缩率有显著提高，否则不认为有显著提高）.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "S04",
+        "S03"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国乙卷（理） 第17题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国乙卷（理）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_b_science.tex#L278-L295",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_b_science.tex#L296-L299"
+      },
+      "review": {
+        "tagRationale": "先形成逐对差值，再用样本均值与方差按题给阈值判断。",
+        "independentCheck": "差值均值 11，方差 61，超过阈值"
+      }
+    },
+    {
+      "id": "PSQ-030",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "从项目偏好重叠求条件概率",
+      "stem": "某地的中学生中有 60\\% 的同学爱好滑冰，50\\% 的同学爱好滑雪，70\\% 的同学爱好滑冰或爱好滑雪. 在该地的中学生中随机调查一位同学，若该同学爱好滑雪，则该同学也爱好滑冰的概率为（\\quad）",
+      "knowledgeIds": [
+        "P04",
+        "P02"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国甲卷（理） 第6题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国甲卷（理）",
+        "number": 6,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L114-L122",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L123-L132"
+      },
+      "review": {
+        "tagRationale": "用并集的容斥关系得到同时爱好两项的比例，再除以滑雪比例。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "0.8"
+        },
+        {
+          "id": "B",
+          "text": "0.6"
+        },
+        {
+          "id": "C",
+          "text": "0.5"
+        },
+        {
+          "id": "D",
+          "text": "0.4"
+        }
+      ],
+      "reference": {
+        "answerText": "A"
+      }
+    },
+    {
+      "id": "PSQ-031",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "随机分组与按中位数分类的检验",
+      "stem": "一项试验旨在研究臭氧效应. 试验方案如下：选 40 只小白鼠，随机地将其中 20 只分配到试验组，另外 20 只分配到对照组，试验组的小白鼠饲养在高浓度臭氧环境，对照组的小白鼠饲养在正常环境，一段时间后统计每只小白鼠体重的增加量（单位：\\( g \\)）.\n\n\\begin{enumerate}\n\\item 设 \\(X\\) 表示指定的两只小白鼠中分配到对照组的只数，求 \\(X\\) 的分布列和数学期望；\n\\item 试验结果如下：\n\n对照组的小白鼠体重的增加量从小到大排序为：\n\n15.2，\\allowbreak 18.8，\\allowbreak 20.2，\\allowbreak 21.3，\\allowbreak 22.5，\\allowbreak 23.2，\\allowbreak 25.8，\\allowbreak 26.5，\\allowbreak 27.5，\\allowbreak 30.1，\n\n32.6，\\allowbreak 34.3，\\allowbreak 34.8，\\allowbreak 35.6，\\allowbreak 35.6，\\allowbreak 35.8，\\allowbreak 36.2，\\allowbreak 37.3，\\allowbreak 40.5，\\allowbreak 43.2\n\n试验组的小白鼠体重的增加量从小到大排序为：\n\n7.8，\\allowbreak 9.2，\\allowbreak 11.4，\\allowbreak 12.4，\\allowbreak 13.2，\\allowbreak 15.5，\\allowbreak 16.5，\\allowbreak 18.0，\\allowbreak 18.8，\\allowbreak 19.2，\n\n19.8，\\allowbreak 20.2，\\allowbreak 21.6，\\allowbreak 22.8，\\allowbreak 23.6，\\allowbreak 23.9，\\allowbreak 25.1，\\allowbreak 28.2，\\allowbreak 32.3，\\allowbreak 36.5\n\n\\begin{enumerate}\n\\item 求 40 只小鼠体重的增加量的中位数 \\(m\\)，再分别统计两样本中小于 \\(m\\) 与不小于 \\(m\\) 的数据的个数，完成如下列联表；\n\n\\begin{center}\n\\begin{tabular}{|c|c|c|}\n\\hline\n& \\( <m \\) & \\( \\ge m \\) \\\\\n\\hline\n\\text{对照组} &  &  \\\\\n\\hline\n\\text{试验组} &  &  \\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n\\item 根据（1）中的列联表，能否有 95\\% 的把握认为小白鼠在高浓度臭氧环境中与在正常环境中体重的增加量有差异？\n\\end{enumerate}\n\\end{enumerate}\n\n附：\\( K^2=\\dfrac{n\\left( ad-bc \\right)^2}{\\left( a+b \\right)\\left( c+d \\right)\\left( a+c \\right)\\left( b+d \\right)} \\)，\n\n\\begin{center}\n\\begin{tabular}{c|ccc}\n\\hline\n\\( P\\left( K^2\\ge k \\right) \\) & 0.100 & 0.050 & 0.010 \\\\\n\\hline\n\\( k \\) & 2.706 & 3.841 & 6.635 \\\\\n\\hline\n\\end{tabular}\n\\end{center}",
+      "knowledgeIds": [
+        "S07",
+        "P08",
+        "S03"
+      ],
+      "unitIds": [
+        "PS-02",
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国甲卷（理） 第19题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国甲卷（理）",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L396-L445",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L446-L491"
+      },
+      "review": {
+        "tagRationale": "首问是固定组容量下的不放回计数。后两问以合并样本的中位数分两类，形成列联表并检验。"
+      }
+    },
+    {
+      "id": "PSQ-032",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "MULTIPLE_CHOICE",
+      "title": "重复传输的多数判决概率",
+      "stem": "在信道内传输 \\(0,1\\) 信号，信号的传输相互独立. 发送 \\(0\\) 时，收到 \\(1\\) 的概率为 \\(\\alpha\\)（\\(0<\\alpha<1\\)），收到 \\(0\\) 的概率为 \\(1-\\alpha\\)；发送 \\(1\\) 时，收到 \\(0\\) 的概率为 \\(\\beta\\)（\\(0<\\beta<1\\)），收到 \\(1\\) 的概率为 \\(1-\\beta\\). 考虑两种传输方案：单次传输和三次传输. 单次传输是指每个信号只发送 \\(1\\) 次，三次传输是指每个信号重复发送 \\(3\\) 次. 收到的信号需要译码：单次传输时，收到的信号即为译码；三次传输时，收到的信号中出现次数多的即为译码. 则（\\quad）",
+      "knowledgeIds": [
+        "P07",
+        "P03"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考II卷 第12题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考II卷",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L253-L261",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L262-L285"
+      },
+      "review": {
+        "tagRationale": "区分指定接收顺序和任意两个命中。后者要把三种顺序计入二项概率。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "采用单次传输方案，若依次发送 \\(1,0,1\\)，则依次收到 \\(1,0,1\\) 的概率为 \\((1-\\alpha)(1-\\beta)^2\\)"
+        },
+        {
+          "id": "B",
+          "text": "采用三次传输方案，若发送 \\(1\\)，则依次收到 \\(1\\)，\\(0\\)，\\(1\\) 的概率为 \\(\\beta(1-\\beta)^2\\)"
+        },
+        {
+          "id": "C",
+          "text": "采用三次传输方案，若发送 \\(1\\)，则译码为 \\(1\\) 的概率为 \\(\\beta(1-\\beta)^2+(1-\\beta)^3\\)"
+        },
+        {
+          "id": "D",
+          "text": "当 \\(0<\\alpha<0.5\\) 时，若发送 \\(0\\)，则采用三次传输方案译码为 \\(0\\) 的概率大于采用单次传输方案译码为 \\(0\\) 的概率"
+        }
+      ],
+      "reference": {
+        "answerText": "ABD"
+      }
+    },
+    {
+      "id": "PSQ-033",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "从两张频率直方图确定判别阈值",
+      "stem": "某研究小组经过研究发现某种疾病的患病者与未患病者的某项医学指标有明显差异. 经过大量调查，得到如下的患病者和未患病者该项指标的频率分布直方图：\n\n利用该指标制定一个检测标准，需要确定临界值 \\(c\\)，将该指标大于 \\(c\\) 的人判定为阳性，小于或等于 \\(c\\) 的人判定为阴性. 此检测标准的漏诊率是将患病者判定为阴性的概率，记为 \\(p(c)\\)；误诊率是将未患病者判定为阳性的概率，记为 \\(q(c)\\). 假设数据在组内均匀分布，以事件发生的频率作为相应事件发生的概率.\n\\begin{enumerate}\n\\item 当漏诊率 \\(p(c)=0.5\\%\\) 时，求临界值 \\(c\\) 和误诊率 \\(q(c)\\)；\n\\item 设函数 \\(f(c)=p(c)+q(c)\\). 当 \\(c\\in[95,105]\\) 时，求 \\(f(c)\\) 的解析式，并求 \\(f(c)\\) 在区间 \\([95,105]\\) 的最小值.\n\\end{enumerate}\n\n\\begin{center}\n\\texfigure{img_repaint/2023/new_gaokao_paper_2/q19_fig1.tex}\n\\end{center}",
+      "knowledgeIds": [
+        "S02"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [
+        {
+          "id": "psq-033-figure-1-v1",
+          "file": "figures/psq-033-figure-1-v1.png",
+          "width": 1550,
+          "height": 820,
+          "sha256": "f291cd9f7b84d9ddcfa8fcfbe996e1a7bf7310eba40b16fccfda8f70fc0d9c52",
+          "alt": "患病者和未患病者的两张频率分布直方图",
+          "caption": "患病者和未患病者的两张频率分布直方图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2023/new_gaokao_paper_2/q19_fig1.png",
+          "preparation": "固定版源 PNG，文件字节未改动"
+        }
+      ],
+      "sourceLabel": "2023年新高考II卷 第19题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考II卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L424-L436",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L437-L458"
+      },
+      "review": {
+        "tagRationale": "把组内宽度换成频率，在两个分组区间写出两类错误比例，再逐段比较阈值。"
+      }
+    },
+    {
+      "id": "PSQ-034",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "MULTIPLE_CHOICE",
+      "title": "去两端对样本数字特征的影响",
+      "stem": "有一组样本数据 \\(x_1\\)，\\(x_2\\)，\\(\\dots\\)，\\(x_6\\)，其中 \\(x_1\\) 是最小值，\\(x_6\\) 是最大值，则（\\quad）",
+      "knowledgeIds": [
+        "S03",
+        "S04"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考I卷 第9题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考I卷",
+        "number": 9,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L216-L224",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L225-L244"
+      },
+      "review": {
+        "tagRationale": "比较原样本和中间子样本的中位位置与极差，均值和标准差另用反例核对。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(x_2,x_3,x_4,x_5\\) 的平均数等于 \\(x_1,x_2,\\dots,x_6\\) 的平均数"
+        },
+        {
+          "id": "B",
+          "text": "\\(x_2\\)，\\(x_3\\)，\\(x_4\\)，\\(x_5\\) 的中位数等于 \\(x_1\\)，\\(x_2\\)，\\(\\dots\\)，\\(x_6\\) 的中位数"
+        },
+        {
+          "id": "C",
+          "text": "\\(x_2\\)，\\(x_3\\)，\\(x_4\\)，\\(x_5\\) 的标准差不小于 \\(x_1\\)，\\(x_2\\)，\\(\\dots\\)，\\(x_6\\) 的标准差"
+        },
+        {
+          "id": "D",
+          "text": "\\(x_2\\)，\\(x_3\\)，\\(x_4\\)，\\(x_5\\) 的极差不大于 \\(x_1\\)，\\(x_2\\)，\\(\\dots\\)，\\(x_6\\) 的极差"
+        }
+      ],
+      "reference": {
+        "answerText": "BD"
+      }
+    },
+    {
+      "id": "PSQ-035",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "投中留任、投空换人的概率递推",
+      "stem": "甲乙两人投篮，每次由其中一人投篮，规则如下：若命中则此人继续投篮，若未命中则换为对方投篮. 无论之前投篮情况如何，甲每次投篮的命中率均为 \\(0.6\\)，乙每次投篮的命中率均为 \\(0.8\\). 由抽签确定第一次投篮的人选，第一次投篮的人是甲，乙的概率各为 \\(0.5\\).\n\\begin{enumerate}\n\\item 求第二次投篮的人是乙的概率；\n\\item 求第 \\(i\\) 次投篮的人是甲的概率；\n\\item 已知：若随机变量 \\(X_i\\) 服从两点分布，且 \\(P(X_i=1)=1-P(X_i=0)=q_i\\)，\\(\\ i=1\\)，\\(2\\)，\\(\\dots\\)，\\(n\\)，则 \\(E\\left(\\sum_{i=1}^n X_i\\right)=\\sum_{i=1}^n q_i\\).\n记前 \\(n\\) 次（即从第 \\(1\\) 次到第 \\(n\\) 次）投篮中甲投篮的次数为 \\(Y\\)，求 \\(E(Y)\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "P10",
+        "P05",
+        "P06"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考I卷 第21题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考I卷",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L647-L655",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L656-L695"
+      },
+      "review": {
+        "tagRationale": "按上一次投球人的身份分解下一次概率，再用指示变量的期望相加得到投球次数期望。",
+        "priority": "概率递推的主标签，等比求和仅为计算步骤。"
+      }
+    },
+    {
+      "id": "PSQ-036",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "对立事件的概率",
+      "stem": "已知事件 \\(A\\) 发生的概率为 \\(P(A)=0.5\\)，则它的对立事件 \\(\\bar{A}\\) 发生的概率 \\(P(\\bar{A})=\\)\\fillinblank{} .",
+      "knowledgeIds": [
+        "P02"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年上海卷（春） 第5题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年上海卷（春）",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai_spring.tex#L53-L55",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai_spring.tex#L56-L63"
+      },
+      "review": {
+        "tagRationale": "从总概率一减去已知事件概率。"
+      },
+      "reference": {
+        "answerText": "\\(\\frac{1}{2}\\)"
+      }
+    },
+    {
+      "id": "PSQ-037",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "不放回抽三人的性别人数",
+      "stem": "已知有 \\(4\\) 名男生 \\(6\\) 名女生，现从 \\(10\\) 人中任选 \\(3\\) 人，则恰有 \\(1\\) 名男生 \\(2\\) 名女生的概率为\\fillinblank{} .",
+      "knowledgeIds": [
+        "P08",
+        "P01"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年上海卷（春） 第10题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年上海卷（春）",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai_spring.tex#L117-L119",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai_spring.tex#L120-L127"
+      },
+      "review": {
+        "tagRationale": "总体中两类人数固定，按分别挑选一人与两人的组合数除以总的选法数。"
+      },
+      "reference": {
+        "answerText": "\\(\\frac{1}{2}\\)"
+      }
+    },
+    {
+      "id": "PSQ-038",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "平均数等于中位数时的年度总量",
+      "stem": "国内生产总值（GDP）是衡量地区经济状况的最佳指标. 根据统计数据显示，某市在 2020 年间经济高质量增长，GDP 稳步增长，第一季度和第四季度的 GDP 分别为 \\(232\\) 亿元和 \\(241\\) 亿元，且四个季度 GDP 逐季度增长. 若这四个季度 GDP 的中位数与平均数相等，则该市 2020 年的 GDP 总额为\\fillinblank{} 亿元.",
+      "knowledgeIds": [
+        "S03"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年上海卷（秋） 第9题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年上海卷（秋）",
+        "number": 9,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai.tex#L104-L106",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai.tex#L107-L114"
+      },
+      "review": {
+        "tagRationale": "递增次序确定中位数取中间两项平均，与四项平均相等后可求总和。"
+      },
+      "reference": {
+        "answerText": "\\(946\\)"
+      }
+    },
+    {
+      "id": "PSQ-039",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "汽车模型抽奖的奖金分布",
+      "stem": "2023 年 6 月 7 日，21 世纪汽车博览会在上海举行. 已知某汽车模型公司共有 \\(25\\) 个汽车模型，其外观和内饰的颜色分布如下表所示：\n\n\\begin{center}\n\\begin{tabular}{c|cc}\n\\hline\n& 红色外观 & 蓝色外观\\\\\n\\hline\n米色内饰 & \\(12\\) & \\(8\\)\\\\\n棕色内饰 & \\(2\\) & \\(3\\)\\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n\\begin{enumerate}\n\\item 小明从这些汽车模型中随机取出一个，记事件 A 为“小明取到红色外观的汽车模型”，事件 B 为“小明取到棕色内饰的汽车模型”，求 \\(P(B)\\) 和 \\(P(B\\mid A)\\)，并据此判断事件 A 和事件 B 是否独立；\n\\item 该公司举行抽奖活动，规定在一次抽奖中，每人可以一次性从这些汽车模型中随机取出两个汽车模型，并给出以下假设：\n\\begin{enumerate}\n\\item 取出的两个汽车模型会出现三种结果，即外观和内饰均为同色，外观和内饰均不为同色，以及仅外观或仅内饰为同色；\n\\item 按出现结果的可能性大小，概率越小奖项越高；\n\\item 抽奖活动的奖金金额为：一等奖 \\(600\\) 元，二等奖 \\(300\\) 元，三等奖 \\(150\\) 元.\n\\end{enumerate}\n请分析各奖项对应的结果，设 \\(X\\) 为奖金额，写出 \\(X\\) 的分布并求其数学期望.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "P06",
+        "P04",
+        "P03"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年上海卷（秋） 第17题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年上海卷（秋）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai.tex#L237-L261",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai.tex#L262-L287"
+      },
+      "review": {
+        "tagRationale": "先用条件概率检验两个事件是否独立，再按颜色的匹配组合给奖金分配概率并求期望。",
+        "priority": "2×2 颜色计数对应已知总体概率，不需要卡方统计量。"
+      }
+    },
+    {
+      "id": "PSQ-040",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "花瓣与花萼长度的相关性",
+      "stem": "调查某种群花萼长度和花瓣长度，所得数据如图所示，其中相关系数 \\(r=0.8245\\)，下列说法正确的是（\\quad）\n\n\\examfiguregroup[float=auto]{img/2023/tianjin/q7_fig1.png}{%\n    \\examstatpanels{%\n        \\bitmapinclude[max width=6.0cm]{img/2023/tianjin/q7_fig1.png}%\n    }{%\n        \\texinclude{img_repaint/2023/tianjin/q7_fig2.tex}%\n    }%\n}",
+      "knowledgeIds": [
+        "S05"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [
+        {
+          "id": "psq-040-figure-1-v1",
+          "file": "figures/psq-040-figure-1-v1.png",
+          "width": 443,
+          "height": 530,
+          "sha256": "02dfc4c93ebe3d01231077d4df8b6a9be1ec14239a66c8aabdb93751e3830a31",
+          "alt": "花的结构示意图",
+          "caption": "花的结构示意图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2023/tianjin/q7_fig1.png",
+          "preparation": "固定版源 PNG，文件字节未改动"
+        },
+        {
+          "id": "psq-040-figure-2-v1",
+          "file": "figures/psq-040-figure-2-v1.png",
+          "width": 785,
+          "height": 542,
+          "sha256": "3332d9ff11dc485a2c0b9241d36ee74fed3c0b9fc5f39f68aae54be299bd85cb",
+          "alt": "花萼长度和花瓣长度散点图",
+          "caption": "花萼长度和花瓣长度散点图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2023/tianjin/q7_fig2.png",
+          "preparation": "固定版源 PNG，文件字节未改动"
+        }
+      ],
+      "sourceLabel": "2023年天津卷 第7题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年天津卷",
+        "number": 7,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/tianjin.tex#L131-L147",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/tianjin.tex#L148-L155"
+      },
+      "review": {
+        "tagRationale": "读散点图方向及相关系数，区分原样本的相关程度和重抽子样本后的相关程度。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "花瓣长度和花萼长度没有相关性"
+        },
+        {
+          "id": "B",
+          "text": "花瓣长度和花萼长度呈现负相关"
+        },
+        {
+          "id": "C",
+          "text": "花瓣长度和花萼长度呈现正相关"
+        },
+        {
+          "id": "D",
+          "text": "若从样本中抽取一部分，则这部分的相关系数一定是 0.8245"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "PSQ-041",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "三个盒子分别取球与合并取球",
+      "stem": "甲，乙，丙三个盒子中装有一定数量的黑球和白球，其总数之比为 \\(5:4:6\\). 这三个盒子中黑球占总数的比例分别为 \\(40\\%\\)，\\(25\\%\\)，\\(50\\%\\). 现从三个盒子中各取一个球，取到的三个球都是黑球的概率为\\fillinblank{}；将三个盒子混合后任取一个球，是白球的概率为\\fillinblank{}.",
+      "knowledgeIds": [
+        "P05",
+        "P03"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年天津卷 第13题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年天津卷",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/tianjin.tex#L253-L255",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/tianjin.tex#L256-L269"
+      },
+      "review": {
+        "tagRationale": "分别取球按独立事件乘概率，混合取球则按各盒球数占比对颜色概率加权。"
+      },
+      "reference": {
+        "answerText": "0.05；\\(\\dfrac{3}{5}\\)"
+      }
+    },
+    {
+      "id": "PSQ-042",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "从茎叶图判断运动时间特征",
+      "stem": "分别统计了甲，乙两位同学 \\(16\\) 周的各周课外体育运动时长（单位：h），得如下茎叶图：\n\n\n\n则下列结论中错误的是（\\quad）\n\n\\examfiguregroup[float=top]{content/2022/national_paper_b_liberal.tex}{%\n\\begin{tabular}{rrrr|c|llllllll}\n\\multicolumn{4}{r|}{甲} & 茎 & \\multicolumn{8}{l}{乙} \\\\\n\\hline\n &  & \\(6\\) & \\(1\\) & \\(5\\). &  &  &  &  &  &  &  &  \\\\\n\\(8\\) & \\(5\\) & \\(3\\) & \\(0\\) & \\(6\\). & \\(3\\) &  &  &  &  &  &  &  \\\\\n\\(7\\) & \\(5\\) & \\(3\\) & \\(2\\) & \\(7\\). & \\(4\\) & \\(6\\) &  &  &  &  &  &  \\\\\n\\(6\\) & \\(4\\) & \\(2\\) & \\(1\\) & \\(8\\). & \\(1\\) & \\(2\\) & \\(2\\) & \\(5\\) & \\(6\\) & \\(6\\) & \\(6\\) & \\(6\\) \\\\\n &  & \\(4\\) & \\(2\\) & \\(9\\). & \\(0\\) & \\(2\\) & \\(3\\) & \\(8\\) &  &  &  &  \\\\\n &  &  &  & \\(10\\). & \\(1\\) &  &  &  &  &  &  &\n\\end{tabular}\n}",
+      "knowledgeIds": [
+        "S02",
+        "S03"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [
+        {
+          "id": "psq-042-figure-1-v1",
+          "file": "figures/psq-042-figure-1-v1.png",
+          "width": 1010,
+          "height": 510,
+          "sha256": "1a7784d3314a827fa9b09c1dbea27780025716d1b0cca8db0e0088f7b971f062",
+          "alt": "两位同学每周运动时长的茎叶图",
+          "caption": "两位同学每周运动时长的茎叶图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2022/national_paper_b_liberal/q4_fig1.png",
+          "preparation": "固定版源 PNG，文件字节未改动"
+        }
+      ],
+      "sourceLabel": "2022年全国乙卷（文） 第4题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国乙卷（文）",
+        "number": 4,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_liberal.tex#L75-L99",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_liberal.tex#L100-L130"
+      },
+      "review": {
+        "tagRationale": "读出具体记录，数超过阈值的样本数，并按题项比较中位数和平均数。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "甲同学周课外体育运动时长的样本中位数为 \\(7.4\\)"
+        },
+        {
+          "id": "B",
+          "text": "乙同学周课外体育运动时长的样本平均数大于 \\(8\\)"
+        },
+        {
+          "id": "C",
+          "text": "甲同学周课外体育运动时长大于 \\(8\\) 的概率的估计值大于 \\(0.4\\)"
+        },
+        {
+          "id": "D",
+          "text": "乙同学周课外体育运动时长大于 \\(8\\) 的概率的估计值大于 \\(0.6\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "PSQ-043",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "不同对手顺序下的连胜概率",
+      "stem": "某棋手与甲，乙，丙三位棋手各比赛一盘，各盘比赛结果相互独立. 已知该棋手与甲，乙，丙比赛获胜的概率分别为 \\(p_1\\)，\\(p_2\\)，\\(p_3\\)，且 \\(p_3>p_2>p_1>0\\). 记该棋手连胜两盘的概率为 \\(p\\)，则（\\quad）",
+      "knowledgeIds": [
+        "P03",
+        "P02"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国乙卷（理） 第10题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国乙卷（理）",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_science.tex#L251-L259",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_science.tex#L260-L277"
+      },
+      "review": {
+        "tagRationale": "按中间对手比较两种相邻获胜路径。用独立性算各路径，再处理路径重合或按互斥结果分拆。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(p\\) 与该棋手和甲，乙，丙的比赛次序无关"
+        },
+        {
+          "id": "B",
+          "text": "该棋手在第二盘与甲比赛，\\(p\\) 最大"
+        },
+        {
+          "id": "C",
+          "text": "该棋手在第二盘与乙比赛，\\(p\\) 最大"
+        },
+        {
+          "id": "D",
+          "text": "该棋手在第二盘与丙比赛，\\(p\\) 最大"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "PSQ-044",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "五人中三人入选且指定两人同时入选",
+      "stem": "从甲，乙等 \\(5\\) 名同学中随机选 \\(3\\) 名参加社区服务工作，则甲，乙都入选的概率为\\fillinblank{}.",
+      "knowledgeIds": [
+        "P01"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国乙卷（理） 第13题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国乙卷（理）",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_science.tex#L397-L399",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_science.tex#L400-L415"
+      },
+      "review": {
+        "tagRationale": "固定指定的两人后，只需从其余三人中选一人，与全部三人组合数求比。"
+      },
+      "reference": {
+        "answerText": "\\(\\frac{3}{10}\\) 或 \\(0.3\\)"
+      }
+    },
+    {
+      "id": "PSQ-045",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "树木横截面积与材积量的相关和估计",
+      "stem": "某地经过多年的环境治理，已将荒山改造成了绿水青山. 为估计一林区某种树木的总材积量，随机选取了 \\(10\\) 棵这种树木，测量每棵树的根部横截面积（单位：\\( \\mathrm{m}^2 \\)）和材积量（单位：\\( \\mathrm{m}^3 \\)），得到如下数据：\n\n\\begin{center}\n\\renewcommand{\\arraystretch}{1.3}\n\\begin{tabular}{|c|c|c|c|c|c|}\n\\hline\n样本号 \\(i\\) & 1 & 2 & 3 & 4 & 5 \\\\\n\\hline\n根部横截面积 \\(x_i\\) & 0.04 & 0.06 & 0.04 & 0.08 & 0.08 \\\\\n\\hline\n材积量 \\(y_i\\) & 0.25 & 0.40 & 0.22 & 0.54 & 0.51 \\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n\\begin{center}\n\\renewcommand{\\arraystretch}{1.3}\n\\begin{tabular}{|c|c|c|c|c|c|c|}\n\\hline\n样本号 \\(i\\) & 6 & 7 & 8 & 9 & 10 & 总和 \\\\\n\\hline\n根部横截面积 \\(x_i\\) & 0.05 & 0.05 & 0.07 & 0.07 & 0.06 & 0.6 \\\\\n\\hline\n材积量 \\(y_i\\) & 0.34 & 0.36 & 0.46 & 0.42 & 0.40 & 3.9 \\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n并计算得 \\( \\sum_{i=1}^{10}x_i^2=0.038 \\)，\\( \\sum_{i=1}^{10}y_i^2=1.6158 \\)，\\( \\sum_{i=1}^{10}x_iy_i=0.2474 \\).\n\n附：相关系数 \\( r=\\frac{\\sum_{i=1}^{n}\\left( x_i-\\bar{x} \\right)\\left( y_i-\\bar{y} \\right)}{\\sqrt{\\sum_{i=1}^{n}\\left( x_i-\\bar{x} \\right)^2\\sum_{i=1}^{n}\\left( y_i-\\bar{y} \\right)^2}} \\)，\\( \\sqrt{1.896}\\approx1.377 \\).\n\n\\begin{enumerate}\n\\item 估计该林区这种树木平均一棵的根部横截面积与平均一棵的材积量；\n\\item 求该林区这种树木的根部横截面积与材积量的样本相关系数（精确到 \\(0.01\\)）；\n\\item 现测量了该林区所有这种树木的根部横截面积，并得到所有这种树木的根部横截面积总和为 \\(186\\mathrm{m}^2\\). 已知树木的材积量与其根部横截面积近似成正比. 利用以上数据给出该林区这种树木的总材积量的估计值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "S05",
+        "S03"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国乙卷（理） 第19题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国乙卷（理）",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_science.tex#L637-L675",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_science.tex#L676-L697"
+      },
+      "review": {
+        "tagRationale": "由成对数据的离差计算相关系数，再按题设的近似正比和样本均值比推总体材积量。"
+      }
+    },
+    {
+      "id": "PSQ-046",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "两张卡片乘积为四的倍数",
+      "stem": "从分别写有 \\(1\\)，\\(2\\)，\\(3\\)，\\(4\\)，\\(5\\)，\\(6\\) 的 \\(6\\) 张卡片中无放回随机抽取 \\(2\\) 张，则抽到的 \\(2\\) 张卡片上的数字之积是 \\(4\\) 的倍数的概率为（\\quad）",
+      "knowledgeIds": [
+        "P01"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国甲卷（文） 第6题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国甲卷（文）",
+        "number": 6,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_liberal.tex#L104-L112",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_liberal.tex#L113-L120"
+      },
+      "review": {
+        "tagRationale": "按因数中的二的幂计数，使用不计先后的等可能两张组合。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\dfrac{1}{5}\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\dfrac{1}{3}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\dfrac{2}{5}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\dfrac{2}{3}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "PSQ-047",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "客车准点与所属公司的检验",
+      "stem": "甲，乙两城之间的长途客车均由 \\(A\\) 和 \\(B\\) 两家公司运营，为了解这两家公司长途客车的运行情况，随机调查了甲，乙两城之间的 \\(500\\) 个班次，得到下面列联表：\n\n\\begin{center}\n\\begin{tabular}{c c c}\n\\hline\n& 准点班次数 & 未准点班次数 \\\\\n\\hline\n\\(A\\) & 240 & 20 \\\\\n\\(B\\) & 210 & 30 \\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n\\begin{enumerate}\n\\item 根据上表，分别估计这两家公司甲，乙两城之间的长途客车准点的概率；\n\\item 能否有 \\(90\\%\\) 的把握认为甲，乙两城之间的长途客车是否准点与客车所属公司有关？\n\\end{enumerate}\n\n附：\\(K^2=\\dfrac{n\\left(ad-bc\\right)^2}{\\left(a+b\\right)\\left(c+d\\right)\\left(a+c\\right)\\left(b+d\\right)}\\)\n\n\\begin{center}\n\\begin{tabular}{c c c c}\n\\hline\n\\(P\\left(K^2\\ge k\\right)\\) & 0.100 & 0.050 & 0.010 \\\\\n\\hline\n\\(k\\) & 2.706 & 3.841 & 6.635 \\\\\n\\hline\n\\end{tabular}\n\\end{center}",
+      "knowledgeIds": [
+        "S07",
+        "S02"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国甲卷（文） 第17题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国甲卷（文）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_liberal.tex#L296-L326",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_liberal.tex#L327-L335"
+      },
+      "review": {
+        "tagRationale": "先按公司分别估计准点比例，再比较整张列联表的统计量和 10% 显著性水平下的临界值。"
+      }
+    },
+    {
+      "id": "PSQ-048",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "三个不同胜率项目的总分分布",
+      "stem": "甲、乙两个学校进行体育比赛，比赛共设三个项目，每个项目胜方得 \\(10\\) 分，负方得 \\(0\\) 分，没有平局. 三个项目比赛结束后，总得分高的学校获得冠军. 已知甲学校在三个项目中获胜的概率分别为 \\(0.5\\)，\\(0.4\\)，\\(0.8\\)，各项目的比赛结果相互独立.\n\n\\begin{enumerate}\n\\item 求甲学校获得冠军的概率；\n\\item 用 \\(X\\) 表示乙学校的总得分，求 \\(X\\) 的分布列与期望.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "P06",
+        "P03"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国甲卷（理） 第19题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国甲卷（理）",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_science.tex#L379-L386",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_science.tex#L387-L427"
+      },
+      "review": {
+        "tagRationale": "按独立且概率不同的比赛结果枚举分值，再由分布求总分期望。"
+      }
+    },
+    {
+      "id": "PSQ-049",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "由均值一侧的区间概率求正态尾部",
+      "stem": "已知随机变量 \\(X\\) 服从正态分布 \\(N(2,\\sigma^2)\\)，且 \\(P(2<X\\le 2.5)=0.36\\)，则 \\(P(X>2.5)=\\)\\fillinblank{}.",
+      "knowledgeIds": [
+        "P09"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年新高考II卷 第13题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年新高考II卷",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_2.tex#L325-L327",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_2.tex#L328-L338"
+      },
+      "review": {
+        "tagRationale": "正态曲线在均值右侧总概率为一半，从中减去给定区间概率。",
+        "independentCheck": "右侧尾概率 0.14"
+      },
+      "reference": {
+        "answerText": "\\(0.14\\)"
+      }
+    },
+    {
+      "id": "PSQ-050",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "年龄直方图与反向条件概率",
+      "stem": "在某地区进行流行病学调查，随机调查了 \\(100\\) 位某种疾病患者的年龄，得到如下的样本数据的频率分布直方图：\n\n\\begin{enumerate}\n\\item 估计该地区这种疾病患者的平均年龄（同一组中的数据用该组区间的中点值为代表）；\n\\item 估计该地区一位这种疾病患者的年龄位于区间 \\([20,70)\\) 的概率；\n\\item 已知该地区这种疾病的患病率为 \\(0.1\\%\\)，该地区年龄位于区间 \\([40,50)\\) 的人口占该地区总人口的 \\(16\\%\\). 从该地区中任选一人，若此人的年龄位于区间 \\([40,50)\\)，求此人患这种疾病的概率（以样本数据中患者的年龄位于各区间的频率作为患者年龄位于该区间的概率，精确到 \\(0.0001\\)）.\n\\end{enumerate}\n\n\\texfigure{img_repaint/2022/new_gaokao_paper_2/q19_fig1.tex}",
+      "knowledgeIds": [
+        "S02",
+        "S03",
+        "P05"
+      ],
+      "unitIds": [
+        "PS-02",
+        "PS-01"
+      ],
+      "figures": [
+        {
+          "id": "psq-050-figure-1-v1",
+          "file": "figures/psq-050-figure-1-v1.png",
+          "width": 544,
+          "height": 469,
+          "sha256": "a12ff24e7db3c33555aa7ce4de3fcbd9042eda2e559db3f5b05b1eb88797a5ea",
+          "alt": "患者年龄的频率分布直方图",
+          "caption": "患者年龄的频率分布直方图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2022/new_gaokao_paper_2/q19_fig1.png",
+          "preparation": "固定版源 PNG，文件字节未改动"
+        }
+      ],
+      "sourceLabel": "2022年新高考II卷 第19题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年新高考II卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_2.tex#L468-L478",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_2.tex#L479-L496"
+      },
+      "review": {
+        "tagRationale": "用柱面积与组中值估计患者年龄分布。将患病者中的年龄比例通过贝叶斯公式换成指定年龄人群的估计患病率。",
+        "independentCheck": "均龄约 47.9，区间概率 0.89，反推约 0.0014",
+        "priority": "同一题用直方图估计频率，再用贝叶斯方向反推。"
+      }
+    },
+    {
+      "id": "PSQ-051",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "两次不放回抽牌中的 A",
+      "stem": "现有 52 张扑克牌（去掉大小王），每次取一张，取后不放回，则两次都抽到 \\(A\\) 的概率为\\fillinblank{}；在第一次抽到 \\(A\\) 的条件下，第二次也抽到 \\(A\\) 的概率为\\fillinblank{}.",
+      "knowledgeIds": [
+        "P04"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年天津卷 第13题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年天津卷",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/tianjin.tex#L314-L316",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/tianjin.tex#L317-L331"
+      },
+      "review": {
+        "tagRationale": "比较两次都抽到 A 与已知第一次抽到 A 后的第二次概率，明确条件概率的分母。"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac{1}{221}\\)；\\(\\dfrac{1}{17}\\)"
+      }
+    },
+    {
+      "id": "PSQ-052",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "代际随机模型的灭绝概率与期望",
+      "stem": "一种微生物群体可以经过自身繁殖不断生存下来，设一个这种微生物为第 \\(0\\) 代，经过一次繁殖后为第 \\(1\\) 代，再经过一次繁殖后为第 \\(2\\) 代，依此类推. 该微生物每代繁殖的个数是相互独立的且有相同的分布列，设 \\(X\\) 表示 \\(1\\) 个微生物个体繁殖下一代的个数，\\(P(X=i)=p_i>0\\)，其中 \\(i=0\\)，\\(1\\)，\\(2\\)，\\(3\\).\n\n\\begin{enumerate}\n\\item 已知 \\(p_0=0.4\\)，\\(p_1=0.3\\)，\\(p_2=0.2\\)，\\(p_3=0.1\\)，求 \\(E(X)\\)；\n\\item 设 \\(p\\) 表示该种微生物经过多代繁殖后临近灭绝的概率，\\(p\\) 是关于 \\(x\\) 的方程 \\(p_0+p_1x+p_2x^2+p_3x^3=x\\) 的一个最小正实根，求证：当 \\(E(X)\\le1\\) 时，\\(p=1\\)，当 \\(E(X)>1\\) 时，\\(p<1\\)；\n\\item 根据你的理解说明（2）问结论的实际含义.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "P10",
+        "P06"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年新高考II卷 第21题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年新高考II卷",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/new_gaokao_paper_2.tex#L389-L397",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/new_gaokao_paper_2.tex#L398-L419"
+      },
+      "review": {
+        "tagRationale": "对给定的概率方程用导数判断最小正根，利用均值决定根是否小于一。"
+      }
+    },
+    {
+      "id": "PSQ-053",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "知识竞赛选题顺序与期望",
+      "stem": "某学校组织“一带一路”知识竞赛，有 A，B 两类问题，每位参加比赛的同学先在两类问题中选择一类并从中随机抽取一个问题回答，若回答错误则该同学比赛结束；若回答正确则从另一类问题中再随机抽取一个问题回答，无论回答正确与否，该同学比赛结束. A 类问题中的每个问题回答正确得 \\(20\\) 分，否则得 \\(0\\) 分；B 类问题中的每个问题回答正确得 \\(80\\) 分，否则得 \\(0\\) 分. 已知小明能正确回答 A 类问题的概率为 \\(0.8\\)，能正确回答 B 类问题的概率为 \\(0.6\\)，且能正确回答问题的概率与回答次序无关.\n\n\\begin{enumerate}\n\\item 若小明先回答 \\(A\\) 类问题，记 \\(X\\) 为小明的累计得分，求 \\(X\\) 的分布列；\n\\item 为使累计得分的期望最大，小明应选择先回答哪类问题？并说明理由.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "P06",
+        "P03"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年新高考I卷 第18题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年新高考I卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/new_gaokao_paper_1.tex#L236-L243",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/new_gaokao_paper_1.tex#L244-L257"
+      },
+      "review": {
+        "tagRationale": "按首次答错即停止的规则构造总分分布，分别计算两种顺序的期望再比较。"
+      }
+    },
+    {
+      "id": "PSQ-054",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "分组检测总次数的期望比较",
+      "stem": "在核酸检测中，“\\(k\\) 合 1”混采核酸检测是指：先将 \\(k\\) 个人的样本混合在一起进行 1 次检测，如果这 \\(k\\) 个人都没感染新冠病毒，则检测结果为阴性；如果这 \\(k\\) 个人中有感染新冠病毒，则检测结果为阳性，此时需对每人再进行一次检测，得到每人的检测结果，检测结束. 现对 \\(100\\) 人进行核酸检测，假设其中只有 \\(2\\) 人感染新冠病毒，并假设每次检测结果准确.\n\n\\begin{enumerate}\n    \\item 将这 \\(100\\) 人随机分成 \\(10\\) 组，每组 \\(10\\) 人，且对每组都采用“10 合 1”混采核酸检测.\n    \\begin{enumerate}\n        \\item 如果感染新冠病毒的 \\(2\\) 人在同一组，求检测的总次数；\n        \\item 已知感染新冠病毒的 \\(2\\) 人在同一组的概率为 \\(\\dfrac{1}{11}\\)，设 \\(X\\) 是检测的总次数，求 \\(X\\) 的分布列与数学期望 \\(EX\\)；\n    \\end{enumerate}\n    \\item 将这 \\(100\\) 人随机分成 \\(20\\) 组，每组 \\(5\\) 人，且对每组都采用“5 合 1”混采核酸检测. 设 \\(Y\\) 是检测的总次数，试判断数学期望 \\(EY\\) 与（1）中的 \\(EX\\) 的大小.（结论不要求证明）\n\\end{enumerate}",
+      "knowledgeIds": [
+        "P06",
+        "P01"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年北京卷 第18题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年北京卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/beijing.tex#L317-L328",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/beijing.tex#L329-L355"
+      },
+      "review": {
+        "tagRationale": "以两名特定人员同组或异组为互斥情形，得到检测次数的两点分布并计算期望。"
+      }
+    },
+    {
+      "id": "PSQ-055",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "由评分直方图恢复作品数",
+      "stem": "从某网络平台推荐的影视作品中抽取 \\( 400 \\) 部，统计其评分分布数据，将所得 \\( 400 \\) 个评分数据分为 \\( 8 \\) 组：\n\\( [66,70) \\)，\\( [70,74) \\)，\\(\\cdots\\)，\\( [94,98] \\)，并整理得到如下的频率分布直方图，则评分在区间 \\( [82,86) \\) 内的影视作品数量是（\\quad）\n\n\\texfigure{img_repaint/2021/tianjin/q4_fig1.tex}",
+      "knowledgeIds": [
+        "S02"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [
+        {
+          "id": "psq-055-figure-1-v1",
+          "file": "figures/psq-055-figure-1-v1.png",
+          "width": 1004,
+          "height": 576,
+          "sha256": "e2c89b5cbe14e152217a551e2d6d80335f49fc81cb445894b82d3373b1e266c3",
+          "alt": "影视作品评分的频率分布直方图",
+          "caption": "影视作品评分的频率分布直方图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2021/tianjin/q4_fig1.png",
+          "preparation": "固定版源 PNG，文件字节未改动"
+        }
+      ],
+      "sourceLabel": "2021年天津卷 第4题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年天津卷",
+        "number": 4,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/tianjin.tex#L54-L65",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/tianjin.tex#L66-L71"
+      },
+      "review": {
+        "tagRationale": "用组距乘频率密度得到频率，再乘样本容量换成频数。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "20"
+        },
+        {
+          "id": "B",
+          "text": "40"
+        },
+        {
+          "id": "C",
+          "text": "64"
+        },
+        {
+          "id": "D",
+          "text": "80"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "PSQ-056",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "由取球事件反推袋中颜色数量",
+      "stem": "袋中有 \\(4\\) 个红球，\\(m\\) 个黄球，\\(n\\) 个绿球，现从中任取两球，记取出的红球数为 \\(\\xi\\).\n若取出的两个球都是红球概率为 \\(\\frac{1}{6}\\)，\n一红一黄概率为 \\(\\frac{1}{3}\\)，则\n\\(m-n=\\fillinblank{}\\)，\\(E(\\xi)=\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "P08",
+        "P06"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年浙江卷 第15题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年浙江卷",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/zhejiang.tex#L297-L302",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/zhejiang.tex#L303-L315"
+      },
+      "review": {
+        "tagRationale": "用不放回组合概率先反推总球数与各色球数，再算红球个数期望。"
+      },
+      "reference": {
+        "answerText": "1，\\(\\dfrac{8}{9}\\)"
+      }
+    },
+    {
+      "id": "PSQ-057",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "地块异质时的抽样改进",
+      "stem": "某沙漠地区经过治理，生态系统得到很大改善，野生动物数量有所增加. 为调查该地区某种野生动物的数量，将其分成面积相近的 \\(200\\) 个地块，从这些地块中用简单随机抽样的方法抽取 \\(20\\) 个作为样区，调查得到样本数据 \\((x_i,y_i)\\)（\\(i=1\\)，\\(2\\)，\\(\\cdots\\)，\\(20\\)），其中 \\(x_i\\) 和 \\(y_i\\) 分别表示第 \\(i\\) 个样区的植物覆盖面积（单位：公顷）和这种野生动物的数量，并计算得 \\(\\sum_{i=1}^{20}x_i=60\\)，\\(\\sum_{i=1}^{20}y_i=1200\\)，\\(\\sum_{i=1}^{20}\\left( x_i-\\bar{x} \\right)^2=80\\)，\\(\\sum_{i=1}^{20}\\left( y_i-\\bar{y} \\right)^2=9000\\)，\\(\\sum_{i=1}^{20}\\left( x_i-\\bar{x} \\right)\\left( y_i-\\bar{y} \\right)=800\\).\n\n\\begin{enumerate}\n\\item 求该地区这种野生动物数量的估计值（这种野生动物数量的估计值等于样区这种野生动物数量的平均数乘以地块数）；\n\\item 求样本 \\((x_i,y_i)\\)（\\(i=1\\)，\\(2\\)，\\(\\cdots\\)，\\(20\\)）的相关系数（精确到 \\(0.01\\)）；\n\\item 根据现有统计资料，各地块间植物覆盖面积差异很大. 为提高样本的代表性以获得该地区这种野生动物数量更准确的估计，请给出一种你认为更合理的抽样方法，并说明理由.\n\\end{enumerate}\n\n附：相关系数 \\(r=\\dfrac{\\sum_{i=1}^{n}\\left( x_i-\\bar{x} \\right)\\left( y_i-\\bar{y} \\right)}{\\sqrt{\\sum_{i=1}^{n}\\left( x_i-\\bar{x} \\right)^2\\sum_{i=1}^{n}\\left( y_i-\\bar{y} \\right)^2}}\\)，\\(\\sqrt2\\approx 1.414\\).",
+      "knowledgeIds": [
+        "S01",
+        "S05",
+        "S03"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年全国II卷（理） 第18题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年全国II卷（理）",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_2_science.tex#L243-L253",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_2_science.tex#L254-L261"
+      },
+      "review": {
+        "tagRationale": "用样本均值估计总量，计算植被量与动物数的相关程度，再说明按植被覆盖分层的理由。"
+      }
+    },
+    {
+      "id": "PSQ-058",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "轮空淘汰赛的比赛场次与冠军",
+      "stem": "甲，乙，丙三位同学进行羽毛球比赛，约定赛制如下：\n\n累计负两场者被淘汰：比赛前抽签决定首先比赛的两人，另一人轮空；每场比赛的胜者与轮空者进行下一场比赛，负者下一场轮空，直至有一人被淘汰；当一人被淘汰后，剩余的两人继续比赛，直至其中一人被淘汰，另一人最终获胜，比赛结束.\n\n经抽签，甲，乙首先比赛，丙轮空. 设每场比赛双方获胜的概率都为 \\(\\dfrac{1}{2}\\).\n\n\\begin{enumerate}\n\\item 求甲连胜四场的概率；\n\n\\item 求需要进行第五场比赛的概率；\n\n\\item 求丙最终获胜的概率.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "P10",
+        "P05"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年全国I卷（理） 第19题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年全国I卷（理）",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_1_science.tex#L290-L304",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_1_science.tex#L305-L329"
+      },
+      "review": {
+        "tagRationale": "根据当前对阵和各人的累计负场数展开互斥路径，按状态分类求指定场次和最终胜者概率。"
+      }
+    },
+    {
+      "id": "PSQ-059",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "空气浓度等级表合并后的独立性检验",
+      "stem": "为加强环境保护，治理空气污染，环境监测部门对某市空气质量进行调研，随机抽查了 \\(100\\) 天空气中的 \\(\\mathrm{PM}_{2.5}\\) 和 \\(\\mathrm{SO}_2\\) 浓度（单位：\\(\\mu\\mathrm{g}/\\mathrm{m}^3\\)），得下表：\n\n\\begin{center}\n\\begin{tabular}{c|ccc}\n\\(\\mathrm{PM}_{2.5}\\backslash\\mathrm{SO}_2\\) & \\([0,50]\\) & \\((50,150]\\) & \\((150,475]\\) \\\\\n\\hline\n\\([0,35]\\) & 32 & 18 & 4 \\\\\n\\((35,75]\\) & 6 & 8 & 12 \\\\\n\\((75,115]\\) & 3 & 7 & 10 \\\\\n\\end{tabular}\n\\end{center}\n\n\\begin{enumerate}\n\\item 估计事件“该市一天空气中 \\(\\mathrm{PM}_{2.5}\\) 浓度不超过 75，且 \\(\\mathrm{SO}_2\\) 浓度不超过 150”的概率；\n\\item 根据所给数据，完成下面的 \\(2\\times 2\\) 列联表：\n\n\\begin{center}\n\\begin{tabular}{c|cc}\n\\(\\mathrm{PM}_{2.5}\\backslash\\mathrm{SO}_2\\) & \\([0,150]\\) & \\((150,475]\\) \\\\\n\\hline\n\\([0,75]\\) & & \\\\\n\\((75,115]\\) & & \\\\\n\\end{tabular}\n\\end{center}\n\n\\item 根据（2）中的列联表，判断是否有 99\\% 的把握认为该市一天空气中 \\(\\mathrm{PM}_{2.5}\\) 浓度与 \\(\\mathrm{SO}_2\\) 浓度有关？\n\\end{enumerate}\n\n附：\\(K^2=\\dfrac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}\\).\n\n\\begin{center}\n\\begin{tabular}{c|ccc}\n\\(P(K^2\\ge k)\\) & 0.050 & 0.010 & 0.001 \\\\\n\\hline\n\\(k\\) & 3.841 & 6.635 & 10.828 \\\\\n\\end{tabular}\n\\end{center}",
+      "knowledgeIds": [
+        "S07",
+        "S02"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年新高考I卷 第19题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年新高考I卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/new_gaokao_paper_1.tex#L257-L295",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/new_gaokao_paper_1.tex#L296-L313"
+      },
+      "review": {
+        "tagRationale": "把原有区间按阈值合并成两行两列，读取联合频率，再代入卡方检验。"
+      }
+    },
+    {
+      "id": "PSQ-060",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "两个独立入盒事件",
+      "stem": "已知甲，乙两球落入盒子的概率分别为 \\(\\dfrac12\\) 和 \\(\\dfrac13\\). 假定两球是否落入盒子互不影响，则甲，乙两球都落入盒子的概率为\\fillinblank{}；甲，乙两球至少有一个落入盒子的概率为\\fillinblank{}.",
+      "knowledgeIds": [
+        "P03",
+        "P02"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年天津卷 第13题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年天津卷",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/tianjin.tex#L278-L280",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/tianjin.tex#L281-L298"
+      },
+      "review": {
+        "tagRationale": "两个都入盒用乘法，至少一个入盒对两个都不入盒取补。"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac16\\)，\\(\\ \\dfrac23\\)"
+      }
+    },
+    {
+      "id": "PSQ-061",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "去最高最低分时不变的统计量",
+      "stem": "演讲比赛共有 \\(9\\) 位评委分别给出某选手的原始评分，评定该选手的成绩时，从 \\(9\\) 个原始评分中去掉 \\(1\\) 个最高分，\\(1\\) 个最低分，得到 \\(7\\) 个有效评分. \\(7\\) 个有效评分与 \\(9\\) 个原始评分相比，不变的数字特征是（\\quad）",
+      "knowledgeIds": [
+        "S03"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2019年全国II卷（理） 第5题",
+      "source": {
+        "year": 2019,
+        "paper": "2019年全国II卷（理）",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/national_paper_2_science.tex#L83-L91",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/national_paper_2_science.tex#L92-L99"
+      },
+      "review": {
+        "tagRationale": "去掉一端一个值后，排序中的正中值保持不变。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "中位数"
+        },
+        {
+          "id": "B",
+          "text": "平均数"
+        },
+        {
+          "id": "C",
+          "text": "方差"
+        },
+        {
+          "id": "D",
+          "text": "极差"
+        }
+      ],
+      "reference": {
+        "answerText": "A"
+      }
+    },
+    {
+      "id": "PSQ-062",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "交替发球赛的停止时刻",
+      "stem": "11 分制乒乓球比赛，每赢一球得 \\(1\\) 分，当某局打成 \\(10:10\\) 平后，每球交换发球权，先多得 \\(2\\) 分的一方获胜，该局比赛结束. 甲，乙两位同学进行单打比赛，假设甲发球时甲得分的概率为 \\(0.5\\)，乙发球时甲得分的概率为 \\(0.4\\)，各球的结果相互独立. 在某局双方 \\(10:10\\) 平后，甲先发球，两人又打了 \\(X\\) 个球该局比赛结束.\n\n\\begin{enumerate}\n\\item 求 \\(P(X=2)\\)；\n\\item 求事件“\\(X=4\\) 且甲获胜”的概率.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "P10",
+        "P03"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2019年全国II卷（理） 第18题",
+      "source": {
+        "year": 2019,
+        "paper": "2019年全国II卷（理）",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/national_paper_2_science.tex#L329-L336",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/national_paper_2_science.tex#L337-L354"
+      },
+      "review": {
+        "tagRationale": "用前两球是否打平判断能否进入下一阶段，再按随后两球的发球顺序求指定胜负路径。"
+      }
+    },
+    {
+      "id": "PSQ-063",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "顾客满意度与性别的检验",
+      "stem": "某商场为提高服务质量，随机调查了 \\( 50 \\) 名男顾客和 \\( 50 \\) 名女顾客，每位顾客对该商场的服务给出满意或不满意的评价，得到下面列联表：\n\n\\begin{center}\n\\begin{tabular}{c|cc}\n & 满意 & 不满意 \\\\ \\hline\n男顾客 & 40 & 10 \\\\\n女顾客 & 30 & 20\n\\end{tabular}\n\\end{center}\n\n\\begin{enumerate}\n\\item 分别估计男、女顾客对该商场服务满意的概率；\n\\item 能否有 \\( 95\\% \\) 的把握认为男、女顾客对该商场服务的评价有差异？\n\\end{enumerate}\n\n附：\\( K^2=\\dfrac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)} \\).\n\n\\begin{center}\n\\begin{tabular}{c|ccc}\n\\( P(K^2\\ge k) \\) & \\( 0.050 \\) & \\( 0.010 \\) & \\( 0.001 \\) \\\\ \\hline\n\\( k \\) & \\( 3.841 \\) & \\( 6.635 \\) & \\( 10.828 \\)\n\\end{tabular}\n\\end{center}",
+      "knowledgeIds": [
+        "S07",
+        "S02"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2019年全国I卷（文） 第17题",
+      "source": {
+        "year": 2019,
+        "paper": "2019年全国I卷（文）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/national_paper_1_liberal.tex#L213-L237",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/national_paper_1_liberal.tex#L238-L256"
+      },
+      "review": {
+        "tagRationale": "先按两组估计满意率，再比较卡方值与临界值，区分样本比例差和检验结果。"
+      }
+    },
+    {
+      "id": "PSQ-064",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "三位密码恰有两位相同",
+      "stem": "某三位数密码锁，每位数字在 \\(0\\sim9\\) 数字中选取，其中恰有两位数字相同的概率是\\fillinblank{}.",
+      "knowledgeIds": [
+        "P01"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2019年上海卷（秋） 第10题",
+      "source": {
+        "year": 2019,
+        "paper": "2019年上海卷（秋）",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/shanghai.tex#L131-L133",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/shanghai.tex#L134-L141"
+      },
+      "review": {
+        "tagRationale": "选重复数字和单例数字，再选单例出现的位置，均匀比较全部三位密码。"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac{27}{100}\\)"
+      }
+    },
+    {
+      "id": "PSQ-065",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "老中青员工的分层配额",
+      "stem": "2019 年，我国施行个人所得税专项附加扣除办法，涉及子女教育，继续教育，大病医疗，住房贷款利息或者住房租金，赡养老人等六项专项附加扣除. 某单位老，中，青员工分别有 \\(72,108,120\\) 人，现采用分层抽样的方法，从该单位上述员工中抽取 \\(25\\) 人调查专项附加扣除的享受情况.\n\n\\begin{enumerate}\n\\item 应从老，中，青员工中分别抽取多少人？\n\\item 抽取的 \\(25\\) 人中，享受至少两项专项附加扣除的员工有 \\(6\\) 人，分别记为 \\(A\\)，\\(B\\)，\\(C\\)，\\(D\\)，\\(E\\)，\\(F\\). 享受情况如右表，其中“\\(\\circ\\)”表示享受，“\\(\\times\\)”表示不享受. 现从这 \\(6\\) 人中随机抽取 \\(2\\) 人接受采访.\n\\begin{center}\n\\begin{tabular}{c|cccccc}\n员工项目 & \\(A\\) & \\(B\\) & \\(C\\) & \\(D\\) & \\(E\\) & \\(F\\) \\\\\n\\hline\n子女教育 & \\(\\circ\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\circ\\) \\\\\n继续教育 & \\(\\times\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\circ\\) \\\\\n大病医疗 & \\(\\times\\) & \\(\\times\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\times\\) \\\\\n住房贷款利息 & \\(\\circ\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\circ\\) \\\\\n住房租金 & \\(\\times\\) & \\(\\times\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\times\\) & \\(\\times\\) \\\\\n赡养老人 & \\(\\circ\\) & \\(\\circ\\) & \\(\\times\\) & \\(\\times\\) & \\(\\times\\) & \\(\\circ\\)\n\\end{tabular}\n\\end{center}\n\n\\begin{enumerate}\n\\item 试用列举法写出所有可能的抽取结果；\n\\item 设事件 \\(M\\) 为“从这 \\(6\\) 人中随机抽取 \\(2\\) 人享受的专项附加扣除至少有一项相同”，求事件 \\(M\\) 发生的概率.\n\\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "S01",
+        "P01"
+      ],
+      "unitIds": [
+        "PS-02",
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2019年天津卷（文） 第15题",
+      "source": {
+        "year": 2019,
+        "paper": "2019年天津卷（文）",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/tianjin_liberal.tex#L229-L253",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/tianjin_liberal.tex#L254-L264"
+      },
+      "review": {
+        "tagRationale": "先按三类员工在总体中占比计算各自配额，再用样本内的等可能选择求概率。"
+      }
+    },
+    {
+      "id": "PSQ-066",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "两名学生的提前到校天数差",
+      "stem": "设甲，乙两位同学上学期间，每天 \\( 7{:}30 \\) 之前到校的概率均为 \\( \\dfrac{2}{3} \\). 假定甲，乙两位同学到校情况互不影响，且任一同学每天到校情况相互独立.\n\n\\begin{enumerate}\n\\item 用 \\(X\\) 表示甲同学上学期间的三天中 \\( 7{:}30 \\) 之前到校的天数，求随机变量 \\(X\\) 的分布列和数学期望；\n\\item 设 \\(M\\) 为事件“上学期间的三天中，甲同学在 \\( 7{:}30 \\) 之前到校的天数比乙同学在 \\( 7{:}30 \\) 之前到校的天数恰好多 \\( 2 \\)”，求事件 \\(M\\) 发生的概率.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "P07",
+        "P03"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2019年天津卷（理） 第16题",
+      "source": {
+        "year": 2019,
+        "paper": "2019年天津卷（理）",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/tianjin_science.tex#L226-L233",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2019/tianjin_science.tex#L234-L240"
+      },
+      "review": {
+        "tagRationale": "分别建立三次独立的二项计数，再将天数差为二的两对结果相加。"
+      }
+    },
+    {
+      "id": "PSQ-067",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "不使用现金的概率",
+      "stem": "若某群体中的成员只用现金支付的概率为 \\(0.45\\)，既用现金支付也用非现金支付的概率为 \\(0.15\\)，则不用现金支付的概率为（\\quad）",
+      "knowledgeIds": [
+        "P02"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2018年全国III卷（文） 第5题",
+      "source": {
+        "year": 2018,
+        "paper": "2018年全国III卷（文）",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_3_liberal.tex#L96-L104",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_3_liberal.tex#L105-L120"
+      },
+      "review": {
+        "tagRationale": "先把只用现金与同时使用两方式合并成使用现金事件，再取补集。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(0.3\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(0.4\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(0.6\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(0.7\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "PSQ-068",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "总体内部差异明显时选哪种抽样",
+      "stem": "某公司有大量客户，且不同年龄段客户对其服务的评价有较大差异. 为了解客户的评价，该公司准备进行抽样调查，可供选择的抽样方法有简单随机抽样，分层抽样和系统抽样，则最合适的抽样方法是\\fillinblank{}.",
+      "knowledgeIds": [
+        "S01"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2018年全国III卷（文） 第14题",
+      "source": {
+        "year": 2018,
+        "paper": "2018年全国III卷（文）",
+        "number": 14,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_3_liberal.tex#L357-L359",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_3_liberal.tex#L360-L367"
+      },
+      "review": {
+        "tagRationale": "题目给出年龄段之间差异，按年龄分层有助于使样本覆盖各组。"
+      },
+      "reference": {
+        "answerText": "分层抽样"
+      }
+    },
+    {
+      "id": "PSQ-069",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "从二项方差和点概率大小反推参数",
+      "stem": "某群体中的每位成员使用移动支付的概率都为 \\(p\\)，各成员的支付方式相互独立. 设 \\(X\\) 为该群体的 \\(10\\) 位成员中使用移动支付的人数，\\(D(X)=2.4\\)，\\(P(X=4)<P(X=6)\\)，则 \\(p=\\)（\\quad）",
+      "knowledgeIds": [
+        "P07"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2018年全国III卷（理） 第8题",
+      "source": {
+        "year": 2018,
+        "paper": "2018年全国III卷（理）",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_3_science.tex#L171-L179",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_3_science.tex#L180-L197"
+      },
+      "review": {
+        "tagRationale": "先由 np(1−p) 求出两个候选值，再用点概率的比值选择相符的 p。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(0.7\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(0.6\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(0.4\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(0.3\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "PSQ-070",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "生产效率的茎叶图与列联表检验",
+      "stem": "某工厂为提高生产效率，开展技术创新活动，提出了完成某项生产任务的两种新的生产方式. 为比较两种生产方式的效率，选取 \\(40\\) 名工人，将他们随机分成两组，每组 \\(20\\) 人. 第一组工人用第一种生产方式，第二组工人用第二种生产方式. 根据工人完成生产任务的工作时间（单位：\\(\\mathrm{min}\\)）绘制了如图茎叶图：\n\n\n\n\\begin{enumerate}\n\\item 根据茎叶图判断哪种生产方式的效率更高？并说明理由；\n\\item 求 \\(40\\) 名工人完成生产任务所需时间的中位数 \\(m\\)，并将完成生产任务所需时间超过 \\(m\\) 和不超过 \\(m\\) 的工人数填入下面的列联表：\n\\begin{center}\n\\begin{tabular}{c|c|c}\n & 超过 \\(m\\) & 不超过 \\(m\\) \\\\\n\\hline\n第一种生产方式 &  &  \\\\\n\\hline\n第二种生产方式 &  &  \\\\\n\\end{tabular}\n\\end{center}\n\n\\item 根据（2）中的列联表，能否有 \\(99\\%\\) 的把握认为两种生产方式的效率有差异？\n\\end{enumerate}\n\n附：\\(K^2=\\dfrac{n\\left( ad-bc \\right)^2}{\\left( a+b \\right)\\left( c+d \\right)\\left( a+c \\right)\\left( b+d \\right)}\\)，\n\n\\begin{center}\n\\begin{tabular}{c|c|c|c}\n\\(P\\left( K^2\\ge k \\right)\\) & 0.050 & 0.010 & 0.001 \\\\\n\\hline\n\\(k\\) & 3.841 & 6.635 & 10.828\n\\end{tabular}\n\\end{center}\n\\examfiguregroup{content/2018/national_paper_3_science.tex}{%\n\\begingroup\n\\setlength{\\tabcolsep}{3pt}\n\\begin{tabular}{rrrrrrrrrr|c|llllllllll}\n\\multicolumn{10}{r|}{第一种生产方式} & 茎 & \\multicolumn{10}{l}{第二种生产方式} \\\\\n\\hline\n &  &  &  &  &  &  &  &  & \\(8\\) & \\(6\\) & \\(5\\) & \\(5\\) & \\(6\\) & \\(8\\) & \\(9\\) &  &  &  &  &  \\\\\n &  &  &  &  &  & \\(9\\) & \\(7\\) & \\(6\\) & \\(2\\) & \\(7\\) & \\(0\\) & \\(1\\) & \\(2\\) & \\(2\\) & \\(3\\) & \\(4\\) & \\(5\\) & \\(6\\) & \\(6\\) & \\(8\\) \\\\\n\\(9\\) & \\(8\\) & \\(7\\) & \\(7\\) & \\(6\\) & \\(5\\) & \\(4\\) & \\(3\\) & \\(3\\) & \\(2\\) & \\(8\\) & \\(1\\) & \\(4\\) & \\(4\\) & \\(5\\) &  &  &  &  &  &  \\\\\n &  &  &  &  & \\(2\\) & \\(1\\) & \\(1\\) & \\(0\\) & \\(0\\) & \\(9\\) & \\(0\\) &  &  &  &  &  &  &  &  &\n\\end{tabular}\n\\endgroup\n}",
+      "knowledgeIds": [
+        "S07",
+        "S03",
+        "S02"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [
+        {
+          "id": "psq-070-figure-1-v1",
+          "file": "figures/psq-070-figure-1-v1.png",
+          "width": 1440,
+          "height": 338,
+          "sha256": "4934229f784a038056a36f5cf6feaf3910b055c76a92056f4539e7abaf32464a",
+          "alt": "两种生产方式完成时间的茎叶图",
+          "caption": "两种生产方式完成时间的茎叶图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2018/national_paper_3_science/q18_fig1.png",
+          "preparation": "从较大的题面片段裁出茎叶图，保留全部数据"
+        }
+      ],
+      "sourceLabel": "2018年全国III卷（理） 第18题",
+      "source": {
+        "year": 2018,
+        "paper": "2018年全国III卷（理）",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_3_science.tex#L446-L489",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_3_science.tex#L490-L515"
+      },
+      "review": {
+        "tagRationale": "先从茎叶图读中位数，用合并中位数把两组划分为快慢，再比较卡方值与临界值。"
+      }
+    },
+    {
+      "id": "PSQ-071",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "两段历史数据的投资额回归预测",
+      "stem": "如图是某地区 \\(2000\\) 年至 \\(2016\\) 年环境基础设施投资额 \\(y\\)（单位：亿元）的折线图.\n\n为了预测该地区 \\(2018\\) 年的环境基础设施投资额，建立了 \\(y\\) 与时间变量 \\(t\\) 的两个线性回归模型. 根据 \\(2000\\) 年至 \\(2016\\) 年的数据（时间变量 \\(t\\) 的值依次为 \\(1\\)，\\(2\\)，\\(\\cdots\\)，\\(17\\)）建立模型（1）：\\(\\hat y=-30.4+13.5t\\)；根据 \\(2010\\) 年至 \\(2016\\) 年的数据（时间变量 \\(t\\) 的值依次为 \\(1\\)，\\(2\\)，\\(\\cdots\\)，\\(7\\)）建立模型（2）：\\(\\hat y=99+17.5t\\).\n\n\\begin{enumerate}\n\\item 分别利用这两个模型，求该地区 \\(2018\\) 年的环境基础设施投资额的预测值；\n\\item 你认为用哪个模型得到的预测值更可靠？并说明理由.\n\\end{enumerate}\n\n{\\begingroup\n    \\leftskip=0pt\\relax\n    \\examfiguregroup[float=inline]{img/2018/national_paper_2_science/q18_fig1.png}{%\n        \\adjustbox{scale=0.9}{%\n            \\texinclude{img_repaint/2018/national_paper_2_science/q18_fig1.tex}%\n        }%\n    }%\n\\endgroup}",
+      "knowledgeIds": [
+        "S06",
+        "S02"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [
+        {
+          "id": "psq-071-figure-1-v1",
+          "file": "figures/psq-071-figure-1-v1.png",
+          "width": 1375,
+          "height": 905,
+          "sha256": "1e26b09be1c3cb3ae3b6b11f7019025b211d3d09b2f5fe1b8094f581bae4026e",
+          "alt": "历年环境基础设施投资额折线图",
+          "caption": "历年环境基础设施投资额折线图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2018/national_paper_2_science/q18_fig1.png",
+          "preparation": "固定版源 PNG，文件字节未改动"
+        }
+      ],
+      "sourceLabel": "2018年全国II卷（理） 第18题",
+      "source": {
+        "year": 2018,
+        "paper": "2018年全国II卷（理）",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_2_science.tex#L431-L449",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_2_science.tex#L450-L463"
+      },
+      "review": {
+        "tagRationale": "分别把预测年份换成各模型的时间代码，再结合折线图中的趋势变化比较模型适用性。"
+      }
+    },
+    {
+      "id": "PSQ-072",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "不合格品率估计与检测决策",
+      "stem": "某工厂的某种产品成箱包装，每箱 \\(200\\text{ 件}\\)，每一箱产品在交付用户之前要对产品作检验，如检验出不合格品，则更换为合格品. 检验时，先从这箱产品中任取 \\(20\\text{ 件}\\) 作检验，再根据检验结果决定是否对余下的所有产品作检验. 设每件产品为不合格品的概率都为 \\(p\\)（\\(0<p<1\\)），且各件产品是否为不合格品相互独立.\n\n\\begin{enumerate}\n\\item 记 \\(20\\text{ 件}\\) 产品中恰有 \\(2\\text{ 件}\\) 不合格品的概率为 \\(f(p)\\)，求 \\(f(p)\\) 的最大值点 \\(p_0\\)；\n\\item 现对一箱产品检验了 \\(20\\text{ 件}\\)，结果恰有 \\(2\\text{ 件}\\) 不合格品，以（1）中确定的 \\(p_0\\) 作为 \\(p\\) 的值. 已知每件产品的检验费用为 \\(2\\text{ 元}\\)，若有不合格品进入用户手中，则工厂要对每件不合格品支付 \\(25\\text{ 元}\\) 的赔偿费用.\n\\begin{enumerate}\n\\item 若不对该箱余下的产品作检验，这一箱产品的检验费用与赔偿费用的和记为 \\(X\\)，求 \\(EX\\)；\n\\item 以检验费用与赔偿费用和的期望值为决策依据，是否该对这箱余下的所有产品作检验？\n\\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "P07",
+        "P06"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2018年全国I卷（理） 第20题",
+      "source": {
+        "year": 2018,
+        "paper": "2018年全国I卷（理）",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_1_science.tex#L567-L578",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2018/national_paper_1_science.tex#L579-L618"
+      },
+      "review": {
+        "tagRationale": "先用二项点概率确定模型参数的最可能值，再由待检件数的期望比较两种成本。"
+      }
+    },
+    {
+      "id": "PSQ-073",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "零件尺寸的时间趋势与离群值",
+      "stem": "为了监控某种零件的一条生产线的生产过程，检验员每隔 \\(30 \\mathrm{~min}\\) 从该生产线上随机抽取一个零件，并测量其尺寸（单位：\\(\\mathrm{cm}\\)）. 下面是检验员在一天内依次抽取的 \\(16\\) 个零件的尺寸：\n\n\\begin{center}\n\\begin{tabular}{c|cccccccc}\n抽取次序 & \\(1\\) & \\(2\\) & \\(3\\) & \\(4\\) & \\(5\\) & \\(6\\) & \\(7\\) & \\(8\\) \\\\\n\\hline\n零件尺寸 & \\(9.95\\) & \\(10.12\\) & \\(9.96\\) & \\(9.96\\) & \\(10.01\\) & \\(9.92\\) & \\(9.98\\) & \\(10.04\\) \\\\\n\\hline\n抽取次序 & \\(9\\) & \\(10\\) & \\(11\\) & \\(12\\) & \\(13\\) & \\(14\\) & \\(15\\) & \\(16\\) \\\\\n\\hline\n零件尺寸 & \\(10.26\\) & \\(9.91\\) & \\(10.13\\) & \\(10.02\\) & \\(9.22\\) & \\(10.04\\) & \\(10.05\\) & \\(9.95\\) \\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n经计算得 \\(\\bar x=\\dfrac{1}{16}\\sum_{i=1}^{16}x_i=9.97\\)，\\(s=\\sqrt{\\dfrac{1}{16}\\sum_{i=1}^{16}(x_i-\\bar x)^2}=\\sqrt{\\dfrac{1}{16}\\left(\\sum_{i=1}^{16}x_i^2-16\\bar x^2\\right)}\\approx0.212\\)，\\(\\sqrt{\\sum_{i=1}^{16}(i-8.5)^2}\\approx18.439\\)，\\(\\sum_{i=1}^{16}(x_i-\\bar x)(i-8.5)=-2.78\\)，其中 \\(x_i\\) 为抽取的第 \\(i\\) 个零件的尺寸，\\(i=1\\)，\\(2\\)，\\(\\dots\\)，\\(16\\).\n\n\\begin{enumerate}\n\\item 求 \\((x_i,i)\\)（\\(i=1\\)，\\(2\\)，\\(\\dots\\)，\\(16\\)）的相关系数 \\(r\\)，并回答是否可以认为这一天生产的零件尺寸不随生产过程的进行而系统地变大或变小（若 \\(|r|<0.25\\)，则可以认为零件的尺寸不随生产过程的进行而系统地变大或变小）；\n\\item 一天内抽检零件中，如果出现了尺寸在 \\((\\bar x-3s,\\bar x+3s)\\) 之外的零件，就认为这条生产线在这一天的生产过程可能出现了异常情况，需对当天的生产过程进行检查.\n\n\\begin{enumerate}\n\\item 从这一天抽检的结果看，是否需对当天的生产过程进行检查？\n\\item 在 \\((\\bar x-3s,\\bar x+3s)\\) 之外的数据称为离群值，试剔除离群值，估计这条生产线当天生产的零件尺寸的均值与标准差（精确到 \\(0.01\\)）.\n\\end{enumerate}\n\\end{enumerate}\n\n附：样本 \\((x_i,y_i)\\)（\\(i=1\\)，\\(2\\)，\\(\\dots\\)，\\(n\\)）的相关系数\n\\(r=\\dfrac{\\sum_{i=1}^{n}(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum_{i=1}^{n}(x_i-\\bar x)^2\\sum_{i=1}^{n}(y_i-\\bar y)^2}}\\)，\\(\\sqrt{0.008}\\approx0.09\\).",
+      "knowledgeIds": [
+        "S05",
+        "S04",
+        "S03"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2017年全国I卷（文） 第19题",
+      "source": {
+        "year": 2017,
+        "paper": "2017年全国I卷（文）",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_1_liberal.tex#L344-L374",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/national_paper_1_liberal.tex#L375-L398"
+      },
+      "review": {
+        "tagRationale": "先计算尺寸与抽取次序的相关系数，再据题给区间识别离群值并重算均值和标准差。"
+      }
+    },
+    {
+      "id": "PSQ-074",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "给定斜率和样本均值预测身高",
+      "stem": "为了研究某班学生的脚长 \\(x\\)（单位：厘米）和身高 \\(y\\)（单位：厘米）的关系，从该班随机抽取 10 名学生，根据测量数据的散点图可以看出 \\(y\\) 与 \\(x\\) 之间有线性相关关系，设其回归直线方程为 \\(\\hat y=\\hat b x+\\hat a\\)，已知 \\(\\sum_{i=1}^{10}x_i=225\\)，\\(\\sum_{i=1}^{10}y_i=1600\\)，\\(\\hat b=4\\)，该班某学生的脚长为 24，据此估计其身高为（\\quad）",
+      "knowledgeIds": [
+        "S06",
+        "S03"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2017年山东卷（理） 第5题",
+      "source": {
+        "year": 2017,
+        "paper": "2017年山东卷（理）",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/shandong_science.tex#L91-L99",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2017/shandong_science.tex#L100-L109"
+      },
+      "review": {
+        "tagRationale": "用回归直线经过样本中心求截距，再代入脚长。",
+        "independentCheck": "预测 166 cm"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(160\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(163\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(166\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(170\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "PSQ-075",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "由年份与处理量数据建立回归",
+      "stem": "下图是我国 \\(2008\\) 年至 \\(2014\\) 年生活垃圾无害化处理量（单位：亿吨）的折线图.\n\n注：年份代码 \\(1\\) 到 \\(7\\) 分别对应年份 \\(2008\\) 到 \\(2014\\).\n\n参考数据：\\(\\sum_{i=1}^{7}y_i=9.32\\)，\\(\\sum_{i=1}^{7}t_iy_i=40.17\\)，\\(\\sqrt{\\sum_{i=1}^{7}\\left(y_i-\\bar y\\right)^2}=0.55\\)，\\(\\sqrt7\\approx2.646\\).\n\n参考公式：相关系数 \\(r=\\dfrac{\\sum_{i=1}^{n}\\left(t_i-\\bar t\\right)\\left(y_i-\\bar y\\right)}{\\sqrt{\\sum_{i=1}^{n}\\left(t_i-\\bar t\\right)^2\\sum_{i=1}^{n}\\left(y_i-\\bar y\\right)^2}}\\)，回归方程 \\(\\hat y=\\hat a+\\hat b t\\) 中斜率和截距的最小二乘估计公式分别为：\\(\\hat b=\\dfrac{\\sum_{i=1}^{n}\\left(t_i-\\bar t\\right)\\left(y_i-\\bar y\\right)}{\\sum_{i=1}^{n}\\left(t_i-\\bar t\\right)^2}\\)，\\(\\hat a=\\bar y-\\hat b\\bar t\\).\n\n\\begin{enumerate}\n\\item 由折线图看出，可用线性回归模型拟合 \\(y\\) 与 \\(t\\) 的关系，请用相关系数加以说明；\n\\item 建立 \\(y\\) 关于 \\(t\\) 的回归方程（系数精确到 \\(0.01\\)），预测 \\(2016\\) 年我国生活垃圾无害化处理量.\n\\end{enumerate}\n\n\\begingroup\n\\FigureLayoutDeclare{img/2016/national_paper_3_science/q18_fig1.png}{0.62\\linewidth}{0bp 0bp 0bp 0bp}\n\\texfigure[float=auto]{img_repaint/2016/national_paper_3_science/q18_fig1.tex}\n\\endgroup",
+      "knowledgeIds": [
+        "S06",
+        "S05"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [
+        {
+          "id": "psq-075-figure-1-v1",
+          "file": "figures/psq-075-figure-1-v1.png",
+          "width": 2343,
+          "height": 1002,
+          "sha256": "c75395bd4c143cc085b345ed2a9869c459f828e7995aea46b314272a3ecd9930",
+          "alt": "生活垃圾无害化处理量折线图",
+          "caption": "生活垃圾无害化处理量折线图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2016/national_paper_3_science/q18_fig1.png",
+          "preparation": "固定版源 PNG，文件字节未改动"
+        }
+      ],
+      "sourceLabel": "2016年全国III卷（理） 第18题",
+      "source": {
+        "year": 2016,
+        "paper": "2016年全国III卷（理）",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/national_paper_3_science.tex#L361-L379",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/national_paper_3_science.tex#L380-L405"
+      },
+      "review": {
+        "tagRationale": "先用相关系数判断线性拟合，再由离差统计量求最小二乘系数并预测。"
+      }
+    },
+    {
+      "id": "PSQ-076",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "FILL_BLANK",
+      "title": "五个数据的样本方差",
+      "stem": "已知一组数据 \\(4.7\\)，\\(4.8\\)，\\(5.1\\)，\\(5.4\\)，\\(5.5\\)，则该组数据的方差是 \\(\\fillinblank{}\\).",
+      "knowledgeIds": [
+        "S04",
+        "S03"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2016年江苏卷 第4题",
+      "source": {
+        "year": 2016,
+        "paper": "2016年江苏卷",
+        "number": 4,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/jiangsu.tex#L42-L44",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2016/jiangsu.tex#L45-L52"
+      },
+      "review": {
+        "tagRationale": "先求样本均值，再计算平均平方离差。"
+      },
+      "reference": {
+        "answerText": "\\(0.1\\)"
+      }
+    },
+    {
+      "id": "PSQ-077",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "宣传费与销售量的模型选择",
+      "stem": "某公司为确定下一年度投入某产品的宣传费，需了解年宣传费 \\(x\\)（单位：\\(\\text{千元}\\)）对年销售量 \\(y\\)（单位：\\(\\mathrm{t}\\)）和年利润 \\(z\\)（单位：\\(\\text{千元}\\)）的影响. 对近 \\(8\\) 年的年宣传费 \\(x_i\\) 和年销售量 \\(y_i\\)（\\(i = 1\\)，\\(2\\)，\\(\\cdots\\)，\\(8\\)）数据作了初步处理，得到下面的散点图及一些统计量的值.\n\n表中 \\(w_i = \\sqrt{x_i}\\)，\\(\\overline{w} = \\frac{1}{8}\\sum_{i=1}^{8}w_i\\).\n\n\\begin{center}\n\\renewcommand{\\arraystretch}{1.2}\n\\begin{tabular}{|c|c|c|c|c|}\n\\hline\n\\(\\overline{x}\\) & \\(\\overline{y}\\) & \\(\\overline{w}\\) & \\(\\displaystyle\\sum_{i=1}^{8}(x_i-\\overline{x})^2\\) & \\(\\displaystyle\\sum_{i=1}^{8}(w_i-\\overline{w})^2\\) \\\\\n\\hline\n\\(46.6\\) & \\(563\\) & \\(6.8\\) & \\(289.8\\) & \\(1.6\\) \\\\\n\\hline\n\\end{tabular}\n\n\\vspace{0.4em}\n\n\\begin{tabular}{|c|c|}\n\\hline\n\\(\\displaystyle\\sum_{i=1}^{8}(x_i-\\overline{x})(y_i-\\overline{y})\\) & \\(\\displaystyle\\sum_{i=1}^{8}(w_i-\\overline{w})(y_i-\\overline{y})\\) \\\\\n\\hline\n\\(1.469\\) & \\(108.8\\) \\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n\\begin{enumerate}\n\\item 根据散点图判断，\\(y = a + bx\\) 与 \\(y = c + d\\sqrt{x}\\) 哪一个更适合作为年销售量 \\(y\\) 关于年宣传费 \\(x\\) 的回归方程类型？（给出判断即可，不必说明理由）\n\\item 根据上一小题的判断结果及表中数据，建立 \\(y\\) 关于 \\(x\\) 的回归方程；\n\\item 已知这种产品的年利润 \\(z\\) 与 \\(x\\)，\\(y\\) 的关系为 \\(z = 0.2y - x\\). 根据上一小题的结果回答下列问题：\n\\begin{enumerate}\n\\item 年宣传费 \\(x = 49\\) 时，年销售量及年利润的预报值是多少？\n\\item 年宣传费 \\(x\\) 为何值时，年利润的预报值最大？\n\\end{enumerate}\n附：对于一组数据 \\((u_1,v_1)\\)，\\((u_2,v_2)\\)，\\(\\dots\\)，\\((u_n,v_n)\\)，其回归直线 \\(v = \\alpha + \\beta u\\) 的斜率和截距的最小二乘估计分别为 \\(\\hat{\\beta} = \\frac{\\sum_{i=1}^{n}(u_i-\\bar{u})(v_i-\\bar{v})}{\\sum_{i=1}^{n}(u_i-\\bar{u})^2}\\)，\\(\\hat{\\alpha} = \\bar{v} - \\hat{\\beta}\\bar{u}\\).\n\\end{enumerate}\n\n\\texfigure[float=auto]{img_repaint/2015/national_paper_1_science/q19_fig1.tex}",
+      "knowledgeIds": [
+        "S06",
+        "S05"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [
+        {
+          "id": "psq-077-figure-1-v1",
+          "file": "figures/psq-077-figure-1-v1.png",
+          "width": 1233,
+          "height": 654,
+          "sha256": "c861910af8cd692844806fd8d3b029ffef0ef7f542c27e556fc9b362ec2c97b5",
+          "alt": "宣传费与销售量散点图",
+          "caption": "宣传费与销售量散点图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2015/national_paper_1_science/q19_fig1.png",
+          "preparation": "固定版源 PNG，文件字节未改动"
+        }
+      ],
+      "sourceLabel": "2015年全国I卷（理） 第19题",
+      "source": {
+        "year": 2015,
+        "paper": "2015年全国I卷（理）",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/national_paper_1_science.tex#L379-L417",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/national_paper_1_science.tex#L418-L431"
+      },
+      "review": {
+        "tagRationale": "借散点图选择变量关系，对根号变换后的变量作线性回归，再将预测结果代回利润表达式。"
+      }
+    },
+    {
+      "id": "PSQ-078",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "零件长度误差的正态区间概率",
+      "stem": "已知某批零件的长度误差（单位：毫米）服从正态分布 \\(N(0,3^2)\\)，从中随机取一件，其长度误差落在区间 \\((3,6)\\) 内的概率为（\\quad）（附：若随机变量 \\(\\xi\\) 服从正态分布 \\(N(\\mu,\\sigma^2)\\)，则 \\(P(\\mu - \\sigma < \\xi < \\mu + \\sigma) = 68.26\\%\\)，\\(P(\\mu - 2\\sigma < \\xi < \\mu + 2\\sigma) = 95.44\\%\\)）.",
+      "knowledgeIds": [
+        "P09"
+      ],
+      "unitIds": [
+        "PS-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2015年山东卷（理） 第8题",
+      "source": {
+        "year": 2015,
+        "paper": "2015年山东卷（理）",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/shandong_science.tex#L193-L201",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/shandong_science.tex#L202-L218"
+      },
+      "review": {
+        "tagRationale": "用标准差把区间写成从一个标准差到两个标准差，取两个对称中心区间概率差的一半。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(4.56\\%\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(13.59\\%\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(27.18\\%\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(31.74\\%\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "PSQ-079",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "COMPREHENSIVE",
+      "title": "按固定间隔抽取工人年龄",
+      "stem": "某工厂 \\(36\\) 名工人的年龄数据如下表.\n\n\\begin{center}\n\\footnotesize\n\\renewcommand{\\arraystretch}{1.15}\n\\begin{tabular}{|c|c|c|c|c|c|c|c|}\n\\hline\n工人编号 & 年龄 & 工人编号 & 年龄 & 工人编号 & 年龄 & 工人编号 & 年龄 \\\\\n\\hline\n1 & 40 & 10 & 36 & 19 & 27 & 28 & 34 \\\\\n\\hline\n2 & 44 & 11 & 31 & 20 & 43 & 29 & 39 \\\\\n\\hline\n3 & 40 & 12 & 38 & 21 & 41 & 30 & 43 \\\\\n\\hline\n4 & 41 & 13 & 39 & 22 & 37 & 31 & 38 \\\\\n\\hline\n5 & 33 & 14 & 43 & 23 & 34 & 32 & 42 \\\\\n\\hline\n6 & 40 & 15 & 45 & 24 & 42 & 33 & 53 \\\\\n\\hline\n7 & 45 & 16 & 39 & 25 & 37 & 34 & 37 \\\\\n\\hline\n8 & 42 & 17 & 38 & 26 & 44 & 35 & 49 \\\\\n\\hline\n9 & 43 & 18 & 36 & 27 & 42 & 36 & 39 \\\\\n\\hline\n\\end{tabular}\n\\end{center}\n\n\\begin{enumerate}\n\\item 用系统抽样法从 \\(36\\) 名工人中抽取容量为 \\(9\\) 的样本，且在第一分段里用随机抽样法抽到的年龄数据为 \\(44\\)，列出样本的年龄数据；\n\\item 计算（1）中样本的均值 \\(\\overline{x}\\) 和方差 \\(s^2\\)；\n\\item \\(36\\) 名工人中年龄在 \\(\\overline{x} - s\\) 与 \\(\\overline{x} + s\\) 之间有多少人？所占的百分比是多少（精确到 \\(0.01\\%\\)）？\n\\end{enumerate}",
+      "knowledgeIds": [
+        "S01",
+        "S03",
+        "S04"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2015年广东卷（理） 第17题",
+      "source": {
+        "year": 2015,
+        "paper": "2015年广东卷（理）",
+        "number": 17,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/guangdong_science.tex#L414-L450",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/guangdong_science.tex#L451-L476"
+      },
+      "review": {
+        "tagRationale": "由样本容量确定抽样间隔，以已知起点选出各段样本，再求均值和方差。"
+      }
+    },
+    {
+      "id": "PSQ-080",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "probability-statistics",
+      "type": "SINGLE_CHOICE",
+      "title": "给定回归斜率后预测家庭支出",
+      "stem": "为了解某社区居民的家庭年收入与年支出的关系，随机调查了该社区 5 户家庭，得到如下统计数据表：\n\n\\begin{center}\n\\begin{tabular}{c|ccccc}\n收入 \\(x\\)（万元） & \\(8.2\\) & \\(8.6\\) & \\(10.0\\) & \\(11.3\\) & \\(11.9\\) \\\\\n支出 \\(y\\)（万元） & \\(6.2\\) & \\(7.5\\) & \\(8.0\\) & \\(8.5\\) & \\(9.8\\)\n\\end{tabular}\n\\end{center}\n\n根据上表可得回归直线方程 \\(\\hat{y}=\\hat{b}x+\\hat{a}\\)，其中 \\(\\hat{b}=0.76\\)，\\(\\hat{a}=\\bar{y}-\\hat{b}\\bar{x}\\). 据此估计，该社区一户年收入为 \\(15\\) 万元家庭的年支出为（\\quad）",
+      "knowledgeIds": [
+        "S06",
+        "S03"
+      ],
+      "unitIds": [
+        "PS-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2015年福建卷（理） 第4题",
+      "source": {
+        "year": 2015,
+        "paper": "2015年福建卷（理）",
+        "number": 4,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/fujian_science.tex#L62-L79",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2015/fujian_science.tex#L80-L89"
+      },
+      "review": {
+        "tagRationale": "用样本中心点确定截距，按给定年收入代入回归直线。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(11.4\\text{~万元}\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(11.8\\text{~万元}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(12.0\\text{~万元}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(12.2\\text{~万元}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    }
+  ]
+}

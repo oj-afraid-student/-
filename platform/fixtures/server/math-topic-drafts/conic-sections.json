@@ -1,0 +1,3547 @@
+{
+  "schemaVersion": 1,
+  "subject": "MATH",
+  "topicId": "conic-sections",
+  "title": "圆锥曲线",
+  "order": 5,
+  "status": "DRAFT",
+  "textFormat": "latex-fragment",
+  "units": [
+    {
+      "id": "CC-01",
+      "title": "椭圆",
+      "order": 1,
+      "knowledgeIds": [
+        "C101",
+        "C102",
+        "C103"
+      ],
+      "sections": [
+        {
+          "id": "C101",
+          "title": "椭圆的定义与方程",
+          "scope": "从焦点距离和、过点条件、顶点或几何构造确定椭圆及参数。",
+          "boundary": "若直接求离心率或轴长比例，用 C102。"
+        },
+        {
+          "id": "C102",
+          "title": "椭圆的离心率与轴长",
+          "scope": "用 c²=a²−b² 和 e=c/a 在焦距、轴长之间互化，确定比例。",
+          "boundary": "若需要用焦半径、焦点夹角或焦点三角形才可解，优先 C103。"
+        },
+        {
+          "id": "C103",
+          "title": "椭圆的焦半径与焦点三角形",
+          "scope": "用两焦距和、焦半径公式、余弦定理或直角条件处理焦点三角形。",
+          "boundary": "若主要靠动直线联立、根差或面积式，优先直线与圆锥曲线单元。"
+        }
+      ],
+      "questionIds": [
+        "CCQ-003",
+        "CCQ-008",
+        "CCQ-009",
+        "CCQ-012",
+        "CCQ-015",
+        "CCQ-017",
+        "CCQ-020",
+        "CCQ-022",
+        "CCQ-024",
+        "CCQ-028",
+        "CCQ-029",
+        "CCQ-033",
+        "CCQ-037",
+        "CCQ-038",
+        "CCQ-040",
+        "CCQ-042",
+        "CCQ-045",
+        "CCQ-049",
+        "CCQ-051",
+        "CCQ-052",
+        "CCQ-053",
+        "CCQ-055",
+        "CCQ-061",
+        "CCQ-065",
+        "CCQ-069",
+        "CCQ-073",
+        "CCQ-074",
+        "CCQ-075",
+        "CCQ-079"
+      ]
+    },
+    {
+      "id": "CC-02",
+      "title": "双曲线",
+      "order": 2,
+      "knowledgeIds": [
+        "C201",
+        "C202",
+        "C203"
+      ],
+      "sections": [
+        {
+          "id": "C201",
+          "title": "双曲线的定义与方程",
+          "scope": "用两焦距差、过点、实轴方向和分支约束确定方程。",
+          "boundary": "若由两焦点角度或两轴比例求 e，优先 C202。"
+        },
+        {
+          "id": "C202",
+          "title": "双曲线的离心率与焦点几何",
+          "scope": "利用 c²=a²+b²、焦距差、焦点三角形及分支条件求焦距、离心率或焦半径。",
+          "boundary": "若关键是渐近线的斜率、交点或点线距离，优先 C203。"
+        },
+        {
+          "id": "C203",
+          "title": "双曲线的渐近线",
+          "scope": "读出或利用渐近线斜率，处理点线距离、与圆相切及与割线的平行关系。",
+          "boundary": "若目的是判断交点个数或辨别降次，主标签可取 C401。"
+        }
+      ],
+      "questionIds": [
+        "CCQ-001",
+        "CCQ-005",
+        "CCQ-010",
+        "CCQ-014",
+        "CCQ-021",
+        "CCQ-023",
+        "CCQ-027",
+        "CCQ-032",
+        "CCQ-034",
+        "CCQ-036",
+        "CCQ-039",
+        "CCQ-044",
+        "CCQ-048",
+        "CCQ-050",
+        "CCQ-054",
+        "CCQ-056",
+        "CCQ-062",
+        "CCQ-063",
+        "CCQ-064",
+        "CCQ-067",
+        "CCQ-068",
+        "CCQ-072"
+      ]
+    },
+    {
+      "id": "CC-03",
+      "title": "抛物线",
+      "order": 3,
+      "knowledgeIds": [
+        "C301",
+        "C302",
+        "C303"
+      ],
+      "sections": [
+        {
+          "id": "C301",
+          "title": "抛物线的定义与方程",
+          "scope": "按开口方向、顶点、焦准等距或给定点确定标准式及平移式。",
+          "boundary": "方程已知且直接求焦点、准线或焦半径时，优先 C302。"
+        },
+        {
+          "id": "C302",
+          "title": "抛物线的焦点与准线",
+          "scope": "计算焦点、准线或焦半径，使用点到焦点与到准线等距。",
+          "boundary": "过焦点的整条弦及两个端点间的关系优先 C303。"
+        },
+        {
+          "id": "C303",
+          "title": "抛物线的焦点弦",
+          "scope": "用焦点在弦上、端点参数乘积及两条焦半径之和处理焦点弦。",
+          "boundary": "一般割线问题看 C401、C402 或 C403。高阶最值用 C502。"
+        }
+      ],
+      "questionIds": [
+        "CCQ-002",
+        "CCQ-004",
+        "CCQ-007",
+        "CCQ-011",
+        "CCQ-013",
+        "CCQ-016",
+        "CCQ-018",
+        "CCQ-021",
+        "CCQ-025",
+        "CCQ-030",
+        "CCQ-031",
+        "CCQ-035",
+        "CCQ-041",
+        "CCQ-043",
+        "CCQ-046",
+        "CCQ-047",
+        "CCQ-057",
+        "CCQ-058",
+        "CCQ-060",
+        "CCQ-064",
+        "CCQ-068",
+        "CCQ-070",
+        "CCQ-071",
+        "CCQ-073",
+        "CCQ-078"
+      ]
+    },
+    {
+      "id": "CC-04",
+      "title": "直线与圆锥曲线",
+      "order": 4,
+      "knowledgeIds": [
+        "C401",
+        "C402",
+        "C403",
+        "C404"
+      ],
+      "sections": [
+        {
+          "id": "C401",
+          "title": "交点个数与相切",
+          "scope": "联立曲线与直线，检查重根、无交点、降次和竖直线。含与圆相切的辅助直线。",
+          "boundary": "交点已知存在时，通常按后续所求的弦长、中点或斜率标注。"
+        },
+        {
+          "id": "C402",
+          "title": "弦长与面积",
+          "scope": "用根差、端点距离、点线距离或行列式计算弦长、面积及其比值。",
+          "boundary": "若目标是优化，优先 C502。面积不随动点变化时用 C501。"
+        },
+        {
+          "id": "C403",
+          "title": "弦中点与点差法",
+          "scope": "用端点方程作差或用根和确定弦中点，随后检验分支及交点存在性。",
+          "boundary": "若结论要求中点位置与动直线无关，主标签可取 C501。"
+        },
+        {
+          "id": "C404",
+          "title": "斜率关系与平行垂直",
+          "scope": "用斜率和积、方向向量、点积或轴对称处理直线的方向与夹角。",
+          "boundary": "夹角的最值看 C502。斜率或面积被证明恒定可看 C501。"
+        }
+      ],
+      "questionIds": [
+        "CCQ-002",
+        "CCQ-006",
+        "CCQ-009",
+        "CCQ-011",
+        "CCQ-012",
+        "CCQ-014",
+        "CCQ-015",
+        "CCQ-016",
+        "CCQ-018",
+        "CCQ-019",
+        "CCQ-020",
+        "CCQ-022",
+        "CCQ-024",
+        "CCQ-025",
+        "CCQ-026",
+        "CCQ-027",
+        "CCQ-028",
+        "CCQ-029",
+        "CCQ-032",
+        "CCQ-033",
+        "CCQ-034",
+        "CCQ-035",
+        "CCQ-036",
+        "CCQ-037",
+        "CCQ-039",
+        "CCQ-041",
+        "CCQ-042",
+        "CCQ-043",
+        "CCQ-044",
+        "CCQ-046",
+        "CCQ-047",
+        "CCQ-049",
+        "CCQ-050",
+        "CCQ-051",
+        "CCQ-052",
+        "CCQ-054",
+        "CCQ-055",
+        "CCQ-056",
+        "CCQ-057",
+        "CCQ-058",
+        "CCQ-059",
+        "CCQ-060",
+        "CCQ-061",
+        "CCQ-062",
+        "CCQ-065",
+        "CCQ-066",
+        "CCQ-069",
+        "CCQ-070",
+        "CCQ-071",
+        "CCQ-072",
+        "CCQ-075",
+        "CCQ-076",
+        "CCQ-077",
+        "CCQ-078",
+        "CCQ-079",
+        "CCQ-080"
+      ]
+    },
+    {
+      "id": "CC-05",
+      "title": "圆锥曲线综合",
+      "order": 5,
+      "knowledgeIds": [
+        "C501",
+        "C502",
+        "C503"
+      ],
+      "sections": [
+        {
+          "id": "C501",
+          "title": "定点与定值",
+          "scope": "消去动参数，证明动直线恒过一点、点落在定直线上或某量恒定。",
+          "boundary": "若要求动点精确经过的集合并核对可达性，用 C503。"
+        },
+        {
+          "id": "C502",
+          "title": "最值与取值范围",
+          "scope": "将距离、角度、面积等转成参数表达式，核对范围、边界和取等。",
+          "boundary": "若只算某条固定弦的长度或面积，优先 C402。"
+        },
+        {
+          "id": "C503",
+          "title": "动点轨迹",
+          "scope": "根据几何条件建方程，消元、配方并验证轨迹的排除点和可达性。",
+          "boundary": "直接用定义识别单一曲线时，可归具体曲线的定义与方程。"
+        }
+      ],
+      "questionIds": [
+        "CCQ-002",
+        "CCQ-003",
+        "CCQ-006",
+        "CCQ-011",
+        "CCQ-017",
+        "CCQ-018",
+        "CCQ-019",
+        "CCQ-026",
+        "CCQ-029",
+        "CCQ-037",
+        "CCQ-041",
+        "CCQ-044",
+        "CCQ-046",
+        "CCQ-047",
+        "CCQ-052",
+        "CCQ-057",
+        "CCQ-060",
+        "CCQ-063",
+        "CCQ-066",
+        "CCQ-067",
+        "CCQ-070",
+        "CCQ-072",
+        "CCQ-074",
+        "CCQ-075",
+        "CCQ-076",
+        "CCQ-077",
+        "CCQ-078",
+        "CCQ-079"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "CCQ-001",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "由两点求双曲线的渐近线",
+      "stem": "设双曲线 \\(C:\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)）经过点 \\(\\left( 1,0 \\right)\\) 和点 \\(\\left( \\frac{\\sqrt{7}}{2},3 \\right)\\)，则 \\(C\\) 的渐近线方程为（\\quad）",
+      "knowledgeIds": [
+        "C203",
+        "C201"
+      ],
+      "unitIds": [
+        "CC-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国II卷 第4题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国II卷",
+        "number": 4,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L59-L67",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L68-L76"
+      },
+      "review": {
+        "tagRationale": "用横轴顶点确定 a，再用另一个已知点求 b，最后取渐近线斜率 ±b/a。",
+        "independentCheck": "y=±2√3 x"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(y=\\pm 3\\sqrt{2}x\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(y=\\pm 2\\sqrt{3}x\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(y=\\pm \\frac{\\sqrt{3}}{6}x\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(y=\\pm \\frac{\\sqrt{2}}{6}x\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "CCQ-002",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "MULTIPLE_CHOICE",
+      "title": "过定点的直线、抛物线与等边三角形",
+      "stem": "已知抛物线 \\(E:y^2=8x\\)，斜率为 \\(k\\)（\\(k>0\\)）的直线 \\(l\\) 经过点 \\(\\left( -1,0 \\right)\\)，等边三角形 \\(ABC\\) 的顶点 \\(A\\) 在 \\(E\\) 上，顶点 \\(B\\)，\\(C\\) 均在 \\(l\\) 上. 下列结论正确的有（\\quad）",
+      "knowledgeIds": [
+        "C401",
+        "C302",
+        "C502"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-03",
+        "CC-05"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国II卷 第11题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国II卷",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L208-L216",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L217-L232"
+      },
+      "review": {
+        "tagRationale": "先用交点方程的判别式区分相离和相切，再将等边三角形面积转为动点到直线的距离最值。",
+        "priority": "同一条动线可无交点或相切，面积最值是另一个步骤。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(E\\) 的准线方程为 \\(x=-2\\)"
+        },
+        {
+          "id": "B",
+          "text": "若 \\(l\\) 与 \\(E\\) 没有公共点，则 \\(k>\\sqrt{2}\\)"
+        },
+        {
+          "id": "C",
+          "text": "若 \\(l\\) 与 \\(E\\) 的唯一公共点为 \\(B\\)，则 \\(E\\) 的焦点在直线 \\(AB\\) 上"
+        },
+        {
+          "id": "D",
+          "text": "若 \\(k=2\\)，则 \\(\\triangle ABC\\) 面积的最小值为 \\(\\frac{\\sqrt{3}}{15}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "ABD"
+      }
+    },
+    {
+      "id": "CCQ-003",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "由椭圆投影得到的新轨迹",
+      "stem": "已知椭圆 \\(E:\\frac{x^2}{a^2}+y^2=1\\)（\\(a>1\\)），过 \\(E\\) 的右焦点且与 \\(x\\) 轴垂直的直线被 \\(E\\) 截得的线段长为 \\(\\sqrt{2}\\).\n\n\\begin{enumerate}\n\\item 求 \\(E\\) 的离心率；\n\\item 设 \\(O\\) 为坐标原点，给定点 \\(G\\left( t,0 \\right)\\)（\\(t\\ne 0\\)）. \\(A\\left( x_0,y_0 \\right)\\)（\\(y_0\\ne 0\\)）为 \\(E\\) 上的点，过 \\(A\\) 作 \\(y\\) 轴的垂线，垂足为 \\(B\\)，直线 \\(OA\\) 与直线 \\(GB\\) 的交点为 \\(P\\)，当 \\(A\\) 在 \\(E\\) 上运动时，点 \\(P\\) 的轨迹为 \\(M\\).\n    \\begin{enumerate}\n    \\item 求 \\(M\\) 的方程；\n    \\item 当 \\(t\\) 为何值时，\\(M\\) 有对称中心？当 \\(M\\) 有对称中心时，将 \\(M\\) 平移后得到曲线 \\(M'\\)，使得 \\(O\\) 为 \\(M'\\) 的对称中心，说明 \\(M'\\) 是什么曲线.\n    \\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C503",
+        "C102"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国II卷 第18题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国II卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L355-L366",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_2.tex#L367-L406"
+      },
+      "review": {
+        "tagRationale": "用同一个比例参数表示 OA 和 GB 的交点，消元后保留 y≠0，按 t²−2 的符号分类并配方。",
+        "independentCheck": "离心率 √2/2；轨迹样点代验",
+        "priority": "轨迹排除 y=0，并按参数分类。"
+      }
+    },
+    {
+      "id": "CCQ-004",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "由公共点求两条抛物线的焦点间距",
+      "stem": "已知抛物线 \\(C_1:y^2=2p_1x\\)（\\(p_1>0\\)）和 \\(C_2:x^2=2p_2y\\)（\\(p_2>0\\)）均经过点 \\((4,8)\\)，则 \\(C_1\\) 的焦点与 \\(C_2\\) 的焦点之间的距离为（\\quad）",
+      "knowledgeIds": [
+        "C301",
+        "C302"
+      ],
+      "unitIds": [
+        "CC-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国I卷 第5题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国I卷",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L81-L89",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L90-L99"
+      },
+      "review": {
+        "tagRationale": "分别代入公共点求横开口与纵开口方程的参数，取两焦点坐标作距离。",
+        "independentCheck": "√65/2"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(12\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(4\\sqrt{5}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(6\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\dfrac{\\sqrt{65}}{2}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "CCQ-005",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "由双曲线方程直接求离心率",
+      "stem": "双曲线 \\(5x^2-6y^2=1\\) 的离心率为\\fillinblank{}．",
+      "knowledgeIds": [
+        "C202"
+      ],
+      "unitIds": [
+        "CC-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国I卷 第12题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国I卷",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L279-L281",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L282-L293"
+      },
+      "review": {
+        "tagRationale": "先读出实半轴与虚半轴的平方，再用 c²=a²+b² 与 e=c/a。",
+        "independentCheck": "√(11/6)"
+      },
+      "reference": {
+        "answerText": "\\(\\sqrt{\\dfrac{11}{6}}\\)"
+      }
+    },
+    {
+      "id": "CCQ-006",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "椭圆焦点弦的面积比与角度最小值",
+      "stem": "已知椭圆 \\(C:\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的左焦点为 \\(F(-1,0)\\)，离心率为 \\(\\dfrac{1}{2}\\).\n\n\\begin{enumerate}\n\\item 求 \\(C\\) 的方程；\n\\item 设 \\(O\\) 为坐标原点，过 \\(F\\) 且斜率大于 \\(0\\) 的动直线 \\(l\\) 与 \\(C\\) 交于 \\(P\\)，\\(Q\\) 两点，其中 \\(Q\\) 在第三象限，直线 \\(PO\\) 与 \\(C\\) 的另一个交点为 \\(R\\).\n\\begin{enumerate}\n\\item 若 \\(\\triangle PQR\\) 的面积是 \\(\\triangle PFO\\) 的面积的 \\(3\\) 倍，求 \\(l\\) 的方程；\n\\item 求 \\(\\tan \\angle PQR\\) 的最小值．\n\\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C502",
+        "C402",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年全国I卷 第18题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年全国I卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L432-L443",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/national_paper_1.tex#L444-L471"
+      },
+      "review": {
+        "tagRationale": "用中心对称确认 P、R 是直径端点。面积比约束弦方向，再将角的正切写成关于正斜率的式子取最小值。",
+        "independentCheck": "斜率 √5/2；最小正切 4√3",
+        "priority": "面积约束用于求直线，另问求角的最小值。"
+      }
+    },
+    {
+      "id": "CCQ-007",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "焦半径与动点到纵轴的距离之比",
+      "stem": "已知点 \\(P\\) 在抛物线 \\(y^2=4x\\) 上，且点 \\(P\\) 到焦点的距离是到 \\(y\\) 轴距离的两倍，则点 \\(P\\) 的横坐标为\\fillinblank{}.",
+      "knowledgeIds": [
+        "C302"
+      ],
+      "unitIds": [
+        "CC-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年上海卷（春） 第8题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年上海卷（春）",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai_spring.tex#L93-L95",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai_spring.tex#L96-L103"
+      },
+      "review": {
+        "tagRationale": "把到焦点的距离改写成到准线的距离，再用点在抛物线上的横坐标非负。",
+        "independentCheck": "x=1"
+      },
+      "reference": {
+        "answerText": "\\(1\\)"
+      }
+    },
+    {
+      "id": "CCQ-008",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "由三个特殊点的距离反求离心率",
+      "stem": "在 \\( \\triangle ABC \\) 中，\\( AB=3 \\)，\\( AC=5 \\)，\\( BC=\\sqrt{14} \\). 已知点 \\(A\\)，\\(B\\)，\\(C\\) 分别为椭圆 \\( 4 \\) 个顶点和 \\( 2 \\) 个焦点中的三点，则该椭圆的离心率为\\fillinblank{}.",
+      "knowledgeIds": [
+        "C102",
+        "C103"
+      ],
+      "unitIds": [
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年上海卷（秋） 第12题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年上海卷（秋）",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai.tex#L146-L148",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/shanghai.tex#L149-L160"
+      },
+      "review": {
+        "tagRationale": "比较顶点与焦点之间可能的三边组合，筛出一长轴顶点、一短轴顶点和异侧焦点的情形。",
+        "independentCheck": "e=2/3，代入核对"
+      },
+      "reference": {
+        "answerText": "\\(\\frac{2}{3}\\)"
+      }
+    },
+    {
+      "id": "CCQ-009",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "轴对称构造下的两个三角形面积差",
+      "stem": "已知椭圆 \\( E:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1 \\)（\\( a>b>0 \\)）的一个顶点是 \\( \\left( 2,0 \\right) \\)，离心率为 \\( \\frac{1}{2} \\).\n\n\\begin{enumerate}\n\\item 求 \\(E\\) 的方程；\n\\item 过点 \\( A\\left( 1,1 \\right) \\)，斜率为 \\( k \\)（\\( k\\neq \\pm 1 \\)）的直线交椭圆 \\(E\\) 于 \\(B\\)，\\(C\\) 两点，\\(B\\) 关于 \\( y=x \\) 的对称点为 \\(D\\)，\\(DC\\) 交 \\( y=x \\) 于 \\(Q\\)，若 \\( \\left| S_{\\triangle ABQ}-S_{\\triangle ACQ} \\right|=\\frac{5}{8} \\)，求 \\( k \\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C402",
+        "C101",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年北京卷 第19题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年北京卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/beijing.tex#L391-L398",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/beijing.tex#L399-L420"
+      },
+      "review": {
+        "tagRationale": "两面积取同一底 AQ，比较高。把交点横坐标平移到 A 点后，用根积消去交点参数。"
+      }
+    },
+    {
+      "id": "CCQ-010",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "顶点与焦点距离相等时的离心率",
+      "stem": "已知双曲线 \\(\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)）的左焦点为 \\(F\\)，\\(A\\) 是右顶点，\\(P\\) 是双曲线上一点，满足 \\(|FA|=|FP|\\)，\\(\\angle FAP=30^\\circ\\)，则双曲线离心率为（\\quad）",
+      "knowledgeIds": [
+        "C202",
+        "C201"
+      ],
+      "unitIds": [
+        "CC-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年天津卷 第9题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年天津卷",
+        "number": 9,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L173-L181",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L182-L193"
+      },
+      "review": {
+        "tagRationale": "由等腰三角形的已知角确定 P 相对顶点和焦点的位置，再用双曲线距离差和所在分支筛解。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(4\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\frac{8}{3}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\frac{8}{5}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\frac{4}{3}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "CCQ-011",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "两条抛物线弦共截距时的乘积关系",
+      "stem": "在平面内，\\(O\\) 为坐标原点，抛物线 \\(y^2=2x\\) 上有 \\(A\\)，\\(B\\)，\\(C\\)，\\(D\\) 四个点，\\(A\\)，\\(B\\)，\\(C\\)，\\(D\\) 的纵坐标分别为 \\(y_A\\)，\\(y_B\\)，\\(y_C\\)，\\(y_D\\)，直线 \\(AB\\) 与直线 \\(CD\\) 交 \\(x\\) 轴于点 \\(P\\)，直线 \\(AC\\) 交 \\(x\\) 轴于点 \\(M\\)，直线 \\(BD\\) 交 \\(x\\) 轴于点 \\(N\\)，以下说法正确的有\\fillinblank{}.\n\n\\begin{circlelist}\n\\item 若 \\(P\\) 与抛物线焦点重合，则 \\(y_Ay_B=-2\\)；\n\\item \\(y_Ay_B=y_Cy_D\\)；\n\\item \\(|OM||ON|=2|OP|^2\\)；\n\\item \\(\\left| y_A-y_C \\right||OP|=\\left| y_B-y_D \\right||OM|\\)；\n\\item \\(\\frac{S_{\\triangle ACP}}{S_{\\triangle BDP}}=\\left( \\frac{|OM|}{|ON|} \\right)^2\\)\n\\end{circlelist}",
+      "knowledgeIds": [
+        "C501",
+        "C303",
+        "C402"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-03",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年天津卷 第15题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年天津卷",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L270-L280",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L281-L302"
+      },
+      "review": {
+        "tagRationale": "用纵坐标参数把弦的轴截距写为端点参数乘积，再逐项验证截距积、长度和面积关系。"
+      },
+      "reference": {
+        "answerText": "\\circled{2}\\circled{4}"
+      }
+    },
+    {
+      "id": "CCQ-012",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "同一条线切圆又截椭圆的斜率比",
+      "stem": "已知椭圆 \\(C:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的离心率为 \\(\\frac{1}{2}\\)，椭圆被直线 \\(x=b\\) 截得的线段长为 \\(\\sqrt{3}\\).\n\n\\begin{enumerate}\n\\item 求 \\(C\\) 的标准方程；\n\\item 斜率为 \\(-\\sqrt{3}\\) 的直线与圆 \\(x^2+y^2=b^2\\) 相切，且该直线交椭圆于 \\(P(x_1,y_1)\\)，\\(Q(x_2,y_2)\\)（\\(y_1<y_2\\)），\\(A\\) 是椭圆的上顶点. 记直线 \\(AP\\)，\\(AQ\\) 的斜率分别为 \\(k_1\\)，\\(k_2\\)，求 \\(\\frac{k_1}{k_2}\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C404",
+        "C101",
+        "C401"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2026年天津卷 第18题",
+      "source": {
+        "year": 2026,
+        "paper": "2026年天津卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L362-L369",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2026/tianjin.tex#L370-L384"
+      },
+      "review": {
+        "tagRationale": "从内圆相切条件筛出两条平行线，分别联立椭圆并按纵坐标排序，再求顶点到两交点的斜率比。"
+      }
+    },
+    {
+      "id": "CCQ-013",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "由准线垂足与焦点连线求焦半径",
+      "stem": "设抛物线 \\(C:y^2=2px\\)（\\(p>0\\)）的焦点为 \\(F\\)，点 \\(A\\) 在 \\(C\\) 上，过 \\(A\\) 作 \\(C\\) 的准线的垂线，垂足为 \\(B\\). 若直线 \\(BF\\) 的方程为 \\(y=-2x+2\\)，则 \\(|AF|=\\)（\\quad）",
+      "knowledgeIds": [
+        "C302",
+        "C301"
+      ],
+      "unitIds": [
+        "CC-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国II卷 第6题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国II卷",
+        "number": 6,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L113-L121",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L122-L142"
+      },
+      "review": {
+        "tagRationale": "该连线在横轴上的截点给出焦点，纵向代入同一条线求准线垂足，再用等距定义。",
+        "independentCheck": "|AF|=5"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(3\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(4\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(5\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(6\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "CCQ-014",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "MULTIPLE_CHOICE",
+      "title": "焦点圆、渐近线和顶点的角度关系",
+      "stem": "双曲线 \\(C:\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)）的左，右焦点分别是 \\(F_1\\)，\\(F_2\\)，左，右顶点分别为 \\(A_1\\)，\\(A_2\\). 以 \\(F_1F_2\\) 为直径的圆与 \\(C\\) 的一条渐近线交于 \\(M\\)，\\(N\\) 两点，且 \\(\\angle NA_1M=\\frac{5\\pi}{6}\\)，则（\\quad）",
+      "knowledgeIds": [
+        "C203",
+        "C202",
+        "C402"
+      ],
+      "unitIds": [
+        "CC-02",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国II卷 第11题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国II卷",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L269-L277",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L278-L310"
+      },
+      "review": {
+        "tagRationale": "渐近线与焦点圆相交给出交点横坐标 a。中央对称得到平行四边形，由角条件求 b/a。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\angle A_1MA_2=\\frac{\\pi}{6}\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(|MA_1|=2|MA_2|\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(C\\) 的离心率为 \\(\\sqrt{13}\\)"
+        },
+        {
+          "id": "D",
+          "text": "当 \\(a=\\sqrt2\\) 时，四边形 \\(NA_1MA_2\\) 的面积为 \\(8\\sqrt3\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "ACD"
+      }
+    },
+    {
+      "id": "CCQ-015",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "椭圆弦长与共底面积",
+      "stem": "已知椭圆 \\(C:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的离心率为 \\(\\frac{\\sqrt2}{2}\\)，长轴长为 4.\n\\begin{enumerate}\n\\item 求 \\(C\\) 的方程；\n\\item 过点 \\((0,-2)\\) 的直线 \\(l\\) 与 \\(C\\) 交于 \\(A\\)，\\(B\\) 两点，\\(O\\) 为坐标原点. 若 \\(\\triangle OAB\\) 的面积为 \\(\\sqrt2\\)，求 \\(|AB|\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C402",
+        "C101"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国II卷 第16题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国II卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L406-L412",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_2.tex#L413-L453"
+      },
+      "review": {
+        "tagRationale": "以弦为底将面积写成弦长与原点到直线距离的乘积，再用联立方程的根差消去交点。",
+        "independentCheck": "|AB|=√5"
+      }
+    },
+    {
+      "id": "CCQ-016",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "MULTIPLE_CHOICE",
+      "title": "焦点弦与过焦点垂线的性质",
+      "stem": "设抛物线 \\(C: y^2 = 6x\\) 的焦点为 \\(F\\)，过 \\(F\\) 的一条直线交 \\(C\\) 于 \\(A\\)，\\(B\\) 两点，过 \\(A\\) 作直线 \\(l: x = -\\frac{3}{2}\\) 的垂线，垂足为 \\(D\\)，过 \\(F\\) 且与直线 \\(AB\\) 垂直的直线交 \\(l\\) 于 \\(E\\)，则（\\quad）",
+      "knowledgeIds": [
+        "C303",
+        "C302",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-03",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国I卷 第10题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国I卷",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L273-L281",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L282-L380"
+      },
+      "review": {
+        "tagRationale": "利用到焦点和准线等距建立直角三角形，再用焦点弦端点关系判断角度和长度。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(|AD| = |AF|\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(|AE| = |AB|\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(|AB| \\ge 6\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(|AE| \\cdot |BE| \\ge 18\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "ACD"
+      }
+    },
+    {
+      "id": "CCQ-017",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "反演约束下圆与椭圆之间的最大距离",
+      "stem": "设椭圆 \\(C: \\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1\\)（\\(a > b > 0\\)） 的离心率为 \\(\\frac{2\\sqrt{2}}{3}\\)，下顶点为 \\(A\\)，右顶点为 \\(B\\)，\\(|AB| = \\sqrt{10}\\).\n\n\\begin{enumerate}\n\\item 求椭圆 \\(C\\) 的标准方程；\n\\item 已知动点 \\(P\\) 不在 \\(y\\) 轴上，点 \\(R\\) 在射线 \\(AP\\) 上，且满足 \\(|AP| \\cdot |AR| = 3\\).\n\\begin{enumerate}\n\\item 设 \\(P(m, n)\\)，求点 \\(R\\) 的坐标（用 \\(m\\)，\\(n\\) 表示）；\n\\item 设 \\(O\\) 为坐标原点，\\(Q\\) 是 \\(C\\) 上的动点，直线 \\(OR\\) 的斜率为直线 \\(OP\\) 的斜率的3倍，求 \\(|PQ|\\) 的最大值.\n\\end{enumerate}\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C502",
+        "C503",
+        "C101"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年全国I卷 第18题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年全国I卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L768-L779",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/national_paper_1.tex#L780-L829"
+      },
+      "review": {
+        "tagRationale": "用射线比例求 R 坐标，再由斜率比推出 P 的圆轨迹。取离圆心最远的椭圆点，并检查可取。",
+        "priority": "由反演关系得到带排除点的圆，再在椭圆上求距离最值。"
+      }
+    },
+    {
+      "id": "CCQ-018",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "抛物线腐蚀边界上的最大矩形",
+      "stem": "如图，正方形 \\(ABCD\\) 是一块边长为 \\(4\\) 的工程用料，阴影部分是被腐蚀的区域，其余部分完好，曲线 \\(MN\\) 为以 \\(AD\\) 为对称轴的抛物线的一部分，且 \\(DM=DN=3\\). 工人师傅现要从完好的部分中截取一块矩形原料 \\(BQPR\\)，当其面积有最大值时，\\(AQ\\) 的长为\\fillinblank{}.\n\n\\texfigure[float=auto]{img_repaint/2025/shanghai_spring/q11_fig1.tex}",
+      "knowledgeIds": [
+        "C502",
+        "C301",
+        "C402"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-03",
+        "CC-04"
+      ],
+      "figures": [
+        {
+          "id": "ccq-018-figure-1-v1",
+          "file": "figures/ccq-018-figure-1-v1.png",
+          "width": 480,
+          "height": 476,
+          "sha256": "7520c8a7229e7327ee74be5f1d267ce16605ba2f914258795372323b4a042062",
+          "alt": "2025年上海卷（春） 第11题配图",
+          "caption": "题图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2025/shanghai_spring/q11_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2025年上海卷（春） 第11题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年上海卷（春）",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex#L129-L133",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex#L134-L143"
+      },
+      "review": {
+        "tagRationale": "按图建立抛物线方程，分区写矩形面积。比较三次函数驻点、区间端点和另一段的上界。",
+        "priority": "带图建模与函数最值，核对为何归圆锥曲线。"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac{4+\\sqrt7}{3}\\)"
+      }
+    },
+    {
+      "id": "CCQ-019",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "半椭圆上等腰直角三角形的底点范围",
+      "stem": "在平面直角坐标系中，已知曲线 \\(\\Gamma:\\dfrac{x^2}{4}+y^2=1\\)（\\(y\\ge0\\)），点 \\(P\\)，\\(Q\\) 分别为 \\(\\Gamma\\) 上不同的两点，\\(T(t,0)\\).\n\\begin{enumerate}\n\\item 求 \\(\\Gamma\\) 所在椭圆的离心率；\n\\item 若 \\(T(1,0)\\)，\\(Q\\) 在 \\(y\\) 轴上，且 \\(T\\) 到直线 \\(PQ\\) 的距离为 \\(\\dfrac{\\sqrt5}{5}\\)，求 \\(P\\) 的坐标；\n\\item 是否存在 \\(t\\)，使得 \\(\\triangle TPQ\\) 是以 \\(T\\) 为直角顶点的等腰直角三角形？若存在，求 \\(t\\) 的取值范围；若不存在，请说明理由.\n\\end{enumerate}\n\n\\texfigure[float=auto]{img_repaint/2025/shanghai_spring/q20_fig1.tex}",
+      "knowledgeIds": [
+        "C502",
+        "C403",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-04"
+      ],
+      "figures": [
+        {
+          "id": "ccq-019-figure-1-v1",
+          "file": "figures/ccq-019-figure-1-v1.png",
+          "width": 522,
+          "height": 313,
+          "sha256": "86cb493973c797656a214d540e3faaaf23793589a9e419039dac42e2984091b6",
+          "alt": "2025年上海卷（春） 第20题配图",
+          "caption": "题图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2025/shanghai_spring/q20_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2025年上海卷（春） 第20题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年上海卷（春）",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex#L300-L309",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/shanghai_spring.tex#L310-L317"
+      },
+      "review": {
+        "tagRationale": "由弦中点确定中垂线经过 T，再用向量垂直约束弦长。需保留半椭圆包含横轴端点的条件。",
+        "priority": "半椭圆的端点允许取到，来源解析的严格号有遗漏。"
+      }
+    },
+    {
+      "id": "CCQ-020",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "椭圆切线上的面积比与距离比",
+      "stem": "已知椭圆 \\(\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)），其离心率为 \\(\\dfrac{\\sqrt{2}}{2}\\)，椭圆上一点到两焦点距离之和为 \\(4\\).\n\n\\begin{enumerate}\n\\item 求椭圆方程；\n\\item 设 \\(O=(0,0)\\)，\\(M(x_0,y_0)\\)（\\(x_0\\ne0\\)）为椭圆上一点，直线 \\(x_0x+2y_0y-4=0\\) 与直线 \\(y=2\\)，\\(y=-2\\) 交于 \\(A\\)，\\(B\\). \\(S_1\\)，\\(S_2\\) 分别为 \\(\\triangle OAM\\) 与 \\(\\triangle OBM\\) 的面积，比较 \\(\\dfrac{S_1}{S_2}\\) 与 \\(\\dfrac{|OA|}{|OB|}\\) 的大小.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C402",
+        "C401",
+        "C101"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年北京卷 第19题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年北京卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/beijing.tex#L374-L381",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/beijing.tex#L382-L430"
+      },
+      "review": {
+        "tagRationale": "先确立给定直线过 M 且与椭圆相切。面积比化为切线上长度比，再用椭圆方程化简原点距离。"
+      }
+    },
+    {
+      "id": "CCQ-021",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "双曲线与抛物线共享焦点时的离心率",
+      "stem": "双曲线 \\(\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)）的左，右焦点分别为 \\(F_1\\)，\\(F_2\\)，以右焦点 \\(F_2\\) 为焦点的抛物线 \\(y^2=2px\\)（\\(p>0\\)）与双曲线在第一象限交于 \\(P\\)，若 \\(|PF_1|+|PF_2|=3|F_1F_2|\\)，则双曲线离心率 \\(e=\\)（\\quad）",
+      "knowledgeIds": [
+        "C202",
+        "C302",
+        "C201"
+      ],
+      "unitIds": [
+        "CC-02",
+        "CC-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2025年天津卷 第9题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年天津卷",
+        "number": 9,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L153-L161",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L162-L169"
+      },
+      "review": {
+        "tagRationale": "分别使用双曲线的焦点距离差和抛物线的焦准等距，求交点坐标后消去尺度。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\frac{\\sqrt2+1}{2}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\frac{\\sqrt5+1}{2}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "A"
+      }
+    },
+    {
+      "id": "CCQ-022",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "椭圆切线与焦点角平分线",
+      "stem": "已知椭圆 \\(\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的左焦点为 \\(F\\)，右顶点为 \\(A\\)，\\(P\\) 为 \\(x=a\\) 上一点，且直线 \\(PF\\) 的斜率为 \\(\\frac13\\)，\\(\\triangle PFA\\) 的面积为 \\(\\frac32\\)，离心率为 \\(\\frac12\\).\n\\begin{enumerate}\n\\item 求椭圆方程；\n\\item 过 \\(P\\) 的直线与椭圆有唯一交点 \\(B\\)（异于 \\(A\\)），证明 \\(PF\\) 平分 \\(\\angle AFB\\).\n\\end{enumerate}\n\n\\texfigure[float=auto]{img_repaint/2025/tianjin/q18_fig1.tex}",
+      "knowledgeIds": [
+        "C401",
+        "C404",
+        "C101"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-01"
+      ],
+      "figures": [
+        {
+          "id": "ccq-022-figure-1-v1",
+          "file": "figures/ccq-022-figure-1-v1.png",
+          "width": 287,
+          "height": 248,
+          "sha256": "31b8eb7fa31a5dc3424a1029247a0bee3ca54e9689aa7d2acb28c078b40a8272",
+          "alt": "2025年天津卷 第18题配图",
+          "caption": "题图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2025/tianjin/q18_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2025年天津卷 第18题",
+      "source": {
+        "year": 2025,
+        "paper": "2025年天津卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L287-L295",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2025/tianjin.tex#L296-L302"
+      },
+      "review": {
+        "tagRationale": "排除过上方给定点的竖直切线后，用重根求另一切点，再比较焦点处两角余弦。",
+        "priority": "双切线中排除竖直切线，按题图核对角平分线。"
+      }
+    },
+    {
+      "id": "CCQ-023",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "由焦点和已知点求双曲线离心率",
+      "stem": "已知双曲线的两个焦点分别为 \\( (0,4) \\)，\\( (0,-4) \\)，点 \\( P(-6,4) \\) 在该双曲线上，则该双曲线的离心率为（\\quad）",
+      "knowledgeIds": [
+        "C202",
+        "C201"
+      ],
+      "unitIds": [
+        "CC-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年全国甲卷（理） 第5题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年全国甲卷（理）",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_science.tex#L107-L115",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_science.tex#L116-L131"
+      },
+      "review": {
+        "tagRationale": "计算点到两焦点的距离，用距离差的绝对值确定 2a，再除以半焦距。",
+        "independentCheck": "e=2"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\( 4 \\)"
+        },
+        {
+          "id": "B",
+          "text": "\\( 3 \\)"
+        },
+        {
+          "id": "C",
+          "text": "\\( 2 \\)"
+        },
+        {
+          "id": "D",
+          "text": "\\( \\sqrt{2} \\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "CCQ-024",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "椭圆动弦构造出的水平线",
+      "stem": "设椭圆 \\( C:\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1 \\)（\\( a>b>0 \\)）的右焦点为 \\(F\\)，点 \\( M\\left( 1,\\dfrac{3}{2} \\right) \\) 在 \\(C\\) 上，且 \\( MF\\perp x \\) 轴.\n\n\\begin{enumerate}\n\\item 求 \\(C\\) 的方程；\n\\item 过点 \\( P(4,0) \\) 的直线与 \\(C\\) 交于 \\(A\\)，\\(B\\) 两点，\\(N\\) 为线段 \\(FP\\) 的中点，直线 \\(NB\\) 交直线 \\(MF\\) 于点 \\(Q\\)，证明：\\( AQ\\perp y \\) 轴.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C404",
+        "C101"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年全国甲卷（理） 第20题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年全国甲卷（理）",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_science.tex#L650-L657",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/national_paper_a_science.tex#L658-L710"
+      },
+      "review": {
+        "tagRationale": "用焦点与过焦点的竖直弦定椭圆。联立获取两交点关系，再证 A 与 Q 的纵坐标相等。"
+      }
+    },
+    {
+      "id": "CCQ-025",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "MULTIPLE_CHOICE",
+      "title": "抛物线准线与圆切线的判断",
+      "stem": "抛物线 \\(C:y^2=4x\\) 的准线为 \\(l\\)，\\(P\\) 为 \\(C\\) 上的动点，过 \\(P\\) 作圆 \\(\\odot A:x^2+(y-4)^2=1\\) 的一条切线，\\(Q\\) 为切点；过 \\(P\\) 作 \\(l\\) 的垂线，垂足为 \\(B\\)，则（\\quad）",
+      "knowledgeIds": [
+        "C302",
+        "C401",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-03",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考II卷 第10题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考II卷",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L273-L281",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L282-L301"
+      },
+      "review": {
+        "tagRationale": "把准线距离替换为焦半径，将等距条件化为中垂线与抛物线的交点数，同时检查切线长。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(l\\) 与 \\(\\odot A\\) 相切"
+        },
+        {
+          "id": "B",
+          "text": "当 \\(P\\)，\\(A\\)，\\(B\\) 三点共线时，\\(|PQ|=\\sqrt{15}\\)"
+        },
+        {
+          "id": "C",
+          "text": "当 \\(|PB|=2\\) 时，\\(PA\\perp AB\\)"
+        },
+        {
+          "id": "D",
+          "text": "满足 \\(|PA|=|PB|\\) 的点 \\(P\\) 有且仅有 \\(2\\) 个"
+        }
+      ],
+      "reference": {
+        "answerText": "ABD"
+      }
+    },
+    {
+      "id": "CCQ-026",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "双曲线递推构造中的面积恒定",
+      "stem": "已知双曲线 \\(C:x^2-y^2=m\\)（\\(m>0\\)），点 \\(P_1(5,4)\\) 在 \\(C\\) 上，\\(k\\) 为常数，\\(0<k<1\\). 按照如下方式依次构造点 \\(P_n\\)（\\(n=2\\)，\\(3\\)，\\(\\dots\\)）：过 \\(P_{n-1}\\) 作斜率为 \\(k\\) 的直线与 \\(C\\) 的左支交于点 \\(Q_{n-1}\\)，令 \\(P_n\\) 为 \\(Q_{n-1}\\) 关于 \\(y\\) 轴的对称点，记 \\(P_n\\) 的坐标为 \\((x_n,y_n)\\).\n\\begin{enumerate}\n\\item 若 \\(k=\\frac12\\)，求 \\(x_2\\)，\\(y_2\\)；\n\\item 证明：数列 \\(\\{x_n-y_n\\}\\) 是公比为 \\(\\frac{1+k}{1-k}\\) 的等比数列；\n\\item 设 \\(S_n\\) 为 \\(\\triangle P_nP_{n+1}P_{n+2}\\) 的面积，证明：对任意的正整数 \\(n\\)，\\(S_n=S_{n+1}\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C501",
+        "C402",
+        "C401"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考II卷 第19题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考II卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L599-L606",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_2.tex#L607-L680"
+      },
+      "review": {
+        "tagRationale": "先确立与左支相交和镜像后的坐标变换，再把 x−y 与 x+y 写成互逆倍率，代入面积行列式。",
+        "priority": "等比递推是步骤，末问核心是双曲线构造的面积不变量。"
+      }
+    },
+    {
+      "id": "CCQ-027",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "过右焦点的竖直弦与对侧焦半径",
+      "stem": "设双曲线\n\\(\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)）\n的左右焦点分别为 \\(F_1\\)，\\(F_2\\). 过 \\(F_2\\) 作与 \\(y\\) 轴平行的直线交该双曲线于 \\(A\\)，\\(B\\) 两点. 若\n\\(|AF_1|=13\\)，\\(|AB|=10\\)，\n则该双曲线的离心率为（\\quad）.\n\n\\texfigure[float=auto]{img_repaint/2024/new_gaokao_paper_1/q12_fig1.tex}",
+      "knowledgeIds": [
+        "C202",
+        "C402"
+      ],
+      "unitIds": [
+        "CC-02",
+        "CC-04"
+      ],
+      "figures": [
+        {
+          "id": "ccq-027-figure-1-v1",
+          "file": "figures/ccq-027-figure-1-v1.png",
+          "width": 351,
+          "height": 376,
+          "sha256": "622a5bb47c068dd43ad930285171168449fb67a7ce8b5ba13a4b2ea401d7869e",
+          "alt": "2024年新高考I卷 第12题配图",
+          "caption": "题图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2024/new_gaokao_paper_1/q12_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2024年新高考I卷 第12题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考I卷",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L338-L346",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L347-L361"
+      },
+      "review": {
+        "tagRationale": "先从对称弦长取半得到 AF₂，再用两焦点距离差求 a，并用直角三角形取焦距。"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac{3}{2}\\)"
+      }
+    },
+    {
+      "id": "CCQ-028",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "给定三角形面积反求过椭圆点的弦",
+      "stem": "已知 \\(A(0,3)\\)，\\(P\\left(3,\\frac32\\right)\\) 都在椭圆\n\\(C:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)）\n上.\n\\begin{enumerate}\n\\item 求 \\(C\\) 的离心率；\n\\item 过 \\(P\\) 的直线 \\(l\\) 交 \\(C\\) 于另一点 \\(B\\)，且 \\(\\triangle ABP\\) 的面积为 \\(9\\)，求 \\(l\\) 的方程.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C402",
+        "C102"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年新高考I卷 第16题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年新高考I卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L452-L460",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/new_gaokao_paper_1.tex#L461-L490"
+      },
+      "review": {
+        "tagRationale": "用一个已知顶点和点坐标定参数。以已知点构造向量行列式，检查固定面积对应的直线方向。"
+      }
+    },
+    {
+      "id": "CCQ-029",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "椭圆两类面积之比与距离范围",
+      "stem": "在平面直角坐标系 \\(xOy\\) 中，已知点 \\(A\\) 为椭圆 \\(\\Gamma:\\frac{x^2}{6}+\\frac{y^2}{2}=1\\) 上一点，\\(F_1\\)，\\(F_2\\) 分别为椭圆的左，右焦点.\n\n\\begin{enumerate}\n\\item 若点 \\(A\\) 的横坐标为 \\(2\\)，求 \\(\\left|AF_1\\right|\\) 的长；\n\\item 设 \\(\\Gamma\\) 的上，下顶点分别为 \\(M_1\\)，\\(M_2\\)，记 \\(\\triangle AF_1F_2\\) 的面积为 \\(S_1\\)，\\(\\triangle AM_1M_2\\) 的面积为 \\(S_2\\)，若 \\(S_1\\ge S_2\\)，求 \\(\\left|OA\\right|\\) 的取值范围；\n\\item 若点 \\(A\\) 在 \\(x\\) 轴上方，设直线 \\(AF_2\\) 与 \\(\\Gamma\\) 交于点 \\(B\\)，与 \\(y\\) 轴交于点 \\(K\\)，\\(KF_1\\) 延长线与 \\(\\Gamma\\) 交于点 \\(C\\)，是否存在 \\(x\\) 轴上方的点 \\(C\\)，使得 \\(\\overrightarrow{F_1A}+\\overrightarrow{F_1B}+\\overrightarrow{F_1C} =\\lambda\\left(\\overrightarrow{F_2A}+\\overrightarrow{F_2B}+\\overrightarrow{F_2C}\\right)\\)（\\(\\lambda\\in\\R\\)）\n成立？若存在，请求出点 \\(C\\) 的坐标；若不存在，请说明理由.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C502",
+        "C103",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-01",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年上海卷（春） 第20题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年上海卷（春）",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai_spring.tex#L286-L295",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai_spring.tex#L296-L303"
+      },
+      "review": {
+        "tagRationale": "用焦轴和短轴作底得到关于坐标的约束，再代入长度平方。末问由两组向量共线限定交点坐标。"
+      }
+    },
+    {
+      "id": "CCQ-030",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "到准线的距离反求纵坐标大小",
+      "stem": "已知抛物线 \\(y^2=4x\\) 上有一点 \\(P\\) 到准线的距离为 9，那么点 \\(P\\) 到 \\(x\\) 轴的距离为\\fillinblank{}.",
+      "knowledgeIds": [
+        "C302"
+      ],
+      "unitIds": [
+        "CC-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年上海卷（秋） 第7题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年上海卷（秋）",
+        "number": 7,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai.tex#L101-L103",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/shanghai.tex#L104-L117"
+      },
+      "review": {
+        "tagRationale": "将准线方程和点到准线的距离换成 x，再代入标准方程求到横轴的距离。",
+        "independentCheck": "4√2"
+      },
+      "reference": {
+        "answerText": "\\(4\\sqrt{2}\\)"
+      }
+    },
+    {
+      "id": "CCQ-031",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "由抛物线标准式读焦点",
+      "stem": "抛物线 \\(y^2=16x\\) 的焦点坐标为\\fillinblank{}.",
+      "knowledgeIds": [
+        "C302"
+      ],
+      "unitIds": [
+        "CC-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年北京卷 第11题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年北京卷",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/beijing.tex#L189-L191",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/beijing.tex#L192-L199"
+      },
+      "review": {
+        "tagRationale": "将 y²=16x 写成 y²=2px 形式，焦点横坐标取 p/2。",
+        "independentCheck": "(4,0)"
+      },
+      "reference": {
+        "answerText": "\\((4,0)\\)"
+      }
+    },
+    {
+      "id": "CCQ-032",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "双曲线仅一个交点时的非相切情形",
+      "stem": "若直线 \\(y=k(x-3)\\) 与双曲线 \\(\\frac{x^2}{4}-y^2=1\\) 只有一个公共点，则 \\(k\\) 的一个取值为\\fillinblank{}.",
+      "knowledgeIds": [
+        "C401",
+        "C203"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年北京卷 第13题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年北京卷",
+        "number": 13,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/beijing.tex#L213-L215",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/beijing.tex#L216-L223"
+      },
+      "review": {
+        "tagRationale": "检验判别式前先看二次项是否消失。本题与渐近线平行时方程降为一次，恰有一个实解。",
+        "independentCheck": "k=±1/2",
+        "priority": "一个公共点来自降次，不能直接令判别式为零。"
+      },
+      "reference": {
+        "answerText": "\\(\\frac12\\)（或 \\(-\\frac12\\)）"
+      }
+    },
+    {
+      "id": "CCQ-033",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "焦点与短轴端点构成正方形",
+      "stem": "已知椭圆 \\(E:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)），以椭圆 \\(E\\) 的焦点和短轴端点为顶点的四边形是边长为 2 的正方形. 过点 \\((0,t)\\)（\\(t>\\sqrt{2}\\)）且斜率存在的直线与椭圆 \\(E\\) 交于不同的两点 \\(A\\)，\\(B\\)，过点 \\(A\\) 和 \\(C(0,1)\\) 的直线 \\(AC\\) 与椭圆 \\(E\\) 的另一个交点为 \\(D\\).\n\n\\begin{enumerate}\n\\item 求椭圆 \\(E\\) 的方程及离心率；\n\\item 若直线 \\(BD\\) 的斜率为 0，求 \\(t\\) 的值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C101",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-01",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年北京卷 第19题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年北京卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/beijing.tex#L335-L342",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/beijing.tex#L343-L349"
+      },
+      "review": {
+        "tagRationale": "用正方形给出 b、c 的尺度。后问由 BD 水平把两点的纵坐标设为相同，再结合交点关系求截距。"
+      }
+    },
+    {
+      "id": "CCQ-034",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "双曲线上直角焦点三角形反求方程",
+      "stem": "双曲线 \\(\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)）的左，右焦点分别为 \\(F_1\\)，\\(F_2\\). \\(P\\) 是双曲线右支上一点，且直线 \\(PF_2\\) 的斜率为 2. \\(\\triangle PF_1F_2\\) 是面积为 8 的直角三角形，则双曲线的方程为（\\quad）",
+      "knowledgeIds": [
+        "C201",
+        "C202",
+        "C402"
+      ],
+      "unitIds": [
+        "CC-02",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年天津卷 第8题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年天津卷",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/tianjin.tex#L178-L186",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/tianjin.tex#L187-L220"
+      },
+      "review": {
+        "tagRationale": "根据右支和斜率确定直角位置，借三角形面积与焦点距离差求半轴参数。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\dfrac{x^2}{2}-\\dfrac{y^2}{8}=1\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\dfrac{x^2}{4}-\\dfrac{y^2}{8}=1\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\dfrac{x^2}{8}-\\dfrac{y^2}{2}=1\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\dfrac{x^2}{8}-\\dfrac{y^2}{4}=1\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "A"
+      }
+    },
+    {
+      "id": "CCQ-035",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "抛物线与同焦点圆相交后的直线距离",
+      "stem": "圆 \\((x-1)^2+y^2=25\\) 的圆心与抛物线 \\(y^2=2px\\)（\\(p>0\\)）的焦点 \\(F\\) 重合，且两曲线在第一象限的交点为 \\(A\\)，则原点到直线 \\(AF\\) 的距离为\\fillinblank{}.",
+      "knowledgeIds": [
+        "C302",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-03",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2024年天津卷 第12题",
+      "source": {
+        "year": 2024,
+        "paper": "2024年天津卷",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/tianjin.tex#L284-L286",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2024/tianjin.tex#L287-L305"
+      },
+      "review": {
+        "tagRationale": "圆心给出焦点，圆半径给出焦半径。由焦准等距求交点横坐标，再算点到焦点连线距离。",
+        "independentCheck": "4/5"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac45\\)"
+      }
+    },
+    {
+      "id": "CCQ-036",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "双曲线哪些点能作弦中点",
+      "stem": "设 \\(A\\)，\\(B\\) 为双曲线 \\(x^2-\\frac{y^2}{9}=1\\) 上两点，下列点中可为 \\(\\overline{AB}\\) 中点的是（\\quad）",
+      "knowledgeIds": [
+        "C403",
+        "C401",
+        "C203"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国乙卷（理） 第11题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国乙卷（理）",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_b_science.tex#L190-L198",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_b_science.tex#L199-L206",
+        "verifiedQuestionUrl": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202306/20230612073824_g9c60s.pdf#page=2",
+        "correction": "按原卷恢复双曲线方程，正确选项为 D。"
+      },
+      "review": {
+        "tagRationale": "按正确题面的曲线方程作点差，先求候选中点对应的直线，再检验确有两点且排除渐近线。",
+        "independentCheck": "选 D",
+        "priority": "转写题面分母有误，题目入口跳转至校对后的题源。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\((1,1)\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\((-1,2)\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\((1,3)\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\((-1,-4)\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "CCQ-037",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "两条投影连线在纵轴上的截点中点",
+      "stem": "已知椭圆\n\\(\\frac{y^2}{a^2}+\\frac{x^2}{b^2}=1\\)（\\(a>b>0\\)），其离心率是 \\(\\frac{\\sqrt5}{3}\\)，点 \\(A(-2,0)\\) 在 \\(C\\) 上.\n\n\\begin{enumerate}\n\\item 求 \\(C\\) 的方程；\n\\item 过点 \\((-2,3)\\) 的直线交 \\(C\\) 于 \\(P\\)，\\(Q\\) 两点，直线 \\(AP\\)，\\(AQ\\) 与 \\(y\\) 轴的交点分别为 \\(M\\)，\\(N\\)，证明：线段 \\(MN\\) 的中点为定点.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C501",
+        "C403",
+        "C101"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-04",
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国乙卷（理） 第20题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国乙卷（理）",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_b_science.tex#L332-L340",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_b_science.tex#L341-L344"
+      },
+      "review": {
+        "tagRationale": "把截点坐标写为原交点变量的分式，用韦达关系消去弦方向并求截点坐标和。"
+      }
+    },
+    {
+      "id": "CCQ-038",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "椭圆焦点三角形中的焦半径乘积",
+      "stem": "设 \\(F_1\\)，\\(F_2\\) 为椭圆 \\(C:\\dfrac{x^2}{5}+y^2=1\\) 的两个焦点，点 \\(P\\) 在 \\(C\\) 上，若 \\(\\overrightarrow{PF_1}\\cdot\\overrightarrow{PF_2}=0\\)，则 \\(\\left|PF_1\\right|\\cdot\\left|PF_2\\right|=\\)（\\quad）",
+      "knowledgeIds": [
+        "C103"
+      ],
+      "unitIds": [
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国甲卷（文） 第7题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国甲卷（文）",
+        "number": 7,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_liberal.tex#L115-L123",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_liberal.tex#L124-L131"
+      },
+      "review": {
+        "tagRationale": "垂直条件给出两边平方和，椭圆定义给出边长和，两式相减求乘积。",
+        "independentCheck": "焦半径乘积 2"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(1\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(2\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(4\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(5\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "CCQ-039",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "双曲线渐近线截圆的弦长",
+      "stem": "已知双曲线 \\( C:\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1 \\)（\\(a>0\\)，\\(b>0\\)）的离心率为 \\( \\sqrt{5} \\)，\\(C\\) 的一条渐近线与圆 \\( \\left( x-2 \\right)^2+\\left( y-3 \\right)^2=1 \\) 交于 \\(A\\)，\\(B\\) 两点，则 \\( \\lvert AB \\rvert= \\)（\\quad）",
+      "knowledgeIds": [
+        "C203",
+        "C402",
+        "C202"
+      ],
+      "unitIds": [
+        "CC-02",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国甲卷（理） 第8题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国甲卷（理）",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L155-L163",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L164-L175"
+      },
+      "review": {
+        "tagRationale": "由离心率写渐近线，再比较两条直线到圆心的距离，计算实际相交的圆弦。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\frac{\\sqrt{5}}{5}\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\frac{2\\sqrt{5}}{5}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\frac{3\\sqrt{5}}{5}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\frac{4\\sqrt{5}}{5}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "CCQ-040",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "焦点夹角已知时的中心距",
+      "stem": "设 \\(O\\) 为坐标原点，\\(F_1\\)，\\(F_2\\) 为椭圆 \\( \\frac{x^2}{9}+\\frac{y^2}{6}=1 \\) 的两个焦点，点 \\(P\\) 在该椭圆上，且 \\( \\cos\\angle F_1PF_2=\\frac35 \\). 则 \\( \\lvert OP \\rvert= \\)（\\quad）",
+      "knowledgeIds": [
+        "C103",
+        "C102"
+      ],
+      "unitIds": [
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国甲卷（理） 第12题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国甲卷（理）",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L251-L259",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L260-L270"
+      },
+      "review": {
+        "tagRationale": "用椭圆焦点距离和及余弦定理求两焦半径之积，再用焦点连线中点到 P 的距离。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\frac{13}{5}\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\frac{\\sqrt{30}}{2}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\frac{14}{5}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\frac{\\sqrt{35}}{2}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "CCQ-041",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "抛物线中两焦半径垂直时的面积最小值",
+      "stem": "已知直线 \\( x-2y+1=0 \\) 与抛物线 \\( C:y^2=2px \\)（\\( p>0 \\)）交于 \\(A\\)，\\(B\\) 两点，且 \\( \\lvert AB \\rvert=4\\sqrt{15} \\).\n\n\\begin{enumerate}\n\\item 求 \\( p \\)；\n\\item 设 \\(F\\) 为 \\(C\\) 的焦点，\\(M\\)，\\(N\\) 为 \\(C\\) 上两点，\\( \\overrightarrow{FM}\\cdot\\overrightarrow{FN}=0 \\)，求 \\( \\triangle MFN \\) 面积的最小值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C502",
+        "C402",
+        "C302"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-04",
+        "CC-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年全国甲卷（理） 第20题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年全国甲卷（理）",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L493-L500",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/national_paper_a_science.tex#L501-L535"
+      },
+      "review": {
+        "tagRationale": "先用两根差算给定弦长定 p，再以参数乘积表达面积，从实根条件筛出取值区间。"
+      }
+    },
+    {
+      "id": "CCQ-042",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "同一弦相对于两焦点的面积比",
+      "stem": "已知椭圆 \\(C:\\frac{x^2}{3}+y^2=1\\) 的左，右焦点分别为 \\(F_1\\)，\\(F_2\\)，直线 \\(y=x+m\\) 与 \\(C\\) 交于 \\(A\\)，\\(B\\) 两点，若 \\(\\triangle F_1AB\\) 的面积是 \\(\\triangle F_2AB\\) 面积的 \\(2\\) 倍，则 \\(m=\\)（\\quad）",
+      "knowledgeIds": [
+        "C402",
+        "C103"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考II卷 第5题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考II卷",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L84-L92",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L93-L104"
+      },
+      "review": {
+        "tagRationale": "两个三角形有同一条底边，面积比化为两焦点到同一直线的距离比，再检查该线确截椭圆。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\dfrac23\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\dfrac{\\sqrt2}{3}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(-\\dfrac{\\sqrt2}{3}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(-\\dfrac23\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "C"
+      }
+    },
+    {
+      "id": "CCQ-043",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "MULTIPLE_CHOICE",
+      "title": "焦点弦与以它为直径的圆",
+      "stem": "设 \\(O\\) 为坐标原点，直线 \\(y=-\\sqrt3(x-1)\\) 过抛物线 \\(C:y^2=2px\\)（\\(p>0\\)） 的焦点，且与 \\(C\\) 交于 \\(M\\)，\\(N\\) 两点，\\(l\\) 为 \\(C\\) 的准线，则（\\quad）",
+      "knowledgeIds": [
+        "C303",
+        "C403",
+        "C302"
+      ],
+      "unitIds": [
+        "CC-03",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考II卷 第10题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考II卷",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L199-L207",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L208-L227"
+      },
+      "review": {
+        "tagRationale": "用焦点位置和联立确定弦端点，再以焦半径之和算弦长。弦中点到准线的距离等于该圆半径。",
+        "priority": "核对焦点弦与准线相切的圆。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(p=2\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(|MN|=\\dfrac83\\)"
+        },
+        {
+          "id": "C",
+          "text": "以 \\(MN\\) 为直径的圆与 \\(l\\) 相切"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\triangle OMN\\) 为等腰三角形"
+        }
+      ],
+      "reference": {
+        "answerText": "AC"
+      }
+    },
+    {
+      "id": "CCQ-044",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "由双曲线两端点连线交出的定直线",
+      "stem": "已知双曲线 \\(C\\) 的中心为坐标原点，左焦点为 \\((-2\\sqrt5,0)\\)，离心率为 \\(\\sqrt5\\).\n\n\\begin{enumerate}\n\\item 求 \\(C\\) 的方程；\n\\item 记 \\(C\\) 的左，右顶点分别为 \\(A_1\\)，\\(A_2\\)，过点 \\((-4,0)\\) 的直线与 \\(C\\) 的左支交于 \\(M\\)，\\(N\\) 两点，\\(M\\) 在第二象限，直线 \\(MA_1\\) 与 \\(NA_2\\) 交于点 \\(P\\)，证明：点 \\(P\\) 在定直线上.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C501",
+        "C201",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-02",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考II卷 第21题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考II卷",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L503-L510",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_2.tex#L511-L525"
+      },
+      "review": {
+        "tagRationale": "以过定点的割线参数表达同支交点，用根关系消掉参数，证构造点始终属于一条固定直线。"
+      }
+    },
+    {
+      "id": "CCQ-045",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "两椭圆离心率的比例",
+      "stem": "设椭圆 \\(C_1:\\frac{x^2}{a^2}+y^2=1\\)（\\(a>1\\)），\\(C_2:\\frac{x^2}{4}+y^2=1\\) 的离心率分别为 \\(e_1\\)，\\(e_2\\)，若 \\(e_2=\\sqrt3\\,e_1\\)，则 \\(a=\\)（\\quad）",
+      "knowledgeIds": [
+        "C102"
+      ],
+      "unitIds": [
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考I卷 第5题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考I卷",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L102-L110",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L111-L126"
+      },
+      "review": {
+        "tagRationale": "由相同短半轴分别写离心率，再用比值方程解长半轴。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\frac{2\\sqrt3}{3}\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\sqrt2\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\sqrt3\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\sqrt6\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "A"
+      }
+    },
+    {
+      "id": "CCQ-046",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "焦准等距轨迹中的矩形周长下界",
+      "stem": "在直角坐标系 \\(xOy\\) 中，点 \\(P\\) 到 \\(x\\) 轴的距离等于点 \\(P\\) 到点 \\((0,\\frac12)\\) 的距离，记动点 \\(P\\) 的轨迹为 \\(W\\).\n\\begin{enumerate}\n\\item 求 \\(W\\) 的方程；\n\\item 已知矩形 \\(ABCD\\) 有三个顶点在 \\(W\\) 上，证明：矩形 \\(ABCD\\) 的周长大于 \\(3\\sqrt3\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C502",
+        "C301",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-03",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年新高考I卷 第22题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年新高考I卷",
+        "number": 22,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L697-L703",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/new_gaokao_paper_1.tex#L704-L737"
+      },
+      "review": {
+        "tagRationale": "由焦点和准线定平移抛物线，再用相邻两边斜率乘积约束周长，核对严格不等式的等号条件。"
+      }
+    },
+    {
+      "id": "CCQ-047",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "抛物线上带排除点的恒成立条件",
+      "stem": "已知抛物线 \\(\\Gamma:y^2=4x\\)，第一象限内点 \\(A\\) 在 \\(\\Gamma\\) 上，\\(A\\) 的纵坐标是 \\(a\\).\n\\begin{enumerate}\n\\item 若 \\(A\\) 到准线的距离为 \\(3\\)，求 \\(a\\)；\n\\item 若 \\(a=4\\)，\\(B\\) 在 \\(x\\) 轴上，且线段 \\(AB\\) 的中点在 \\(\\Gamma\\) 上，求点 \\(B\\) 的坐标及坐标原点 \\(O\\) 到直线 \\(AB\\) 的距离；\n\\item 直线 \\(l:x=-3\\)，令 \\(P\\) 是第一象限 \\(\\Gamma\\) 上异于 A 的一点，直线 \\(AP\\) 交 \\(l\\) 于 \\(Q\\)，\\(H\\) 是 \\(P\\) 在 \\(l\\) 上的投影，若点 A 满足“对于任意 \\(P\\) 都有 \\(\\left|HQ\\right|>4\\)”，求 \\(a\\) 的取值范围.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C502",
+        "C403",
+        "C302"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-04",
+        "CC-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年上海卷（秋） 第20题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年上海卷（秋）",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai.tex#L324-L331",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/shanghai.tex#L332-L346"
+      },
+      "review": {
+        "tagRationale": "先用准线和弦中点算基础量。末问以动点纵坐标配方，单独检查 P=A 被排除时临界值可取。"
+      }
+    },
+    {
+      "id": "CCQ-048",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "由水平焦点与离心率定双曲线方程",
+      "stem": "已知双曲线 \\(C\\) 的焦点为 \\((-2,0)\\) 和 \\((2,0)\\)，离心率为 \\(\\sqrt{2}\\)，则 \\(C\\) 的方程为\\fillinblank{}.",
+      "knowledgeIds": [
+        "C201",
+        "C202"
+      ],
+      "unitIds": [
+        "CC-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年北京卷 第12题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年北京卷",
+        "number": 12,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/beijing.tex#L291-L293",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/beijing.tex#L294-L312"
+      },
+      "review": {
+        "tagRationale": "由焦点确定实轴方向和 c，再由 e 反求 a，利用平方关系求 b。"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac{x^2}{2}-\\dfrac{y^2}{2}=1\\)"
+      }
+    },
+    {
+      "id": "CCQ-049",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "椭圆顶点连线生成的平行关系",
+      "stem": "已知椭圆 \\(E:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)） 的离心率为 \\(\\dfrac{\\sqrt{5}}{3}\\)，\\(A\\)，\\(C\\) 分别是 \\(E\\) 的上，下顶点，\\(B\\)，\\(D\\) 分别是 \\(E\\) 的左，右顶点，\\(|AC|=4\\).\n\n\\begin{enumerate}\n\\item 求 \\(E\\) 的方程；\n\\item 设 \\(P\\) 为第一象限内 \\(E\\) 上的动点，直线 \\(PD\\) 与直线 \\(BC\\) 交于点 \\(M\\)，直线 \\(PA\\) 与直线 \\(y=-2\\) 交于点 \\(N\\). 求证：\\(MN\\parallel CD\\).\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C404",
+        "C101"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年北京卷 第19题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年北京卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/beijing.tex#L548-L555",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/beijing.tex#L556-L625"
+      },
+      "review": {
+        "tagRationale": "先用短轴端点和离心率定椭圆，再将 M、N 坐标代入斜率，利用椭圆方程消除动点变量。"
+      }
+    },
+    {
+      "id": "CCQ-050",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "渐近线垂足与另一焦点的连线",
+      "stem": "双曲线 \\(\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)） 的左，右焦点分别为 \\(F_1\\)，\\(F_2\\). 过 \\(F_2\\) 作其中一条渐近线的垂线，垂足为 \\(P\\). 已知 \\(PF_2=2\\)，直线 \\(PF_1\\) 的斜率为 \\(\\dfrac{\\sqrt{2}}{4}\\)，则双曲线的方程为（\\quad）\n\n\\texfigure[max width=0.42\\linewidth]{img_repaint/2023/tianjin/q9_fig1.tex}",
+      "knowledgeIds": [
+        "C203",
+        "C201",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-02",
+        "CC-04"
+      ],
+      "figures": [
+        {
+          "id": "ccq-050-figure-1-v1",
+          "file": "figures/ccq-050-figure-1-v1.png",
+          "width": 344,
+          "height": 344,
+          "sha256": "027259f5d3632c089f17aa035bbff081f3d78a396dd0b778d4e3ca4b0aceb741",
+          "alt": "2023年天津卷 第9题配图",
+          "caption": "题图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2023/tianjin/q9_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2023年天津卷 第9题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年天津卷",
+        "number": 9,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/tianjin.tex#L185-L195",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/tianjin.tex#L196-L203"
+      },
+      "review": {
+        "tagRationale": "把焦点到渐近线的距离化为虚半轴，结合垂足坐标与另一连线斜率反求实半轴。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\dfrac{x^2}{8}-\\dfrac{y^2}{4}=1\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\dfrac{x^2}{4}-\\dfrac{y^2}{8}=1\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\dfrac{x^2}{4}-\\dfrac{y^2}{2}=1\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\dfrac{x^2}{2}-\\dfrac{y^2}{4}=1\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "CCQ-051",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "椭圆顶点弦构造中的三角形面积比",
+      "stem": "设椭圆 \\(\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)） 的左，右顶点分别为 \\(A_1\\)，\\(A_2\\)，右焦点为 \\(F\\)，已知 \\(|A_1F|=3\\)，\\(|A_2F|=1\\).\n\n\\begin{enumerate}\n\\item 求椭圆方程及其离心率；\n\\item 已知点 \\(P\\) 是椭圆上一动点（不与端点重合），直线 \\(A_2P\\) 交 \\(y\\) 轴于点 \\(Q\\)，若三角形 \\(A_1PQ\\) 的面积是三角形 \\(A_2FP\\) 面积的二倍，求直线 \\(A_2P\\) 的方程.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C402",
+        "C101",
+        "C103"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2023年天津卷 第18题",
+      "source": {
+        "year": 2023,
+        "paper": "2023年天津卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/tianjin.tex#L434-L441",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2023/tianjin.tex#L442-L466"
+      },
+      "review": {
+        "tagRationale": "先从同轴顶点到焦点的两段距离定方程，再用底边和直线截距关系确定面积比对应的弦。"
+      }
+    },
+    {
+      "id": "CCQ-052",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "椭圆弦端的轴向构造与过定点",
+      "stem": "已知椭圆 \\(E\\) 的中心为坐标原点，对称轴为 \\(x\\) 轴，\\(y\\) 轴，且过 \\(A(0,-2)\\)，\\(B\\left( \\frac{3}{2},-1 \\right)\\) 两点.\n\\begin{enumerate}\n\\item 求 \\(E\\) 的方程；\n\\item 设过点 \\(P(1,-2)\\) 的直线交 \\(E\\) 于 \\(M\\)，\\(N\\) 两点，过 \\(M\\) 且平行于 \\(x\\) 轴的直线与线段 \\(AB\\) 交于点 \\(T\\)，点 \\(H\\) 满足 \\(MT=TH\\). 证明：直线 \\(HN\\) 过定点.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C501",
+        "C101",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-01",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国乙卷（理） 第20题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国乙卷（理）",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_science.tex#L699-L705",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_b_science.tex#L706-L754"
+      },
+      "review": {
+        "tagRationale": "借两已知点定椭圆。将同高点与等长条件写为横坐标关系，再结合根和、根积消去直线参数。"
+      }
+    },
+    {
+      "id": "CCQ-053",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "由三顶点的数量积和离心率求方程",
+      "stem": "已知椭圆 \\(C:\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的离心率为 \\(\\dfrac{1}{3}\\)，\\(A_1\\)，\\(A_2\\) 分别为 \\(C\\) 的左，右顶点，\\(B\\) 为 \\(C\\) 的上顶点. 若 \\(\\overrightarrow{BA_1}\\cdot\\overrightarrow{BA_2}=-1\\)，则 \\(C\\) 的方程为（\\quad）",
+      "knowledgeIds": [
+        "C101",
+        "C102"
+      ],
+      "unitIds": [
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国甲卷（文） 第11题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国甲卷（文）",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_liberal.tex#L200-L208",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_liberal.tex#L209-L216"
+      },
+      "review": {
+        "tagRationale": "先把三顶点坐标向量的数量积化为 b²−a²，用离心率联立得到两半轴。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\dfrac{x^2}{18}+\\dfrac{y^2}{16}=1\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\dfrac{x^2}{9}+\\dfrac{y^2}{8}=1\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\dfrac{x^2}{3}+\\dfrac{y^2}{2}=1\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\dfrac{x^2}{2}+y^2=1\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "CCQ-054",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "过中心的直线与双曲线无交点",
+      "stem": "记双曲线 \\(C:\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)）的离心率为 \\(e\\)，写出满足条件“直线 \\(y=2x\\) 与 \\(C\\) 无公共点”的 \\(e\\) 的一个值\\fillinblank{}.",
+      "knowledgeIds": [
+        "C401",
+        "C203",
+        "C202"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国甲卷（文） 第15题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国甲卷（文）",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_liberal.tex#L268-L270",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_liberal.tex#L271-L278"
+      },
+      "review": {
+        "tagRationale": "代入直线后检查平方项系数能否为正，用渐近线斜率对应的 b/a 换成离心率范围。"
+      },
+      "reference": {
+        "answerText": "2"
+      }
+    },
+    {
+      "id": "CCQ-055",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "椭圆对称点到左顶点的斜率积",
+      "stem": "椭圆 \\(C:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的左顶点为 \\(A\\)，点 \\(P\\)，\\(Q\\) 均在 \\(C\\) 上，且关于 \\(y\\) 轴对称. 若直线 \\(AP\\)，\\(AQ\\) 的斜率之积为 \\(\\frac14\\)，则 \\(C\\) 的离心率为（\\quad）",
+      "knowledgeIds": [
+        "C102",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-01",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国甲卷（理） 第10题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国甲卷（理）",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_science.tex#L177-L185",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_science.tex#L186-L193"
+      },
+      "review": {
+        "tagRationale": "将两个斜率相乘，代入椭圆方程化为 b²/a²，再计算 e。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\( \\dfrac{\\sqrt3}{2}\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\( \\dfrac{\\sqrt2}{2}\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\( \\dfrac{1}{2}\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\dfrac{1}{3}\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "A"
+      }
+    },
+    {
+      "id": "CCQ-056",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "双曲线渐近线与给定圆相切",
+      "stem": "若双曲线 \\(y^2-\\frac{x^2}{m^2}=1\\)（\\(m>0\\)）的渐近线与圆 \\(x^2+y^2-4y+3=0\\) 相切，则 \\(m=\\)\\fillinblank{}",
+      "knowledgeIds": [
+        "C203",
+        "C401"
+      ],
+      "unitIds": [
+        "CC-02",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国甲卷（理） 第14题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国甲卷（理）",
+        "number": 14,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_science.tex#L245-L247",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_science.tex#L248-L255"
+      },
+      "review": {
+        "tagRationale": "按实轴朝向写渐近线，把圆配方后令圆心到渐近线的距离等于半径。"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac{\\sqrt3}{3}\\)"
+      }
+    },
+    {
+      "id": "CCQ-057",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "抛物线两条弦的倾斜角差最大值",
+      "stem": "设抛物线 \\(C:y^2=2px\\)（\\(p>0\\)） 的焦点为 \\(F\\)，点 \\(D\\left( p,0 \\right)\\). 过 \\(F\\) 的直线交 \\(C\\) 于 \\(M\\)，\\(N\\) 两点. 当直线 \\(MD\\) 垂直于 \\(x\\) 轴时，\\(|MF|=3\\).\n\n\\begin{enumerate}\n\\item 求 \\(C\\) 的方程；\n\\item 设直线 \\(MD\\)，\\(ND\\) 与 \\(C\\) 的另一个交点分别为 \\(A\\)，\\(B\\)，记直线 \\(MN\\)，\\(AB\\) 的倾斜角分别为 \\(\\alpha\\)，\\(\\beta\\). 当 \\(\\alpha-\\beta\\) 取得最大值时，求直线 \\(AB\\) 的方程.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C502",
+        "C303",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-03",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年全国甲卷（理） 第20题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年全国甲卷（理）",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_science.tex#L429-L436",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/national_paper_a_science.tex#L437-L484"
+      },
+      "review": {
+        "tagRationale": "先用过焦点的弦及轴向限制确定尺度，再参数化交点。比较倾斜角的取值和分支。"
+      }
+    },
+    {
+      "id": "CCQ-058",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "MULTIPLE_CHOICE",
+      "title": "焦点弦端点到两个轴上点等距",
+      "stem": "已知 \\(O\\) 为坐标原点，过抛物线 \\(C:y^2=2px\\)（\\(p>0\\)）焦点 \\(F\\) 的直线与 \\(C\\) 交于 \\(A\\)，\\(B\\) 两点，其中 \\(A\\) 在第一象限，点 \\(M(p,0)\\). 若 \\(|AF|=|AM|\\)，则（\\quad）",
+      "knowledgeIds": [
+        "C303",
+        "C302",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-03",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年新高考II卷 第10题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年新高考II卷",
+        "number": 10,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_2.tex#L232-L240",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_2.tex#L241-L261"
+      },
+      "review": {
+        "tagRationale": "由等距确定一个端点横坐标，联立求另一端点，再检查焦点弦长和角度和。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "直线 \\(AB\\) 的斜率为 \\(2\\sqrt6\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(|OB|=|OF|\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(|AB|>4|OF|\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(\\angle OAM+\\angle OBM<180^\\circ\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "ACD"
+      }
+    },
+    {
+      "id": "CCQ-059",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "第一象限椭圆弦与两轴截距的中点",
+      "stem": "已知直线 \\(l\\) 与椭圆 \\(\\frac{x^2}{6}+\\frac{y^2}{3}=1\\) 在第一象限交于 \\(A\\)，\\(B\\) 两点，\\(l\\) 与 \\(x\\) 轴，\\(y\\) 轴分别交于 \\(M\\)，\\(N\\) 两点，且 \\(|MA|=|NB|\\)，\\(|MN|=2\\sqrt3\\)，则 \\(l\\) 的方程为\\fillinblank{}.",
+      "knowledgeIds": [
+        "C403",
+        "C401"
+      ],
+      "unitIds": [
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年新高考II卷 第16题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年新高考II卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_2.tex#L380-L382",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_2.tex#L383-L405"
+      },
+      "review": {
+        "tagRationale": "线段两侧余量相等把 AB 的中点与 MN 的中点对应起来，以点差或根和求斜率。",
+        "priority": "中点条件给出弦方向，需验证两交点都在第一象限。"
+      },
+      "reference": {
+        "answerText": "\\(x+\\sqrt2y-2\\sqrt2=0\\)"
+      }
+    },
+    {
+      "id": "CCQ-060",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "MULTIPLE_CHOICE",
+      "title": "过轴外定点的抛物线交点与切点",
+      "stem": "已知 \\(O\\) 为坐标原点，点 \\(A(1,1)\\) 在抛物线 \\(C:\\ x^2=2py\\)（\\(p>0\\)） 上，过点 \\(B(0,-1)\\) 的直线交 \\(C\\) 于 \\(P\\)，\\(Q\\) 两点，则（\\quad）",
+      "knowledgeIds": [
+        "C401",
+        "C301",
+        "C502"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-03",
+        "CC-05"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年新高考I卷 第11题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年新高考I卷",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_1.tex#L193-L201",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_1.tex#L202-L209"
+      },
+      "review": {
+        "tagRationale": "用给定点定参数，先查重根的切线，再由判别式和根积判断两交点构成的量。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(C\\) 的准线为 \\(y=-1\\)"
+        },
+        {
+          "id": "B",
+          "text": "直线 \\(AB\\) 与 \\(C\\) 相切"
+        },
+        {
+          "id": "C",
+          "text": "\\(|OP|\\cdot |OQ|>|OA|^2\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(|BP|\\cdot |BQ|>|BA|^2\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "BCD"
+      }
+    },
+    {
+      "id": "CCQ-061",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "由等边焦点三角形缩短周长计算",
+      "stem": "已知椭圆 \\(C:\\ \\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)），\\(C\\) 的上顶点为 \\(A\\)，两个焦点为 \\(F_1\\)，\\(F_2\\)，离心率为 \\(\\frac12\\). 过 \\(F_1\\) 且垂直于 \\(AF_2\\) 的直线与 \\(C\\) 交于 \\(D\\)，\\(E\\) 两点，\\(|DE|=6\\)，则 \\(\\triangle ADE\\) 的周长是\\fillinblank{}.",
+      "knowledgeIds": [
+        "C103",
+        "C402",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-01",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年新高考I卷 第16题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年新高考I卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_1.tex#L268-L270",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_1.tex#L271-L278"
+      },
+      "review": {
+        "tagRationale": "过焦点的垂线恰是上顶点到另一焦点线段的中垂线，替换两条边，再用焦点距离和与弦长求周长。"
+      },
+      "reference": {
+        "answerText": "\\(13\\)"
+      }
+    },
+    {
+      "id": "CCQ-062",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "双曲线弦端连到定点的斜率和为零",
+      "stem": "已知点 \\(A(2,1)\\) 在双曲线 \\(C:\\ \\frac{x^2}{a^2}-\\frac{y^2}{a^2-1}=1\\)（\\(a>1\\)） 上，直线 \\(l\\) 交 \\(C\\) 于 \\(P\\)，\\(Q\\) 两点，直线 \\(AP\\)，\\(AQ\\) 的斜率之和为 \\(0\\).\n\n\\begin{enumerate}\n\\item 求 \\(l\\) 的斜率；\n\n\\item 若 \\(\\tan \\angle PAQ=2\\sqrt2\\)，求 \\(\\triangle PAQ\\) 的面积.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C404",
+        "C402",
+        "C201"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年新高考I卷 第21题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年新高考I卷",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_1.tex#L479-L487",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/new_gaokao_paper_1.tex#L488-L517"
+      },
+      "review": {
+        "tagRationale": "把两交点坐标代入斜率和，利用点在双曲线上把比值消去，再由夹角条件求面积。"
+      }
+    },
+    {
+      "id": "CCQ-063",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "双曲线右支上一对点的内积恒正",
+      "stem": "已知双曲线 \\(\\dfrac{x^2}{a^2}-y^2=1\\)，其中 \\(a>0\\)，双曲线右支上有任意两点 \\(P_1(x_1,y_1)\\)，\\(P_2(x_2,y_2)\\)，满足 \\(x_1x_2-y_1y_2>0\\) 恒成立，则 \\(a\\) 的取值范围是\\fillinblank{}.",
+      "knowledgeIds": [
+        "C502",
+        "C203"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-02"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年上海卷（春） 第11题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年上海卷（春）",
+        "number": 11,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/shanghai_spring.tex#L134-L136",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/shanghai_spring.tex#L137-L147"
+      },
+      "review": {
+        "tagRationale": "比较右支纵横坐标之比和渐近线界，检查参数的等号和取反例的可能性。"
+      },
+      "reference": {
+        "answerText": "\\(a\\ge1\\)"
+      }
+    },
+    {
+      "id": "CCQ-064",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "抛物线准线给出双曲线焦点",
+      "stem": "已知双曲线 \\(\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>1\\)）的左，右焦点分别为 \\(F_1\\)，\\(F_2\\)，抛物线 \\(y^2=4\\sqrt{5}x\\) 的准线经过 \\(F_1\\)，且与双曲线的一条渐近线交于点 \\(A\\). 若 \\(\\angle F_1F_2A=\\dfrac{\\pi}{4}\\)，则双曲线的方程为（\\quad）",
+      "knowledgeIds": [
+        "C203",
+        "C201",
+        "C302"
+      ],
+      "unitIds": [
+        "CC-02",
+        "CC-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年天津卷 第7题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年天津卷",
+        "number": 7,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/tianjin.tex#L130-L138",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/tianjin.tex#L139-L152"
+      },
+      "review": {
+        "tagRationale": "把抛物线准线位置换为 −c，倾斜角给出渐近线交点高度，联立筛去不符合虚半轴限制的根。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\dfrac{x^2}{16}-\\dfrac{y^2}{4}=1\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\dfrac{x^2}{4}-\\dfrac{y^2}{16}=1\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(\\dfrac{x^2}{4}-y^2=1\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(x^2-\\dfrac{y^2}{4}=1\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "D"
+      }
+    },
+    {
+      "id": "CCQ-065",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "与椭圆相切且满足等距的点线关系",
+      "stem": "椭圆 \\(\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的右焦点为 \\(F\\)，右顶点为 \\(A\\)，上顶点为 \\(B\\)，且满足 \\(\\dfrac{|BF|}{|AB|}=\\dfrac{\\sqrt{3}}{2}\\).\n\n\\begin{enumerate}\n\\item 求椭圆的离心率 \\(e\\)；\n\\item 直线 \\(l\\) 与椭圆有唯一公共点 \\(M\\)，与 \\(y\\) 轴相交于 \\(N\\)（\\(N\\) 异于 \\(M\\)）. 记 \\(O\\) 为坐标原点，若 \\(|OM|=|ON|\\)，且 \\(\\triangle OMN\\) 的面积为 \\(\\sqrt{3}\\)，求椭圆的标准方程.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C401",
+        "C402",
+        "C102"
+      ],
+      "unitIds": [
+        "CC-04",
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2022年天津卷 第19题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年天津卷",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/tianjin.tex#L494-L501",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/tianjin.tex#L502-L522"
+      },
+      "review": {
+        "tagRationale": "先由两条线段长度比求离心率。切点条件与 OM、ON 等距共同约束直线，再由面积定尺度。"
+      }
+    },
+    {
+      "id": "CCQ-066",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "椭圆上一点的最远距与投影截距最短值",
+      "stem": "如图，已知椭圆 \\(\\frac{x^2}{12}+y^2=1\\). 设 \\(A\\)，\\(B\\) 是椭圆上异于 \\(P(0,1)\\) 的两点，且点 \\(Q\\left(0,\\frac12\\right)\\) 在线段 \\(AB\\) 上，直线 \\(PA\\)，\\(PB\\) 分别交直线 \\(y=-\\frac12x+3\\) 于 \\(C\\)，\\(D\\) 两点.\n\n\\begin{enumerate}\n\\item 求点 \\(P\\) 到椭圆上点的距离的最大值；\n\n\\item 求 \\(|CD|\\) 的最小值.\n\\end{enumerate}\n\n\\texfigure[max width=0.40\\textwidth]{img_repaint/2022/zhejiang/q21_fig1.tex}",
+      "knowledgeIds": [
+        "C502",
+        "C402",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-04"
+      ],
+      "figures": [
+        {
+          "id": "ccq-066-figure-1-v1",
+          "file": "figures/ccq-066-figure-1-v1.png",
+          "width": 876,
+          "height": 496,
+          "sha256": "12c7eacdeb79e6368fe4b7cec0a71e01ab1c6efdb2bebb4abe1b2669cf6c895b",
+          "alt": "2022年浙江卷 第21题配图",
+          "caption": "题图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2022/zhejiang/q21_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2022年浙江卷 第21题",
+      "source": {
+        "year": 2022,
+        "paper": "2022年浙江卷",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/zhejiang.tex#L341-L351",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2022/zhejiang.tex#L352-L358"
+      },
+      "review": {
+        "tagRationale": "先对单点距离平方法配方。再把 C、D 坐标差化成动弦斜率的函数并处理平行的排除值。"
+      }
+    },
+    {
+      "id": "CCQ-067",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "两组观测站的距离差定位",
+      "stem": "团队在 \\(O\\) 点西侧，东侧 \\(20\\) 千米处设有 \\(A\\)，\\(B\\) 两站点，测量一点 \\(P\\) 满足 \\(|PA|-|PB|=20\\) 千米. 以 \\(O\\) 为原点，东侧为 \\(x\\) 轴正半轴，北侧为 \\(y\\) 轴正半轴建立平面直角坐标系，\\(P\\) 在北偏东 \\(60^\\circ\\) 处.\n\\begin{enumerate}\n\\item 求双曲线标准方程和 \\(P\\) 点坐标；\n\\item 又在南侧，北侧 \\(15\\) 千米处设 \\(C\\)，\\(D\\) 两站点，若 \\(|QA|-|QB|=30\\) 千米，\\(|QC|-|QD|=10\\) 千米，求 \\(|OQ|\\) 和 \\(Q\\) 点位置.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C201",
+        "C503"
+      ],
+      "unitIds": [
+        "CC-02",
+        "CC-05"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年上海卷（春） 第19题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年上海卷（春）",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/shanghai_spring.tex#L239-L245",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/shanghai_spring.tex#L246-L249"
+      },
+      "review": {
+        "tagRationale": "两站距离差确定双曲线及分支。从已知方位或两条不同朝向的双曲线求目标坐标。"
+      }
+    },
+    {
+      "id": "CCQ-068",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "抛物线准线截出双曲线弦与渐近线段",
+      "stem": "已知双曲线 \\( \\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1 \\)（\\(a>0\\)，\\(b>0\\)） 的右焦点与抛物线 \\( y^2=2px \\)（\\(p>0\\)） 的焦点重合，抛物线的准线交双曲线于 \\(A\\)，\\(B\\) 两点，交双曲线的渐近线于 \\(C\\)，\\(D\\) 两点，若 \\( |CD|=\\sqrt2\\,|AB| \\)，则双曲线的离心率为（\\quad）",
+      "knowledgeIds": [
+        "C203",
+        "C202",
+        "C302"
+      ],
+      "unitIds": [
+        "CC-02",
+        "CC-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2021年天津卷 第8题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年天津卷",
+        "number": 8,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/tianjin.tex#L121-L129",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/tianjin.tex#L130-L135"
+      },
+      "review": {
+        "tagRationale": "用公共焦点把准线写为 x=−c，再分别求准线上的曲线交点和渐近线交点，比较长度。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\sqrt2\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\sqrt3\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(2\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(3\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "A"
+      }
+    },
+    {
+      "id": "CCQ-069",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "FILL_BLANK",
+      "title": "过椭圆焦点的圆切线与焦点上方交点",
+      "stem": "已知椭圆 \\(\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)），焦点为\n\\(F_1(-c,0)\\)，\\(F_2(c,0)\\)（\\(c>0\\)）.\n若过 \\(F_1\\) 的直线和圆\n\\((x-\\frac{c}{2})^2+y^2=c^2\\) 相切，与椭圆在第一象限交于点 \\(P\\)，且 \\(PF_2\\perp x\\) 轴，\n则该直线斜率为 \\(\\fillinblank{}\\)，椭圆的离心率为 \\(\\fillinblank{}\\).\n\n\\texfigure[max width=5cm]{img_repaint/2021/zhejiang/q16_fig1.tex}",
+      "knowledgeIds": [
+        "C102",
+        "C401",
+        "C103"
+      ],
+      "unitIds": [
+        "CC-01",
+        "CC-04"
+      ],
+      "figures": [
+        {
+          "id": "ccq-069-figure-1-v1",
+          "file": "figures/ccq-069-figure-1-v1.png",
+          "width": 361,
+          "height": 289,
+          "sha256": "d19b9dfe37ce51cdebd4ad88dc72cc64a63e01724aa8f10b872d1441ee9d93b3",
+          "alt": "2021年浙江卷 第16题配图",
+          "caption": "题图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2021/zhejiang/q16_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2021年浙江卷 第16题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年浙江卷",
+        "number": 16,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/zhejiang.tex#L317-L325",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/zhejiang.tex#L326-L337"
+      },
+      "review": {
+        "tagRationale": "圆心到切线距离给出斜率，比对椭圆过焦点的竖直半弦和交点坐标求离心率。"
+      },
+      "reference": {
+        "answerText": "\\(\\dfrac{2\\sqrt{5}}{5}\\)，\\(\\dfrac{\\sqrt{5}}{5}\\)"
+      }
+    },
+    {
+      "id": "CCQ-070",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "焦点弦构造中另一条直线的截距范围",
+      "stem": "如图，已知 \\(F\\) 是抛物线 \\(y^2=2px\\)（\\(p>0\\)）的焦点，\\(M\\) 为该抛物线准线与 \\(x\\) 轴交点，且 \\(|MF|=2\\).\n\n\\begin{enumerate}\n\\item 求抛物线方程；\n\n\\item 设过 \\(F\\) 的直线交抛物线于 \\(A\\)，\\(B\\)，斜率为 \\(2\\) 的直线 \\(l\\) 与直线 \\(MA\\)，\\(MB\\)，\\(AB\\)，\\(x\\) 轴依次交于 \\(P\\)，\\(Q\\)，\\(R\\)，\\(N\\)，且 \\(|RN|^2=|PN|\\cdot|QN|\\)，求直线 \\(l\\) 在 \\(x\\) 轴上的截距的范围.\n\\end{enumerate}\n\n\\texfigure[max width=6.0cm]{img_repaint/2021/zhejiang/q21_fig1.tex}",
+      "knowledgeIds": [
+        "C502",
+        "C303",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-03",
+        "CC-04"
+      ],
+      "figures": [
+        {
+          "id": "ccq-070-figure-1-v1",
+          "file": "figures/ccq-070-figure-1-v1.png",
+          "width": 644,
+          "height": 1029,
+          "sha256": "bcb2f6a40fdc08f9f1b3c03dd11a7c9b9294df19e307c899db691c3c784b2779",
+          "alt": "2021年浙江卷 第21题配图",
+          "caption": "题图",
+          "sourceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/img/2021/zhejiang/q21_fig1.png",
+          "preparation": "固定版源 PNG"
+        }
+      ],
+      "sourceLabel": "2021年浙江卷 第21题",
+      "source": {
+        "year": 2021,
+        "paper": "2021年浙江卷",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/zhejiang.tex#L446-L456",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2021/zhejiang.tex#L457-L482"
+      },
+      "review": {
+        "tagRationale": "用焦点弦端点参数乘积表示各条连线，把距离等式化成截距条件并核对垂直和平行情形。"
+      }
+    },
+    {
+      "id": "CCQ-071",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "由横截线端点的垂直条件确定抛物线",
+      "stem": "设 \\(O\\) 为坐标原点，直线 \\(x=2\\) 与抛物线 \\(C:y^2=2px\\)（\\(p>0\\)）交于 \\(D\\)，\\(E\\) 两点，若 \\(OD\\perp OE\\)，则 \\(C\\) 的焦点坐标为（\\quad）",
+      "knowledgeIds": [
+        "C301",
+        "C302",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-03",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年全国III卷（理） 第5题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年全国III卷（理）",
+        "number": 5,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_3_science.tex#L113-L121",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_3_science.tex#L122-L140"
+      },
+      "review": {
+        "tagRationale": "两交点纵坐标相反，使用原点出发的两向量数量积确定曲线参数，再读焦点。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(\\left( \\dfrac{1}{4},0 \\right)\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\left( \\dfrac{1}{2},0 \\right)\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\((1,0)\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\((2,0)\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "CCQ-072",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "渐近线围成面积时的最小焦距",
+      "stem": "设 \\(O\\) 为坐标原点，直线 \\(x=a\\) 与双曲线 \\(C:\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(\\ b>0\\)）的两条渐近线分别交于 \\(D\\)，\\(E\\) 两点. 若 \\(\\triangle ODE\\) 的面积为 \\(8\\)，则 \\(C\\) 的焦距的最小值为（\\quad）",
+      "knowledgeIds": [
+        "C502",
+        "C203",
+        "C402"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-02",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年全国II卷（文） 第9题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年全国II卷（文）",
+        "number": 9,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_2_liberal.tex#L158-L166",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_2_liberal.tex#L167-L174"
+      },
+      "review": {
+        "tagRationale": "由 x=a 截渐近线得到三角形面积 ab。固定乘积后最小化 a²+b²，并核对等号可达。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "\\(4\\)"
+        },
+        {
+          "id": "B",
+          "text": "\\(8\\)"
+        },
+        {
+          "id": "C",
+          "text": "\\(16\\)"
+        },
+        {
+          "id": "D",
+          "text": "\\(32\\)"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "CCQ-073",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "共焦椭圆与抛物线的弦长比",
+      "stem": "已知椭圆 \\(C_1:\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的右焦点 \\(F\\) 与抛物线 \\(C_2\\) 的焦点重合，\\(C_1\\) 的中心与 \\(C_2\\) 的顶点重合，过 \\(F\\) 且与 \\(x\\) 轴垂直的直线交 \\(C_1\\) 于 \\(A\\)，\\(B\\) 两点，交 \\(C_2\\) 于 \\(C\\)，\\(D\\) 两点，且 \\(|CD|=\\dfrac{4}{3}|AB|\\).\n\n\\begin{enumerate}\n\\item 求 \\(C_1\\) 的离心率；\n\\item 设 \\(M\\) 是 \\(C_1\\) 与 \\(C_2\\) 的公共点. 若 \\(|MF|=5\\)，求 \\(C_1\\) 与 \\(C_2\\) 的标准方程.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C102",
+        "C303",
+        "C301"
+      ],
+      "unitIds": [
+        "CC-01",
+        "CC-03"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年全国II卷（理） 第19题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年全国II卷（理）",
+        "number": 19,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_2_science.tex#L263-L270",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_2_science.tex#L271-L277"
+      },
+      "review": {
+        "tagRationale": "将共同焦点处的竖直弦写成半轴关系。末问由公共点的焦半径定位其横坐标，再定曲线尺度。"
+      }
+    },
+    {
+      "id": "CCQ-074",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "过椭圆两端点的连线构造出定点",
+      "stem": "已知 \\(A\\)，\\(B\\) 分别为椭圆 \\(E:\\dfrac{x^2}{a^2}+y^2=1\\)（\\(a>1\\)）的左，右顶点，\\(G\\) 为 \\(E\\) 的上顶点，\\(\\overrightarrow{AG}\\cdot \\overrightarrow{GB}=8\\). \\(P\\) 为直线 \\(x=6\\) 上的动点，\\(PA\\) 与 \\(E\\) 的另一交点为 \\(C\\)，\\(PB\\) 与 \\(E\\) 的另一交点为 \\(D\\).\n\n\\begin{enumerate}\n\\item 求 \\(E\\) 的方程；\n\n\\item 证明：直线 \\(CD\\) 过定点.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C501",
+        "C101"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年全国I卷（理） 第20题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年全国I卷（理）",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_1_science.tex#L331-L339",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/national_paper_1_science.tex#L340-L369"
+      },
+      "review": {
+        "tagRationale": "先用三个顶点的向量关系定长轴。设直线上动点坐标，求两条割线剩余的交点，证明连接线恒过一点。"
+      }
+    },
+    {
+      "id": "CCQ-075",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "以椭圆弦为固定底的最大面积",
+      "stem": "已知椭圆 \\(C:\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)）过点 \\(M(2,3)\\)，点 \\(A\\) 为其左顶点，且 \\(AM\\) 的斜率为 \\(\\dfrac12\\).\n\n\\begin{enumerate}\n\\item 求 \\(C\\) 的方程；\n\\item 点 \\(N\\) 为椭圆上任意一点，求 \\(\\triangle AMN\\) 的面积的最大值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C502",
+        "C402",
+        "C101"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-04",
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年新高考II卷 第21题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年新高考II卷",
+        "number": 21,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/new_gaokao_paper_2.tex#L343-L350",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/new_gaokao_paper_2.tex#L351-L357"
+      },
+      "review": {
+        "tagRationale": "由已知弦斜率和点确定椭圆。将面积最大等价为到固定直线的距离最大，求值并给出取等点。"
+      }
+    },
+    {
+      "id": "CCQ-076",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "垂足到某一定点的恒定距离",
+      "stem": "已知椭圆 \\(C:\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的离心率为 \\(\\dfrac{\\sqrt{2}}{2}\\)，且过点 \\(A\\left( 2,1 \\right)\\).\n\n\\begin{enumerate}\n\\item 求 \\(C\\) 的方程；\n\\item 点 \\(M\\)，\\(N\\) 在 \\(C\\) 上，且 \\(AM\\perp AN\\)，\\(AD\\perp MN\\)，\\(D\\) 为垂足. 证明：存在定点 \\(Q\\)，使得 \\(|DQ|\\) 为定值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C501",
+        "C404",
+        "C503"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年新高考I卷 第22题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年新高考I卷",
+        "number": 22,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/new_gaokao_paper_1.tex#L350-L357",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/new_gaokao_paper_1.tex#L358-L364"
+      },
+      "review": {
+        "tagRationale": "用两弦垂直和韦达关系约束第三条线，再把垂足坐标方程整理成固定圆的形式。"
+      }
+    },
+    {
+      "id": "CCQ-077",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "SINGLE_CHOICE",
+      "title": "椭圆上的横弦和纵弦等长时的轨迹",
+      "stem": "已知椭圆 \\(\\dfrac{x^2}{2}+y^2=1\\)，作垂直于 \\(x\\) 轴的垂线交椭圆于 \\(A\\)，\\(B\\) 两点，作垂直于 \\(y\\) 轴的垂线交椭圆于 \\(C\\)，\\(D\\) 两点，且 \\(AB=CD\\)，两垂线相交于点 \\(P\\)，则点 \\(P\\) 的轨迹是（\\quad）.",
+      "knowledgeIds": [
+        "C503",
+        "C402"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年上海卷（春） 第15题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年上海卷（春）",
+        "number": 15,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/shanghai_spring.tex#L186-L190",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/shanghai_spring.tex#L191-L201"
+      },
+      "review": {
+        "tagRationale": "用两条弦的根差写弦长平方，令其相等后消元，另核对两条割线必须实际相交。"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "椭圆"
+        },
+        {
+          "id": "B",
+          "text": "双曲线"
+        },
+        {
+          "id": "C",
+          "text": "圆"
+        },
+        {
+          "id": "D",
+          "text": "抛物线"
+        }
+      ],
+      "reference": {
+        "answerText": "B"
+      }
+    },
+    {
+      "id": "CCQ-078",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "抛物线两条割线交纵线所得的坐标积",
+      "stem": "已知抛物线 \\(y^2=x\\) 上的动点 \\(M(x_0,y_0)\\)，过 \\(M\\) 分别作两条直线交抛物线于 \\(P\\)，\\(Q\\) 两点，交直线 \\(x=t\\) 于 \\(A\\)，\\(B\\) 两点.\n\\begin{enumerate}\n\\item 若点 \\(M\\) 纵坐标为 \\(\\sqrt{2}\\)，求 \\(M\\) 与焦点的距离；\n\\item 若 \\(t=-1\\)，\\(P(1,1)\\)，\\(Q(1,-1)\\)，求证：\\(y_A\\cdot y_B\\) 为常数；\n\\item 是否存在 \\(t\\)，使得 \\(y_A\\cdot y_B=1\\) 且 \\(y_P\\cdot y_Q\\) 为常数？若存在，求出 \\(t\\) 的所有可能值；若不存在，请说明理由.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C501",
+        "C302",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-03",
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年上海卷（春） 第20题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年上海卷（春）",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/shanghai_spring.tex#L290-L297",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/shanghai_spring.tex#L298-L313"
+      },
+      "review": {
+        "tagRationale": "由抛物线参数给出各割线截得的纵坐标，再消去动点参数求使乘积恒定的纵线。"
+      }
+    },
+    {
+      "id": "CCQ-079",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "椭圆投影截点的距离比恒定",
+      "stem": "已知椭圆 \\(C:\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\) 过点 \\(A(-2,-1)\\)，且 \\(a=2b\\).\n\n\\begin{enumerate}\n    \\item 求椭圆 \\(C\\) 的方程；\n    \\item 过点 \\(B(-4,0)\\) 的直线 \\(l\\) 交椭圆 \\(C\\) 于点 \\(M\\)，\\(N\\)，直线 \\(MA\\)，\\(NA\\) 分别交直线 \\(x=-4\\) 于点 \\(P\\)，\\(Q\\). 求 \\(\\left|\\dfrac{PB}{BQ}\\right|\\) 的值.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C501",
+        "C404",
+        "C101"
+      ],
+      "unitIds": [
+        "CC-05",
+        "CC-04",
+        "CC-01"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年北京卷 第20题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年北京卷",
+        "number": 20,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/beijing.tex#L314-L321",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/beijing.tex#L322-L333"
+      },
+      "review": {
+        "tagRationale": "由轴长比例和已知点定方程，用根关系把两截点之比化成固定值。"
+      }
+    },
+    {
+      "id": "CCQ-080",
+      "version": 1,
+      "publicationStatus": "DRAFT",
+      "subject": "MATH",
+      "topicId": "conic-sections",
+      "type": "COMPREHENSIVE",
+      "title": "弦中点同时为圆切点",
+      "stem": "已知椭圆 \\(\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的一个顶点为 \\(A(0,-3)\\)，右焦点为 \\(F\\)，且 \\(|OA|=|OF|\\)，其中 \\(O\\) 为原点.\n\n\\begin{enumerate}\n\\item 求椭圆方程；\n\\item 已知点 \\(C\\) 满足 \\(3\\overrightarrow{OC}=\\overrightarrow{OF}\\)，点 \\(B\\) 在椭圆上（\\(B\\) 异于椭圆的顶点），直线 \\(AB\\) 与以 \\(C\\) 为圆心的圆相切于点 \\(P\\)，且 \\(P\\) 为线段 \\(AB\\) 的中点. 求直线 \\(AB\\) 的方程.\n\\end{enumerate}",
+      "knowledgeIds": [
+        "C403",
+        "C401",
+        "C404"
+      ],
+      "unitIds": [
+        "CC-04"
+      ],
+      "figures": [],
+      "sourceLabel": "2020年天津卷 第18题",
+      "source": {
+        "year": 2020,
+        "paper": "2020年天津卷",
+        "number": 18,
+        "questionUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/tianjin.tex#L450-L457",
+        "referenceUrl": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation/blob/eb6a0f156948155093f0cc2e5344e03bbb764856/content/2020/tianjin.tex#L458-L494"
+      },
+      "review": {
+        "tagRationale": "用给定顶点和焦点定椭圆。弦中点坐标与圆心的连线垂直弦，联立点差关系确定弦所在直线。"
+      }
+    }
+  ]
+}

@@ -2,7 +2,18 @@ import 'server-only';
 import { listKnowledgeUnits } from '@/server/catalog/service';
 import directory from './geometry-directory.json' with { type: 'json' };
 
-export async function candidateScopes() {
+import type { Subject } from '@/shared/contracts';
+import { listKnowledgeDetails } from '@/server/catalog/service';
+
+export async function candidateScopes(subject: Subject = 'MATH') {
+  if (subject === 'PHYSICS') {
+    const units = await listKnowledgeDetails(subject);
+    return units.map((unit) => ({
+      id: unit.id,
+      title: unit.title,
+      points: unit.sections.map((point) => ({ id: point.id, title: point.title, preview: false })),
+    }));
+  }
   const published = await listKnowledgeUnits();
   const releasedIds = new Set(published.flatMap((unit) => unit.knowledgeIds));
   const units = directory.map((unit) => ({

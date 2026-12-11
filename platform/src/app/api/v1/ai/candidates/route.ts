@@ -1,7 +1,8 @@
 import type { NextRequest } from 'next/server';
 import { candidateScopes } from '@/server/ai/scope';
 import { generateCandidate } from '@/server/ai/learning';
-import { success } from '@/server/http';
+import { isSubject } from '@/shared/subjects';
+import { ApiError, success } from '@/server/http';
 import { practiceResponse, readJson } from '@/server/practice/request';
 
 export async function POST(request: NextRequest) {
@@ -11,5 +12,9 @@ export async function POST(request: NextRequest) {
 }
 
 export async function GET(request: NextRequest) {
-  return practiceResponse(request, async () => success(await candidateScopes()));
+  return practiceResponse(request, async () => {
+    const subject = request.nextUrl.searchParams.get('subject') ?? 'MATH';
+    if (!isSubject(subject)) throw new ApiError('VALIDATION_ERROR', 400, '学科无效。');
+    return success(await candidateScopes(subject));
+  });
 }

@@ -6,6 +6,8 @@ import { requestKnowledgeTags } from '@/shared/api/knowledge-tags';
 import { useResource } from '@/shared/api/use-resource';
 import { difficultyLabels, MathText, PageHead, questionTypeLabels } from '@/shared/ui/common';
 import Image from 'next/image';
+import { FigureCrop } from '@/shared/ui/figure-crop';
+import { useSearchParams } from 'next/navigation';
 import { candidateDiagramPhoto, type CandidateDiagram } from '@/shared/candidate-diagram';
 import { DiagramRedraw } from '@/shared/ui/diagram-redraw';
 
@@ -38,12 +40,13 @@ interface SolutionDraft {
 }
 
 export function CandidateReview() {
+  const subject = useSearchParams().get('subject') === 'PHYSICS' ? 'PHYSICS' : 'MATH';
   const load = useCallback(
     (signal: AbortSignal) =>
       request<
         { id: string; title: string; points: { id: string; title: string; preview: boolean }[] }[]
-      >('/api/v1', '/ai/candidates', { signal }),
-    [],
+      >('/api/v1', '/ai/candidates?subject=' + subject, { signal }),
+    [subject],
   );
   const units = useResource(load);
   const loadPermission = useCallback(
@@ -160,12 +163,15 @@ export function CandidateReview() {
     setSolutionError('');
   }
 
-  async function classify(stem: string, fields: string[]) {
-    const result = await requestKnowledgeTags(stem, fields);
-    setTagIds(result.tags.map((tag) => tag.id));
-    setTagReasons(result.tags);
-    setChecked(false);
-  }
+  const classify = useCallback(
+    async (stem: string, fields: string[]) => {
+      const result = await requestKnowledgeTags(stem, fields, undefined, subject);
+      setTagIds(result.tags.map((tag) => tag.id));
+      setTagReasons(result.tags);
+      setChecked(false);
+    },
+    [subject],
+  );
   useEffect(() => {
     let cancelled = false;
     // Import browser storage after hydration; Strict Mode's discarded mount must not consume it.
@@ -173,9 +179,12 @@ export function CandidateReview() {
       if (cancelled) return;
       const raw = sessionStorage.getItem('zhixu-upload-review');
       if (!raw) return;
-      sessionStorage.removeItem('zhixu-upload-review');
+
       try {
         const problem = JSON.parse(raw);
+        if ((problem.subject ?? 'MATH') !== subject)
+          throw new Error('学科不匹配，请从对应学科学题入口重新进入。');
+        sessionStorage.removeItem('zhixu-upload-review');
         setCandidate({
           photo: problem.photo,
           origin: 'UPLOAD',
@@ -204,7 +213,7 @@ export function CandidateReview() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [classify, subject]);
   async function generate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
@@ -312,7 +321,7 @@ export function CandidateReview() {
           </p>
         </form>
       )}
-      <form className="panel" onSubmit={generate}>
+      <form className="panel" onSubmit={generate} hidden={subject === 'PHYSICS'}>
         {units.loading && <p role="status">正在加载知识目录…</p>}
         {units.error && (
           <button type="button" className="btn" onClick={units.retry}>
@@ -420,7 +429,7 @@ export function CandidateReview() {
               style={{ objectFit: 'contain', maxWidth: '100%' }}
             />
           )}
-          {!published && (
+          {!published && subject === 'MATH' && (
             <DiagramRedraw
               key={candidate.stem}
               text={candidate.stem}
@@ -447,6 +456,31 @@ export function CandidateReview() {
                     }
                   : undefined
               }
+            />
+          )}
+          {!published && subject === 'PHYSICS' && (candidate.originalPhoto ?? candidate.photo) && (
+            <FigureCrop
+              photo={(candidate.originalPhoto ?? candidate.photo)!}
+              disabled={busy}
+              onApply={(photo) => {
+                setCandidate({
+                  ...candidate,
+                  originalPhoto: candidate.originalPhoto ?? candidate.photo,
+                  photo,
+                  diagram: null,
+                });
+                setChecked(false);
+                requestId.current = null;
+              }}
+              onRestore={() => {
+                setCandidate({
+                  ...candidate,
+                  photo: candidate.originalPhoto ?? candidate.photo,
+                  diagram: null,
+                });
+                setChecked(false);
+                requestId.current = null;
+              }}
             />
           )}
           {candidate.originalPhoto && candidate.originalPhoto !== candidate.photo && (

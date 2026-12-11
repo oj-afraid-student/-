@@ -1,4 +1,5 @@
 'use client';
+import { FigureCrop } from '@/shared/ui/figure-crop';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -47,6 +48,7 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
     [busy, setBusy] = useState(false),
     [error, setError] = useState('');
   const pending = useRef<AbortController | null>(null);
+  const [croppedPhoto, setCroppedPhoto] = useState(restored?.croppedPhoto ?? '');
   const [redrawn, setRedrawn] = useState<{ diagram: CandidateDiagram; photo: string } | null>(
     restored?.redrawn ?? null,
   );
@@ -80,6 +82,7 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
         followup,
         guidance,
         redrawn,
+        croppedPhoto,
         knowledge,
         anchorTop: anchor?.getBoundingClientRect().top,
       },
@@ -101,6 +104,7 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
       setPhoto(await preparePhoto(file));
       setPhotoName(file.name);
       setRedrawn(null);
+      setCroppedPhoto('');
       setProblem(null);
       setConfirmed(false);
       setGuidance(null);
@@ -128,6 +132,7 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
         });
         setProblem(result);
         setRedrawn(null);
+        setCroppedPhoto('');
         setConfirmed(false);
         setSelected(0);
         setAnswers({});
@@ -162,6 +167,7 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
   }
   function edit(next: StudyProblem) {
     setRedrawn(null);
+    setCroppedPhoto('');
     setProblem(next);
     setConfirmed(false);
     setGuidance(null);
@@ -487,7 +493,16 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
               onRestore={photo ? () => setRedrawn(null) : undefined}
             />
           )}
-          {!physics && problem && confirmed && (
+          {physics && problem && confirmed && photo && (
+            <FigureCrop
+              photo={photo}
+              disabled={busy}
+              onApply={setCroppedPhoto}
+              onRestore={() => setCroppedPhoto('')}
+            />
+          )}
+          {croppedPhoto && <p role="status">已应用截取的原题图，将随题目进入复核。</p>}
+          {problem && confirmed && (
             <button
               type="button"
               className="btn"
@@ -497,12 +512,13 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
                   'zhixu-upload-review',
                   JSON.stringify({
                     ...problem,
-                    photo: redrawn?.photo ?? (photo || undefined),
+                    subject,
+                    photo: (physics ? croppedPhoto : redrawn?.photo) || photo || undefined,
                     originalPhoto: photo || undefined,
                     editableDiagram: redrawn?.diagram,
                   }),
                 );
-                router.push('/practice/candidates');
+                router.push('/practice/candidates' + (physics ? '?subject=PHYSICS' : ''));
               }}
             >
               自动标注并进入题库复核

@@ -214,4 +214,43 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
   }
   const legacy = await getClassroomMemberProgress(teacher, classroom.id, user.id);
   assert.equal(legacy.progress.submissionCount, 3);
+  const { publishCandidate } = await import('../src/server/ai/publish.ts');
+  const { candidateScopes } = await import('../src/server/ai/scope.ts');
+  const scopes = await candidateScopes('PHYSICS');
+  const knowledgeId = scopes.flatMap((unit) => unit.points)[0].id;
+  const oldReviewers = process.env.ZHIXU_QUESTION_REVIEWER_IDS;
+  process.env.ZHIXU_QUESTION_REVIEWER_IDS = teacher.id;
+  try {
+    const input = {
+      requestId: '550e8400-e29b-41d4-a716-446655440000',
+      confirmed: true,
+      title: '上传动量题',
+      stem: '质量2 kg，速度3 m/s，求动量大小。',
+      fields: ['动量大小'],
+      answers: ['6'],
+      explanation: 'p=mv=6 kg·m/s。',
+      type: 'FILL_BLANK',
+      difficulty: 'BASIC',
+      knowledgeIds: [knowledgeId],
+      photo: 'data:image/jpeg;base64,/9j/AAAA',
+      origin: 'UPLOAD',
+    };
+    await assert.rejects(publishCandidate(user.id, input), { status: 403 });
+    const published = await publishCandidate(teacher.id, input);
+    assert.deepEqual(await publishCandidate(teacher.id, input), published);
+    const uploaded = await createPractice(user.id, {
+      mode: 'EXPLICIT',
+      subject: 'PHYSICS',
+      questionIds: [published.id],
+    });
+    assert.equal(uploaded.items[0].question.subject, 'PHYSICS');
+    assert.equal(uploaded.items[0].question.figures[0].src, input.photo);
+    await assert.rejects(
+      createPractice(user.id, { mode: 'EXPLICIT', subject: 'MATH', questionIds: [published.id] }),
+      { status: 404 },
+    );
+  } finally {
+    if (oldReviewers === undefined) delete process.env.ZHIXU_QUESTION_REVIEWER_IDS;
+    else process.env.ZHIXU_QUESTION_REVIEWER_IDS = oldReviewers;
+  }
 });

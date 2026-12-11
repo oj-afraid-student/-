@@ -16,6 +16,7 @@ interface StudyReturnDraft {
   text: string;
   photo: string;
   photoName: string;
+  croppedPhoto?: string;
   problem: StudyProblem;
   selectedQuestion: number;
   answers: Record<number, string>;

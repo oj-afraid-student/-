@@ -1,4 +1,5 @@
 import 'server-only';
+import { PHYSICS_HINT_TEMPLATE } from './physics-hint-template';
 import { candidateScopes } from './scope';
 import { ApiError } from '@/server/http';
 import { getPractice } from '@/server/practice/service';
@@ -67,7 +68,8 @@ export async function requestHint(userId: string, id: string, value: unknown) {
       images.push({ type: 'image_url', image_url: { url: figure.src } });
       continue;
     }
-    if (!/^\/geometry\/[a-z0-9][a-z0-9._-]*\.(png|jpg|jpeg|webp)$/i.test(figure.src)) continue;
+    if (!/^\/(?:geometry|physics)\/[a-z0-9][a-z0-9._-]*\.(png|jpg|jpeg|webp)$/i.test(figure.src))
+      continue;
     const bytes = await readFile(path.join(process.cwd(), 'public', figure.src.slice(1)));
     if (bytes.length > 900000) continue;
     const mime = /\.png$/i.test(figure.src) ? 'png' : /\.webp$/i.test(figure.src) ? 'webp' : 'jpeg';
@@ -77,7 +79,7 @@ export async function requestHint(userId: string, id: string, value: unknown) {
     });
   }
   const output = await modelJson(
-    HINT_TEMPLATE +
+    (item.question.subject === 'PHYSICS' ? PHYSICS_HINT_TEMPLATE : HINT_TEMPLATE) +
       (item.question.figures.length
         ? '\n本题有配图。仅引用能从标注或题干确认的条件，不能用视觉比例推断等长或垂直。图中条件不清时请学生核对。'
         : ''),

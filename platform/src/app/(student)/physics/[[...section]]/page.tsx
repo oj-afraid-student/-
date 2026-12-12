@@ -10,7 +10,7 @@ import { PracticeBuilder } from '@/features/practice/practice-builder';
 import { PracticeView } from '@/features/practice/practice-view';
 import { ResultView } from '@/features/practice/result-view';
 import { ProgressView } from '@/features/progress/progress-view';
-import { EmptyState, PageHead } from '@/shared/ui/common';
+import { PhysicsLabEntry } from '@/features/physics/physics-lab-entry';
 
 export default async function PhysicsPage({
   params,
@@ -46,10 +46,8 @@ export default async function PhysicsPage({
     );
   }
   if (area !== 'geometry') notFound();
-  return (
-    <>
-      <PageHead title="物理实验室" description="高中物理 · 动量及其守恒定律" />
-      <EmptyState title="待加入">目前可在知识学习和自主练习中学习动量专题。</EmptyState>
-    </>
-  );
+  const query = await searchParams;
+  const task = typeof query.task === 'string' ? query.task : undefined;
+  const example = typeof query.example === 'string' ? query.example : undefined;
+  return <PhysicsLabEntry key={task ?? example ?? 'physics-studio'} task={task} example={example} />;
 }

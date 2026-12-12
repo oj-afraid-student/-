@@ -108,7 +108,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const learningPath = physics ? pathname.slice('/physics'.length) : pathname;
   const switchHref = physics ? '/learn' : '/physics/learn';
   const switchLabel = physics ? '返回数学学习' : '进入物理学习';
-  if (pathname === '/geometry' && !teacher) return <>{children}</>;
+  if ((pathname === '/geometry' || pathname === '/physics/geometry') && !teacher)
+    return <>{children}</>;
   const currentPath = learningPath.startsWith('/results')
     ? '/history'
     : learningPath.startsWith('/practice')
@@ -159,7 +160,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Icon name={item.icon} />
               <span>
                 {physics && item.href === '/geometry' ? '物理实验室' : item.text}
-                <small>{physics && item.href === '/geometry' ? '待加入' : item.hint}</small>
+                <small>
+                  {physics && item.href === '/geometry' ? '仿真 · 模板 · 动量可视化' : item.hint}
+                </small>
               </span>
             </Link>
           ))}

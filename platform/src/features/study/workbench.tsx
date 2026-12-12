@@ -23,6 +23,7 @@ import {
 } from './study-return';
 import './workbench.css';
 import { VisualizeButton } from '@/features/geometry/visualize-button';
+import { PhysicsVisualizeButton } from '@/features/physics/physics-visualize-button';
 import { DiagramRedraw } from '@/shared/ui/diagram-redraw';
 import type { CandidateDiagram } from '@/shared/candidate-diagram';
 export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
@@ -437,13 +438,15 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
                 给我一个下一步提示
               </button>
               {!confirmed && <p>先在左侧核对并确认题目。</p>}
-              {!physics && !guidance && (
+              {!guidance && (
                 <div>
                   <button className="btn" type="button" disabled>
-                    AI 可视化 · 前往几何实验室
+                    {physics ? 'AI 仿真可视化 · 前往物理实验室' : 'AI 可视化 · 前往几何实验室'}
                   </button>
                   <p className="field-hint">
-                    先核对题目并点击「给我一个下一步提示」，提示成功返回后即可进入本题的三维可视化。
+                    {physics
+                      ? '先核对题目并点击「给我一个下一步提示」，提示成功返回后即可进入本题的物理仿真实验室。'
+                      : '先核对题目并点击「给我一个下一步提示」，提示成功返回后即可进入本题的三维可视化。'}
                   </p>
                 </div>
               )}
@@ -451,7 +454,16 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
                 <div className="study-guidance" aria-live="polite">
                   <h3>下一步</h3>
                   <MathText>{guidance.hint}</MathText>
-                  {!physics && (
+                  {physics ? (
+                    <PhysicsVisualizeButton
+                      photo={photo || undefined}
+                      problem={problem}
+                      hint={guidance.hint}
+                      question={selected}
+                      progress={answers[selected] || ''}
+                      rememberStudy={rememberStudy}
+                    />
+                  ) : (
                     <VisualizeButton
                       photo={photo || undefined}
                       problem={problem}
@@ -472,7 +484,7 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
           )}
           <p className="field-hint">
             {physics
-              ? 'AI 提示可能出错，请结合原题核对。'
+              ? '物理仿真基于预设模板物体与力学引擎生成，支持接入本地 SAPIEN + Viser 三维视口；AI 提示可能出错，请结合原题核对。'
               : '三维探索按受支持模板生成，不支持的题目保留文字学习；AI 提示可能出错，请结合原题核对。'}
           </p>
           {!physics && problem && confirmed && (

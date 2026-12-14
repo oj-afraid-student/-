@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { readMathTopics } from './math-topic-content.mjs';
 
 const root = new URL('../../', import.meta.url);
 
-export function readContentRelease({ includePhysics = false } = {}) {
+export function readContentRelease({ includePhysics = false, includeMathTopics = false } = {}) {
   const release = JSON.parse(readFileSync(new URL('db/content-release.json', root), 'utf8'));
   function readReviewedFile(path) {
     const data = readFileSync(new URL(path, root));
@@ -45,6 +46,11 @@ export function readContentRelease({ includePhysics = false } = {}) {
     }
     units.push(...physics.units);
     bank.push(...physics.bank);
+  }
+  if (includeMathTopics) {
+    const math = readMathTopics(readReviewedFile);
+    units.push(...math.units);
+    bank.push(...math.bank);
   }
   return { units, bank, heldQuestionVersions };
 }

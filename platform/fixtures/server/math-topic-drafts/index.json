@@ -13,10 +13,7 @@
       "topicId": "solid-geometry",
       "title": "立体几何",
       "status": "PUBLISHED",
-      "sourceFiles": [
-        "../question-bank.json",
-        "../geometry-release.json"
-      ],
+      "sourceFiles": ["../question-bank.json", "../geometry-release.json"],
       "releaseManifest": "../../../db/content-release.json"
     },
     {

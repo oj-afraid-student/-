@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { errorMessage, request } from '@/shared/api/client';
 import { HINT_REQUEST_TIMEOUT_MS } from '@/shared/api/timeouts';
 import { MathText } from '@/shared/ui/common';
+import { mathTopicForUnits, SOLID_GEOMETRY } from '@/shared/math-topics';
 
 export function NextStepHint({
   practiceId,
@@ -76,7 +77,15 @@ export function NextStepHint({
           <div role="status">
             <MathText>{hint}</MathText>
           </div>
-          <VisualizeButton problem={visualProblem} hint={hint} progress={progress} />
+          {question.subject !== 'PHYSICS' &&
+            mathTopicForUnits(question.unitIds)?.id === SOLID_GEOMETRY && (
+              <VisualizeButton
+                problem={visualProblem}
+                hint={hint}
+                progress={progress}
+                catalogGeometry
+              />
+            )}
         </>
       )}
       {error && <p role="alert">{error}</p>}

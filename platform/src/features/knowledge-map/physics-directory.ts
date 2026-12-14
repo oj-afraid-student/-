@@ -1,20 +1,34 @@
 import type { KnowledgeDetail } from '@/shared/contracts';
 import type { GraphNode, GraphStructure } from './graph-model';
 
-type PhysicsUnit = Pick<
+type DirectoryUnit = Pick<
   KnowledgeDetail,
   'id' | 'title' | 'summary' | 'order' | 'extension' | 'knowledgeIds' | 'sections' | 'figures'
 >;
 
-export function buildPhysicsDirectory(units: readonly PhysicsUnit[]): GraphStructure {
+export function buildPhysicsDirectory(units: readonly DirectoryUnit[]): GraphStructure {
+  return buildCatalogDirectory(
+    units,
+    '动量及其守恒定律',
+    '/physics/learn/',
+    '从动量、冲量与守恒条件出发，探索碰撞、反冲和综合模型。',
+  );
+}
+
+export function buildCatalogDirectory(
+  units: readonly DirectoryUnit[],
+  title: string,
+  learnPath: string,
+  summary?: string,
+): GraphStructure {
   if (!units.length) return { nodes: [], placeholder: false };
   const nodes: GraphNode[] = [
     {
       id: 'overview',
-      label: '动量及其守恒定律',
+      label: title,
       parentId: null,
       kind: 'overview',
-      summary: '从动量、冲量与守恒条件出发，探索碰撞、反冲和综合模型。',
+      summary,
     },
   ];
   const groups = [
@@ -27,7 +41,7 @@ export function buildPhysicsDirectory(units: readonly PhysicsUnit[]): GraphStruc
     if (!children.length) continue;
     nodes.push({ id: group.id, label: group.label, parentId: 'overview', kind: 'group' });
     for (const unit of children) {
-      const detailHref = '/physics/learn/' + encodeURIComponent(unit.id);
+      const detailHref = learnPath + encodeURIComponent(unit.id);
       const unitId = 'unit:' + unit.id;
       nodes.push({
         id: unitId,

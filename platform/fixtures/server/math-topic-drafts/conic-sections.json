@@ -11,11 +11,7 @@
       "id": "CC-01",
       "title": "椭圆",
       "order": 1,
-      "knowledgeIds": [
-        "C101",
-        "C102",
-        "C103"
-      ],
+      "knowledgeIds": ["C101", "C102", "C103"],
       "sections": [
         {
           "id": "C101",
@@ -72,11 +68,7 @@
       "id": "CC-02",
       "title": "双曲线",
       "order": 2,
-      "knowledgeIds": [
-        "C201",
-        "C202",
-        "C203"
-      ],
+      "knowledgeIds": ["C201", "C202", "C203"],
       "sections": [
         {
           "id": "C201",
@@ -126,11 +118,7 @@
       "id": "CC-03",
       "title": "抛物线",
       "order": 3,
-      "knowledgeIds": [
-        "C301",
-        "C302",
-        "C303"
-      ],
+      "knowledgeIds": ["C301", "C302", "C303"],
       "sections": [
         {
           "id": "C301",
@@ -183,12 +171,7 @@
       "id": "CC-04",
       "title": "直线与圆锥曲线",
       "order": 4,
-      "knowledgeIds": [
-        "C401",
-        "C402",
-        "C403",
-        "C404"
-      ],
+      "knowledgeIds": ["C401", "C402", "C403", "C404"],
       "sections": [
         {
           "id": "C401",
@@ -278,11 +261,7 @@
       "id": "CC-05",
       "title": "圆锥曲线综合",
       "order": 5,
-      "knowledgeIds": [
-        "C501",
-        "C502",
-        "C503"
-      ],
+      "knowledgeIds": ["C501", "C502", "C503"],
       "sections": [
         {
           "id": "C501",
@@ -345,13 +324,8 @@
       "type": "SINGLE_CHOICE",
       "title": "由两点求双曲线的渐近线",
       "stem": "设双曲线 \\(C:\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)）经过点 \\(\\left( 1,0 \\right)\\) 和点 \\(\\left( \\frac{\\sqrt{7}}{2},3 \\right)\\)，则 \\(C\\) 的渐近线方程为（\\quad）",
-      "knowledgeIds": [
-        "C203",
-        "C201"
-      ],
-      "unitIds": [
-        "CC-02"
-      ],
+      "knowledgeIds": ["C203", "C201"],
+      "unitIds": ["CC-02"],
       "figures": [],
       "sourceLabel": "2026年全国II卷 第4题",
       "source": {
@@ -396,16 +370,8 @@
       "type": "MULTIPLE_CHOICE",
       "title": "过定点的直线、抛物线与等边三角形",
       "stem": "已知抛物线 \\(E:y^2=8x\\)，斜率为 \\(k\\)（\\(k>0\\)）的直线 \\(l\\) 经过点 \\(\\left( -1,0 \\right)\\)，等边三角形 \\(ABC\\) 的顶点 \\(A\\) 在 \\(E\\) 上，顶点 \\(B\\)，\\(C\\) 均在 \\(l\\) 上. 下列结论正确的有（\\quad）",
-      "knowledgeIds": [
-        "C401",
-        "C302",
-        "C502"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-03",
-        "CC-05"
-      ],
+      "knowledgeIds": ["C401", "C302", "C502"],
+      "unitIds": ["CC-04", "CC-03", "CC-05"],
       "figures": [],
       "sourceLabel": "2026年全国II卷 第11题",
       "source": {
@@ -450,14 +416,8 @@
       "type": "COMPREHENSIVE",
       "title": "由椭圆投影得到的新轨迹",
       "stem": "已知椭圆 \\(E:\\frac{x^2}{a^2}+y^2=1\\)（\\(a>1\\)），过 \\(E\\) 的右焦点且与 \\(x\\) 轴垂直的直线被 \\(E\\) 截得的线段长为 \\(\\sqrt{2}\\).\n\n\\begin{enumerate}\n\\item 求 \\(E\\) 的离心率；\n\\item 设 \\(O\\) 为坐标原点，给定点 \\(G\\left( t,0 \\right)\\)（\\(t\\ne 0\\)）. \\(A\\left( x_0,y_0 \\right)\\)（\\(y_0\\ne 0\\)）为 \\(E\\) 上的点，过 \\(A\\) 作 \\(y\\) 轴的垂线，垂足为 \\(B\\)，直线 \\(OA\\) 与直线 \\(GB\\) 的交点为 \\(P\\)，当 \\(A\\) 在 \\(E\\) 上运动时，点 \\(P\\) 的轨迹为 \\(M\\).\n    \\begin{enumerate}\n    \\item 求 \\(M\\) 的方程；\n    \\item 当 \\(t\\) 为何值时，\\(M\\) 有对称中心？当 \\(M\\) 有对称中心时，将 \\(M\\) 平移后得到曲线 \\(M'\\)，使得 \\(O\\) 为 \\(M'\\) 的对称中心，说明 \\(M'\\) 是什么曲线.\n    \\end{enumerate}\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C503",
-        "C102"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C503", "C102"],
+      "unitIds": ["CC-05", "CC-01"],
       "figures": [],
       "sourceLabel": "2026年全国II卷 第18题",
       "source": {
@@ -482,13 +442,8 @@
       "type": "SINGLE_CHOICE",
       "title": "由公共点求两条抛物线的焦点间距",
       "stem": "已知抛物线 \\(C_1:y^2=2p_1x\\)（\\(p_1>0\\)）和 \\(C_2:x^2=2p_2y\\)（\\(p_2>0\\)）均经过点 \\((4,8)\\)，则 \\(C_1\\) 的焦点与 \\(C_2\\) 的焦点之间的距离为（\\quad）",
-      "knowledgeIds": [
-        "C301",
-        "C302"
-      ],
-      "unitIds": [
-        "CC-03"
-      ],
+      "knowledgeIds": ["C301", "C302"],
+      "unitIds": ["CC-03"],
       "figures": [],
       "sourceLabel": "2026年全国I卷 第5题",
       "source": {
@@ -533,12 +488,8 @@
       "type": "FILL_BLANK",
       "title": "由双曲线方程直接求离心率",
       "stem": "双曲线 \\(5x^2-6y^2=1\\) 的离心率为\\fillinblank{}．",
-      "knowledgeIds": [
-        "C202"
-      ],
-      "unitIds": [
-        "CC-02"
-      ],
+      "knowledgeIds": ["C202"],
+      "unitIds": ["CC-02"],
       "figures": [],
       "sourceLabel": "2026年全国I卷 第12题",
       "source": {
@@ -565,15 +516,8 @@
       "type": "COMPREHENSIVE",
       "title": "椭圆焦点弦的面积比与角度最小值",
       "stem": "已知椭圆 \\(C:\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的左焦点为 \\(F(-1,0)\\)，离心率为 \\(\\dfrac{1}{2}\\).\n\n\\begin{enumerate}\n\\item 求 \\(C\\) 的方程；\n\\item 设 \\(O\\) 为坐标原点，过 \\(F\\) 且斜率大于 \\(0\\) 的动直线 \\(l\\) 与 \\(C\\) 交于 \\(P\\)，\\(Q\\) 两点，其中 \\(Q\\) 在第三象限，直线 \\(PO\\) 与 \\(C\\) 的另一个交点为 \\(R\\).\n\\begin{enumerate}\n\\item 若 \\(\\triangle PQR\\) 的面积是 \\(\\triangle PFO\\) 的面积的 \\(3\\) 倍，求 \\(l\\) 的方程；\n\\item 求 \\(\\tan \\angle PQR\\) 的最小值．\n\\end{enumerate}\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C502",
-        "C402",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C502", "C402", "C404"],
+      "unitIds": ["CC-05", "CC-04"],
       "figures": [],
       "sourceLabel": "2026年全国I卷 第18题",
       "source": {
@@ -598,12 +542,8 @@
       "type": "FILL_BLANK",
       "title": "焦半径与动点到纵轴的距离之比",
       "stem": "已知点 \\(P\\) 在抛物线 \\(y^2=4x\\) 上，且点 \\(P\\) 到焦点的距离是到 \\(y\\) 轴距离的两倍，则点 \\(P\\) 的横坐标为\\fillinblank{}.",
-      "knowledgeIds": [
-        "C302"
-      ],
-      "unitIds": [
-        "CC-03"
-      ],
+      "knowledgeIds": ["C302"],
+      "unitIds": ["CC-03"],
       "figures": [],
       "sourceLabel": "2026年上海卷（春） 第8题",
       "source": {
@@ -630,13 +570,8 @@
       "type": "FILL_BLANK",
       "title": "由三个特殊点的距离反求离心率",
       "stem": "在 \\( \\triangle ABC \\) 中，\\( AB=3 \\)，\\( AC=5 \\)，\\( BC=\\sqrt{14} \\). 已知点 \\(A\\)，\\(B\\)，\\(C\\) 分别为椭圆 \\( 4 \\) 个顶点和 \\( 2 \\) 个焦点中的三点，则该椭圆的离心率为\\fillinblank{}.",
-      "knowledgeIds": [
-        "C102",
-        "C103"
-      ],
-      "unitIds": [
-        "CC-01"
-      ],
+      "knowledgeIds": ["C102", "C103"],
+      "unitIds": ["CC-01"],
       "figures": [],
       "sourceLabel": "2026年上海卷（秋） 第12题",
       "source": {
@@ -663,15 +598,8 @@
       "type": "COMPREHENSIVE",
       "title": "轴对称构造下的两个三角形面积差",
       "stem": "已知椭圆 \\( E:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1 \\)（\\( a>b>0 \\)）的一个顶点是 \\( \\left( 2,0 \\right) \\)，离心率为 \\( \\frac{1}{2} \\).\n\n\\begin{enumerate}\n\\item 求 \\(E\\) 的方程；\n\\item 过点 \\( A\\left( 1,1 \\right) \\)，斜率为 \\( k \\)（\\( k\\neq \\pm 1 \\)）的直线交椭圆 \\(E\\) 于 \\(B\\)，\\(C\\) 两点，\\(B\\) 关于 \\( y=x \\) 的对称点为 \\(D\\)，\\(DC\\) 交 \\( y=x \\) 于 \\(Q\\)，若 \\( \\left| S_{\\triangle ABQ}-S_{\\triangle ACQ} \\right|=\\frac{5}{8} \\)，求 \\( k \\).\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C402",
-        "C101",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C402", "C101", "C404"],
+      "unitIds": ["CC-04", "CC-01"],
       "figures": [],
       "sourceLabel": "2026年北京卷 第19题",
       "source": {
@@ -694,13 +622,8 @@
       "type": "SINGLE_CHOICE",
       "title": "顶点与焦点距离相等时的离心率",
       "stem": "已知双曲线 \\(\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)）的左焦点为 \\(F\\)，\\(A\\) 是右顶点，\\(P\\) 是双曲线上一点，满足 \\(|FA|=|FP|\\)，\\(\\angle FAP=30^\\circ\\)，则双曲线离心率为（\\quad）",
-      "knowledgeIds": [
-        "C202",
-        "C201"
-      ],
-      "unitIds": [
-        "CC-02"
-      ],
+      "knowledgeIds": ["C202", "C201"],
+      "unitIds": ["CC-02"],
       "figures": [],
       "sourceLabel": "2026年天津卷 第9题",
       "source": {
@@ -744,16 +667,8 @@
       "type": "FILL_BLANK",
       "title": "两条抛物线弦共截距时的乘积关系",
       "stem": "在平面内，\\(O\\) 为坐标原点，抛物线 \\(y^2=2x\\) 上有 \\(A\\)，\\(B\\)，\\(C\\)，\\(D\\) 四个点，\\(A\\)，\\(B\\)，\\(C\\)，\\(D\\) 的纵坐标分别为 \\(y_A\\)，\\(y_B\\)，\\(y_C\\)，\\(y_D\\)，直线 \\(AB\\) 与直线 \\(CD\\) 交 \\(x\\) 轴于点 \\(P\\)，直线 \\(AC\\) 交 \\(x\\) 轴于点 \\(M\\)，直线 \\(BD\\) 交 \\(x\\) 轴于点 \\(N\\)，以下说法正确的有\\fillinblank{}.\n\n\\begin{circlelist}\n\\item 若 \\(P\\) 与抛物线焦点重合，则 \\(y_Ay_B=-2\\)；\n\\item \\(y_Ay_B=y_Cy_D\\)；\n\\item \\(|OM||ON|=2|OP|^2\\)；\n\\item \\(\\left| y_A-y_C \\right||OP|=\\left| y_B-y_D \\right||OM|\\)；\n\\item \\(\\frac{S_{\\triangle ACP}}{S_{\\triangle BDP}}=\\left( \\frac{|OM|}{|ON|} \\right)^2\\)\n\\end{circlelist}",
-      "knowledgeIds": [
-        "C501",
-        "C303",
-        "C402"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-03",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C501", "C303", "C402"],
+      "unitIds": ["CC-05", "CC-03", "CC-04"],
       "figures": [],
       "sourceLabel": "2026年天津卷 第15题",
       "source": {
@@ -779,15 +694,8 @@
       "type": "COMPREHENSIVE",
       "title": "同一条线切圆又截椭圆的斜率比",
       "stem": "已知椭圆 \\(C:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的离心率为 \\(\\frac{1}{2}\\)，椭圆被直线 \\(x=b\\) 截得的线段长为 \\(\\sqrt{3}\\).\n\n\\begin{enumerate}\n\\item 求 \\(C\\) 的标准方程；\n\\item 斜率为 \\(-\\sqrt{3}\\) 的直线与圆 \\(x^2+y^2=b^2\\) 相切，且该直线交椭圆于 \\(P(x_1,y_1)\\)，\\(Q(x_2,y_2)\\)（\\(y_1<y_2\\)），\\(A\\) 是椭圆的上顶点. 记直线 \\(AP\\)，\\(AQ\\) 的斜率分别为 \\(k_1\\)，\\(k_2\\)，求 \\(\\frac{k_1}{k_2}\\).\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C404",
-        "C101",
-        "C401"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C404", "C101", "C401"],
+      "unitIds": ["CC-04", "CC-01"],
       "figures": [],
       "sourceLabel": "2026年天津卷 第18题",
       "source": {
@@ -810,13 +718,8 @@
       "type": "SINGLE_CHOICE",
       "title": "由准线垂足与焦点连线求焦半径",
       "stem": "设抛物线 \\(C:y^2=2px\\)（\\(p>0\\)）的焦点为 \\(F\\)，点 \\(A\\) 在 \\(C\\) 上，过 \\(A\\) 作 \\(C\\) 的准线的垂线，垂足为 \\(B\\). 若直线 \\(BF\\) 的方程为 \\(y=-2x+2\\)，则 \\(|AF|=\\)（\\quad）",
-      "knowledgeIds": [
-        "C302",
-        "C301"
-      ],
-      "unitIds": [
-        "CC-03"
-      ],
+      "knowledgeIds": ["C302", "C301"],
+      "unitIds": ["CC-03"],
       "figures": [],
       "sourceLabel": "2025年全国II卷 第6题",
       "source": {
@@ -861,15 +764,8 @@
       "type": "MULTIPLE_CHOICE",
       "title": "焦点圆、渐近线和顶点的角度关系",
       "stem": "双曲线 \\(C:\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)）的左，右焦点分别是 \\(F_1\\)，\\(F_2\\)，左，右顶点分别为 \\(A_1\\)，\\(A_2\\). 以 \\(F_1F_2\\) 为直径的圆与 \\(C\\) 的一条渐近线交于 \\(M\\)，\\(N\\) 两点，且 \\(\\angle NA_1M=\\frac{5\\pi}{6}\\)，则（\\quad）",
-      "knowledgeIds": [
-        "C203",
-        "C202",
-        "C402"
-      ],
-      "unitIds": [
-        "CC-02",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C203", "C202", "C402"],
+      "unitIds": ["CC-02", "CC-04"],
       "figures": [],
       "sourceLabel": "2025年全国II卷 第11题",
       "source": {
@@ -913,14 +809,8 @@
       "type": "COMPREHENSIVE",
       "title": "椭圆弦长与共底面积",
       "stem": "已知椭圆 \\(C:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的离心率为 \\(\\frac{\\sqrt2}{2}\\)，长轴长为 4.\n\\begin{enumerate}\n\\item 求 \\(C\\) 的方程；\n\\item 过点 \\((0,-2)\\) 的直线 \\(l\\) 与 \\(C\\) 交于 \\(A\\)，\\(B\\) 两点，\\(O\\) 为坐标原点. 若 \\(\\triangle OAB\\) 的面积为 \\(\\sqrt2\\)，求 \\(|AB|\\).\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C402",
-        "C101"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C402", "C101"],
+      "unitIds": ["CC-04", "CC-01"],
       "figures": [],
       "sourceLabel": "2025年全国II卷 第16题",
       "source": {
@@ -944,15 +834,8 @@
       "type": "MULTIPLE_CHOICE",
       "title": "焦点弦与过焦点垂线的性质",
       "stem": "设抛物线 \\(C: y^2 = 6x\\) 的焦点为 \\(F\\)，过 \\(F\\) 的一条直线交 \\(C\\) 于 \\(A\\)，\\(B\\) 两点，过 \\(A\\) 作直线 \\(l: x = -\\frac{3}{2}\\) 的垂线，垂足为 \\(D\\)，过 \\(F\\) 且与直线 \\(AB\\) 垂直的直线交 \\(l\\) 于 \\(E\\)，则（\\quad）",
-      "knowledgeIds": [
-        "C303",
-        "C302",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-03",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C303", "C302", "C404"],
+      "unitIds": ["CC-03", "CC-04"],
       "figures": [],
       "sourceLabel": "2025年全国I卷 第10题",
       "source": {
@@ -996,15 +879,8 @@
       "type": "COMPREHENSIVE",
       "title": "反演约束下圆与椭圆之间的最大距离",
       "stem": "设椭圆 \\(C: \\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1\\)（\\(a > b > 0\\)） 的离心率为 \\(\\frac{2\\sqrt{2}}{3}\\)，下顶点为 \\(A\\)，右顶点为 \\(B\\)，\\(|AB| = \\sqrt{10}\\).\n\n\\begin{enumerate}\n\\item 求椭圆 \\(C\\) 的标准方程；\n\\item 已知动点 \\(P\\) 不在 \\(y\\) 轴上，点 \\(R\\) 在射线 \\(AP\\) 上，且满足 \\(|AP| \\cdot |AR| = 3\\).\n\\begin{enumerate}\n\\item 设 \\(P(m, n)\\)，求点 \\(R\\) 的坐标（用 \\(m\\)，\\(n\\) 表示）；\n\\item 设 \\(O\\) 为坐标原点，\\(Q\\) 是 \\(C\\) 上的动点，直线 \\(OR\\) 的斜率为直线 \\(OP\\) 的斜率的3倍，求 \\(|PQ|\\) 的最大值.\n\\end{enumerate}\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C502",
-        "C503",
-        "C101"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C502", "C503", "C101"],
+      "unitIds": ["CC-05", "CC-01"],
       "figures": [],
       "sourceLabel": "2025年全国I卷 第18题",
       "source": {
@@ -1028,20 +904,12 @@
       "type": "FILL_BLANK",
       "title": "抛物线腐蚀边界上的最大矩形",
       "stem": "如图，正方形 \\(ABCD\\) 是一块边长为 \\(4\\) 的工程用料，阴影部分是被腐蚀的区域，其余部分完好，曲线 \\(MN\\) 为以 \\(AD\\) 为对称轴的抛物线的一部分，且 \\(DM=DN=3\\). 工人师傅现要从完好的部分中截取一块矩形原料 \\(BQPR\\)，当其面积有最大值时，\\(AQ\\) 的长为\\fillinblank{}.\n\n\\texfigure[float=auto]{img_repaint/2025/shanghai_spring/q11_fig1.tex}",
-      "knowledgeIds": [
-        "C502",
-        "C301",
-        "C402"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-03",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C502", "C301", "C402"],
+      "unitIds": ["CC-05", "CC-03", "CC-04"],
       "figures": [
         {
           "id": "ccq-018-figure-1-v1",
-          "file": "figures/ccq-018-figure-1-v1.png",
+          "file": "../../../public/math-topics/ccq-018-figure-1-v1.png",
           "width": 480,
           "height": 476,
           "sha256": "7520c8a7229e7327ee74be5f1d267ce16605ba2f914258795372323b4a042062",
@@ -1076,19 +944,12 @@
       "type": "COMPREHENSIVE",
       "title": "半椭圆上等腰直角三角形的底点范围",
       "stem": "在平面直角坐标系中，已知曲线 \\(\\Gamma:\\dfrac{x^2}{4}+y^2=1\\)（\\(y\\ge0\\)），点 \\(P\\)，\\(Q\\) 分别为 \\(\\Gamma\\) 上不同的两点，\\(T(t,0)\\).\n\\begin{enumerate}\n\\item 求 \\(\\Gamma\\) 所在椭圆的离心率；\n\\item 若 \\(T(1,0)\\)，\\(Q\\) 在 \\(y\\) 轴上，且 \\(T\\) 到直线 \\(PQ\\) 的距离为 \\(\\dfrac{\\sqrt5}{5}\\)，求 \\(P\\) 的坐标；\n\\item 是否存在 \\(t\\)，使得 \\(\\triangle TPQ\\) 是以 \\(T\\) 为直角顶点的等腰直角三角形？若存在，求 \\(t\\) 的取值范围；若不存在，请说明理由.\n\\end{enumerate}\n\n\\texfigure[float=auto]{img_repaint/2025/shanghai_spring/q20_fig1.tex}",
-      "knowledgeIds": [
-        "C502",
-        "C403",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C502", "C403", "C404"],
+      "unitIds": ["CC-05", "CC-04"],
       "figures": [
         {
           "id": "ccq-019-figure-1-v1",
-          "file": "figures/ccq-019-figure-1-v1.png",
+          "file": "../../../public/math-topics/ccq-019-figure-1-v1.png",
           "width": 522,
           "height": 313,
           "sha256": "86cb493973c797656a214d540e3faaaf23793589a9e419039dac42e2984091b6",
@@ -1120,15 +981,8 @@
       "type": "COMPREHENSIVE",
       "title": "椭圆切线上的面积比与距离比",
       "stem": "已知椭圆 \\(\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)），其离心率为 \\(\\dfrac{\\sqrt{2}}{2}\\)，椭圆上一点到两焦点距离之和为 \\(4\\).\n\n\\begin{enumerate}\n\\item 求椭圆方程；\n\\item 设 \\(O=(0,0)\\)，\\(M(x_0,y_0)\\)（\\(x_0\\ne0\\)）为椭圆上一点，直线 \\(x_0x+2y_0y-4=0\\) 与直线 \\(y=2\\)，\\(y=-2\\) 交于 \\(A\\)，\\(B\\). \\(S_1\\)，\\(S_2\\) 分别为 \\(\\triangle OAM\\) 与 \\(\\triangle OBM\\) 的面积，比较 \\(\\dfrac{S_1}{S_2}\\) 与 \\(\\dfrac{|OA|}{|OB|}\\) 的大小.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C402",
-        "C401",
-        "C101"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C402", "C401", "C101"],
+      "unitIds": ["CC-04", "CC-01"],
       "figures": [],
       "sourceLabel": "2025年北京卷 第19题",
       "source": {
@@ -1151,15 +1005,8 @@
       "type": "SINGLE_CHOICE",
       "title": "双曲线与抛物线共享焦点时的离心率",
       "stem": "双曲线 \\(\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)）的左，右焦点分别为 \\(F_1\\)，\\(F_2\\)，以右焦点 \\(F_2\\) 为焦点的抛物线 \\(y^2=2px\\)（\\(p>0\\)）与双曲线在第一象限交于 \\(P\\)，若 \\(|PF_1|+|PF_2|=3|F_1F_2|\\)，则双曲线离心率 \\(e=\\)（\\quad）",
-      "knowledgeIds": [
-        "C202",
-        "C302",
-        "C201"
-      ],
-      "unitIds": [
-        "CC-02",
-        "CC-03"
-      ],
+      "knowledgeIds": ["C202", "C302", "C201"],
+      "unitIds": ["CC-02", "CC-03"],
       "figures": [],
       "sourceLabel": "2025年天津卷 第9题",
       "source": {
@@ -1203,19 +1050,12 @@
       "type": "COMPREHENSIVE",
       "title": "椭圆切线与焦点角平分线",
       "stem": "已知椭圆 \\(\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的左焦点为 \\(F\\)，右顶点为 \\(A\\)，\\(P\\) 为 \\(x=a\\) 上一点，且直线 \\(PF\\) 的斜率为 \\(\\frac13\\)，\\(\\triangle PFA\\) 的面积为 \\(\\frac32\\)，离心率为 \\(\\frac12\\).\n\\begin{enumerate}\n\\item 求椭圆方程；\n\\item 过 \\(P\\) 的直线与椭圆有唯一交点 \\(B\\)（异于 \\(A\\)），证明 \\(PF\\) 平分 \\(\\angle AFB\\).\n\\end{enumerate}\n\n\\texfigure[float=auto]{img_repaint/2025/tianjin/q18_fig1.tex}",
-      "knowledgeIds": [
-        "C401",
-        "C404",
-        "C101"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C401", "C404", "C101"],
+      "unitIds": ["CC-04", "CC-01"],
       "figures": [
         {
           "id": "ccq-022-figure-1-v1",
-          "file": "figures/ccq-022-figure-1-v1.png",
+          "file": "../../../public/math-topics/ccq-022-figure-1-v1.png",
           "width": 287,
           "height": 248,
           "sha256": "31b8eb7fa31a5dc3424a1029247a0bee3ca54e9689aa7d2acb28c078b40a8272",
@@ -1247,13 +1087,8 @@
       "type": "SINGLE_CHOICE",
       "title": "由焦点和已知点求双曲线离心率",
       "stem": "已知双曲线的两个焦点分别为 \\( (0,4) \\)，\\( (0,-4) \\)，点 \\( P(-6,4) \\) 在该双曲线上，则该双曲线的离心率为（\\quad）",
-      "knowledgeIds": [
-        "C202",
-        "C201"
-      ],
-      "unitIds": [
-        "CC-02"
-      ],
+      "knowledgeIds": ["C202", "C201"],
+      "unitIds": ["CC-02"],
       "figures": [],
       "sourceLabel": "2024年全国甲卷（理） 第5题",
       "source": {
@@ -1298,14 +1133,8 @@
       "type": "COMPREHENSIVE",
       "title": "椭圆动弦构造出的水平线",
       "stem": "设椭圆 \\( C:\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1 \\)（\\( a>b>0 \\)）的右焦点为 \\(F\\)，点 \\( M\\left( 1,\\dfrac{3}{2} \\right) \\) 在 \\(C\\) 上，且 \\( MF\\perp x \\) 轴.\n\n\\begin{enumerate}\n\\item 求 \\(C\\) 的方程；\n\\item 过点 \\( P(4,0) \\) 的直线与 \\(C\\) 交于 \\(A\\)，\\(B\\) 两点，\\(N\\) 为线段 \\(FP\\) 的中点，直线 \\(NB\\) 交直线 \\(MF\\) 于点 \\(Q\\)，证明：\\( AQ\\perp y \\) 轴.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C404",
-        "C101"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C404", "C101"],
+      "unitIds": ["CC-04", "CC-01"],
       "figures": [],
       "sourceLabel": "2024年全国甲卷（理） 第20题",
       "source": {
@@ -1328,15 +1157,8 @@
       "type": "MULTIPLE_CHOICE",
       "title": "抛物线准线与圆切线的判断",
       "stem": "抛物线 \\(C:y^2=4x\\) 的准线为 \\(l\\)，\\(P\\) 为 \\(C\\) 上的动点，过 \\(P\\) 作圆 \\(\\odot A:x^2+(y-4)^2=1\\) 的一条切线，\\(Q\\) 为切点；过 \\(P\\) 作 \\(l\\) 的垂线，垂足为 \\(B\\)，则（\\quad）",
-      "knowledgeIds": [
-        "C302",
-        "C401",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-03",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C302", "C401", "C404"],
+      "unitIds": ["CC-03", "CC-04"],
       "figures": [],
       "sourceLabel": "2024年新高考II卷 第10题",
       "source": {
@@ -1380,15 +1202,8 @@
       "type": "COMPREHENSIVE",
       "title": "双曲线递推构造中的面积恒定",
       "stem": "已知双曲线 \\(C:x^2-y^2=m\\)（\\(m>0\\)），点 \\(P_1(5,4)\\) 在 \\(C\\) 上，\\(k\\) 为常数，\\(0<k<1\\). 按照如下方式依次构造点 \\(P_n\\)（\\(n=2\\)，\\(3\\)，\\(\\dots\\)）：过 \\(P_{n-1}\\) 作斜率为 \\(k\\) 的直线与 \\(C\\) 的左支交于点 \\(Q_{n-1}\\)，令 \\(P_n\\) 为 \\(Q_{n-1}\\) 关于 \\(y\\) 轴的对称点，记 \\(P_n\\) 的坐标为 \\((x_n,y_n)\\).\n\\begin{enumerate}\n\\item 若 \\(k=\\frac12\\)，求 \\(x_2\\)，\\(y_2\\)；\n\\item 证明：数列 \\(\\{x_n-y_n\\}\\) 是公比为 \\(\\frac{1+k}{1-k}\\) 的等比数列；\n\\item 设 \\(S_n\\) 为 \\(\\triangle P_nP_{n+1}P_{n+2}\\) 的面积，证明：对任意的正整数 \\(n\\)，\\(S_n=S_{n+1}\\).\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C501",
-        "C402",
-        "C401"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C501", "C402", "C401"],
+      "unitIds": ["CC-05", "CC-04"],
       "figures": [],
       "sourceLabel": "2024年新高考II卷 第19题",
       "source": {
@@ -1412,18 +1227,12 @@
       "type": "FILL_BLANK",
       "title": "过右焦点的竖直弦与对侧焦半径",
       "stem": "设双曲线\n\\(\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)）\n的左右焦点分别为 \\(F_1\\)，\\(F_2\\). 过 \\(F_2\\) 作与 \\(y\\) 轴平行的直线交该双曲线于 \\(A\\)，\\(B\\) 两点. 若\n\\(|AF_1|=13\\)，\\(|AB|=10\\)，\n则该双曲线的离心率为（\\quad）.\n\n\\texfigure[float=auto]{img_repaint/2024/new_gaokao_paper_1/q12_fig1.tex}",
-      "knowledgeIds": [
-        "C202",
-        "C402"
-      ],
-      "unitIds": [
-        "CC-02",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C202", "C402"],
+      "unitIds": ["CC-02", "CC-04"],
       "figures": [
         {
           "id": "ccq-027-figure-1-v1",
-          "file": "figures/ccq-027-figure-1-v1.png",
+          "file": "../../../public/math-topics/ccq-027-figure-1-v1.png",
           "width": 351,
           "height": 376,
           "sha256": "622a5bb47c068dd43ad930285171168449fb67a7ce8b5ba13a4b2ea401d7869e",
@@ -1457,14 +1266,8 @@
       "type": "COMPREHENSIVE",
       "title": "给定三角形面积反求过椭圆点的弦",
       "stem": "已知 \\(A(0,3)\\)，\\(P\\left(3,\\frac32\\right)\\) 都在椭圆\n\\(C:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)）\n上.\n\\begin{enumerate}\n\\item 求 \\(C\\) 的离心率；\n\\item 过 \\(P\\) 的直线 \\(l\\) 交 \\(C\\) 于另一点 \\(B\\)，且 \\(\\triangle ABP\\) 的面积为 \\(9\\)，求 \\(l\\) 的方程.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C402",
-        "C102"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C402", "C102"],
+      "unitIds": ["CC-04", "CC-01"],
       "figures": [],
       "sourceLabel": "2024年新高考I卷 第16题",
       "source": {
@@ -1487,16 +1290,8 @@
       "type": "COMPREHENSIVE",
       "title": "椭圆两类面积之比与距离范围",
       "stem": "在平面直角坐标系 \\(xOy\\) 中，已知点 \\(A\\) 为椭圆 \\(\\Gamma:\\frac{x^2}{6}+\\frac{y^2}{2}=1\\) 上一点，\\(F_1\\)，\\(F_2\\) 分别为椭圆的左，右焦点.\n\n\\begin{enumerate}\n\\item 若点 \\(A\\) 的横坐标为 \\(2\\)，求 \\(\\left|AF_1\\right|\\) 的长；\n\\item 设 \\(\\Gamma\\) 的上，下顶点分别为 \\(M_1\\)，\\(M_2\\)，记 \\(\\triangle AF_1F_2\\) 的面积为 \\(S_1\\)，\\(\\triangle AM_1M_2\\) 的面积为 \\(S_2\\)，若 \\(S_1\\ge S_2\\)，求 \\(\\left|OA\\right|\\) 的取值范围；\n\\item 若点 \\(A\\) 在 \\(x\\) 轴上方，设直线 \\(AF_2\\) 与 \\(\\Gamma\\) 交于点 \\(B\\)，与 \\(y\\) 轴交于点 \\(K\\)，\\(KF_1\\) 延长线与 \\(\\Gamma\\) 交于点 \\(C\\)，是否存在 \\(x\\) 轴上方的点 \\(C\\)，使得 \\(\\overrightarrow{F_1A}+\\overrightarrow{F_1B}+\\overrightarrow{F_1C} =\\lambda\\left(\\overrightarrow{F_2A}+\\overrightarrow{F_2B}+\\overrightarrow{F_2C}\\right)\\)（\\(\\lambda\\in\\R\\)）\n成立？若存在，请求出点 \\(C\\) 的坐标；若不存在，请说明理由.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C502",
-        "C103",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-01",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C502", "C103", "C404"],
+      "unitIds": ["CC-05", "CC-01", "CC-04"],
       "figures": [],
       "sourceLabel": "2024年上海卷（春） 第20题",
       "source": {
@@ -1519,12 +1314,8 @@
       "type": "FILL_BLANK",
       "title": "到准线的距离反求纵坐标大小",
       "stem": "已知抛物线 \\(y^2=4x\\) 上有一点 \\(P\\) 到准线的距离为 9，那么点 \\(P\\) 到 \\(x\\) 轴的距离为\\fillinblank{}.",
-      "knowledgeIds": [
-        "C302"
-      ],
-      "unitIds": [
-        "CC-03"
-      ],
+      "knowledgeIds": ["C302"],
+      "unitIds": ["CC-03"],
       "figures": [],
       "sourceLabel": "2024年上海卷（秋） 第7题",
       "source": {
@@ -1551,12 +1342,8 @@
       "type": "FILL_BLANK",
       "title": "由抛物线标准式读焦点",
       "stem": "抛物线 \\(y^2=16x\\) 的焦点坐标为\\fillinblank{}.",
-      "knowledgeIds": [
-        "C302"
-      ],
-      "unitIds": [
-        "CC-03"
-      ],
+      "knowledgeIds": ["C302"],
+      "unitIds": ["CC-03"],
       "figures": [],
       "sourceLabel": "2024年北京卷 第11题",
       "source": {
@@ -1583,14 +1370,8 @@
       "type": "FILL_BLANK",
       "title": "双曲线仅一个交点时的非相切情形",
       "stem": "若直线 \\(y=k(x-3)\\) 与双曲线 \\(\\frac{x^2}{4}-y^2=1\\) 只有一个公共点，则 \\(k\\) 的一个取值为\\fillinblank{}.",
-      "knowledgeIds": [
-        "C401",
-        "C203"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-02"
-      ],
+      "knowledgeIds": ["C401", "C203"],
+      "unitIds": ["CC-04", "CC-02"],
       "figures": [],
       "sourceLabel": "2024年北京卷 第13题",
       "source": {
@@ -1618,14 +1399,8 @@
       "type": "COMPREHENSIVE",
       "title": "焦点与短轴端点构成正方形",
       "stem": "已知椭圆 \\(E:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)），以椭圆 \\(E\\) 的焦点和短轴端点为顶点的四边形是边长为 2 的正方形. 过点 \\((0,t)\\)（\\(t>\\sqrt{2}\\)）且斜率存在的直线与椭圆 \\(E\\) 交于不同的两点 \\(A\\)，\\(B\\)，过点 \\(A\\) 和 \\(C(0,1)\\) 的直线 \\(AC\\) 与椭圆 \\(E\\) 的另一个交点为 \\(D\\).\n\n\\begin{enumerate}\n\\item 求椭圆 \\(E\\) 的方程及离心率；\n\\item 若直线 \\(BD\\) 的斜率为 0，求 \\(t\\) 的值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C101",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-01",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C101", "C404"],
+      "unitIds": ["CC-01", "CC-04"],
       "figures": [],
       "sourceLabel": "2024年北京卷 第19题",
       "source": {
@@ -1648,15 +1423,8 @@
       "type": "SINGLE_CHOICE",
       "title": "双曲线上直角焦点三角形反求方程",
       "stem": "双曲线 \\(\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)）的左，右焦点分别为 \\(F_1\\)，\\(F_2\\). \\(P\\) 是双曲线右支上一点，且直线 \\(PF_2\\) 的斜率为 2. \\(\\triangle PF_1F_2\\) 是面积为 8 的直角三角形，则双曲线的方程为（\\quad）",
-      "knowledgeIds": [
-        "C201",
-        "C202",
-        "C402"
-      ],
-      "unitIds": [
-        "CC-02",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C201", "C202", "C402"],
+      "unitIds": ["CC-02", "CC-04"],
       "figures": [],
       "sourceLabel": "2024年天津卷 第8题",
       "source": {
@@ -1700,14 +1468,8 @@
       "type": "FILL_BLANK",
       "title": "抛物线与同焦点圆相交后的直线距离",
       "stem": "圆 \\((x-1)^2+y^2=25\\) 的圆心与抛物线 \\(y^2=2px\\)（\\(p>0\\)）的焦点 \\(F\\) 重合，且两曲线在第一象限的交点为 \\(A\\)，则原点到直线 \\(AF\\) 的距离为\\fillinblank{}.",
-      "knowledgeIds": [
-        "C302",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-03",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C302", "C404"],
+      "unitIds": ["CC-03", "CC-04"],
       "figures": [],
       "sourceLabel": "2024年天津卷 第12题",
       "source": {
@@ -1734,15 +1496,8 @@
       "type": "SINGLE_CHOICE",
       "title": "双曲线哪些点能作弦中点",
       "stem": "设 \\(A\\)，\\(B\\) 为双曲线 \\(x^2-\\frac{y^2}{9}=1\\) 上两点，下列点中可为 \\(\\overline{AB}\\) 中点的是（\\quad）",
-      "knowledgeIds": [
-        "C403",
-        "C401",
-        "C203"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-02"
-      ],
+      "knowledgeIds": ["C403", "C401", "C203"],
+      "unitIds": ["CC-04", "CC-02"],
       "figures": [],
       "sourceLabel": "2023年全国乙卷（理） 第11题",
       "source": {
@@ -1790,16 +1545,8 @@
       "type": "COMPREHENSIVE",
       "title": "两条投影连线在纵轴上的截点中点",
       "stem": "已知椭圆\n\\(\\frac{y^2}{a^2}+\\frac{x^2}{b^2}=1\\)（\\(a>b>0\\)），其离心率是 \\(\\frac{\\sqrt5}{3}\\)，点 \\(A(-2,0)\\) 在 \\(C\\) 上.\n\n\\begin{enumerate}\n\\item 求 \\(C\\) 的方程；\n\\item 过点 \\((-2,3)\\) 的直线交 \\(C\\) 于 \\(P\\)，\\(Q\\) 两点，直线 \\(AP\\)，\\(AQ\\) 与 \\(y\\) 轴的交点分别为 \\(M\\)，\\(N\\)，证明：线段 \\(MN\\) 的中点为定点.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C501",
-        "C403",
-        "C101"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-04",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C501", "C403", "C101"],
+      "unitIds": ["CC-05", "CC-04", "CC-01"],
       "figures": [],
       "sourceLabel": "2023年全国乙卷（理） 第20题",
       "source": {
@@ -1822,12 +1569,8 @@
       "type": "SINGLE_CHOICE",
       "title": "椭圆焦点三角形中的焦半径乘积",
       "stem": "设 \\(F_1\\)，\\(F_2\\) 为椭圆 \\(C:\\dfrac{x^2}{5}+y^2=1\\) 的两个焦点，点 \\(P\\) 在 \\(C\\) 上，若 \\(\\overrightarrow{PF_1}\\cdot\\overrightarrow{PF_2}=0\\)，则 \\(\\left|PF_1\\right|\\cdot\\left|PF_2\\right|=\\)（\\quad）",
-      "knowledgeIds": [
-        "C103"
-      ],
-      "unitIds": [
-        "CC-01"
-      ],
+      "knowledgeIds": ["C103"],
+      "unitIds": ["CC-01"],
       "figures": [],
       "sourceLabel": "2023年全国甲卷（文） 第7题",
       "source": {
@@ -1872,15 +1615,8 @@
       "type": "SINGLE_CHOICE",
       "title": "双曲线渐近线截圆的弦长",
       "stem": "已知双曲线 \\( C:\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1 \\)（\\(a>0\\)，\\(b>0\\)）的离心率为 \\( \\sqrt{5} \\)，\\(C\\) 的一条渐近线与圆 \\( \\left( x-2 \\right)^2+\\left( y-3 \\right)^2=1 \\) 交于 \\(A\\)，\\(B\\) 两点，则 \\( \\lvert AB \\rvert= \\)（\\quad）",
-      "knowledgeIds": [
-        "C203",
-        "C402",
-        "C202"
-      ],
-      "unitIds": [
-        "CC-02",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C203", "C402", "C202"],
+      "unitIds": ["CC-02", "CC-04"],
       "figures": [],
       "sourceLabel": "2023年全国甲卷（理） 第8题",
       "source": {
@@ -1924,13 +1660,8 @@
       "type": "SINGLE_CHOICE",
       "title": "焦点夹角已知时的中心距",
       "stem": "设 \\(O\\) 为坐标原点，\\(F_1\\)，\\(F_2\\) 为椭圆 \\( \\frac{x^2}{9}+\\frac{y^2}{6}=1 \\) 的两个焦点，点 \\(P\\) 在该椭圆上，且 \\( \\cos\\angle F_1PF_2=\\frac35 \\). 则 \\( \\lvert OP \\rvert= \\)（\\quad）",
-      "knowledgeIds": [
-        "C103",
-        "C102"
-      ],
-      "unitIds": [
-        "CC-01"
-      ],
+      "knowledgeIds": ["C103", "C102"],
+      "unitIds": ["CC-01"],
       "figures": [],
       "sourceLabel": "2023年全国甲卷（理） 第12题",
       "source": {
@@ -1974,16 +1705,8 @@
       "type": "COMPREHENSIVE",
       "title": "抛物线中两焦半径垂直时的面积最小值",
       "stem": "已知直线 \\( x-2y+1=0 \\) 与抛物线 \\( C:y^2=2px \\)（\\( p>0 \\)）交于 \\(A\\)，\\(B\\) 两点，且 \\( \\lvert AB \\rvert=4\\sqrt{15} \\).\n\n\\begin{enumerate}\n\\item 求 \\( p \\)；\n\\item 设 \\(F\\) 为 \\(C\\) 的焦点，\\(M\\)，\\(N\\) 为 \\(C\\) 上两点，\\( \\overrightarrow{FM}\\cdot\\overrightarrow{FN}=0 \\)，求 \\( \\triangle MFN \\) 面积的最小值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C502",
-        "C402",
-        "C302"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-04",
-        "CC-03"
-      ],
+      "knowledgeIds": ["C502", "C402", "C302"],
+      "unitIds": ["CC-05", "CC-04", "CC-03"],
       "figures": [],
       "sourceLabel": "2023年全国甲卷（理） 第20题",
       "source": {
@@ -2006,14 +1729,8 @@
       "type": "SINGLE_CHOICE",
       "title": "同一弦相对于两焦点的面积比",
       "stem": "已知椭圆 \\(C:\\frac{x^2}{3}+y^2=1\\) 的左，右焦点分别为 \\(F_1\\)，\\(F_2\\)，直线 \\(y=x+m\\) 与 \\(C\\) 交于 \\(A\\)，\\(B\\) 两点，若 \\(\\triangle F_1AB\\) 的面积是 \\(\\triangle F_2AB\\) 面积的 \\(2\\) 倍，则 \\(m=\\)（\\quad）",
-      "knowledgeIds": [
-        "C402",
-        "C103"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C402", "C103"],
+      "unitIds": ["CC-04", "CC-01"],
       "figures": [],
       "sourceLabel": "2023年新高考II卷 第5题",
       "source": {
@@ -2057,15 +1774,8 @@
       "type": "MULTIPLE_CHOICE",
       "title": "焦点弦与以它为直径的圆",
       "stem": "设 \\(O\\) 为坐标原点，直线 \\(y=-\\sqrt3(x-1)\\) 过抛物线 \\(C:y^2=2px\\)（\\(p>0\\)） 的焦点，且与 \\(C\\) 交于 \\(M\\)，\\(N\\) 两点，\\(l\\) 为 \\(C\\) 的准线，则（\\quad）",
-      "knowledgeIds": [
-        "C303",
-        "C403",
-        "C302"
-      ],
-      "unitIds": [
-        "CC-03",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C303", "C403", "C302"],
+      "unitIds": ["CC-03", "CC-04"],
       "figures": [],
       "sourceLabel": "2023年新高考II卷 第10题",
       "source": {
@@ -2110,16 +1820,8 @@
       "type": "COMPREHENSIVE",
       "title": "由双曲线两端点连线交出的定直线",
       "stem": "已知双曲线 \\(C\\) 的中心为坐标原点，左焦点为 \\((-2\\sqrt5,0)\\)，离心率为 \\(\\sqrt5\\).\n\n\\begin{enumerate}\n\\item 求 \\(C\\) 的方程；\n\\item 记 \\(C\\) 的左，右顶点分别为 \\(A_1\\)，\\(A_2\\)，过点 \\((-4,0)\\) 的直线与 \\(C\\) 的左支交于 \\(M\\)，\\(N\\) 两点，\\(M\\) 在第二象限，直线 \\(MA_1\\) 与 \\(NA_2\\) 交于点 \\(P\\)，证明：点 \\(P\\) 在定直线上.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C501",
-        "C201",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-02",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C501", "C201", "C404"],
+      "unitIds": ["CC-05", "CC-02", "CC-04"],
       "figures": [],
       "sourceLabel": "2023年新高考II卷 第21题",
       "source": {
@@ -2142,12 +1844,8 @@
       "type": "SINGLE_CHOICE",
       "title": "两椭圆离心率的比例",
       "stem": "设椭圆 \\(C_1:\\frac{x^2}{a^2}+y^2=1\\)（\\(a>1\\)），\\(C_2:\\frac{x^2}{4}+y^2=1\\) 的离心率分别为 \\(e_1\\)，\\(e_2\\)，若 \\(e_2=\\sqrt3\\,e_1\\)，则 \\(a=\\)（\\quad）",
-      "knowledgeIds": [
-        "C102"
-      ],
-      "unitIds": [
-        "CC-01"
-      ],
+      "knowledgeIds": ["C102"],
+      "unitIds": ["CC-01"],
       "figures": [],
       "sourceLabel": "2023年新高考I卷 第5题",
       "source": {
@@ -2191,16 +1889,8 @@
       "type": "COMPREHENSIVE",
       "title": "焦准等距轨迹中的矩形周长下界",
       "stem": "在直角坐标系 \\(xOy\\) 中，点 \\(P\\) 到 \\(x\\) 轴的距离等于点 \\(P\\) 到点 \\((0,\\frac12)\\) 的距离，记动点 \\(P\\) 的轨迹为 \\(W\\).\n\\begin{enumerate}\n\\item 求 \\(W\\) 的方程；\n\\item 已知矩形 \\(ABCD\\) 有三个顶点在 \\(W\\) 上，证明：矩形 \\(ABCD\\) 的周长大于 \\(3\\sqrt3\\).\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C502",
-        "C301",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-03",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C502", "C301", "C404"],
+      "unitIds": ["CC-05", "CC-03", "CC-04"],
       "figures": [],
       "sourceLabel": "2023年新高考I卷 第22题",
       "source": {
@@ -2223,16 +1913,8 @@
       "type": "COMPREHENSIVE",
       "title": "抛物线上带排除点的恒成立条件",
       "stem": "已知抛物线 \\(\\Gamma:y^2=4x\\)，第一象限内点 \\(A\\) 在 \\(\\Gamma\\) 上，\\(A\\) 的纵坐标是 \\(a\\).\n\\begin{enumerate}\n\\item 若 \\(A\\) 到准线的距离为 \\(3\\)，求 \\(a\\)；\n\\item 若 \\(a=4\\)，\\(B\\) 在 \\(x\\) 轴上，且线段 \\(AB\\) 的中点在 \\(\\Gamma\\) 上，求点 \\(B\\) 的坐标及坐标原点 \\(O\\) 到直线 \\(AB\\) 的距离；\n\\item 直线 \\(l:x=-3\\)，令 \\(P\\) 是第一象限 \\(\\Gamma\\) 上异于 A 的一点，直线 \\(AP\\) 交 \\(l\\) 于 \\(Q\\)，\\(H\\) 是 \\(P\\) 在 \\(l\\) 上的投影，若点 A 满足“对于任意 \\(P\\) 都有 \\(\\left|HQ\\right|>4\\)”，求 \\(a\\) 的取值范围.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C502",
-        "C403",
-        "C302"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-04",
-        "CC-03"
-      ],
+      "knowledgeIds": ["C502", "C403", "C302"],
+      "unitIds": ["CC-05", "CC-04", "CC-03"],
       "figures": [],
       "sourceLabel": "2023年上海卷（秋） 第20题",
       "source": {
@@ -2255,13 +1937,8 @@
       "type": "FILL_BLANK",
       "title": "由水平焦点与离心率定双曲线方程",
       "stem": "已知双曲线 \\(C\\) 的焦点为 \\((-2,0)\\) 和 \\((2,0)\\)，离心率为 \\(\\sqrt{2}\\)，则 \\(C\\) 的方程为\\fillinblank{}.",
-      "knowledgeIds": [
-        "C201",
-        "C202"
-      ],
-      "unitIds": [
-        "CC-02"
-      ],
+      "knowledgeIds": ["C201", "C202"],
+      "unitIds": ["CC-02"],
       "figures": [],
       "sourceLabel": "2023年北京卷 第12题",
       "source": {
@@ -2287,14 +1964,8 @@
       "type": "COMPREHENSIVE",
       "title": "椭圆顶点连线生成的平行关系",
       "stem": "已知椭圆 \\(E:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)） 的离心率为 \\(\\dfrac{\\sqrt{5}}{3}\\)，\\(A\\)，\\(C\\) 分别是 \\(E\\) 的上，下顶点，\\(B\\)，\\(D\\) 分别是 \\(E\\) 的左，右顶点，\\(|AC|=4\\).\n\n\\begin{enumerate}\n\\item 求 \\(E\\) 的方程；\n\\item 设 \\(P\\) 为第一象限内 \\(E\\) 上的动点，直线 \\(PD\\) 与直线 \\(BC\\) 交于点 \\(M\\)，直线 \\(PA\\) 与直线 \\(y=-2\\) 交于点 \\(N\\). 求证：\\(MN\\parallel CD\\).\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C404",
-        "C101"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C404", "C101"],
+      "unitIds": ["CC-04", "CC-01"],
       "figures": [],
       "sourceLabel": "2023年北京卷 第19题",
       "source": {
@@ -2317,19 +1988,12 @@
       "type": "SINGLE_CHOICE",
       "title": "渐近线垂足与另一焦点的连线",
       "stem": "双曲线 \\(\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)） 的左，右焦点分别为 \\(F_1\\)，\\(F_2\\). 过 \\(F_2\\) 作其中一条渐近线的垂线，垂足为 \\(P\\). 已知 \\(PF_2=2\\)，直线 \\(PF_1\\) 的斜率为 \\(\\dfrac{\\sqrt{2}}{4}\\)，则双曲线的方程为（\\quad）\n\n\\texfigure[max width=0.42\\linewidth]{img_repaint/2023/tianjin/q9_fig1.tex}",
-      "knowledgeIds": [
-        "C203",
-        "C201",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-02",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C203", "C201", "C404"],
+      "unitIds": ["CC-02", "CC-04"],
       "figures": [
         {
           "id": "ccq-050-figure-1-v1",
-          "file": "figures/ccq-050-figure-1-v1.png",
+          "file": "../../../public/math-topics/ccq-050-figure-1-v1.png",
           "width": 344,
           "height": 344,
           "sha256": "027259f5d3632c089f17aa035bbff081f3d78a396dd0b778d4e3ca4b0aceb741",
@@ -2381,15 +2045,8 @@
       "type": "COMPREHENSIVE",
       "title": "椭圆顶点弦构造中的三角形面积比",
       "stem": "设椭圆 \\(\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)） 的左，右顶点分别为 \\(A_1\\)，\\(A_2\\)，右焦点为 \\(F\\)，已知 \\(|A_1F|=3\\)，\\(|A_2F|=1\\).\n\n\\begin{enumerate}\n\\item 求椭圆方程及其离心率；\n\\item 已知点 \\(P\\) 是椭圆上一动点（不与端点重合），直线 \\(A_2P\\) 交 \\(y\\) 轴于点 \\(Q\\)，若三角形 \\(A_1PQ\\) 的面积是三角形 \\(A_2FP\\) 面积的二倍，求直线 \\(A_2P\\) 的方程.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C402",
-        "C101",
-        "C103"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C402", "C101", "C103"],
+      "unitIds": ["CC-04", "CC-01"],
       "figures": [],
       "sourceLabel": "2023年天津卷 第18题",
       "source": {
@@ -2412,16 +2069,8 @@
       "type": "COMPREHENSIVE",
       "title": "椭圆弦端的轴向构造与过定点",
       "stem": "已知椭圆 \\(E\\) 的中心为坐标原点，对称轴为 \\(x\\) 轴，\\(y\\) 轴，且过 \\(A(0,-2)\\)，\\(B\\left( \\frac{3}{2},-1 \\right)\\) 两点.\n\\begin{enumerate}\n\\item 求 \\(E\\) 的方程；\n\\item 设过点 \\(P(1,-2)\\) 的直线交 \\(E\\) 于 \\(M\\)，\\(N\\) 两点，过 \\(M\\) 且平行于 \\(x\\) 轴的直线与线段 \\(AB\\) 交于点 \\(T\\)，点 \\(H\\) 满足 \\(MT=TH\\). 证明：直线 \\(HN\\) 过定点.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C501",
-        "C101",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-01",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C501", "C101", "C404"],
+      "unitIds": ["CC-05", "CC-01", "CC-04"],
       "figures": [],
       "sourceLabel": "2022年全国乙卷（理） 第20题",
       "source": {
@@ -2444,13 +2093,8 @@
       "type": "SINGLE_CHOICE",
       "title": "由三顶点的数量积和离心率求方程",
       "stem": "已知椭圆 \\(C:\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的离心率为 \\(\\dfrac{1}{3}\\)，\\(A_1\\)，\\(A_2\\) 分别为 \\(C\\) 的左，右顶点，\\(B\\) 为 \\(C\\) 的上顶点. 若 \\(\\overrightarrow{BA_1}\\cdot\\overrightarrow{BA_2}=-1\\)，则 \\(C\\) 的方程为（\\quad）",
-      "knowledgeIds": [
-        "C101",
-        "C102"
-      ],
-      "unitIds": [
-        "CC-01"
-      ],
+      "knowledgeIds": ["C101", "C102"],
+      "unitIds": ["CC-01"],
       "figures": [],
       "sourceLabel": "2022年全国甲卷（文） 第11题",
       "source": {
@@ -2494,15 +2138,8 @@
       "type": "FILL_BLANK",
       "title": "过中心的直线与双曲线无交点",
       "stem": "记双曲线 \\(C:\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>0\\)）的离心率为 \\(e\\)，写出满足条件“直线 \\(y=2x\\) 与 \\(C\\) 无公共点”的 \\(e\\) 的一个值\\fillinblank{}.",
-      "knowledgeIds": [
-        "C401",
-        "C203",
-        "C202"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-02"
-      ],
+      "knowledgeIds": ["C401", "C203", "C202"],
+      "unitIds": ["CC-04", "CC-02"],
       "figures": [],
       "sourceLabel": "2022年全国甲卷（文） 第15题",
       "source": {
@@ -2528,14 +2165,8 @@
       "type": "SINGLE_CHOICE",
       "title": "椭圆对称点到左顶点的斜率积",
       "stem": "椭圆 \\(C:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的左顶点为 \\(A\\)，点 \\(P\\)，\\(Q\\) 均在 \\(C\\) 上，且关于 \\(y\\) 轴对称. 若直线 \\(AP\\)，\\(AQ\\) 的斜率之积为 \\(\\frac14\\)，则 \\(C\\) 的离心率为（\\quad）",
-      "knowledgeIds": [
-        "C102",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-01",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C102", "C404"],
+      "unitIds": ["CC-01", "CC-04"],
       "figures": [],
       "sourceLabel": "2022年全国甲卷（理） 第10题",
       "source": {
@@ -2579,14 +2210,8 @@
       "type": "FILL_BLANK",
       "title": "双曲线渐近线与给定圆相切",
       "stem": "若双曲线 \\(y^2-\\frac{x^2}{m^2}=1\\)（\\(m>0\\)）的渐近线与圆 \\(x^2+y^2-4y+3=0\\) 相切，则 \\(m=\\)\\fillinblank{}",
-      "knowledgeIds": [
-        "C203",
-        "C401"
-      ],
-      "unitIds": [
-        "CC-02",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C203", "C401"],
+      "unitIds": ["CC-02", "CC-04"],
       "figures": [],
       "sourceLabel": "2022年全国甲卷（理） 第14题",
       "source": {
@@ -2612,16 +2237,8 @@
       "type": "COMPREHENSIVE",
       "title": "抛物线两条弦的倾斜角差最大值",
       "stem": "设抛物线 \\(C:y^2=2px\\)（\\(p>0\\)） 的焦点为 \\(F\\)，点 \\(D\\left( p,0 \\right)\\). 过 \\(F\\) 的直线交 \\(C\\) 于 \\(M\\)，\\(N\\) 两点. 当直线 \\(MD\\) 垂直于 \\(x\\) 轴时，\\(|MF|=3\\).\n\n\\begin{enumerate}\n\\item 求 \\(C\\) 的方程；\n\\item 设直线 \\(MD\\)，\\(ND\\) 与 \\(C\\) 的另一个交点分别为 \\(A\\)，\\(B\\)，记直线 \\(MN\\)，\\(AB\\) 的倾斜角分别为 \\(\\alpha\\)，\\(\\beta\\). 当 \\(\\alpha-\\beta\\) 取得最大值时，求直线 \\(AB\\) 的方程.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C502",
-        "C303",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-03",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C502", "C303", "C404"],
+      "unitIds": ["CC-05", "CC-03", "CC-04"],
       "figures": [],
       "sourceLabel": "2022年全国甲卷（理） 第20题",
       "source": {
@@ -2644,15 +2261,8 @@
       "type": "MULTIPLE_CHOICE",
       "title": "焦点弦端点到两个轴上点等距",
       "stem": "已知 \\(O\\) 为坐标原点，过抛物线 \\(C:y^2=2px\\)（\\(p>0\\)）焦点 \\(F\\) 的直线与 \\(C\\) 交于 \\(A\\)，\\(B\\) 两点，其中 \\(A\\) 在第一象限，点 \\(M(p,0)\\). 若 \\(|AF|=|AM|\\)，则（\\quad）",
-      "knowledgeIds": [
-        "C303",
-        "C302",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-03",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C303", "C302", "C404"],
+      "unitIds": ["CC-03", "CC-04"],
       "figures": [],
       "sourceLabel": "2022年新高考II卷 第10题",
       "source": {
@@ -2696,13 +2306,8 @@
       "type": "FILL_BLANK",
       "title": "第一象限椭圆弦与两轴截距的中点",
       "stem": "已知直线 \\(l\\) 与椭圆 \\(\\frac{x^2}{6}+\\frac{y^2}{3}=1\\) 在第一象限交于 \\(A\\)，\\(B\\) 两点，\\(l\\) 与 \\(x\\) 轴，\\(y\\) 轴分别交于 \\(M\\)，\\(N\\) 两点，且 \\(|MA|=|NB|\\)，\\(|MN|=2\\sqrt3\\)，则 \\(l\\) 的方程为\\fillinblank{}.",
-      "knowledgeIds": [
-        "C403",
-        "C401"
-      ],
-      "unitIds": [
-        "CC-04"
-      ],
+      "knowledgeIds": ["C403", "C401"],
+      "unitIds": ["CC-04"],
       "figures": [],
       "sourceLabel": "2022年新高考II卷 第16题",
       "source": {
@@ -2729,16 +2334,8 @@
       "type": "MULTIPLE_CHOICE",
       "title": "过轴外定点的抛物线交点与切点",
       "stem": "已知 \\(O\\) 为坐标原点，点 \\(A(1,1)\\) 在抛物线 \\(C:\\ x^2=2py\\)（\\(p>0\\)） 上，过点 \\(B(0,-1)\\) 的直线交 \\(C\\) 于 \\(P\\)，\\(Q\\) 两点，则（\\quad）",
-      "knowledgeIds": [
-        "C401",
-        "C301",
-        "C502"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-03",
-        "CC-05"
-      ],
+      "knowledgeIds": ["C401", "C301", "C502"],
+      "unitIds": ["CC-04", "CC-03", "CC-05"],
       "figures": [],
       "sourceLabel": "2022年新高考I卷 第11题",
       "source": {
@@ -2782,15 +2379,8 @@
       "type": "FILL_BLANK",
       "title": "由等边焦点三角形缩短周长计算",
       "stem": "已知椭圆 \\(C:\\ \\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)），\\(C\\) 的上顶点为 \\(A\\)，两个焦点为 \\(F_1\\)，\\(F_2\\)，离心率为 \\(\\frac12\\). 过 \\(F_1\\) 且垂直于 \\(AF_2\\) 的直线与 \\(C\\) 交于 \\(D\\)，\\(E\\) 两点，\\(|DE|=6\\)，则 \\(\\triangle ADE\\) 的周长是\\fillinblank{}.",
-      "knowledgeIds": [
-        "C103",
-        "C402",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-01",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C103", "C402", "C404"],
+      "unitIds": ["CC-01", "CC-04"],
       "figures": [],
       "sourceLabel": "2022年新高考I卷 第16题",
       "source": {
@@ -2816,15 +2406,8 @@
       "type": "COMPREHENSIVE",
       "title": "双曲线弦端连到定点的斜率和为零",
       "stem": "已知点 \\(A(2,1)\\) 在双曲线 \\(C:\\ \\frac{x^2}{a^2}-\\frac{y^2}{a^2-1}=1\\)（\\(a>1\\)） 上，直线 \\(l\\) 交 \\(C\\) 于 \\(P\\)，\\(Q\\) 两点，直线 \\(AP\\)，\\(AQ\\) 的斜率之和为 \\(0\\).\n\n\\begin{enumerate}\n\\item 求 \\(l\\) 的斜率；\n\n\\item 若 \\(\\tan \\angle PAQ=2\\sqrt2\\)，求 \\(\\triangle PAQ\\) 的面积.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C404",
-        "C402",
-        "C201"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-02"
-      ],
+      "knowledgeIds": ["C404", "C402", "C201"],
+      "unitIds": ["CC-04", "CC-02"],
       "figures": [],
       "sourceLabel": "2022年新高考I卷 第21题",
       "source": {
@@ -2847,14 +2430,8 @@
       "type": "FILL_BLANK",
       "title": "双曲线右支上一对点的内积恒正",
       "stem": "已知双曲线 \\(\\dfrac{x^2}{a^2}-y^2=1\\)，其中 \\(a>0\\)，双曲线右支上有任意两点 \\(P_1(x_1,y_1)\\)，\\(P_2(x_2,y_2)\\)，满足 \\(x_1x_2-y_1y_2>0\\) 恒成立，则 \\(a\\) 的取值范围是\\fillinblank{}.",
-      "knowledgeIds": [
-        "C502",
-        "C203"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-02"
-      ],
+      "knowledgeIds": ["C502", "C203"],
+      "unitIds": ["CC-05", "CC-02"],
       "figures": [],
       "sourceLabel": "2022年上海卷（春） 第11题",
       "source": {
@@ -2880,15 +2457,8 @@
       "type": "SINGLE_CHOICE",
       "title": "抛物线准线给出双曲线焦点",
       "stem": "已知双曲线 \\(\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(b>1\\)）的左，右焦点分别为 \\(F_1\\)，\\(F_2\\)，抛物线 \\(y^2=4\\sqrt{5}x\\) 的准线经过 \\(F_1\\)，且与双曲线的一条渐近线交于点 \\(A\\). 若 \\(\\angle F_1F_2A=\\dfrac{\\pi}{4}\\)，则双曲线的方程为（\\quad）",
-      "knowledgeIds": [
-        "C203",
-        "C201",
-        "C302"
-      ],
-      "unitIds": [
-        "CC-02",
-        "CC-03"
-      ],
+      "knowledgeIds": ["C203", "C201", "C302"],
+      "unitIds": ["CC-02", "CC-03"],
       "figures": [],
       "sourceLabel": "2022年天津卷 第7题",
       "source": {
@@ -2932,15 +2502,8 @@
       "type": "COMPREHENSIVE",
       "title": "与椭圆相切且满足等距的点线关系",
       "stem": "椭圆 \\(\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的右焦点为 \\(F\\)，右顶点为 \\(A\\)，上顶点为 \\(B\\)，且满足 \\(\\dfrac{|BF|}{|AB|}=\\dfrac{\\sqrt{3}}{2}\\).\n\n\\begin{enumerate}\n\\item 求椭圆的离心率 \\(e\\)；\n\\item 直线 \\(l\\) 与椭圆有唯一公共点 \\(M\\)，与 \\(y\\) 轴相交于 \\(N\\)（\\(N\\) 异于 \\(M\\)）. 记 \\(O\\) 为坐标原点，若 \\(|OM|=|ON|\\)，且 \\(\\triangle OMN\\) 的面积为 \\(\\sqrt{3}\\)，求椭圆的标准方程.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C401",
-        "C402",
-        "C102"
-      ],
-      "unitIds": [
-        "CC-04",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C401", "C402", "C102"],
+      "unitIds": ["CC-04", "CC-01"],
       "figures": [],
       "sourceLabel": "2022年天津卷 第19题",
       "source": {
@@ -2963,19 +2526,12 @@
       "type": "COMPREHENSIVE",
       "title": "椭圆上一点的最远距与投影截距最短值",
       "stem": "如图，已知椭圆 \\(\\frac{x^2}{12}+y^2=1\\). 设 \\(A\\)，\\(B\\) 是椭圆上异于 \\(P(0,1)\\) 的两点，且点 \\(Q\\left(0,\\frac12\\right)\\) 在线段 \\(AB\\) 上，直线 \\(PA\\)，\\(PB\\) 分别交直线 \\(y=-\\frac12x+3\\) 于 \\(C\\)，\\(D\\) 两点.\n\n\\begin{enumerate}\n\\item 求点 \\(P\\) 到椭圆上点的距离的最大值；\n\n\\item 求 \\(|CD|\\) 的最小值.\n\\end{enumerate}\n\n\\texfigure[max width=0.40\\textwidth]{img_repaint/2022/zhejiang/q21_fig1.tex}",
-      "knowledgeIds": [
-        "C502",
-        "C402",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C502", "C402", "C404"],
+      "unitIds": ["CC-05", "CC-04"],
       "figures": [
         {
           "id": "ccq-066-figure-1-v1",
-          "file": "figures/ccq-066-figure-1-v1.png",
+          "file": "../../../public/math-topics/ccq-066-figure-1-v1.png",
           "width": 876,
           "height": 496,
           "sha256": "12c7eacdeb79e6368fe4b7cec0a71e01ab1c6efdb2bebb4abe1b2669cf6c895b",
@@ -3006,14 +2562,8 @@
       "type": "COMPREHENSIVE",
       "title": "两组观测站的距离差定位",
       "stem": "团队在 \\(O\\) 点西侧，东侧 \\(20\\) 千米处设有 \\(A\\)，\\(B\\) 两站点，测量一点 \\(P\\) 满足 \\(|PA|-|PB|=20\\) 千米. 以 \\(O\\) 为原点，东侧为 \\(x\\) 轴正半轴，北侧为 \\(y\\) 轴正半轴建立平面直角坐标系，\\(P\\) 在北偏东 \\(60^\\circ\\) 处.\n\\begin{enumerate}\n\\item 求双曲线标准方程和 \\(P\\) 点坐标；\n\\item 又在南侧，北侧 \\(15\\) 千米处设 \\(C\\)，\\(D\\) 两站点，若 \\(|QA|-|QB|=30\\) 千米，\\(|QC|-|QD|=10\\) 千米，求 \\(|OQ|\\) 和 \\(Q\\) 点位置.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C201",
-        "C503"
-      ],
-      "unitIds": [
-        "CC-02",
-        "CC-05"
-      ],
+      "knowledgeIds": ["C201", "C503"],
+      "unitIds": ["CC-02", "CC-05"],
       "figures": [],
       "sourceLabel": "2021年上海卷（春） 第19题",
       "source": {
@@ -3036,15 +2586,8 @@
       "type": "SINGLE_CHOICE",
       "title": "抛物线准线截出双曲线弦与渐近线段",
       "stem": "已知双曲线 \\( \\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1 \\)（\\(a>0\\)，\\(b>0\\)） 的右焦点与抛物线 \\( y^2=2px \\)（\\(p>0\\)） 的焦点重合，抛物线的准线交双曲线于 \\(A\\)，\\(B\\) 两点，交双曲线的渐近线于 \\(C\\)，\\(D\\) 两点，若 \\( |CD|=\\sqrt2\\,|AB| \\)，则双曲线的离心率为（\\quad）",
-      "knowledgeIds": [
-        "C203",
-        "C202",
-        "C302"
-      ],
-      "unitIds": [
-        "CC-02",
-        "CC-03"
-      ],
+      "knowledgeIds": ["C203", "C202", "C302"],
+      "unitIds": ["CC-02", "CC-03"],
       "figures": [],
       "sourceLabel": "2021年天津卷 第8题",
       "source": {
@@ -3088,19 +2631,12 @@
       "type": "FILL_BLANK",
       "title": "过椭圆焦点的圆切线与焦点上方交点",
       "stem": "已知椭圆 \\(\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)（\\(a>b>0\\)），焦点为\n\\(F_1(-c,0)\\)，\\(F_2(c,0)\\)（\\(c>0\\)）.\n若过 \\(F_1\\) 的直线和圆\n\\((x-\\frac{c}{2})^2+y^2=c^2\\) 相切，与椭圆在第一象限交于点 \\(P\\)，且 \\(PF_2\\perp x\\) 轴，\n则该直线斜率为 \\(\\fillinblank{}\\)，椭圆的离心率为 \\(\\fillinblank{}\\).\n\n\\texfigure[max width=5cm]{img_repaint/2021/zhejiang/q16_fig1.tex}",
-      "knowledgeIds": [
-        "C102",
-        "C401",
-        "C103"
-      ],
-      "unitIds": [
-        "CC-01",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C102", "C401", "C103"],
+      "unitIds": ["CC-01", "CC-04"],
       "figures": [
         {
           "id": "ccq-069-figure-1-v1",
-          "file": "figures/ccq-069-figure-1-v1.png",
+          "file": "../../../public/math-topics/ccq-069-figure-1-v1.png",
           "width": 361,
           "height": 289,
           "sha256": "d19b9dfe37ce51cdebd4ad88dc72cc64a63e01724aa8f10b872d1441ee9d93b3",
@@ -3134,20 +2670,12 @@
       "type": "COMPREHENSIVE",
       "title": "焦点弦构造中另一条直线的截距范围",
       "stem": "如图，已知 \\(F\\) 是抛物线 \\(y^2=2px\\)（\\(p>0\\)）的焦点，\\(M\\) 为该抛物线准线与 \\(x\\) 轴交点，且 \\(|MF|=2\\).\n\n\\begin{enumerate}\n\\item 求抛物线方程；\n\n\\item 设过 \\(F\\) 的直线交抛物线于 \\(A\\)，\\(B\\)，斜率为 \\(2\\) 的直线 \\(l\\) 与直线 \\(MA\\)，\\(MB\\)，\\(AB\\)，\\(x\\) 轴依次交于 \\(P\\)，\\(Q\\)，\\(R\\)，\\(N\\)，且 \\(|RN|^2=|PN|\\cdot|QN|\\)，求直线 \\(l\\) 在 \\(x\\) 轴上的截距的范围.\n\\end{enumerate}\n\n\\texfigure[max width=6.0cm]{img_repaint/2021/zhejiang/q21_fig1.tex}",
-      "knowledgeIds": [
-        "C502",
-        "C303",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-03",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C502", "C303", "C404"],
+      "unitIds": ["CC-05", "CC-03", "CC-04"],
       "figures": [
         {
           "id": "ccq-070-figure-1-v1",
-          "file": "figures/ccq-070-figure-1-v1.png",
+          "file": "../../../public/math-topics/ccq-070-figure-1-v1.png",
           "width": 644,
           "height": 1029,
           "sha256": "bcb2f6a40fdc08f9f1b3c03dd11a7c9b9294df19e307c899db691c3c784b2779",
@@ -3178,15 +2706,8 @@
       "type": "SINGLE_CHOICE",
       "title": "由横截线端点的垂直条件确定抛物线",
       "stem": "设 \\(O\\) 为坐标原点，直线 \\(x=2\\) 与抛物线 \\(C:y^2=2px\\)（\\(p>0\\)）交于 \\(D\\)，\\(E\\) 两点，若 \\(OD\\perp OE\\)，则 \\(C\\) 的焦点坐标为（\\quad）",
-      "knowledgeIds": [
-        "C301",
-        "C302",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-03",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C301", "C302", "C404"],
+      "unitIds": ["CC-03", "CC-04"],
       "figures": [],
       "sourceLabel": "2020年全国III卷（理） 第5题",
       "source": {
@@ -3230,16 +2751,8 @@
       "type": "SINGLE_CHOICE",
       "title": "渐近线围成面积时的最小焦距",
       "stem": "设 \\(O\\) 为坐标原点，直线 \\(x=a\\) 与双曲线 \\(C:\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1\\)（\\(a>0\\)，\\(\\ b>0\\)）的两条渐近线分别交于 \\(D\\)，\\(E\\) 两点. 若 \\(\\triangle ODE\\) 的面积为 \\(8\\)，则 \\(C\\) 的焦距的最小值为（\\quad）",
-      "knowledgeIds": [
-        "C502",
-        "C203",
-        "C402"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-02",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C502", "C203", "C402"],
+      "unitIds": ["CC-05", "CC-02", "CC-04"],
       "figures": [],
       "sourceLabel": "2020年全国II卷（文） 第9题",
       "source": {
@@ -3283,15 +2796,8 @@
       "type": "COMPREHENSIVE",
       "title": "共焦椭圆与抛物线的弦长比",
       "stem": "已知椭圆 \\(C_1:\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的右焦点 \\(F\\) 与抛物线 \\(C_2\\) 的焦点重合，\\(C_1\\) 的中心与 \\(C_2\\) 的顶点重合，过 \\(F\\) 且与 \\(x\\) 轴垂直的直线交 \\(C_1\\) 于 \\(A\\)，\\(B\\) 两点，交 \\(C_2\\) 于 \\(C\\)，\\(D\\) 两点，且 \\(|CD|=\\dfrac{4}{3}|AB|\\).\n\n\\begin{enumerate}\n\\item 求 \\(C_1\\) 的离心率；\n\\item 设 \\(M\\) 是 \\(C_1\\) 与 \\(C_2\\) 的公共点. 若 \\(|MF|=5\\)，求 \\(C_1\\) 与 \\(C_2\\) 的标准方程.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C102",
-        "C303",
-        "C301"
-      ],
-      "unitIds": [
-        "CC-01",
-        "CC-03"
-      ],
+      "knowledgeIds": ["C102", "C303", "C301"],
+      "unitIds": ["CC-01", "CC-03"],
       "figures": [],
       "sourceLabel": "2020年全国II卷（理） 第19题",
       "source": {
@@ -3314,14 +2820,8 @@
       "type": "COMPREHENSIVE",
       "title": "过椭圆两端点的连线构造出定点",
       "stem": "已知 \\(A\\)，\\(B\\) 分别为椭圆 \\(E:\\dfrac{x^2}{a^2}+y^2=1\\)（\\(a>1\\)）的左，右顶点，\\(G\\) 为 \\(E\\) 的上顶点，\\(\\overrightarrow{AG}\\cdot \\overrightarrow{GB}=8\\). \\(P\\) 为直线 \\(x=6\\) 上的动点，\\(PA\\) 与 \\(E\\) 的另一交点为 \\(C\\)，\\(PB\\) 与 \\(E\\) 的另一交点为 \\(D\\).\n\n\\begin{enumerate}\n\\item 求 \\(E\\) 的方程；\n\n\\item 证明：直线 \\(CD\\) 过定点.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C501",
-        "C101"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C501", "C101"],
+      "unitIds": ["CC-05", "CC-01"],
       "figures": [],
       "sourceLabel": "2020年全国I卷（理） 第20题",
       "source": {
@@ -3344,16 +2844,8 @@
       "type": "COMPREHENSIVE",
       "title": "以椭圆弦为固定底的最大面积",
       "stem": "已知椭圆 \\(C:\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)）过点 \\(M(2,3)\\)，点 \\(A\\) 为其左顶点，且 \\(AM\\) 的斜率为 \\(\\dfrac12\\).\n\n\\begin{enumerate}\n\\item 求 \\(C\\) 的方程；\n\\item 点 \\(N\\) 为椭圆上任意一点，求 \\(\\triangle AMN\\) 的面积的最大值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C502",
-        "C402",
-        "C101"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-04",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C502", "C402", "C101"],
+      "unitIds": ["CC-05", "CC-04", "CC-01"],
       "figures": [],
       "sourceLabel": "2020年新高考II卷 第21题",
       "source": {
@@ -3376,15 +2868,8 @@
       "type": "COMPREHENSIVE",
       "title": "垂足到某一定点的恒定距离",
       "stem": "已知椭圆 \\(C:\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的离心率为 \\(\\dfrac{\\sqrt{2}}{2}\\)，且过点 \\(A\\left( 2,1 \\right)\\).\n\n\\begin{enumerate}\n\\item 求 \\(C\\) 的方程；\n\\item 点 \\(M\\)，\\(N\\) 在 \\(C\\) 上，且 \\(AM\\perp AN\\)，\\(AD\\perp MN\\)，\\(D\\) 为垂足. 证明：存在定点 \\(Q\\)，使得 \\(|DQ|\\) 为定值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C501",
-        "C404",
-        "C503"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C501", "C404", "C503"],
+      "unitIds": ["CC-05", "CC-04"],
       "figures": [],
       "sourceLabel": "2020年新高考I卷 第22题",
       "source": {
@@ -3407,14 +2892,8 @@
       "type": "SINGLE_CHOICE",
       "title": "椭圆上的横弦和纵弦等长时的轨迹",
       "stem": "已知椭圆 \\(\\dfrac{x^2}{2}+y^2=1\\)，作垂直于 \\(x\\) 轴的垂线交椭圆于 \\(A\\)，\\(B\\) 两点，作垂直于 \\(y\\) 轴的垂线交椭圆于 \\(C\\)，\\(D\\) 两点，且 \\(AB=CD\\)，两垂线相交于点 \\(P\\)，则点 \\(P\\) 的轨迹是（\\quad）.",
-      "knowledgeIds": [
-        "C503",
-        "C402"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C503", "C402"],
+      "unitIds": ["CC-05", "CC-04"],
       "figures": [],
       "sourceLabel": "2020年上海卷（春） 第15题",
       "source": {
@@ -3458,16 +2937,8 @@
       "type": "COMPREHENSIVE",
       "title": "抛物线两条割线交纵线所得的坐标积",
       "stem": "已知抛物线 \\(y^2=x\\) 上的动点 \\(M(x_0,y_0)\\)，过 \\(M\\) 分别作两条直线交抛物线于 \\(P\\)，\\(Q\\) 两点，交直线 \\(x=t\\) 于 \\(A\\)，\\(B\\) 两点.\n\\begin{enumerate}\n\\item 若点 \\(M\\) 纵坐标为 \\(\\sqrt{2}\\)，求 \\(M\\) 与焦点的距离；\n\\item 若 \\(t=-1\\)，\\(P(1,1)\\)，\\(Q(1,-1)\\)，求证：\\(y_A\\cdot y_B\\) 为常数；\n\\item 是否存在 \\(t\\)，使得 \\(y_A\\cdot y_B=1\\) 且 \\(y_P\\cdot y_Q\\) 为常数？若存在，求出 \\(t\\) 的所有可能值；若不存在，请说明理由.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C501",
-        "C302",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-03",
-        "CC-04"
-      ],
+      "knowledgeIds": ["C501", "C302", "C404"],
+      "unitIds": ["CC-05", "CC-03", "CC-04"],
       "figures": [],
       "sourceLabel": "2020年上海卷（春） 第20题",
       "source": {
@@ -3490,16 +2961,8 @@
       "type": "COMPREHENSIVE",
       "title": "椭圆投影截点的距离比恒定",
       "stem": "已知椭圆 \\(C:\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\) 过点 \\(A(-2,-1)\\)，且 \\(a=2b\\).\n\n\\begin{enumerate}\n    \\item 求椭圆 \\(C\\) 的方程；\n    \\item 过点 \\(B(-4,0)\\) 的直线 \\(l\\) 交椭圆 \\(C\\) 于点 \\(M\\)，\\(N\\)，直线 \\(MA\\)，\\(NA\\) 分别交直线 \\(x=-4\\) 于点 \\(P\\)，\\(Q\\). 求 \\(\\left|\\dfrac{PB}{BQ}\\right|\\) 的值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C501",
-        "C404",
-        "C101"
-      ],
-      "unitIds": [
-        "CC-05",
-        "CC-04",
-        "CC-01"
-      ],
+      "knowledgeIds": ["C501", "C404", "C101"],
+      "unitIds": ["CC-05", "CC-04", "CC-01"],
       "figures": [],
       "sourceLabel": "2020年北京卷 第20题",
       "source": {
@@ -3522,14 +2985,8 @@
       "type": "COMPREHENSIVE",
       "title": "弦中点同时为圆切点",
       "stem": "已知椭圆 \\(\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\)（\\(a>b>0\\)）的一个顶点为 \\(A(0,-3)\\)，右焦点为 \\(F\\)，且 \\(|OA|=|OF|\\)，其中 \\(O\\) 为原点.\n\n\\begin{enumerate}\n\\item 求椭圆方程；\n\\item 已知点 \\(C\\) 满足 \\(3\\overrightarrow{OC}=\\overrightarrow{OF}\\)，点 \\(B\\) 在椭圆上（\\(B\\) 异于椭圆的顶点），直线 \\(AB\\) 与以 \\(C\\) 为圆心的圆相切于点 \\(P\\)，且 \\(P\\) 为线段 \\(AB\\) 的中点. 求直线 \\(AB\\) 的方程.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "C403",
-        "C401",
-        "C404"
-      ],
-      "unitIds": [
-        "CC-04"
-      ],
+      "knowledgeIds": ["C403", "C401", "C404"],
+      "unitIds": ["CC-04"],
       "figures": [],
       "sourceLabel": "2020年天津卷 第18题",
       "source": {

@@ -11,11 +11,7 @@
       "id": "JT-01",
       "title": "正弦定理",
       "order": 1,
-      "knowledgeIds": [
-        "J1-01",
-        "J1-02",
-        "J1-03"
-      ],
+      "knowledgeIds": ["J1-01", "J1-02", "J1-03"],
       "sections": [
         {
           "id": "J1-01",
@@ -94,11 +90,7 @@
       "id": "JT-02",
       "title": "余弦定理",
       "order": 2,
-      "knowledgeIds": [
-        "J2-01",
-        "J2-02",
-        "J2-03"
-      ],
+      "knowledgeIds": ["J2-01", "J2-02", "J2-03"],
       "sections": [
         {
           "id": "J2-01",
@@ -183,10 +175,7 @@
       "id": "JT-03",
       "title": "三角恒等变换",
       "order": 3,
-      "knowledgeIds": [
-        "J3-01",
-        "J3-02"
-      ],
+      "knowledgeIds": ["J3-01", "J3-02"],
       "sections": [
         {
           "id": "J3-01",
@@ -234,11 +223,7 @@
       "id": "JT-04",
       "title": "面积周长的最值问题",
       "order": 4,
-      "knowledgeIds": [
-        "J4-01",
-        "J4-02",
-        "J4-03"
-      ],
+      "knowledgeIds": ["J4-01", "J4-02", "J4-03"],
       "sections": [
         {
           "id": "J4-01",
@@ -307,10 +292,7 @@
       "id": "JT-05",
       "title": "平面构造与测量",
       "order": 5,
-      "knowledgeIds": [
-        "J5-01",
-        "J5-02"
-      ],
+      "knowledgeIds": ["J5-01", "J5-02"],
       "sections": [
         {
           "id": "J5-01",
@@ -361,14 +343,8 @@
       "type": "COMPREHENSIVE",
       "title": "两边夹角与延长线构造",
       "stem": "已知在 \\(\\triangle ABC\\) 中，\\(AB=3\\)，\\(BC=2\\sqrt{3}\\)，\\(\\cos B=\\dfrac{\\sqrt{3}}{3}\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\cos A\\)；\n\\item 设 \\(D\\)，\\(E\\) 两点满足：\\(D\\) 在 \\(BA\\) 的延长线上，\\(DE // BC\\)，\\(AE\\perp AC\\). 若 \\(DE=\\sqrt{6}\\)，求 \\(CE\\)．\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J2-01",
-        "J5-02"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-05"
-      ],
+      "knowledgeIds": ["J2-01", "J5-02"],
+      "unitIds": ["JT-02", "JT-05"],
       "figures": [],
       "sourceLabel": "2026年全国I卷 第16题",
       "source": {
@@ -392,20 +368,12 @@
       "type": "SINGLE_CHOICE",
       "title": "摇杆约束下的角余弦范围",
       "stem": "摇杆机械装置，如图，\\(A\\)，\\(B\\) 为定点，\\(C\\)，\\(D\\) 是动点，\\( AD=1 \\)，\\( CD=3 \\)，\\( BC=\\frac{5}{2} \\)，\\( AB=4 \\)，则 \\( \\cos \\angle ABC \\) 的取值范围（\\quad）\n\n\\FigureLayoutDeclare{img/2026/beijing/q10_fig1.png}{5.0cm}{0bp 0bp 0bp 0bp}\n\\texfigure[float=auto]{img_repaint/2026/beijing/q10_fig1.tex}",
-      "knowledgeIds": [
-        "J4-03",
-        "J2-01",
-        "J5-02"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-02",
-        "JT-05"
-      ],
+      "knowledgeIds": ["J4-03", "J2-01", "J5-02"],
+      "unitIds": ["JT-04", "JT-02", "JT-05"],
       "figures": [
         {
           "id": "jtq-002-figure-1-v1",
-          "file": "figures/jtq-002-figure-1-v1.png",
+          "file": "../../../public/math-topics/jtq-002-figure-1-v1.png",
           "width": 314,
           "height": 224,
           "sha256": "0df019c15178d53045e80fd6e40e9df8eed3667adac57ee7dba3dc309a141440",
@@ -459,12 +427,8 @@
       "type": "FILL_BLANK",
       "title": "从钝角余弦求另一角正弦",
       "stem": "在 \\(\\triangle ABC\\) 中，\\(BC=4\\)，\\(AC=3\\)，\\(\\cos A=-\\frac{1}{4}\\)，则 \\(\\sin B=\\fillinblank{}\\).",
-      "knowledgeIds": [
-        "J1-01"
-      ],
-      "unitIds": [
-        "JT-01"
-      ],
+      "knowledgeIds": ["J1-01"],
+      "unitIds": ["JT-01"],
       "figures": [],
       "sourceLabel": "2026年天津卷 第12题",
       "source": {
@@ -491,12 +455,8 @@
       "type": "SINGLE_CHOICE",
       "title": "由三边确定角 A",
       "stem": "在 \\(\\triangle ABC\\) 中，\\(BC=2\\)，\\(AC=1+\\sqrt3\\)，\\(AB=\\sqrt6\\)，则 \\(A=\\)（\\quad）",
-      "knowledgeIds": [
-        "J2-01"
-      ],
-      "unitIds": [
-        "JT-02"
-      ],
+      "knowledgeIds": ["J2-01"],
+      "unitIds": ["JT-02"],
       "figures": [],
       "sourceLabel": "2025年全国II卷 第5题",
       "source": {
@@ -541,16 +501,8 @@
       "type": "MULTIPLE_CHOICE",
       "title": "正弦平方和与三角形判定",
       "stem": "已知 \\(\\triangle ABC\\) 的面积为 \\(\\frac{1}{4}\\)，若 \\(\\cos 2A + \\cos 2B + 2\\sin C = 2\\)，\\(\\cos A \\cos B \\sin C = \\frac{1}{4}\\)，则（\\quad）",
-      "knowledgeIds": [
-        "J3-01",
-        "J2-03",
-        "J4-02"
-      ],
-      "unitIds": [
-        "JT-03",
-        "JT-02",
-        "JT-04"
-      ],
+      "knowledgeIds": ["J3-01", "J2-03", "J4-02"],
+      "unitIds": ["JT-03", "JT-02", "JT-04"],
       "figures": [],
       "sourceLabel": "2025年全国I卷 第11题",
       "source": {
@@ -595,16 +547,8 @@
       "type": "COMPREHENSIVE",
       "title": "定一边与边积求面积最大值",
       "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别为 \\(a\\)，\\(b\\)，\\(c\\)，且 \\(c=5\\).\n\\begin{enumerate}\n\\item 若 \\(\\dfrac{a}{4b}=\\dfrac{\\sin B}{\\sin A}\\)，\\(C=\\dfrac\\pi2\\)，求 \\(a\\)；\n\\item 若 \\(ab=20\\)，求 \\(\\triangle ABC\\) 面积的最大值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J4-03",
-        "J1-02",
-        "J2-01"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-01",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J4-03", "J1-02", "J2-01"],
+      "unitIds": ["JT-04", "JT-01", "JT-02"],
       "figures": [],
       "sourceLabel": "2025年上海卷（春） 第18题",
       "source": {
@@ -627,16 +571,8 @@
       "type": "COMPREHENSIVE",
       "title": "钝角条件选取与底边高",
       "stem": "在 \\(\\triangle ABC\\) 中，\\(\\cos A=-\\dfrac13\\)，\\(a\\sin C=4\\sqrt2\\).\n\n\\begin{enumerate}\n\\item 求 \\(c\\)；\n\n\\item 在以下三个条件中选择一个作为已知，使得 \\(\\triangle ABC\\) 存在，求 \\(BC\\) 的高.\n\\end{enumerate}\n\n\\(\\text{\\circled{1}} \\, a=6\\)，\\(\\text{\\circled{2}} \\, b\\sin C= \\frac{10\\sqrt2}{3}\\)，\\(\\text{\\circled{3}} \\, S_{\\triangle ABC}=10\\sqrt2\\)",
-      "knowledgeIds": [
-        "J2-03",
-        "J1-01",
-        "J4-01"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-01",
-        "JT-04"
-      ],
+      "knowledgeIds": ["J2-03", "J1-01", "J4-01"],
+      "unitIds": ["JT-02", "JT-01", "JT-04"],
       "figures": [],
       "sourceLabel": "2025年北京卷 第16题",
       "source": {
@@ -660,16 +596,8 @@
       "type": "COMPREHENSIVE",
       "title": "混合边角等式求角、边与复合正弦",
       "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知 \\(a\\sin B=\\sqrt3\\,b\\cos A\\)，\\(c-2b=1\\)，\\(a=\\sqrt7\\).\n\\begin{enumerate}\n    \\item 求 \\(A\\)；\n    \\item 求 \\(c\\)；\n    \\item 求 \\(\\sin(A+2B)\\).\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J2-02",
-        "J1-02",
-        "J3-01"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-01",
-        "JT-03"
-      ],
+      "knowledgeIds": ["J2-02", "J1-02", "J3-01"],
+      "unitIds": ["JT-02", "JT-01", "JT-03"],
       "figures": [],
       "sourceLabel": "2025年天津卷 第16题",
       "source": {
@@ -692,16 +620,8 @@
       "type": "SINGLE_CHOICE",
       "title": "定角与边积约束求正弦和",
       "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(B=60^\\circ\\)，\\(b^2=\\dfrac94ac\\)，则 \\(\\sin A+\\sin C=\\)（\\quad）",
-      "knowledgeIds": [
-        "J2-02",
-        "J1-02",
-        "J3-01"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-01",
-        "JT-03"
-      ],
+      "knowledgeIds": ["J2-02", "J1-02", "J3-01"],
+      "unitIds": ["JT-02", "JT-01", "JT-03"],
       "figures": [],
       "sourceLabel": "2024年全国甲卷（文） 第12题",
       "source": {
@@ -745,15 +665,8 @@
       "type": "COMPREHENSIVE",
       "title": "辅助角确定 A，再求周长",
       "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\sin A+\\sqrt3\\cos A=2\\).\n\\begin{enumerate}\n\\item 求 \\(A\\)；\n\\item 若 \\(a=2\\)，\\(\\sqrt2 b\\sin C=c\\sin 2B\\)，求 \\(\\triangle ABC\\) 的周长.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J3-02",
-        "J1-02",
-        "J1-01"
-      ],
-      "unitIds": [
-        "JT-03",
-        "JT-01"
-      ],
+      "knowledgeIds": ["J3-02", "J1-02", "J1-01"],
+      "unitIds": ["JT-03", "JT-01"],
       "figures": [],
       "sourceLabel": "2024年新高考II卷 第15题",
       "source": {
@@ -778,16 +691,8 @@
       "type": "COMPREHENSIVE",
       "title": "由边平方差定角，由面积求边",
       "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知\n\\(\\sin C=\\sqrt{2}\\cos B\\)，\\(a^2+b^2-c^2=\\sqrt2\\,ab\\).\n\\begin{enumerate}\n\\item 求 \\(B\\)；\n\\item 若 \\(\\triangle ABC\\) 的面积为 \\(3+\\sqrt3\\)，求 \\(c\\).\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J4-02",
-        "J2-01",
-        "J1-01"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-02",
-        "JT-01"
-      ],
+      "knowledgeIds": ["J4-02", "J2-01", "J1-01"],
+      "unitIds": ["JT-04", "JT-02", "JT-01"],
       "figures": [],
       "sourceLabel": "2024年新高考I卷 第15题",
       "source": {
@@ -814,12 +719,8 @@
       "type": "FILL_BLANK",
       "title": "由两角和一边求另一边",
       "stem": "三角形 \\(ABC\\) 中，\\(BC=2\\)，\\(A=\\frac{\\pi}{3}\\)，\\(B=\\frac{\\pi}{4}\\)，则 \\(AB=\\)\\fillinblank{} .",
-      "knowledgeIds": [
-        "J1-01"
-      ],
-      "unitIds": [
-        "JT-01"
-      ],
+      "knowledgeIds": ["J1-01"],
+      "unitIds": ["JT-01"],
       "figures": [],
       "sourceLabel": "2024年上海卷（春） 第5题",
       "source": {
@@ -846,20 +747,12 @@
       "type": "FILL_BLANK",
       "title": "两灯塔与船只的方位角",
       "stem": "海上有灯塔 \\(O\\)，\\(A\\)，\\(B\\) 和船只 \\(T\\)，\\(A\\) 在 \\(O\\) 的正东方向，\\(B\\) 在 \\(O\\) 的正北方向，\\(OA=OB\\)，\\(O\\)，\\(A\\)，\\(T\\)，\\(B\\) 按逆时针排列. 若 \\(\\angle ATO=37^\\circ\\)，\\(\\angle BTO=16.5^\\circ\\)，则 \\(\\angle BOT=\\)\\fillinblank{}（精确到 \\(0.1^\\circ\\)）.\n\n\\texfigure[float=auto]{img_repaint/2024/shanghai/q11_fig1.tex}",
-      "knowledgeIds": [
-        "J5-02",
-        "J1-01",
-        "J3-02"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-01",
-        "JT-03"
-      ],
+      "knowledgeIds": ["J5-02", "J1-01", "J3-02"],
+      "unitIds": ["JT-05", "JT-01", "JT-03"],
       "figures": [
         {
           "id": "jtq-013-figure-1-v1",
-          "file": "figures/jtq-013-figure-1-v1.png",
+          "file": "../../../public/math-topics/jtq-013-figure-1-v1.png",
           "width": 254,
           "height": 333,
           "sha256": "9a431b116658535fb9dad5907a1112dd42aadaaffe364b184e9f7d9e5624da24",
@@ -894,16 +787,8 @@
       "type": "COMPREHENSIVE",
       "title": "钝角与备选条件下的面积",
       "stem": "在 \\(\\triangle ABC\\) 中，内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，\\(\\angle A\\) 为钝角，\\(a=7\\)，\\(\\sin 2B=\\frac{\\sqrt{3}}{7}b\\cos B\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\angle A\\)；\n\\item 从下列三个条件中选择一个作为已知，使得 \\(\\triangle ABC\\) 存在，求 \\(\\triangle ABC\\) 的面积.\n\\begin{circlelist}\n\\item \\(b=7\\)；\n\\item \\(\\cos B=\\frac{13}{14}\\)；\n\\item \\(c\\sin A=\\frac{5\\sqrt{3}}{2}\\).\n\\end{circlelist}\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J2-03",
-        "J1-02",
-        "J4-01"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-01",
-        "JT-04"
-      ],
+      "knowledgeIds": ["J2-03", "J1-02", "J4-01"],
+      "unitIds": ["JT-02", "JT-01", "JT-04"],
       "figures": [],
       "sourceLabel": "2024年北京卷 第16题",
       "source": {
@@ -926,16 +811,8 @@
       "type": "COMPREHENSIVE",
       "title": "已知边比与夹角连续求边及角值",
       "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\cos B=\\frac{9}{16}\\)，\\(b=5\\)，\\(\\frac{a}{c}=\\frac23\\).\n\\begin{enumerate}\n    \\item 求 \\(a\\)；\n    \\item 求 \\(\\sin A\\)；\n    \\item 求 \\(\\cos(B-2A)\\) 的值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J2-02",
-        "J1-01",
-        "J3-01"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-01",
-        "JT-03"
-      ],
+      "knowledgeIds": ["J2-02", "J1-01", "J3-01"],
+      "unitIds": ["JT-02", "JT-01", "JT-03"],
       "figures": [],
       "sourceLabel": "2024年天津卷 第16题",
       "source": {
@@ -958,16 +835,8 @@
       "type": "COMPREHENSIVE",
       "title": "已知夹角并以垂线分割面积",
       "stem": "在 \\(\\triangle ABC\\) 中，已知 \\(\\angle BAC=120^\\circ\\)，\\(AB=2\\)，\\(AC=1\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\sin \\angle ABC\\)；\n\\item 若 \\(D\\) 为 \\(BC\\) 上一点，且 \\(\\angle BAD=90^\\circ\\)，求 \\(\\triangle ADC\\) 的面积.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J5-01",
-        "J2-01",
-        "J4-01"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-02",
-        "JT-04"
-      ],
+      "knowledgeIds": ["J5-01", "J2-01", "J4-01"],
+      "unitIds": ["JT-05", "JT-02", "JT-04"],
       "figures": [],
       "sourceLabel": "2023年全国乙卷（理） 第18题",
       "source": {
@@ -990,16 +859,8 @@
       "type": "COMPREHENSIVE",
       "title": "边积及附加分式条件求面积",
       "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\dfrac{b^2+c^2-a^2}{\\cos A}=2\\).\n\\begin{enumerate}\n\\item 求 \\(bc\\)；\n\\item 若 \\(\\dfrac{a\\cos B-b\\cos A}{a\\cos B+b\\cos A}-\\dfrac{b}{c}=1\\)，求 \\(\\triangle ABC\\) 面积.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J4-01",
-        "J2-02",
-        "J3-01"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-02",
-        "JT-03"
-      ],
+      "knowledgeIds": ["J4-01", "J2-02", "J3-01"],
+      "unitIds": ["JT-04", "JT-02", "JT-03"],
       "figures": [],
       "sourceLabel": "2023年全国甲卷（文） 第17题",
       "source": {
@@ -1022,16 +883,8 @@
       "type": "FILL_BLANK",
       "title": "求已知夹角的内角平分线长度",
       "stem": "在 \\( \\triangle ABC \\) 中，\\( \\angle BAC=60^\\circ \\)，\\( AB=2 \\)，\\( BC=\\sqrt{6} \\)，\\( \\angle BAC \\) 的角平分线交 \\(BC\\) 于 \\(D\\)，则 \\( AD= \\)\\fillinblank{}.",
-      "knowledgeIds": [
-        "J5-01",
-        "J2-02",
-        "J4-01"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-02",
-        "JT-04"
-      ],
+      "knowledgeIds": ["J5-01", "J2-02", "J4-01"],
+      "unitIds": ["JT-05", "JT-02", "JT-04"],
       "figures": [],
       "sourceLabel": "2023年全国甲卷（理） 第16题",
       "source": {
@@ -1059,16 +912,8 @@
       "type": "COMPREHENSIVE",
       "title": "已知中线、面积求切值与两边",
       "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\triangle ABC\\) 的面积为 \\(\\sqrt3\\)，\\(D\\) 为 \\(BC\\) 的中点，且 \\(AD=1\\).\n\n\\begin{enumerate}\n\\item 若 \\(\\angle ADC=\\dfrac{\\pi}{3}\\)，求 \\(\\tan B\\)；\n\\item 若 \\(b^2+c^2=8\\)，求 \\(b\\)，\\(c\\).\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J5-01",
-        "J4-01",
-        "J2-01"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-04",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J5-01", "J4-01", "J2-01"],
+      "unitIds": ["JT-05", "JT-04", "JT-02"],
       "figures": [],
       "sourceLabel": "2023年新高考II卷 第17题",
       "source": {
@@ -1091,16 +936,8 @@
       "type": "COMPREHENSIVE",
       "title": "角和倍数与底边高",
       "stem": "已知在 \\(\\triangle ABC\\) 中，\\(A+B=3C\\)，\\(2\\sin(A-C)=\\sin B\\).\n\\begin{enumerate}\n\\item 求 \\(\\sin A\\)；\n\\item 设 \\(AB=5\\)，求 \\(AB\\) 边上的高.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J3-01",
-        "J1-01",
-        "J4-01"
-      ],
-      "unitIds": [
-        "JT-03",
-        "JT-01",
-        "JT-04"
-      ],
+      "knowledgeIds": ["J3-01", "J1-01", "J4-01"],
+      "unitIds": ["JT-03", "JT-01", "JT-04"],
       "figures": [],
       "sourceLabel": "2023年新高考I卷 第17题",
       "source": {
@@ -1123,12 +960,8 @@
       "type": "FILL_BLANK",
       "title": "从三边求指定角的正弦",
       "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边长分别为 \\(a\\)，\\(b\\)，\\(c\\). 若 \\(a=4\\)，\\(b=5\\)，\\(c=6\\)，则 \\(\\sin A=\\fillinblank{}\\).",
-      "knowledgeIds": [
-        "J2-01"
-      ],
-      "unitIds": [
-        "JT-02"
-      ],
+      "knowledgeIds": ["J2-01"],
+      "unitIds": ["JT-02"],
       "figures": [],
       "sourceLabel": "2023年上海卷（秋） 第8题",
       "source": {
@@ -1155,14 +988,8 @@
       "type": "SINGLE_CHOICE",
       "title": "边与正弦乘积方程确定 C",
       "stem": "在 \\(\\triangle ABC\\) 中，\\((a+c)(\\sin A-\\sin C)=b(\\sin A-\\sin B)\\)，则 \\(\\angle C=\\)（\\quad）",
-      "knowledgeIds": [
-        "J1-02",
-        "J2-01"
-      ],
-      "unitIds": [
-        "JT-01",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J1-02", "J2-01"],
+      "unitIds": ["JT-01", "JT-02"],
       "figures": [],
       "sourceLabel": "2023年北京卷 第7题",
       "source": {
@@ -1206,16 +1033,8 @@
       "type": "COMPREHENSIVE",
       "title": "三角乘积关系推出平方和并定周长",
       "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\sin C\\sin \\left( A-B \\right)=\\sin B\\sin \\left( C-A \\right)\\).\n\\begin{enumerate}\n\\item 证明：\\(2a^2=b^2+c^2\\)；\n\\item 若 \\(a=5\\)，\\(\\cos A=\\frac{25}{31}\\)，求 \\(\\triangle ABC\\) 的周长.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J3-01",
-        "J1-02",
-        "J2-02"
-      ],
-      "unitIds": [
-        "JT-03",
-        "JT-01",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J3-01", "J1-02", "J2-02"],
+      "unitIds": ["JT-03", "JT-01", "JT-02"],
       "figures": [],
       "sourceLabel": "2022年全国乙卷（理） 第17题",
       "source": {
@@ -1238,16 +1057,8 @@
       "type": "COMPREHENSIVE",
       "title": "外作正三角形的面积关系",
       "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，分别以 \\(a\\)，\\(b\\)，\\(c\\) 为边长的三个正三角形的面积依次为 \\(S_1\\)，\\(S_2\\)，\\(S_3\\). 已知 \\(S_1-S_2+S_3=\\frac{\\sqrt3}{2}\\)，\\(\\sin B=\\frac13\\).\n\\begin{enumerate}\n\\item 求 \\(\\triangle ABC\\) 的面积；\n\\item 若 \\(\\sin A\\sin C=\\frac{\\sqrt2}{3}\\)，求 \\(b\\).\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J4-01",
-        "J2-02",
-        "J1-02"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-02",
-        "JT-01"
-      ],
+      "knowledgeIds": ["J4-01", "J2-02", "J1-02"],
+      "unitIds": ["JT-04", "JT-02", "JT-01"],
       "figures": [],
       "sourceLabel": "2022年新高考II卷 第18题",
       "source": {
@@ -1270,16 +1081,8 @@
       "type": "COMPREHENSIVE",
       "title": "半角式兼边平方比最小值",
       "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\frac{\\cos A}{1+\\sin A}=\\frac{\\sin 2B}{1+\\cos 2B}\\).\n\n\\begin{enumerate}\n\\item 若 \\(C=\\frac{2\\pi}{3}\\)，求 \\(B\\)；\n\n\\item 求 \\(\\frac{a^2+b^2}{c^2}\\) 的最小值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J4-03",
-        "J3-02",
-        "J1-02"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-03",
-        "JT-01"
-      ],
+      "knowledgeIds": ["J4-03", "J3-02", "J1-02"],
+      "unitIds": ["JT-04", "JT-03", "JT-01"],
       "figures": [],
       "sourceLabel": "2022年新高考I卷 第18题",
       "source": {
@@ -1302,14 +1105,8 @@
       "type": "FILL_BLANK",
       "title": "已知两边夹角求外接圆半径",
       "stem": "在 \\(\\triangle ABC\\) 中，\\(\\angle A=\\dfrac\\pi3\\)，\\(AB=2\\)，\\(AC=3\\)，则 \\(\\triangle ABC\\) 的外接圆半径为\\fillinblank{}.",
-      "knowledgeIds": [
-        "J1-03",
-        "J2-01"
-      ],
-      "unitIds": [
-        "JT-01",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J1-03", "J2-01"],
+      "unitIds": ["JT-01", "JT-02"],
       "figures": [],
       "sourceLabel": "2022年上海卷（春） 第8题",
       "source": {
@@ -1337,16 +1134,8 @@
       "type": "COMPREHENSIVE",
       "title": "倍角定角后用面积确定周长",
       "stem": "在 \\(\\triangle ABC\\) 中，\\(\\sin 2C=\\sqrt3\\sin C\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\angle C\\)；\n\n\\item 若 \\(b=6\\)，且 \\(\\triangle ABC\\) 的面积为 \\(6\\sqrt3\\)，求 \\(\\triangle ABC\\) 的周长.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J4-02",
-        "J3-01",
-        "J2-01"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-03",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J4-02", "J3-01", "J2-01"],
+      "unitIds": ["JT-04", "JT-03", "JT-02"],
       "figures": [],
       "sourceLabel": "2022年北京卷 第16题",
       "source": {
@@ -1369,12 +1158,8 @@
       "type": "FILL_BLANK",
       "title": "三边代入秦九韶面积式",
       "stem": "我国南宋著名数学家秦九韶，发现了从三角形三边求面积的公式，他把这种方法称为“三斜求积”，它填补了我国传统数学的一个空白. 如果把这个方法写成公式，就是 \\(S=\\sqrt{\\frac14\\left[c^2a^2-\\left(\\frac{c^2+a^2-b^2}{2}\\right)^2\\right]}\\)，其中 \\(a\\)，\\(b\\)，\\(c\\) 是三角形的三边，\\(S\\) 是三角形的面积. 设某三角形的三边 \\(a=\\sqrt2\\)，\\(b=\\sqrt3\\)，\\(c=2\\)，则该三角形的面积 \\(S=\\)\\fillinblank{}.",
-      "knowledgeIds": [
-        "J4-01"
-      ],
-      "unitIds": [
-        "JT-04"
-      ],
+      "knowledgeIds": ["J4-01"],
+      "unitIds": ["JT-04"],
       "figures": [],
       "sourceLabel": "2022年浙江卷 第11题",
       "source": {
@@ -1400,16 +1185,8 @@
       "type": "COMPREHENSIVE",
       "title": "连续边三角形的钝角整数可行性",
       "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边长分别为 \\(a\\)，\\(b\\)，\\(c\\)，\\(b=a+1\\)，\\(c=a+2\\).\n\n\\begin{enumerate}\n\\item 若 \\(2\\sin C=3\\sin A\\)，求 \\(\\triangle ABC\\) 的面积；\n\\item 是否存在正整数 \\(a\\)，使得 \\(\\triangle ABC\\) 为钝角三角形？若存在，求出 \\(a\\) 的值；若不存在，说明理由.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J2-03",
-        "J1-02",
-        "J4-01"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-01",
-        "JT-04"
-      ],
+      "knowledgeIds": ["J2-03", "J1-02", "J4-01"],
+      "unitIds": ["JT-02", "JT-01", "JT-04"],
       "figures": [],
       "sourceLabel": "2021年新高考II卷 第18题",
       "source": {
@@ -1432,16 +1209,8 @@
       "type": "COMPREHENSIVE",
       "title": "内分点连线与比例约束",
       "stem": "记 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知 \\(b^2=ac\\)，点 \\(D\\) 在边 \\(AC\\) 上，且 \\(BD\\sin\\angle ABC=a\\sin C\\).\n\n\\begin{enumerate}\n\\item 证明：\\(BD=b\\)；\n\\item 若 \\(AD=2DC\\)，求 \\(\\cos\\angle ABC\\).\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J5-01",
-        "J1-02",
-        "J2-02"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-01",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J5-01", "J1-02", "J2-02"],
+      "unitIds": ["JT-05", "JT-01", "JT-02"],
       "figures": [],
       "sourceLabel": "2021年新高考I卷 第19题",
       "source": {
@@ -1464,16 +1233,8 @@
       "type": "COMPREHENSIVE",
       "title": "选择能唯一确定三角形的条件",
       "stem": "在 \\(\\triangle ABC\\) 中，\\(c=2b\\cos B\\)，\\(C=\\dfrac{2\\pi}{3}\\).\n\n\\begin{enumerate}\n    \\item 求 \\(B\\) 的大小；\n    \\item 再从下列三个条件中选择一个作为已知，使 \\(\\triangle ABC\\) 存在且唯一确定，求 \\(BC\\) 边上中线的长.\n\\end{enumerate}\n\n\\begin{circlelist}\n\\item \\(c=\\sqrt2b\\)；\n\n\\item \\(\\triangle ABC\\) 的周长为 \\(4+2\\sqrt3\\)；\n\n\\item \\(\\triangle ABC\\) 的面积为 \\(\\dfrac{3\\sqrt3}{4}\\).\n\\end{circlelist}",
-      "knowledgeIds": [
-        "J2-03",
-        "J4-02",
-        "J5-01"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-04",
-        "JT-05"
-      ],
+      "knowledgeIds": ["J2-03", "J4-02", "J5-01"],
+      "unitIds": ["JT-02", "JT-04", "JT-05"],
       "figures": [],
       "sourceLabel": "2021年北京卷 第16题",
       "source": {
@@ -1497,16 +1258,8 @@
       "type": "COMPREHENSIVE",
       "title": "由三角正弦比求复合角",
       "stem": "在 \\( \\triangle ABC \\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别为 \\( a \\)，\\( b \\)，\\( c \\)，已知 \\( \\sin A:\\sin B:\\sin C=2:1:\\sqrt2 \\)，\\( b=\\sqrt2 \\).\n\n\\begin{enumerate}\n\\item 求 \\( a \\) 的值；\n\\item 求 \\( \\cos C \\) 的值；\n\\item 求 \\( \\sin\\left( 2C-\\dfrac{\\pi}{6} \\right) \\) 的值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J1-02",
-        "J2-01",
-        "J3-01"
-      ],
-      "unitIds": [
-        "JT-01",
-        "JT-02",
-        "JT-03"
-      ],
+      "knowledgeIds": ["J1-02", "J2-01", "J3-01"],
+      "unitIds": ["JT-01", "JT-02", "JT-03"],
       "figures": [],
       "sourceLabel": "2021年天津卷 第16题",
       "source": {
@@ -1529,18 +1282,12 @@
       "type": "FILL_BLANK",
       "title": "已知中线求对边与子角",
       "stem": "在 \\(\\triangle ABC\\) 中，\\(\\angle B=60^\\circ\\)，\\(AB=2\\)，\\(M\\) 是 \\(BC\\) 中点，\\(AM=2\\sqrt{3}\\)，则\n\\(AC=\\fillinblank{}\\)，\\(\\cos\\angle MAC=\\fillinblank{}\\).\n\n\\texfigure[float=auto]{img_repaint/2021/zhejiang/q14_fig1.tex}",
-      "knowledgeIds": [
-        "J5-01",
-        "J2-01"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J5-01", "J2-01"],
+      "unitIds": ["JT-05", "JT-02"],
       "figures": [
         {
           "id": "jtq-033-figure-1-v1",
-          "file": "figures/jtq-033-figure-1-v1.png",
+          "file": "../../../public/math-topics/jtq-033-figure-1-v1.png",
           "width": 395,
           "height": 215,
           "sha256": "7dd9e4c92b8b3c44ff8a195838bad15f7a29ad08176254c3c0cbb66f724c8c57",
@@ -1574,16 +1321,8 @@
       "type": "COMPREHENSIVE",
       "title": "用正弦平方关系求周长上界",
       "stem": "\\(\\triangle ABC\\) 中，\\(\\sin^2 A-\\sin^2 B-\\sin^2 C=\\sin B\\sin C\\).\n\n\\begin{enumerate}\n\\item 求 \\(A\\)；\n\\item 若 \\(BC=3\\)，求 \\(\\triangle ABC\\) 周长的最大值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J4-03",
-        "J1-02",
-        "J2-02"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-01",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J4-03", "J1-02", "J2-02"],
+      "unitIds": ["JT-04", "JT-01", "JT-02"],
       "figures": [],
       "sourceLabel": "2020年全国II卷（理） 第17题",
       "source": {
@@ -1606,15 +1345,8 @@
       "type": "COMPREHENSIVE",
       "title": "三选一条件的存在性",
       "stem": "在条件\n\\begin{circlelist}\n\\item \\(ac=\\sqrt{3}\\)，\n\\item \\(c\\sin A=3\\)，\n\\item \\(c=\\sqrt{3}b\\)\n\\end{circlelist}\n这三个条件中任选一个，补充在下面问题中，若问题中的三角形存在，求 \\(c\\) 的值；若问题中的三角形不存在，说明理由.\n\n问题：是否存在 \\(\\triangle ABC\\)，它的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，且 \\(\\sin A=\\sqrt{3}\\sin B\\)，\\(C=\\dfrac{\\pi}{6}\\)，\\fillinblank{}？",
-      "knowledgeIds": [
-        "J2-03",
-        "J1-02",
-        "J2-02"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-01"
-      ],
+      "knowledgeIds": ["J2-03", "J1-02", "J2-02"],
+      "unitIds": ["JT-02", "JT-01"],
       "figures": [],
       "sourceLabel": "2020年新高考I卷 第17题",
       "source": {
@@ -1637,20 +1369,12 @@
       "type": "COMPREHENSIVE",
       "title": "边上分点与子三角形角",
       "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(a=3\\)，\\(c=\\sqrt2\\)，\\(B=45^\\circ\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\sin C\\) 的值；\n\\item 在边 \\(BC\\) 上取一点 \\(D\\)，使得 \\(\\cos\\angle ADC=-\\dfrac45\\)，求 \\(\\tan\\angle DAC\\) 的值.\n\\end{enumerate}\n\n\\texfigure[float=auto]{img_repaint/2020/jiangsu/q16_fig1.tex}",
-      "knowledgeIds": [
-        "J5-01",
-        "J2-01",
-        "J1-01"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-02",
-        "JT-01"
-      ],
+      "knowledgeIds": ["J5-01", "J2-01", "J1-01"],
+      "unitIds": ["JT-05", "JT-02", "JT-01"],
       "figures": [
         {
           "id": "jtq-036-figure-1-v1",
-          "file": "figures/jtq-036-figure-1-v1.png",
+          "file": "../../../public/math-topics/jtq-036-figure-1-v1.png",
           "width": 555,
           "height": 264,
           "sha256": "f39c2ac026591546be7b8d5b4d3110c23cf04b7fb53731eed80497d5a7b8e30e",
@@ -1681,16 +1405,8 @@
       "type": "COMPREHENSIVE",
       "title": "锐角角域中的余弦和范围",
       "stem": "在锐角 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，且 \\(2b\\sin A=\\sqrt3\\,a\\).\n\n\\begin{enumerate}\n\\item 求角 \\(B\\)；\n\n\\item 求 \\(\\cos A+\\cos B+\\cos C\\) 的取值范围.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J4-03",
-        "J1-02",
-        "J3-01"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-01",
-        "JT-03"
-      ],
+      "knowledgeIds": ["J4-03", "J1-02", "J3-01"],
+      "unitIds": ["JT-04", "JT-01", "JT-03"],
       "figures": [],
       "sourceLabel": "2020年浙江卷 第18题",
       "source": {
@@ -1713,16 +1429,8 @@
       "type": "COMPREHENSIVE",
       "title": "固定边并限制锐角的面积区间",
       "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知 \\(a\\sin\\dfrac{A+C}{2}=b\\sin A\\).\n\n\\begin{enumerate}\n\\item 求 \\(B\\)；\n\\item 若 \\(\\triangle ABC\\) 为锐角三角形，且 \\(c=1\\)，求 \\(\\triangle ABC\\) 面积的取值范围.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J4-03",
-        "J1-02",
-        "J3-01"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-01",
-        "JT-03"
-      ],
+      "knowledgeIds": ["J4-03", "J1-02", "J3-01"],
+      "unitIds": ["JT-04", "JT-01", "JT-03"],
       "figures": [],
       "sourceLabel": "2019年全国III卷（理） 第18题",
       "source": {
@@ -1745,14 +1453,8 @@
       "type": "FILL_BLANK",
       "title": "混合边角式求钝角 B",
       "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知 \\(b\\sin A+a\\cos B=0\\)，则 \\(B=\\fillinblank{}\\).",
-      "knowledgeIds": [
-        "J1-02",
-        "J3-02"
-      ],
-      "unitIds": [
-        "JT-01",
-        "JT-03"
-      ],
+      "knowledgeIds": ["J1-02", "J3-02"],
+      "unitIds": ["JT-01", "JT-03"],
       "figures": [],
       "sourceLabel": "2019年全国II卷（文） 第15题",
       "source": {
@@ -1778,14 +1480,8 @@
       "type": "COMPREHENSIVE",
       "title": "正弦平方式与追加边关系",
       "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 设 \\((\\sin B-\\sin C)^2=\\sin^2A-\\sin B\\sin C\\).\n\n\\begin{enumerate}\n\\item 求 \\(A\\)；\n\n\\item 若 \\(\\sqrt2\\,a+b=2c\\)，求 \\(\\sin C\\).\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J2-02",
-        "J1-02"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-01"
-      ],
+      "knowledgeIds": ["J2-02", "J1-02"],
+      "unitIds": ["JT-02", "JT-01"],
       "figures": [],
       "sourceLabel": "2019年全国I卷（理） 第17题",
       "source": {
@@ -1808,20 +1504,12 @@
       "type": "COMPREHENSIVE",
       "title": "海岸航向、弧长和最短桥位",
       "stem": "如图，某段海岸线可近似看作一条曲线，该曲线由线段 \\(AB\\) 和四分之一圆弧 \\(\\widehat{BC}\\) 构成，\\(D\\) 为一海岛，\\(B\\) 在 \\(D\\) 的正北方向，且 \\(B\\)，\\(D\\) 相距 \\(39.2\\text{ 千米}\\)，\\(A\\) 在 \\(D\\) 的北偏西 \\(58^\\circ\\) 方向，\\(C\\) 在 \\(D\\) 的北偏东 \\(22^\\circ\\) 方向，\\(C\\) 在 \\(B\\) 的南偏东 \\(68^\\circ\\) 方向.\n\n\\begin{enumerate}\n\\item 若沿弧 \\(\\widehat{BC}\\) 建观光道，计算该观光道的长度；（精确到 \\(0.001\\text{ 千米}\\)）\n\\item 现规划在该海岸线上选取一点 \\(E\\)，修建从 \\(E\\) 直通 \\(D\\) 的公路桥，已知 \\(A\\)，\\(B\\) 相距 \\(40\\text{ 千米}\\)，求公路桥 \\(DE\\) 的最短长度.（精确到 \\(0.001\\text{ 千米}\\)）\n\\end{enumerate}\n\n\\texfigure[float=auto]{img_repaint/2019/shanghai/q19_fig1.tex}\n\\FloatBarrier",
-      "knowledgeIds": [
-        "J5-02",
-        "J1-01",
-        "J4-03"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-01",
-        "JT-04"
-      ],
+      "knowledgeIds": ["J5-02", "J1-01", "J4-03"],
+      "unitIds": ["JT-05", "JT-01", "JT-04"],
       "figures": [
         {
           "id": "jtq-041-figure-1-v1",
-          "file": "figures/jtq-041-figure-1-v1.png",
+          "file": "../../../public/math-topics/jtq-041-figure-1-v1.png",
           "width": 694,
           "height": 565,
           "sha256": "ca229f4dd55cdbffc3e0db0c67cbb11ff4961666e9b1c696d93be632d43a2f31",
@@ -1852,14 +1540,8 @@
       "type": "SINGLE_CHOICE",
       "title": "面积与边平方差合求角",
       "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 若 \\(\\triangle ABC\\) 的面积为 \\(\\dfrac{a^2+b^2-c^2}{4}\\)，则 \\(C=\\)（\\quad）",
-      "knowledgeIds": [
-        "J4-01",
-        "J2-01"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J4-01", "J2-01"],
+      "unitIds": ["JT-04", "JT-02"],
       "figures": [],
       "sourceLabel": "2018年全国III卷（理） 第9题",
       "source": {
@@ -1903,14 +1585,8 @@
       "type": "SINGLE_CHOICE",
       "title": "由半角余弦和两边求第三边",
       "stem": "在 \\(\\triangle ABC\\) 中，\\(\\cos\\dfrac C2=\\dfrac{\\sqrt5}{5}\\)，\\(BC=1\\)，\\(AC=5\\)，则 \\(AB=\\)（\\quad）",
-      "knowledgeIds": [
-        "J2-01",
-        "J3-01"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-03"
-      ],
+      "knowledgeIds": ["J2-01", "J3-01"],
+      "unitIds": ["JT-02", "JT-03"],
       "figures": [],
       "sourceLabel": "2018年全国II卷（理） 第6题",
       "source": {
@@ -1954,16 +1630,8 @@
       "type": "FILL_BLANK",
       "title": "由边角比例和边平方差求面积",
       "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知 \\(b\\sin C+c\\sin B=4a\\sin B\\sin C\\)，\\(b^2+c^2-a^2=8\\)，则 \\(\\triangle ABC\\) 的面积为\\fillinblank{}.",
-      "knowledgeIds": [
-        "J4-01",
-        "J1-02",
-        "J2-02"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-01",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J4-01", "J1-02", "J2-02"],
+      "unitIds": ["JT-04", "JT-01", "JT-02"],
       "figures": [],
       "sourceLabel": "2018年全国I卷（文） 第16题",
       "source": {
@@ -1989,16 +1657,8 @@
       "type": "COMPREHENSIVE",
       "title": "用对角线分解平面四边形",
       "stem": "在平面四边形 \\(ABCD\\) 中，\\(\\angle ADC=90^\\circ\\)，\\(\\angle A=45^\\circ\\)，\\(AB=2\\)，\\(BD=5\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\cos\\angle ADB\\)；\n\\item 若 \\(DC=2\\sqrt2\\)，求 \\(BC\\).\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J5-02",
-        "J2-01",
-        "J1-01"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-02",
-        "JT-01"
-      ],
+      "knowledgeIds": ["J5-02", "J2-01", "J1-01"],
+      "unitIds": ["JT-05", "JT-02", "JT-01"],
       "figures": [],
       "sourceLabel": "2018年全国I卷（理） 第17题",
       "source": {
@@ -2021,15 +1681,8 @@
       "type": "FILL_BLANK",
       "title": "钝角约束下的面积关系和边比",
       "stem": "若 \\(\\triangle ABC\\) 的面积为 \\(\\dfrac{\\sqrt3}{4}(a^2+c^2-b^2)\\)，且 \\(\\angle C\\) 为钝角，则 \\(\\angle B=\\fillinblank{}\\)；\\(\\dfrac ca\\) 的取值范围是\\fillinblank{}.",
-      "knowledgeIds": [
-        "J4-03",
-        "J4-01",
-        "J1-02"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-01"
-      ],
+      "knowledgeIds": ["J4-03", "J4-01", "J1-02"],
+      "unitIds": ["JT-04", "JT-01"],
       "figures": [],
       "sourceLabel": "2018年北京卷（文） 第14题",
       "source": {
@@ -2055,14 +1708,8 @@
       "type": "FILL_BLANK",
       "title": "已有角和两边时确定第三角",
       "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(C=60^\\circ\\)，\\(b=\\sqrt6\\)，\\(c=3\\)，则 \\(A=\\fillinblank{}\\).",
-      "knowledgeIds": [
-        "J1-01",
-        "J2-03"
-      ],
-      "unitIds": [
-        "JT-01",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J1-01", "J2-03"],
+      "unitIds": ["JT-01", "JT-02"],
       "figures": [],
       "sourceLabel": "2017年全国III卷（文） 第15题",
       "source": {
@@ -2089,16 +1736,8 @@
       "type": "COMPREHENSIVE",
       "title": "由正余弦等式和垂直分割求面积",
       "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\sin A+\\sqrt3\\cos A=0\\)，\\(a=2\\sqrt7\\)，\\(b=2\\).\n\n\\begin{enumerate}\n\\item 求 \\(c\\)；\n\\item 设 \\(D\\) 为 \\(BC\\) 边上一点，且 \\(AD\\perp AC\\)，求 \\(\\triangle ABD\\) 的面积.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J5-01",
-        "J3-02",
-        "J2-02"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-03",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J5-01", "J3-02", "J2-02"],
+      "unitIds": ["JT-05", "JT-03", "JT-02"],
       "figures": [],
       "sourceLabel": "2017年全国III卷（理） 第17题",
       "source": {
@@ -2121,12 +1760,8 @@
       "type": "FILL_BLANK",
       "title": "由边的投影相加确定 B",
       "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，若 \\(2b\\cos B=a\\cos C+c\\cos A\\)，则 \\(B=\\fillinblank{}\\).",
-      "knowledgeIds": [
-        "J2-02"
-      ],
-      "unitIds": [
-        "JT-02"
-      ],
+      "knowledgeIds": ["J2-02"],
+      "unitIds": ["JT-02"],
       "figures": [],
       "sourceLabel": "2017年全国II卷（文） 第16题",
       "source": {
@@ -2152,16 +1787,8 @@
       "type": "COMPREHENSIVE",
       "title": "由半角关系和边和、面积确定边",
       "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\sin(A+C)=8\\sin^2\\dfrac B2\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\cos B\\)；\n\\item 若 \\(a+c=6\\)，\\(\\triangle ABC\\) 的面积为 \\(2\\)，求 \\(b\\).\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J4-02",
-        "J3-01",
-        "J2-01"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-03",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J4-02", "J3-01", "J2-01"],
+      "unitIds": ["JT-04", "JT-03", "JT-02"],
       "figures": [],
       "sourceLabel": "2017年全国II卷（理） 第17题",
       "source": {
@@ -2184,16 +1811,8 @@
       "type": "COMPREHENSIVE",
       "title": "面积条件与角积约束求周长",
       "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(\\triangle ABC\\) 的面积为 \\(\\dfrac{a^2}{3\\sin A}\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\sin B\\sin C\\)；\n\\item 若 \\(6\\cos B\\cos C=1\\)，\\(a=3\\)，求 \\(\\triangle ABC\\) 的周长.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J4-02",
-        "J1-02",
-        "J2-02"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-01",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J4-02", "J1-02", "J2-02"],
+      "unitIds": ["JT-04", "JT-01", "JT-02"],
       "figures": [],
       "sourceLabel": "2017年全国I卷（理） 第17题",
       "source": {
@@ -2216,15 +1835,8 @@
       "type": "COMPREHENSIVE",
       "title": "给定正弦与边序排除无效角",
       "stem": "在 \\(\\triangle ABC\\) 中，内角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知 \\(a>b\\)，\\(a=5\\)，\\(c=6\\)，\\(\\sin B=\\dfrac{3}{5}\\).\n\n\\begin{enumerate}\n\\item 求 \\(b\\) 和 \\(\\sin A\\) 的值；\n\\item 求 \\(\\sin\\left( 2A+\\dfrac{\\pi}{4} \\right)\\) 的值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J2-03",
-        "J2-02",
-        "J3-01"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-03"
-      ],
+      "knowledgeIds": ["J2-03", "J2-02", "J3-01"],
+      "unitIds": ["JT-02", "JT-03"],
       "figures": [],
       "sourceLabel": "2017年天津卷（理） 第15题",
       "source": {
@@ -2247,14 +1859,8 @@
       "type": "COMPREHENSIVE",
       "title": "面积与向量点积确定夹角",
       "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(b=3\\)，\\(\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-6\\)，\\(S_{\\triangle ABC}=3\\)，求 \\(A\\) 和 \\(a\\).",
-      "knowledgeIds": [
-        "J4-01",
-        "J2-01"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J4-01", "J2-01"],
+      "unitIds": ["JT-04", "JT-02"],
       "figures": [],
       "sourceLabel": "2017年山东卷（文） 第17题",
       "source": {
@@ -2277,16 +1883,8 @@
       "type": "COMPREHENSIVE",
       "title": "边的投影关系、面积与周长",
       "stem": "\\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(2\\cos C\\left(a\\cos B+b\\cos A\\right)=c\\).\n\n\\begin{enumerate}\n\\item 求 \\(C\\)；\n\\item 若 \\(c=\\sqrt7\\)，\\(\\triangle ABC\\) 的面积为 \\(\\dfrac{3\\sqrt3}{2}\\)，求 \\(\\triangle ABC\\) 的周长.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J4-02",
-        "J1-02",
-        "J2-02"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-01",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J4-02", "J1-02", "J2-02"],
+      "unitIds": ["JT-04", "JT-01", "JT-02"],
       "figures": [],
       "sourceLabel": "2016年全国I卷（理） 第17题",
       "source": {
@@ -2309,12 +1907,8 @@
       "type": "FILL_BLANK",
       "title": "已知两角一边求对边",
       "stem": "在 \\(\\triangle ABC\\) 中，若 \\(A=30^\\circ\\)，\\(B=45^\\circ\\)，\\(BC=\\sqrt6\\)，则 \\(AC=\\)\\fillinblank{}.",
-      "knowledgeIds": [
-        "J1-01"
-      ],
-      "unitIds": [
-        "JT-01"
-      ],
+      "knowledgeIds": ["J1-01"],
+      "unitIds": ["JT-01"],
       "figures": [],
       "sourceLabel": "2016年上海卷（春） 第7题",
       "source": {
@@ -2340,14 +1934,8 @@
       "type": "FILL_BLANK",
       "title": "由三边求外接圆半径",
       "stem": "已知 \\(\\triangle ABC\\) 的三边长分别为 \\(3\\)，\\(5\\)，\\(7\\)，则该三角形的外接圆半径等于\\fillinblank{}.",
-      "knowledgeIds": [
-        "J1-03",
-        "J2-01"
-      ],
-      "unitIds": [
-        "JT-01",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J1-03", "J2-01"],
+      "unitIds": ["JT-01", "JT-02"],
       "figures": [],
       "sourceLabel": "2016年上海卷（秋理） 第9题",
       "source": {
@@ -2374,16 +1962,8 @@
       "type": "COMPREHENSIVE",
       "title": "边平方关系与角函数最大值",
       "stem": "在 \\(\\triangle ABC\\) 中，\\(a^2+c^2=b^2+\\sqrt{2}ac\\).\n\n\\begin{enumerate}\n\\item 求 \\(\\angle B\\) 的大小；\n\\item 求 \\(\\sqrt{2}\\cos A+\\cos C\\) 的最大值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J4-03",
-        "J2-01",
-        "J3-01"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-02",
-        "JT-03"
-      ],
+      "knowledgeIds": ["J4-03", "J2-01", "J3-01"],
+      "unitIds": ["JT-04", "JT-02", "JT-03"],
       "figures": [],
       "sourceLabel": "2016年北京卷（理） 第15题",
       "source": {
@@ -2406,16 +1986,8 @@
       "type": "COMPREHENSIVE",
       "title": "角关系换边和并求余弦下界",
       "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(2\\left(\\tan A+\\tan B\\right)=\\dfrac{\\tan A}{\\cos B}+\\dfrac{\\tan B}{\\cos A}\\).\n\\begin{enumerate}\n\\item 证明：\\(a+b=2c\\)；\n\\item 求 \\(\\cos C\\) 的最小值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J4-03",
-        "J1-02",
-        "J2-02"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-01",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J4-03", "J1-02", "J2-02"],
+      "unitIds": ["JT-04", "JT-01", "JT-02"],
       "figures": [],
       "sourceLabel": "2016年山东卷（理） 第16题",
       "source": {
@@ -2438,14 +2010,8 @@
       "type": "COMPREHENSIVE",
       "title": "从角余弦求边，再算角差",
       "stem": "在 \\(\\triangle ABC\\) 中，\\(AC=6\\)，\\(\\cos B=\\dfrac45\\)，\\(C=\\dfrac\\pi4\\).\n\n\\begin{enumerate}\n\\item 求 \\(AB\\) 的长；\n\\item 求 \\(\\cos\\left(A-\\dfrac\\pi6\\right)\\) 的值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J1-01",
-        "J3-01"
-      ],
-      "unitIds": [
-        "JT-01",
-        "JT-03"
-      ],
+      "knowledgeIds": ["J1-01", "J3-01"],
+      "unitIds": ["JT-01", "JT-03"],
       "figures": [],
       "sourceLabel": "2016年江苏卷 第15题",
       "source": {
@@ -2468,16 +2034,8 @@
       "type": "COMPREHENSIVE",
       "title": "边和确定角倍数，面积定 A",
       "stem": "在 \\( \\triangle ABC \\) 中，内角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\( b+c=2a\\cos B \\).\n\n\\begin{enumerate}\n\\item 证明：\\( A=2B \\)；\n\\item 若 \\( \\triangle ABC \\) 的面积 \\( S=\\dfrac{a^2}{4} \\)，求角 \\(A\\) 的大小.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J3-01",
-        "J1-02",
-        "J4-02"
-      ],
-      "unitIds": [
-        "JT-03",
-        "JT-01",
-        "JT-04"
-      ],
+      "knowledgeIds": ["J3-01", "J1-02", "J4-02"],
+      "unitIds": ["JT-03", "JT-01", "JT-04"],
       "figures": [],
       "sourceLabel": "2016年浙江卷（理） 第16题",
       "source": {
@@ -2500,16 +2058,8 @@
       "type": "COMPREHENSIVE",
       "title": "角平分线、面积比与两线段",
       "stem": "在 \\(\\triangle ABC\\) 中，\\(D\\) 是 \\(BC\\) 上的点，\\(AD\\) 平分 \\(\\angle BAC\\)，\\(\\triangle ABD\\) 面积是 \\(\\triangle ADC\\) 面积的 \\(2\\) 倍.\n\n\\begin{enumerate}\n\\item 求 \\(\\frac{\\sin B}{\\sin C}\\)；\n\\item 若 \\(AD=1\\)，\\(DC=\\frac{\\sqrt{2}}{2}\\)，求 \\(BD\\) 和 \\(AC\\) 的长.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J5-01",
-        "J4-01",
-        "J1-01"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-04",
-        "JT-01"
-      ],
+      "knowledgeIds": ["J5-01", "J4-01", "J1-01"],
+      "unitIds": ["JT-05", "JT-04", "JT-01"],
       "figures": [],
       "sourceLabel": "2015年全国II卷（理） 第17题",
       "source": {
@@ -2532,16 +2082,8 @@
       "type": "FILL_BLANK",
       "title": "平面四边形中 AB 的可取区间",
       "stem": "在平面四边形 \\(ABCD\\) 中，\\(\\angle A = \\angle B = \\angle C = 75^{\\circ}\\)，\\(BC = 2\\)，则 \\(AB\\) 的取值范围是\\fillinblank{}.",
-      "knowledgeIds": [
-        "J4-03",
-        "J5-02",
-        "J1-01"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-05",
-        "JT-01"
-      ],
+      "knowledgeIds": ["J4-03", "J5-02", "J1-01"],
+      "unitIds": ["JT-04", "JT-05", "JT-01"],
       "figures": [],
       "sourceLabel": "2015年全国I卷（理） 第16题",
       "source": {
@@ -2567,16 +2109,8 @@
       "type": "COMPREHENSIVE",
       "title": "面积与边差联合求三边量",
       "stem": "在 \\(\\triangle ABC\\) 中，内角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别为 \\(a\\)，\\(b\\)，\\(c\\). 已知 \\(\\triangle ABC\\) 的面积为 \\(3\\sqrt{15}\\)，\\(b - c = 2\\)，\\(\\cos A = -\\frac{1}{4}\\).\n\\begin{enumerate}\n\\item 求 \\(a\\) 和 \\( \\sin C \\) 的值；\n\\item 求 \\( \\cos\\left(2A+\\frac{\\pi}{6}\\right) \\) 的值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J4-02",
-        "J2-02",
-        "J3-01"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-02",
-        "JT-03"
-      ],
+      "knowledgeIds": ["J4-02", "J2-02", "J3-01"],
+      "unitIds": ["JT-04", "JT-02", "JT-03"],
       "figures": [],
       "sourceLabel": "2015年天津卷（文） 第16题",
       "source": {
@@ -2599,13 +2133,8 @@
       "type": "SINGLE_CHOICE",
       "title": "用边序筛余弦方程的两根",
       "stem": "设 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 的对边分别为 \\(a\\)，\\(b\\)，\\(c\\). 若 \\(a = 2\\)，\\(c = 2\\sqrt{3}\\)，\\(\\cos A = \\frac{\\sqrt{3}}{2}\\) 且 \\(b < c\\)，则 \\(b =\\)（\\quad）",
-      "knowledgeIds": [
-        "J2-03",
-        "J2-02"
-      ],
-      "unitIds": [
-        "JT-02"
-      ],
+      "knowledgeIds": ["J2-03", "J2-02"],
+      "unitIds": ["JT-02"],
       "figures": [],
       "sourceLabel": "2015年广东卷（文） 第5题",
       "source": {
@@ -2650,16 +2179,8 @@
       "type": "COMPREHENSIVE",
       "title": "两边夹角求第三边与倍角",
       "stem": "在 \\(\\triangle ABC\\) 中，已知 \\(AB = 2\\)，\\(AC = 3\\)，\\(A = 60^{\\circ}\\).\n\\begin{enumerate}\n\\item 求 \\(BC\\) 的长；\n\\item 求 \\(\\sin 2C\\) 的值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J2-01",
-        "J1-01",
-        "J3-01"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-01",
-        "JT-03"
-      ],
+      "knowledgeIds": ["J2-01", "J1-01", "J3-01"],
+      "unitIds": ["JT-02", "JT-01", "JT-03"],
       "figures": [],
       "sourceLabel": "2015年江苏卷 第15题",
       "source": {
@@ -2682,18 +2203,12 @@
       "type": "FILL_BLANK",
       "title": "公路方位角和仰角测山高",
       "stem": "如图，一辆汽车在一条水平的公路上向正西行驶，到 \\(A\\) 处时测得公路北侧一山顶 \\(D\\) 在西偏北 \\(30^\\circ\\) 的方向上，行驶 \\(600\\mathrm{~m}\\) 后到达 \\(B\\) 处，测得此山顶在西偏北 \\(75^\\circ\\) 的方向上，仰角为 \\(30^\\circ\\)，则此山的高度 \\(CD=\\)\\fillinblank{}\\(\\mathrm{~m}\\).\n\n\\texfigure[float=auto]{img_repaint/2015/hubei_liberal/q15_fig1.tex}",
-      "knowledgeIds": [
-        "J5-02",
-        "J1-01"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-01"
-      ],
+      "knowledgeIds": ["J5-02", "J1-01"],
+      "unitIds": ["JT-05", "JT-01"],
       "figures": [
         {
           "id": "jtq-066-figure-1-v1",
-          "file": "figures/jtq-066-figure-1-v1.png",
+          "file": "../../../public/math-topics/jtq-066-figure-1-v1.png",
           "width": 820,
           "height": 580,
           "sha256": "07c456a788494ed2200e2b4fd44b6d14ffd376ee5fae59eb5c1da351e4c67a4d",
@@ -2727,12 +2242,8 @@
       "type": "FILL_BLANK",
       "title": "由双角和一边求目标对边",
       "stem": "若 \\(\\triangle ABC\\) 中，\\(AC = \\sqrt{3}\\)，\\(A = 45^{\\circ}\\)，\\(C = 75^{\\circ}\\)，则 \\(BC =\\fillinblank{}\\).",
-      "knowledgeIds": [
-        "J1-01"
-      ],
-      "unitIds": [
-        "JT-01"
-      ],
+      "knowledgeIds": ["J1-01"],
+      "unitIds": ["JT-01"],
       "figures": [],
       "sourceLabel": "2015年福建卷（文） 第14题",
       "source": {
@@ -2758,15 +2269,8 @@
       "type": "FILL_BLANK",
       "title": "锐角条件消除面积反解的分支",
       "stem": "若锐角 \\(\\triangle ABC\\) 的面积为 \\(10\\sqrt{3}\\)，且 \\(AB = 5\\)，\\(AC = 8\\)，则 \\(BC\\) 等于\\fillinblank{}.",
-      "knowledgeIds": [
-        "J2-03",
-        "J4-01",
-        "J2-01"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-04"
-      ],
+      "knowledgeIds": ["J2-03", "J4-01", "J2-01"],
+      "unitIds": ["JT-02", "JT-04"],
       "figures": [],
       "sourceLabel": "2015年福建卷（理） 第12题",
       "source": {
@@ -2792,16 +2296,8 @@
       "type": "COMPREHENSIVE",
       "title": "用对角线分别解四边形两侧",
       "stem": "四边形 \\(ABCD\\) 的内角 \\(A\\) 与 \\(C\\) 互补，\\(AB=1\\)，\\(BC=3\\)，\\(CD=DA=2\\).\n\\begin{enumerate}\n\\item 求 \\(\\angle C\\) 和 \\(BD\\)；\n\\item 求四边形 \\(ABCD\\) 的面积.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J5-02",
-        "J2-01",
-        "J4-01"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-02",
-        "JT-04"
-      ],
+      "knowledgeIds": ["J5-02", "J2-01", "J4-01"],
+      "unitIds": ["JT-05", "JT-02", "JT-04"],
       "figures": [],
       "sourceLabel": "2014年新课标II卷（文） 第17题",
       "source": {
@@ -2824,15 +2320,8 @@
       "type": "SINGLE_CHOICE",
       "title": "给面积和两边筛钝角构型",
       "stem": "钝角三角形 \\(ABC\\) 的面积是 \\(\\frac{1}{2}\\)，\\(AB=1\\)，\\(BC=\\sqrt{2}\\)，则 \\(AC=\\)（\\quad）",
-      "knowledgeIds": [
-        "J2-03",
-        "J4-01",
-        "J2-01"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-04"
-      ],
+      "knowledgeIds": ["J2-03", "J4-01", "J2-01"],
+      "unitIds": ["JT-02", "JT-04"],
       "figures": [],
       "sourceLabel": "2014年新课标II卷（理） 第4题",
       "source": {
@@ -2877,18 +2366,12 @@
       "type": "FILL_BLANK",
       "title": "两观测点仰角求另一座山高",
       "stem": "如图，为测量山高 \\(MN\\)，选择 \\(A\\) 和另一座山的山顶 \\(C\\) 为测量观测点. 从 \\(A\\) 点测得 \\(M\\) 点的仰角 \\(\\angle MAN = 60^\\circ\\)，\\(C\\) 点的仰角 \\(\\angle CAB = 45^\\circ\\) 以及 \\(\\angle MAC = 75^\\circ\\)；从 \\(C\\) 点测得 \\(\\angle MCA = 60^\\circ\\). 已知山高 \\(BC = 100 \\mathrm{~m}\\)，则山高 \\(MN =\\)\\fillinblank{}\\(\\mathrm{m}\\).\n\n\\texfigure[float=auto]{img_repaint/2014/new_curriculum_paper_1_liberal/q16_fig1.tex}",
-      "knowledgeIds": [
-        "J5-02",
-        "J1-01"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-01"
-      ],
+      "knowledgeIds": ["J5-02", "J1-01"],
+      "unitIds": ["JT-05", "JT-01"],
       "figures": [
         {
           "id": "jtq-071-figure-1-v1",
-          "file": "figures/jtq-071-figure-1-v1.png",
+          "file": "../../../public/math-topics/jtq-071-figure-1-v1.png",
           "width": 513,
           "height": 502,
           "sha256": "b83037aa3399f0124328a50f061a2deef31ac331c9b308426e8d78396f2494d3",
@@ -2922,14 +2405,8 @@
       "type": "FILL_BLANK",
       "title": "从航速、航时和两次方位求距离",
       "stem": "某货船在 \\(O\\) 处看灯塔 \\(M\\) 在北偏东 \\(30^{\\circ}\\) 方向，它以每小时 \\(18\\text{ 海里}\\) 的速度向正北方向航行，经过 \\(40\\text{ 分钟}\\) 到达 \\(B\\) 处，看到灯塔 \\(M\\) 在北偏东 \\(75^{\\circ}\\) 方向，此时货船到灯塔 \\(M\\) 的距离为\\fillinblank{}\\(\\text{海里}\\).",
-      "knowledgeIds": [
-        "J5-02",
-        "J1-01"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-01"
-      ],
+      "knowledgeIds": ["J5-02", "J1-01"],
+      "unitIds": ["JT-05", "JT-01"],
       "figures": [],
       "sourceLabel": "2014年上海卷（春） 第11题",
       "source": {
@@ -2955,14 +2432,8 @@
       "type": "FILL_BLANK",
       "title": "两边夹角求边与另一角正弦",
       "stem": "在 \\(\\triangle ABC\\) 中，\\(a = 1\\)，\\(b = 2\\)，\\(\\cos C = \\frac{1}{4}\\)，则 \\(c =\\)\\fillinblank{}；\\(\\sin A =\\)\\fillinblank{}.",
-      "knowledgeIds": [
-        "J2-01",
-        "J4-01"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-04"
-      ],
+      "knowledgeIds": ["J2-01", "J4-01"],
+      "unitIds": ["JT-02", "JT-04"],
       "figures": [],
       "sourceLabel": "2014年北京卷（文） 第12题",
       "source": {
@@ -2989,16 +2460,8 @@
       "type": "COMPREHENSIVE",
       "title": "角倍数与两边确定边长",
       "stem": "设 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 所对边的长分别是 \\(a\\)，\\(b\\)，\\(c\\)，且 \\(b = 3\\)，\\(c = 1\\)，\\(A = 2B\\).\n\n\\begin{enumerate}\n\\item 求 \\(a\\) 的值；\n\\item 求 \\(\\sin\\left(A+\\frac{\\pi}{4}\\right)\\) 的值.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J2-02",
-        "J1-02",
-        "J3-01"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-01",
-        "JT-03"
-      ],
+      "knowledgeIds": ["J2-02", "J1-02", "J3-01"],
+      "unitIds": ["JT-02", "JT-01", "JT-03"],
       "figures": [],
       "sourceLabel": "2014年安徽卷（理） 第16题",
       "source": {
@@ -3021,16 +2484,8 @@
       "type": "FILL_BLANK",
       "title": "线性正弦条件下的角余弦最小值",
       "stem": "若 \\(\\triangle ABC\\) 的内角满足 \\(\\sin A + \\sqrt{2}\\sin B = 2\\sin C\\)，则 \\(\\cos C\\) 的最小值是\\fillinblank{}.",
-      "knowledgeIds": [
-        "J4-03",
-        "J1-02",
-        "J2-02"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-01",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J4-03", "J1-02", "J2-02"],
+      "unitIds": ["JT-04", "JT-01", "JT-02"],
       "figures": [],
       "sourceLabel": "2014年江苏卷 第14题",
       "source": {
@@ -3056,14 +2511,8 @@
       "type": "SINGLE_CHOICE",
       "title": "边差和定角推得面积",
       "stem": "在 \\(\\triangle ABC\\) 中，内角 \\(A\\)，\\(B\\)，\\(C\\) 所对应的边分别为 \\(a\\)，\\(b\\)，\\(c\\). 若 \\(c^2 = (a - b)^2 + 6\\)，\\(C = \\frac{\\pi}{3}\\)，则 \\(\\triangle ABC\\) 的面积是（\\quad）",
-      "knowledgeIds": [
-        "J4-01",
-        "J2-01"
-      ],
-      "unitIds": [
-        "JT-04",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J4-01", "J2-01"],
+      "unitIds": ["JT-04", "JT-02"],
       "figures": [],
       "sourceLabel": "2014年江西卷（理） 第4题",
       "source": {
@@ -3107,14 +2556,8 @@
       "type": "FILL_BLANK",
       "title": "两边与非夹角确定两个 B",
       "stem": "在 \\(\\triangle ABC\\) 中，角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边分别为 \\(a\\)，\\(b\\)，\\(c\\)，已知 \\(A = \\frac{\\pi}{6}\\)，\\(a = 1\\)，\\(b = \\sqrt{3}\\)，则 \\(B =\\fillinblank{} \\).",
-      "knowledgeIds": [
-        "J2-03",
-        "J1-01"
-      ],
-      "unitIds": [
-        "JT-02",
-        "JT-01"
-      ],
+      "knowledgeIds": ["J2-03", "J1-01"],
+      "unitIds": ["JT-02", "JT-01"],
       "figures": [],
       "sourceLabel": "2014年湖北卷（文） 第13题",
       "source": {
@@ -3142,20 +2585,12 @@
       "type": "COMPREHENSIVE",
       "title": "索道路线长度与移动距离最小值",
       "stem": "如图，游客从某旅游景区的景点 \\(A\\) 处下山至 \\(C\\) 处有两种路径. 一种是从 \\(A\\) 沿直线步行到 \\(C\\)，另一种是先从 \\(A\\) 沿索道乘缆车到 \\(B\\)，然后从 \\(B\\) 沿直线步行到 \\(C\\). 现有甲，乙两位游客从 \\(A\\) 处下山，甲沿 \\(AC\\) 匀速步行，速度为 \\(50\\mathrm{~m/min}\\). 在甲出发 \\(2\\mathrm{~min}\\) 后，乙从 \\(A\\) 乘缆车到 \\(B\\)，在 \\(B\\) 处停留 \\(1\\mathrm{~min}\\) 后，再从 \\(B\\) 匀速步行到 \\(C\\). 假设缆车匀速直线运动的速度为 \\(130\\mathrm{~m/min}\\)，山路 \\(AC\\) 长为 \\(1260\\mathrm{~m}\\)，经测量，\\(\\cos A=\\frac{12}{13}\\)，\\(\\cos C=\\frac{3}{5}\\).\n\n\\begin{enumerate}\n\\item 求索道 \\(AB\\) 的长；\n\\item 问乙出发多少分钟后，乙在缆车上与甲的距离最短？\n\\item 为使两位游客在 \\(C\\) 处互相等待的时间不超过 \\(3\\mathrm{~min}\\)，乙步行的速度应控制在什么范围内？\n\\end{enumerate}\n\n\\texfigure[float=auto]{img_repaint/2013/jiangsu/q18_fig1.tex}",
-      "knowledgeIds": [
-        "J5-02",
-        "J1-01",
-        "J4-03"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-01",
-        "JT-04"
-      ],
+      "knowledgeIds": ["J5-02", "J1-01", "J4-03"],
+      "unitIds": ["JT-05", "JT-01", "JT-04"],
       "figures": [
         {
           "id": "jtq-078-figure-1-v1",
-          "file": "figures/jtq-078-figure-1-v1.png",
+          "file": "../../../public/math-topics/jtq-078-figure-1-v1.png",
           "width": 760,
           "height": 284,
           "sha256": "8fe413cc0ff488e74577c0e08d7c583956020c216ef8e31c58de7caa08466643",
@@ -3186,16 +2621,8 @@
       "type": "COMPREHENSIVE",
       "title": "内角恒等式与指定中线长度",
       "stem": "设 \\(\\triangle ABC\\) 的内角 \\(A\\)，\\(B\\)，\\(C\\) 所对的边为 \\(a\\)，\\(b\\)，\\(c\\)，且有 \\(2\\sin B\\cos A = \\sin A\\cos C + \\cos A\\sin C\\).\n\n\\begin{enumerate}\n\\item 求角 \\(A\\) 的大小；\n\\item 若 \\(b = 2\\)，\\(c = 1\\)，\\(D\\) 为 \\(BC\\) 的中点，求 \\(AD\\) 的长.\n\\end{enumerate}",
-      "knowledgeIds": [
-        "J5-01",
-        "J3-01",
-        "J2-01"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-03",
-        "JT-02"
-      ],
+      "knowledgeIds": ["J5-01", "J3-01", "J2-01"],
+      "unitIds": ["JT-05", "JT-03", "JT-02"],
       "figures": [],
       "sourceLabel": "2012年安徽卷（文） 第16题",
       "source": {
@@ -3218,14 +2645,8 @@
       "type": "FILL_BLANK",
       "title": "双测点测目标距离",
       "stem": "在相距 \\(2\\mathrm{~km}\\) 的 \\(A\\)，\\(B\\) 两点处测量目标点 \\(C\\)，若 \\(\\angle CAB = 75^{\\circ}\\)，\\(\\angle CBA = 60^{\\circ}\\)，则 \\(A\\)，\\(C\\) 两点之间的距离是\\fillinblank{}\\(\\mathrm{~km}\\).",
-      "knowledgeIds": [
-        "J5-02",
-        "J1-01"
-      ],
-      "unitIds": [
-        "JT-05",
-        "JT-01"
-      ],
+      "knowledgeIds": ["J5-02", "J1-01"],
+      "unitIds": ["JT-05", "JT-01"],
       "figures": [],
       "sourceLabel": "2011年上海卷（秋文） 第8题",
       "source": {

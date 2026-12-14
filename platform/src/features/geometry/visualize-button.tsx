@@ -9,6 +9,7 @@ export function VisualizeButton({
   question = 0,
   photo,
   rememberStudy,
+  catalogGeometry = false,
 }: {
   problem: StudyProblem;
   hint: string;
@@ -16,6 +17,7 @@ export function VisualizeButton({
   question?: number;
   photo?: string;
   rememberStudy?: () => string | undefined;
+  catalogGeometry?: boolean;
 }) {
   const router = useRouter();
   const [error, setError] = useState('');
@@ -35,6 +37,7 @@ export function VisualizeButton({
                 hint,
                 progress,
                 question,
+                catalogGeometry,
                 photo,
                 returnId: rememberStudy?.(),
               }),

@@ -4,12 +4,14 @@ import Link from 'next/link';
 import { z } from 'zod';
 import { photoSchema, problemSchema } from '@/shared/study-contract';
 import { LabStudio } from './lab-studio';
+import { isSpatialStudyProblem } from './spatial-study';
 const transferSchema = z.object({
   problem: problemSchema,
   photo: photoSchema.optional(),
   hint: z.string().max(10000),
   progress: z.string().max(16000),
   question: z.number().int().nonnegative(),
+  catalogGeometry: z.boolean().optional(),
   returnId: z.uuid().optional(),
 });
 export function GeometryLabEntry({ task, example }: { task?: string; example?: string }) {
@@ -22,7 +24,11 @@ export function GeometryLabEntry({ task, example }: { task?: string; example?: s
         const p = transferSchema.parse(
           JSON.parse(sessionStorage.getItem('geometry-transfer:' + task) || 'null'),
         );
-        setValue(p);
+        if (p.catalogGeometry || isSpatialStudyProblem(p.problem)) {
+          setValue(p);
+        } else {
+          setError('几何实验室支持立体几何题目。请返回原题继续学习。');
+        }
       } catch {
         setError('当前题目已失效，请返回拍照学题重新进入实验室。');
       }

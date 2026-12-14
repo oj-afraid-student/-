@@ -14,6 +14,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { Subject } from '@/shared/contracts';
+import { SOLID_GEOMETRY, type MathTopic } from '@/shared/math-topics';
 import { useSession } from '@/features/auth/session';
 import { useResource } from '@/shared/api/use-resource';
 import {
@@ -55,15 +56,17 @@ function readLocation() {
 export function KnowledgeMap({
   initialQuery,
   subject = 'MATH',
+  mathTopic,
 }: {
   initialQuery: string;
   subject?: Subject;
+  mathTopic?: MathTopic;
 }) {
   const { api } = useSession();
   const read = useCallback(
     async (signal: AbortSignal) =>
-      validateStructure(await loadGraphStructure(api, signal, subject)),
-    [api, subject],
+      validateStructure(await loadGraphStructure(api, signal, subject, mathTopic)),
+    [api, subject, mathTopic],
   );
   const state = useResource(read);
   if (state.loading) return <LoadingState text="正在整理知识结构…" />;
@@ -73,7 +76,13 @@ export function KnowledgeMap({
       <EmptyState title="知识目录尚未准备好">知识内容接入后，可从这里探索上下层关系。</EmptyState>
     );
   return (
-    <GraphWorkspace key={subject} data={state.data} initialQuery={initialQuery} subject={subject} />
+    <GraphWorkspace
+      key={mathTopic?.id ?? subject}
+      data={state.data}
+      initialQuery={initialQuery}
+      subject={subject}
+      chatEnabled={!mathTopic || mathTopic.id === SOLID_GEOMETRY}
+    />
   );
 }
 export function GraphWorkspace({
@@ -81,11 +90,13 @@ export function GraphWorkspace({
   initialQuery,
   subject,
   personalPanel,
+  chatEnabled = true,
 }: {
   data: GraphStructure;
   initialQuery: string;
   subject: Subject;
   personalPanel?: (focus: GraphNode, select: (id: string) => void) => ReactNode;
+  chatEnabled?: boolean;
 }) {
   const root = data.nodes.find((node) => node.parentId === null)!;
   const location = useSyncExternalStore(observeFocus, readLocation, () => initialQuery);
@@ -444,12 +455,14 @@ export function GraphWorkspace({
                   : undefined
               }
             />
-            <KnowledgeChat
-              key={'chat:' + focusId}
-              focus={focus}
-              question={uploadActive ? undefined : currentQuestion}
-              subject={subject}
-            />
+            {chatEnabled && (
+              <KnowledgeChat
+                key={'chat:' + focusId}
+                focus={focus}
+                question={uploadActive ? undefined : currentQuestion}
+                subject={subject}
+              />
+            )}
           </>
         )}
       </aside>

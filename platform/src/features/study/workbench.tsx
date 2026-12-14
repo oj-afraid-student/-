@@ -23,6 +23,7 @@ import {
 } from './study-return';
 import './workbench.css';
 import { VisualizeButton } from '@/features/geometry/visualize-button';
+import { isSpatialStudyProblem } from '@/features/geometry/spatial-study';
 import { PhysicsVisualizeButton } from '@/features/physics/physics-visualize-button';
 import { DiagramRedraw } from '@/shared/ui/diagram-redraw';
 import type { CandidateDiagram } from '@/shared/candidate-diagram';
@@ -438,7 +439,7 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
                 给我一个下一步提示
               </button>
               {!confirmed && <p>先在左侧核对并确认题目。</p>}
-              {!guidance && (
+              {!guidance && (physics || isSpatialStudyProblem(problem)) && (
                 <div>
                   <button className="btn" type="button" disabled>
                     {physics ? 'AI 仿真可视化 · 前往物理实验室' : 'AI 可视化 · 前往几何实验室'}
@@ -463,7 +464,7 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
                       progress={answers[selected] || ''}
                       rememberStudy={rememberStudy}
                     />
-                  ) : (
+                  ) : isSpatialStudyProblem(problem) ? (
                     <VisualizeButton
                       photo={photo || undefined}
                       problem={problem}
@@ -472,7 +473,7 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
                       progress={answers[selected] || ''}
                       rememberStudy={rememberStudy}
                     />
-                  )}
+                  ) : null}
                   <h3>试着想一想</h3>
                   <MathText>{guidance.check}</MathText>
                   {guidance.limitations.map((s, i) => (

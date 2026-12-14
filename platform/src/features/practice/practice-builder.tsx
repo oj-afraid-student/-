@@ -23,15 +23,17 @@ export function PracticeBuilder({
   const { api, expire } = useSession();
   const router = useRouter();
   const physics = subject === 'PHYSICS';
-  const sample = physics ? 'PHY-02、PHY-06、PHY-14、PHY-24' : 'Q02、Q06、Q14、Q24';
+  const sample = physics ? 'PHY-02、PHY-06、PHY-14、PHY-24' : 'Q02、SLQ-001、CCQ-001';
   const loader = useCallback(
     (signal: AbortSignal) => api.knowledgePoints(signal, subject),
     [api, subject],
   );
   const state = useResource(loader);
-  const [mode, setMode] = useState<'ALL' | 'FILTERED' | 'EXPLICIT'>(
+  const [requestedMode, setMode] = useState<'ALL' | 'FILTERED' | 'EXPLICIT'>(
     initialUnit || paper ? 'FILTERED' : 'ALL',
   );
+  const overLimit = new Set(state.data?.flatMap((unit) => unit.questionIds)).size > 100;
+  const mode = overLimit && requestedMode === 'ALL' ? 'FILTERED' : requestedMode;
   const [unit, setUnit] = useState(initialUnit);
   const [difficulty, setDifficulty] = useState<Difficulty | ''>('');
   const [types, setTypes] = useState<QuestionType[]>([]);
@@ -46,6 +48,10 @@ export function PracticeBuilder({
     setError('');
     let selection: CreatePracticeRequest = { mode: 'ALL' };
     if (mode === 'FILTERED') {
+      if (overLimit && !unit && !difficulty && !types.length && !count) {
+        setError('请指定学习单元或填写题量，每组最多 100 道。');
+        return;
+      }
       if ((paper || count) && (!/^\d+$/.test(count) || +count < 1 || +count > 100)) {
         setError(
           paper ? '请输入 1—100 的整数题量。' : '题量需为 1—100 的整数，或留空选择全部匹配题。',
@@ -68,7 +74,9 @@ export function PracticeBuilder({
         !questionIds.length ||
         questionIds.length > 100 ||
         new Set(questionIds).size !== questionIds.length ||
-        questionIds.some((id) => !(physics ? /^PHY-\d{2}$/ : /^Q\d{2,}$/).test(id))
+        questionIds.some(
+          (id) => !(physics ? /^PHY-\d{2}$/ : /^(?:Q\d{2,}|[A-Z]{3}-\d{3,})$/).test(id),
+        )
       ) {
         setError(`请输入 1—100 个不重复题号，例如 ${sample}。`);
         return;
@@ -146,11 +154,16 @@ export function PracticeBuilder({
                         name="selection-mode"
                         value={option.id}
                         checked={mode === option.id}
+                        disabled={overLimit && option.id === 'ALL'}
                         onChange={() => setMode(option.id)}
                       />
                       <span>
                         <strong>{option.title}</strong>
-                        <small>{option.description}</small>
+                        <small>
+                          {overLimit && option.id === 'ALL'
+                            ? '题库超过单组 100 道上限'
+                            : option.description}
+                        </small>
                       </span>
                     </label>
                   ))}

@@ -16,5 +16,5 @@ export async function GET(request: NextRequest) {
       topic.unitIds.includes(unit.id),
     );
     return success(buildCatalogDirectory(units, topic.title, '/learn/'));
-  });
+  }, [MATH_TOPIC_PARAM]);
 }

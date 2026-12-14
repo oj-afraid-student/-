@@ -12,11 +12,47 @@ const { questionsForNode, validateStructure, withPublishedQuestions } =
   await import('../src/features/knowledge-map/graph-model.ts');
 const { mathTopicForUnits, mathTopics, SOLID_GEOMETRY } =
   await import('../src/shared/math-topics.ts');
+const { mathTopicsForTags, uploadedTopicHref } =
+  await import('../src/shared/api/knowledge-tags.ts');
+const { graphChatInputSchema } = await import('../src/shared/graph-chat-contract.ts');
 
 const release = readContentRelease({ includeMathTopics: true, includePhysics: true });
 const mathQuestions = release.bank.filter(
   ({ question }) => (question.subject ?? 'MATH') === 'MATH',
 );
+
+test('图谱问答接受专题，上传题可按所选标签定位到不同数学专题', () => {
+  const inquiry = {
+    target: { kind: 'node', id: 'point:L1-01' },
+    question: '如何判断等差数列？',
+    history: [],
+  };
+  assert.deepEqual(graphChatInputSchema.parse(inquiry), inquiry);
+  assert.equal(
+    graphChatInputSchema.parse({ ...inquiry, mathTopic: 'sequences' }).mathTopic,
+    'sequences',
+  );
+  const tags = [
+    { id: 'L1-01', unitId: 'SL-01', title: '等差判定与基本量', reason: '相邻项之差固定' },
+    { id: 'C203', unitId: 'CC-02', title: '双曲线渐近线', reason: '用双曲线描述点列' },
+  ];
+  assert.deepEqual(
+    mathTopicsForTags(tags, ['L1-01']).map(({ id }) => id),
+    ['sequences'],
+  );
+  assert.deepEqual(
+    mathTopicsForTags(tags, ['L1-01', 'C203']).map(({ id }) => id),
+    ['sequences', 'conic-sections'],
+  );
+  const link = new URL(
+    uploadedTopicHref(['L1-01', 'C203'], 'draft-key', 'MATH', 'conic-sections'),
+    'http://localhost',
+  );
+  assert.equal(link.pathname, '/knowledge-map');
+  assert.equal(link.searchParams.get('mathTopic'), 'conic-sections');
+  assert.deepEqual(link.searchParams.getAll('topic'), ['L1-01', 'C203']);
+  assert.equal(link.searchParams.get('studyReturn'), 'draft-key');
+});
 
 test('六个数学专题的图谱、知识单元和正式题库使用同一组题目与知识编号', () => {
   assert.equal(mathQuestions.length, 485);

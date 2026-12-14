@@ -18,10 +18,12 @@ export function KnowledgeChat({
   focus,
   question,
   subject,
+  mathTopic,
 }: {
   focus: GraphNode;
   question?: GraphQuestion;
   subject: Subject;
+  mathTopic?: string;
 }) {
   const [scope, setScope] = useState<GraphChatTarget['kind']>('node');
   const selectedQuestion = scope === 'question' ? question : undefined;
@@ -60,6 +62,7 @@ export function KnowledgeChat({
         key={contextKey}
         target={target}
         subject={subject}
+        mathTopic={mathTopic}
         title={
           selectedQuestion ? `${selectedQuestion.id} · ${selectedQuestion.title}` : focus.label
         }
@@ -72,10 +75,12 @@ function ChatConversation({
   target,
   title,
   subject,
+  mathTopic,
 }: {
   target: GraphChatTarget;
   title: string;
   subject: Subject;
+  mathTopic?: string;
 }) {
   const { expire } = useSession();
   const [draft, setDraft] = useState('');
@@ -102,7 +107,13 @@ function ChatConversation({
     try {
       const { answer } = await request<GraphChatReply>('/api/v1', '/ai/knowledge-map', {
         method: 'POST',
-        body: { subject, target, question, history: turns.slice(-GRAPH_CHAT_HISTORY_LIMIT) },
+        body: {
+          subject,
+          mathTopic,
+          target,
+          question,
+          history: turns.slice(-GRAPH_CHAT_HISTORY_LIMIT),
+        },
         signal: controller.signal,
         timeoutMs: AI_REQUEST_TIMEOUT_MS,
       });

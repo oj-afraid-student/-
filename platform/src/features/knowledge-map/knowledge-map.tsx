@@ -14,14 +14,16 @@ import {
   type ReactNode,
 } from 'react';
 import type { Subject } from '@/shared/contracts';
-import { SOLID_GEOMETRY, type MathTopic } from '@/shared/math-topics';
+import type { MathTopic } from '@/shared/math-topics';
 import { useSession } from '@/features/auth/session';
 import { useResource } from '@/shared/api/use-resource';
 import {
   STUDY_RETURN_PARAM,
   UPLOAD_TOPIC_LIMIT,
   UPLOAD_TOPIC_PARAM,
+  mathTopicsForTags,
   studyReturnHref,
+  uploadedTopicHref,
 } from '@/shared/api/knowledge-tags';
 import { readStudyReturn } from '@/features/study/study-return';
 import { EmptyState, ErrorState, LoadingState } from '@/shared/ui/common';
@@ -81,7 +83,7 @@ export function KnowledgeMap({
       data={state.data}
       initialQuery={initialQuery}
       subject={subject}
-      chatEnabled={!mathTopic || mathTopic.id === SOLID_GEOMETRY}
+      mathTopic={mathTopic?.id}
     />
   );
 }
@@ -90,13 +92,13 @@ export function GraphWorkspace({
   initialQuery,
   subject,
   personalPanel,
-  chatEnabled = true,
+  mathTopic,
 }: {
   data: GraphStructure;
   initialQuery: string;
   subject: Subject;
   personalPanel?: (focus: GraphNode, select: (id: string) => void) => ReactNode;
-  chatEnabled?: boolean;
+  mathTopic?: string;
 }) {
   const root = data.nodes.find((node) => node.parentId === null)!;
   const location = useSyncExternalStore(observeFocus, readLocation, () => initialQuery);
@@ -107,6 +109,15 @@ export function GraphWorkspace({
   const returnHref = studyReturn && studyDraft ? studyReturnHref(studyReturn, subject) : null;
   const questionId = personalPanel ? null : query.get('question');
   const codes = personalPanel ? [] : query.getAll(UPLOAD_TOPIC_PARAM).slice(0, UPLOAD_TOPIC_LIMIT);
+  const otherTopicLinks =
+    studyReturn && studyDraft?.knowledge && subject === 'MATH'
+      ? mathTopicsForTags(studyDraft.knowledge.result.tags, codes)
+          .filter((topic) => topic.id !== mathTopic)
+          .map((topic) => ({
+            title: topic.title,
+            href: uploadedTopicHref(codes, studyReturn, subject, topic.id),
+          }))
+      : undefined;
   const topicPaths = uploadTopicPaths(data.nodes, codes);
   const firstTopic = topicPaths.nodes.find((node) => topicPaths.leafIds.has(node.id));
   const requestedNode = query.get('node') ?? firstTopic?.parentId ?? null;
@@ -449,20 +460,20 @@ export function GraphWorkspace({
                           partial={topicPaths.partial}
                           focusId={focusId}
                           select={selectUploadTopic}
+                          otherTopicLinks={otherTopicLinks}
                         />
                       ),
                     }
                   : undefined
               }
             />
-            {chatEnabled && (
-              <KnowledgeChat
-                key={'chat:' + focusId}
-                focus={focus}
-                question={uploadActive ? undefined : currentQuestion}
-                subject={subject}
-              />
-            )}
+            <KnowledgeChat
+              key={'chat:' + focusId}
+              focus={focus}
+              question={uploadActive ? undefined : currentQuestion}
+              subject={subject}
+              mathTopic={mathTopic}
+            />
           </>
         )}
       </aside>

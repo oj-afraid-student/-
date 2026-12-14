@@ -218,7 +218,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
           <div className="row">
             <span className="subject-label">
-              {teacher ? '教学工作台' : physics ? '物理 · 动量及其守恒定律' : '数学 · 立体几何'}
+              {teacher ? '教学工作台' : physics ? '物理 · 动量及其守恒定律' : '高中数学'}
             </span>
             <span className="tag green">{teacher ? '教师端' : '学生端'}</span>
           </div>

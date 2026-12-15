@@ -25,7 +25,18 @@ export async function POST(request: NextRequest) {
       }
       const generated = await generatePhysicsScene(parsed.data.problem, parsed.data.photo);
       const simulation = await simulatePhysicsScene(generated.spec);
+      const outcome = generated.spec.partial
+        ? 'partial'
+        : generated.spec.preview || generated.spec.symbols?.length
+          ? 'illustrative'
+          : 'complete';
+      logAi('physics-scene.simulation', {
+        kind: generated.spec.mechanism?.kind ?? generated.spec.templateId,
+        outcome,
+        frames: simulation.frames.length,
+      });
       return success({
+        outcome,
         spec: generated.spec,
         recognizedText: generated.recognizedText,
         source: generated.source,

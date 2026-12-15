@@ -190,6 +190,9 @@ class PhysicsViserController:
                         b.get("thickness", 0.35),
                         b.get("depth", 1.2),
                         b.get("wheeled", True),
+                        b.get("baffle"),
+                        b.get("baffleHeight", 0.62),
+                        b.get("baffleThickness", 0.18),
                     )
                 elif kind == "arc_track":
                     mesh = make_arc_track_mesh(b.get("radius", 2.0), b.get("facing", "left"))
@@ -343,17 +346,29 @@ def make_handler(controller: PhysicsViserController):
                 length = int(self.headers.get("Content-Length", "0"))
                 body = json.loads(self.rfile.read(length).decode("utf-8"))
                 spec = body.get("spec", body)
-                sim_out = simulate_with_sapien(spec)
+                precomputed_frames = body.get("frames")
+                if isinstance(precomputed_frames, list) and len(precomputed_frames) > 0:
+                    sim_out = {
+                        "frames": precomputed_frames,
+                        "events": body.get("events") or [],
+                        "sapienVersion": "analytic",
+                    }
+                    note = (
+                        f"解析力学求解 + Viser {getattr(viser, '__version__', '1.x')} 实时三维渲染"
+                    )
+                else:
+                    sim_out = simulate_with_sapien(spec)
+                    note = (
+                        f"SAPIEN {sim_out['sapienVersion']} 物理引擎 + "
+                        f"Viser {getattr(viser, '__version__', '1.x')} 实时三维渲染"
+                    )
                 controller.load_simulation(spec, sim_out)
                 self._send_json(
                     200,
                     {
                         "engine": "sapien+viser",
                         "viserUrl": controller.viser_url,
-                        "engineNote": (
-                            f"SAPIEN {sim_out['sapienVersion']} 物理引擎 + "
-                            f"Viser {getattr(viser, '__version__', '1.x')} 实时三维渲染"
-                        ),
+                        "engineNote": note,
                         "frames": sim_out["frames"],
                         "events": sim_out["events"],
                     },

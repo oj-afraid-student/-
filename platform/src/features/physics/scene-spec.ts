@@ -1,3 +1,10 @@
+import { substituteSymbols, symbolSchema, withSymbols } from './symbols';
+import { makeMechanismScene } from './mechanisms';
+import { makeWallBoardScene } from './wall-board';
+import { makeReturnBeltScene } from './return-belt';
+import { makeSpringCartArcScene } from './spring-cart-arc';
+import { makeBeltScene } from './belt-motion';
+import { makeExchangeScene } from './momentum-exchange';
 import { makeImpactScene } from './impact-models';
 import { z } from 'zod';
 import { mechanismSchema } from './mechanism-schema';
@@ -68,21 +75,43 @@ export const ballTemplateSchema = z
   })
   .strict();
 
+export const plankTopFrictionZoneSchema = z
+  .object({
+    minLocalX: finite.min(0),
+    maxLocalX: finite.min(0),
+    mu: finite.min(0).max(2),
+  })
+  .strict();
+
+export const plankSpringBumperSchema = z
+  .object({
+    side: z.enum(['left', 'right']),
+    restLength: finite.min(0.1).max(20),
+    stiffness: finite.min(0.5).max(5000).default(40),
+  })
+  .strict();
+
 export const plankTemplateSchema = z
   .object({
     kind: z.literal('plank'),
     id: z.string().min(1).max(40),
     label: z.string().min(1).max(40),
-    mass: finite.min(0.1).max(1000),
-    length: finite.min(1.5).max(80).default(5),
+    mass: finite.min(0.01).max(1000),
+    length: finite.min(0.01).max(80).default(5),
     thickness: finite.min(0.15).max(1).default(0.35),
     depth: finite.min(0.5).max(3).default(1.2),
     position: vec3Schema,
     velocity: vec3Schema.default([0, 0, 0]),
     groundFriction: finite.min(0).max(2).default(0),
     topFriction: finite.min(0).max(2).default(0.25),
+    topFrictionZones: z.array(plankTopFrictionZoneSchema).max(6).optional(),
     restitution: finite.min(0).max(1).default(0.5),
     wheeled: z.boolean().default(true),
+    fixed: z.boolean().optional(),
+    baffle: z.enum(['left', 'right', 'both']).optional(),
+    baffleHeight: finite.min(0.1).max(3).optional(),
+    baffleThickness: finite.min(0.05).max(1).optional(),
+    springBumper: plankSpringBumperSchema.optional(),
     color: z.string().max(24).default('#475569'),
   })
   .strict();
@@ -92,9 +121,9 @@ export const arcTrackTemplateSchema = z
     kind: z.literal('arc_track'),
     id: z.string().min(1).max(40),
     label: z.string().min(1).max(40),
-    mass: finite.min(0.1).max(1000).default(3),
+    mass: finite.min(0.01).max(1000).default(3),
     radius: finite.positive().max(20).default(2),
-    sweepDeg: finite.positive().lt(180).optional(),
+    sweepDeg: finite.positive().max(180).optional(),
     position: vec3Schema,
     velocity: vec3Schema.default([0, 0, 0]),
     facing: z.enum(['left', 'right']).default('left'),
@@ -110,7 +139,7 @@ export const inclineTemplateSchema = z
     id: z.string().min(1).max(40),
     label: z.string().min(1).max(40),
     angleDeg: finite.min(5).max(75).default(30),
-    length: finite.min(1).max(16).default(4),
+    length: finite.min(0.1).max(80).default(4),
     position: vec3Schema,
     facing: z.enum(['left', 'right']).default('right'),
     friction: finite.min(0).max(2).default(0.15),
@@ -123,8 +152,8 @@ export const conveyorTemplateSchema = z
     kind: z.literal('conveyor'),
     id: z.string().min(1).max(40),
     label: z.string().min(1).max(40),
-    length: finite.min(1.5).max(20).default(6),
-    speed: finite.min(-20).max(20).default(3),
+    length: finite.min(0.01).max(80).default(6),
+    speed: finite.min(-60).max(60).default(3),
     position: vec3Schema,
     friction: finite.min(0).max(2).default(0.3),
     color: z.string().max(24).default('#334155'),
@@ -161,7 +190,7 @@ export const rodConnectorSchema = z
     label: z.string().max(40).default('轻杆'),
     bodyA: z.string().min(1).max(40),
     bodyB: z.string().min(1).max(40),
-    length: finite.min(0.3).max(15).default(2),
+    length: finite.min(0.01).max(15).default(2),
     rigid: z.boolean().default(true),
   })
   .strict();
@@ -224,6 +253,9 @@ export const templateIdSchema = z.enum([
 export const physicsSceneSchema = z
   .object({
     mechanism: mechanismSchema.optional(),
+    preview: z.string().max(1400).optional(),
+    partial: z.boolean().optional(),
+    symbols: z.array(symbolSchema).max(10).optional(),
     version: z.literal(1).default(1),
     templateId: templateIdSchema.default('custom_scene'),
     title: z.string().min(1).max(120),
@@ -280,6 +312,9 @@ export interface SimulationFrame {
   totalMomentumX: number;
   totalMomentumY: number;
   springPe?: number;
+  frictionHeat?: number;
+  trackNormal?: number;
+  springLocked?: boolean;
   totalKe: number;
   totalPe: number;
 }
@@ -308,7 +343,151 @@ export function applyPhysicsParameters(
   spec: PhysicsSceneSpec,
   overrides: Record<string, number>,
 ): PhysicsSceneSpec {
+  if (spec.symbols?.length && spec.mechanism) {
+    const symbols = structuredClone(spec.symbols);
+    for (const s of symbols) {
+      const param = spec.parameters.find((p) => p.id === 'symbol.' + s.name);
+      const v = overrides['symbol.' + s.name];
+      if (param && Number.isFinite(v) && v >= param.min && v <= param.max) s.value = v;
+    }
+    const raw = substituteSymbols(spec.mechanism, symbols);
+    const updated = makeMechanismScene(mechanismSchema.parse(raw));
+    const extra = Object.fromEntries(
+      spec.parameters
+        .filter((p) => !p.id.startsWith('symbol.') && Number.isFinite(overrides[p.id]))
+        .map((p) => [p.id, overrides[p.id]]),
+    );
+    const bound = withSymbols(
+      Object.keys(extra).length ? applyPhysicsParameters(updated, extra) : updated,
+      symbols,
+    );
+    for (const p of bound.parameters) {
+      const original = spec.parameters.find((x) => x.id === p.id);
+      if (original && p.id.startsWith('symbol.')) {
+        p.min = original.min;
+        p.max = original.max;
+        p.step = original.step;
+      }
+    }
+    return bound;
+  }
   const next: PhysicsSceneSpec = structuredClone(spec);
+  const model = next.mechanism;
+  if (model?.kind === 'arc_transfer') {
+    for (const { id, min, max } of next.parameters) {
+      const value = overrides[id];
+      if (!Number.isFinite(value) || value < min || value > max) continue;
+      if (id === 'radius' || id === 'arcMass' || id === 'massB' || id === 'gravity')
+        model[id] = value;
+      if (id === 'massA' && model.massA !== null) model.massA = value;
+      if (id === 'speed' && model.entry.kind === 'speed') model.entry.speed = value;
+      if (id === 'energy' && model.entry.kind === 'energy') model.entry.energy = value;
+      if (id === 'height' && model.entry.kind === 'rise') model.entry.height = value;
+    }
+    return makeMechanismScene(model);
+  }
+  if (model?.kind === 'flight_arc_impact') {
+    for (const { id, min, max } of next.parameters) {
+      const value = overrides[id];
+      if (!Number.isFinite(value) || value < min || value > max) continue;
+      if (
+        id === 'height' ||
+        id === 'distance' ||
+        id === 'angleDeg' ||
+        id === 'massB' ||
+        id === 'radius' ||
+        id === 'gravity'
+      )
+        model[id] = value;
+    }
+    return makeMechanismScene(model);
+  }
+  if (model?.kind === 'string_pendulum') {
+    for (const { id, min, max } of next.parameters) {
+      const value = overrides[id];
+      if (!Number.isFinite(value) || value < min || value > max) continue;
+      if (id === 'angleDeg' || id === 'bobMass' || id === 'length') model[id] = value;
+      if (model.hit && id === 'blockMass') model.hit.blockMass = value;
+      if (model.hit && id === 'restitution') model.hit.restitution = value;
+      if (
+        model.hit?.cart &&
+        (id === 'cartMass' || id === 'distance' || id === 'radius' || id === 'friction')
+      )
+        model.hit.cart[id] = value;
+    }
+    return makeMechanismScene(model);
+  }
+  if (model?.kind === 'wall_board' || model?.kind === 'return_belt') {
+    const param = next.parameters.find((p) => p.id === 'count');
+    if (
+      param &&
+      Number.isInteger(overrides.count) &&
+      overrides.count >= param.min &&
+      overrides.count <= param.max
+    )
+      model.count = overrides.count;
+    return model.kind === 'wall_board' ? makeWallBoardScene(model) : makeReturnBeltScene(model);
+  }
+  if (model?.kind === 'spring_cart_arc') {
+    const mass = overrides.cartMass;
+    const range = model.massRange;
+    if (range && Number.isFinite(mass) && mass >= range[0] && mass <= range[1])
+      model.cartMass = mass;
+    return makeSpringCartArcScene(model);
+  }
+  if (
+    model?.kind === 'belt_motion' ||
+    model?.kind === 'free_plank' ||
+    model?.kind === 'separation'
+  ) {
+    for (const param of next.parameters) {
+      const value = overrides[param.id];
+      if (
+        !Number.isFinite(value) ||
+        value < param.min ||
+        value > param.max ||
+        value === param.value
+      )
+        continue;
+      if (model.kind === 'belt_motion') {
+        if (param.target === 'belt.energy' && model.entry.kind === 'spring') {
+          model.entry.energy = value;
+          if (model.entry.stiffness) model.entry.compression = null;
+        }
+        if (param.target === 'belt.entrySpeed' && model.entry.kind === 'speed')
+          model.entry.speed = value;
+        if (param.target === 'belt.beltSpeed') model.beltSpeed = value;
+        if (param.target === 'belt.friction') model.friction = value;
+        if (param.target === 'belt.angleDeg') {
+          model.angleDeg = value;
+          model.sinAngle = null;
+        }
+      } else if (model.kind === 'free_plank') {
+        if (param.target === 'exchange.velocity') model.velocity = value;
+        if (param.target === 'exchange.friction') model.friction = value;
+        model.friction ??= next.parameters.find((q) => q.id === 'friction')?.value;
+        model.commonTime = null;
+      } else if (param.target === 'exchange.energy') model.release = { kind: 'energy', value };
+    }
+    const verified = mechanismSchema.parse(model);
+    if (
+      verified.kind === 'belt_motion' ||
+      verified.kind === 'free_plank' ||
+      verified.kind === 'separation'
+    ) {
+      const updated =
+        verified.kind === 'belt_motion' ? makeBeltScene(verified) : makeExchangeScene(verified);
+      // Keep the slider scale fixed while dragging, including the energy range.
+      for (const param of updated.parameters) {
+        const original = spec.parameters.find((p) => p.target === param.target);
+        if (original && original.min <= param.value && param.value <= original.max) {
+          param.min = original.min;
+          param.max = original.max;
+        }
+      }
+      return updated;
+    }
+  }
   for (const param of next.parameters) {
     const val = overrides[param.id];
     if (typeof val !== 'number' || !Number.isFinite(val)) continue;

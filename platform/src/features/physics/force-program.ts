@@ -25,7 +25,13 @@ function rk4(s: State, t: number, h: number, rate: (t: number, s: State) => Stat
 }
 // Integrate the model-authored forces. All phase boundaries inherit the same
 // state; a collision may change velocities only through an impulse.
-export function forceProgramTimeline(p: ForceProgram) {
+export function forceProgramTimeline(p: ForceProgram, { allowPartial = false } = {}) {
+  // Only a physical boundary can end a preview early. Invalid expressions,
+  // non-finite dynamics and invalid initial states still reject the proposal.
+  class MotionBoundary extends ImpactInputError {}
+  function requireMotion(ok: boolean, reason: string): asserts ok {
+    if (!ok) throw new MotionBoundary(reason);
+  }
   const ids = p.bodies.map((b) => b.id),
     n = ids.length;
   requireCondition(new Set(ids).size === n, '物体编号重复。');
@@ -62,7 +68,7 @@ export function forceProgramTimeline(p: ForceProgram) {
     for (let i = 0; i < n; i++) {
       const first = p.bodies[i],
         r = first.size / 2;
-      requireCondition(
+      requireMotion(
         first.axis === 'fixed' || s[4 * i + 1] >= r - 1e-6,
         '物体 ' + ids[i] + ' 将穿过地面；请在接触时切换阶段。',
       );
@@ -88,7 +94,7 @@ export function forceProgramTimeline(p: ForceProgram) {
         const crossed =
           (ox * dx < 0 && Math.max(Math.abs(oy), Math.abs(dy)) < 1e-6) ||
           (oy * dy < 0 && Math.max(Math.abs(ox), Math.abs(dx)) < 1e-6);
-        requireCondition(
+        requireMotion(
           !overlaps && !crossed,
           '物体 ' + ids[i] + ' 与 ' + ids[j] + ' 发生穿透；请检查初始位置和接触事件。',
         );
@@ -223,6 +229,7 @@ export function forceProgramTimeline(p: ForceProgram) {
       t += h;
       time = start + t;
       requireCondition(time <= 20 + 1e-8, '总演示时间超过 20 秒。');
+      checkSpace(trial, base);
       if (triggered && contact) {
         const beforeT = Math.max(start, time - Math.min(1e-7, h / 2));
         if (beforeT > snapshots.at(-1)!.t)
@@ -235,19 +242,36 @@ export function forceProgramTimeline(p: ForceProgram) {
           afterT: time,
         });
       }
-      checkSpace(trial, base);
       state = trial;
       snapshots.push({ t: time, s: state });
       if (triggered) break;
       previous = value;
     }
-    requireCondition(
+    requireMotion(
       !condition || triggered,
       '预期事件未发生：' + stage.label + '，请复核条件、方向和时限。',
     );
     if (!contact) events.push({ t: time, label: stage.label });
   }
-  p.stages.forEach(run);
+  let partialReason: string | undefined;
+  try {
+    p.stages.forEach(run);
+  } catch (error) {
+    const end = snapshots.at(-1)!;
+    if (
+      !allowPartial ||
+      !(error instanceof MotionBoundary) ||
+      end.t < 0.05 ||
+      !snapshots.some(({ s }) =>
+        s.some((v, k) => k % 4 < 2 && Math.abs(v - snapshots[0].s[k]) > 1e-5),
+      )
+    )
+      throw error;
+    // Never sample the failed step or claim the pending event actually occurred.
+    time = end.t;
+    partialReason = error.message;
+    events.push({ t: time, label: '演示结束，后续接触或阶段未确定' });
+  }
   requireCondition(time > 0, '该方案没有持续的运动阶段。');
   function read(t: number) {
     let lo = 0,
@@ -277,6 +301,7 @@ export function forceProgramTimeline(p: ForceProgram) {
     sample,
     events,
     duration: time,
+    partialReason,
     springEnergy: springs.length ? (t: number) => springPe(read(t)) : undefined,
   };
 }
@@ -284,6 +309,16 @@ export function makeForceProgramScene(p: ForceProgram, motion = forceProgramTime
   return physicsSceneSchema.parse({
     mechanism: p,
     title: p.title,
+    ...(motion.partialReason
+      ? {
+          partial: true,
+          preview:
+            '部分演示 · 仅计算至 ' +
+            motion.duration.toFixed(2) +
+            ' s，后续阶段未确定。' +
+            motion.partialReason,
+        }
+      : {}),
     summary: p.summary,
     gravity: p.gravity,
     duration: Math.max(1, motion.duration),

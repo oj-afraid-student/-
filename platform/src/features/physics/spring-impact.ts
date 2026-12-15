@@ -129,8 +129,8 @@ export function inclineSpringTimeline(p: InclineSpringImpact) {
   };
 }
 
-// Relative motion of two free carts coupled only during spring compression.
-// The centre of mass moves uniformly, and relative energy becomes spring energy.
+// Relative motion of two free blocks coupled during spring compression,
+// optionally followed by one block separating and sliding onto a wheeled cart.
 export function bumperTimeline(p: Bumper) {
   const relative = p.velocityA - p.velocityB;
   check(relative > 0, 'A 在 B 左侧，初速度必须使两车接近。');
@@ -139,34 +139,159 @@ export function bumperTimeline(p: Bumper) {
   const cm = (p.massA * p.velocityA + p.massB * p.velocityB) / total;
   const k = p.stiffness ?? 40,
     w = Math.sqrt(k / mu),
-    duration = Math.PI / w;
+    tSpring = Math.PI / w;
   const amp = relative / w,
     rest = amp + 0.7;
-  check(duration <= 20, '弹簧接触时间超过演示范围。');
-  const sample = (t: number): Record<string, Motion> => {
-    const dist = rest - amp * Math.sin(w * t),
-      dv = relative * Math.cos(w * t);
-    return {
-      A: [cm * t - (p.massB / total) * dist, 0.16, cm + (p.massB / total) * dv, 0],
-      B: [cm * t + (p.massA / total) * dist, 0.16, cm - (p.massA / total) * dv, 0],
-    };
-  };
+  check(tSpring <= 20, '弹簧接触时间超过演示范围。');
   const maxEnergy = 0.5 * mu * relative ** 2;
+
+  const xA1 = cm * tSpring - (p.massB / total) * rest;
+  const xB1 = cm * tSpring + (p.massA / total) * rest;
+  const vA1 = cm - (p.massB / total) * relative;
+  const vB1 = cm + (p.massA / total) * relative;
+
+  const cart = p.cart ?? null;
+  if (!cart) {
+    const sample = (t: number): Record<string, Motion> => {
+      const dist = rest - amp * Math.sin(w * t),
+        dv = relative * Math.cos(w * t);
+      return {
+        A: [cm * t - (p.massB / total) * dist, 0.16, cm + (p.massB / total) * dv, 0],
+        B: [cm * t + (p.massA / total) * dist, 0.16, cm - (p.massA / total) * dv, 0],
+      };
+    };
+    return {
+      sample,
+      springEnergy: (t: number) => maxEnergy * Math.sin(w * t) ** 2,
+      duration: tSpring,
+      events: [
+        { t: tSpring / 2, label: '两物块共速，弹簧弹性势能最大' },
+        { t: tSpring, label: '弹簧恢复原长，两物块分离' },
+      ],
+      notes: [`最大弹性势能 ${fmt(maxEnergy)} J，共速 ${fmt(cm)} m/s。两物块水平总动量保持不变。`],
+      summary:
+        p.stiffness === null
+          ? '题目未给劲度系数，接触时间按 k = 40 N/m 演示；最大弹性势能由相对初速度和质量确定。'
+          : '',
+      rest,
+      k,
+    };
+  }
+
+  const sliderIsA = cart.side === 'left';
+  const dir = sliderIsA ? -1 : 1;
+  const mS = sliderIsA ? p.massA : p.massB;
+  const xS1 = sliderIsA ? xA1 : xB1;
+  const vS1 = sliderIsA ? vA1 : vB1;
+  check(vS1 * dir > 1e-4, '弹簧分离后目标物块未朝小车方向运动，请核对初速度方向与小车位置。');
+
+  const u = Math.abs(vS1);
+  const gap = 0.55;
+  const tGap = gap / u;
+  const tEntry = tSpring + tGap;
+  const xEdge = xS1 + dir * gap;
+  const xCart0 = xEdge + dir * (cart.length / 2);
+
+  const g = cart.gravity;
+  const aS = cart.friction * g;
+  const aC = (cart.friction * mS * g) / cart.mass;
+  const aRel = aS + aC;
+  const vCommon = (mS * u) / (mS + cart.mass);
+  const sNeed = (u * u) / (2 * aRel);
+  const staysOnCart = sNeed <= cart.length + 1e-6;
+  const tSlide = staysOnCart
+    ? u / aRel
+    : (u - Math.sqrt(Math.max(0, u * u - 2 * aRel * cart.length))) / aRel;
+  const tSlideEnd = tEntry + tSlide;
+  const tCoast = 0.45;
+  const duration = tSlideEnd + tCoast;
+  check(duration <= 20, '弹簧分离与小车滑行总时长超过 20 秒。');
+
+  const vSEnd = staysOnCart ? dir * vCommon : dir * (u - aS * tSlide);
+  const vCEnd = staysOnCart ? dir * vCommon : dir * (aC * tSlide);
+  const xSEnd = xEdge + dir * (u * tSlide - 0.5 * aS * tSlide * tSlide);
+  const xCEnd = xCart0 + dir * (0.5 * aC * tSlide * tSlide);
+  const heat = cart.friction * mS * g * Math.min(sNeed, cart.length);
+
+  const sliderAt = (t: number): Motion => {
+    if (t <= tSpring) {
+      const dist = rest - amp * Math.sin(w * t),
+        dv = relative * Math.cos(w * t);
+      return sliderIsA
+        ? [cm * t - (p.massB / total) * dist, 0.16, cm + (p.massB / total) * dv, 0]
+        : [cm * t + (p.massA / total) * dist, 0.16, cm - (p.massA / total) * dv, 0];
+    }
+    if (t <= tEntry) {
+      const dt = t - tSpring;
+      return [xS1 + vS1 * dt, 0.16, vS1, 0];
+    }
+    if (t <= tSlideEnd) {
+      const dt = t - tEntry;
+      return [xEdge + dir * (u * dt - 0.5 * aS * dt * dt), 0.16, dir * (u - aS * dt), 0];
+    }
+    const dt = t - tSlideEnd;
+    return [xSEnd + vSEnd * dt, 0.16, vSEnd, 0];
+  };
+
+  const otherAt = (t: number): Motion => {
+    if (t <= tSpring) {
+      const dist = rest - amp * Math.sin(w * t),
+        dv = relative * Math.cos(w * t);
+      return sliderIsA
+        ? [cm * t + (p.massA / total) * dist, 0.16, cm - (p.massA / total) * dv, 0]
+        : [cm * t - (p.massB / total) * dist, 0.16, cm + (p.massB / total) * dv, 0];
+    }
+    const dt = t - tSpring;
+    const xO1 = sliderIsA ? xB1 : xA1;
+    const vO1 = sliderIsA ? vB1 : vA1;
+    return [xO1 + vO1 * dt, 0.16, vO1, 0];
+  };
+
+  const cartAt = (t: number): Motion => {
+    if (t <= tEntry) return [xCart0, -0.12, 0, 0];
+    if (t <= tSlideEnd) {
+      const dt = t - tEntry;
+      return [xCart0 + dir * (0.5 * aC * dt * dt), -0.12, dir * aC * dt, 0];
+    }
+    const dt = t - tSlideEnd;
+    return [xCEnd + vCEnd * dt, -0.12, vCEnd, 0];
+  };
+
+  const sample = (t: number): Record<string, Motion> => ({
+    A: sliderIsA ? sliderAt(t) : otherAt(t),
+    B: sliderIsA ? otherAt(t) : sliderAt(t),
+    C: cartAt(t),
+  });
+
+  const sliderName = sliderIsA ? 'A' : 'B';
   return {
     sample,
-    springEnergy: (t: number) => maxEnergy * Math.sin(w * t) ** 2,
+    springEnergy: (t: number) => (t <= tSpring ? maxEnergy * Math.sin(w * t) ** 2 : 0),
     duration,
     events: [
-      { t: duration / 2, label: '两车共速，弹性势能最大' },
-      { t: duration, label: '恢复原长，两车脱离接触' },
+      { t: tSpring / 2, label: 'A、B 共速，弹簧弹性势能最大' },
+      { t: tSpring, label: `弹簧恢复原长，${sliderName} 与弹簧分离` },
+      { t: tEntry, label: `${sliderName} 滑上小车` },
+      {
+        t: tSlideEnd,
+        label: staysOnCart
+          ? `${sliderName} 与小车达到共同速度 ${fmt(Math.abs(vCommon))} m/s`
+          : `${sliderName} 从小车另一端滑离`,
+      },
     ],
-    notes: [`最大弹性势能 ${fmt(maxEnergy)} J，共速 ${fmt(cm)} m/s。两车水平总动量保持不变。`],
+    notes: [
+      `弹簧压缩阶段最大弹性势能 ${fmt(maxEnergy)} J，A、B 共速 ${fmt(cm)} m/s；分离后 v_A = ${fmt(vA1)} m/s，v_B = ${fmt(vB1)} m/s。`,
+      staysOnCart
+        ? `${sliderName} 上小车后系统水平动量守恒，共速 ${fmt(vCommon)} m/s（方向${dir < 0 ? '向左' : '向右'}），相对滑行 ${fmt(sNeed)} m，摩擦生热 ${fmt(heat)} J。`
+        : `${sliderName} 相对小车滑行 ${fmt(cart.length)} m 后滑离，小车末速 ${fmt(Math.abs(vCEnd))} m/s，摩擦生热 ${fmt(heat)} J。`,
+    ],
     summary:
       p.stiffness === null
-        ? '题目未给劲度系数，接触时间按 k = 40 N/m 演示；最大弹性势能由相对初速度和质量确定。'
+        ? '弹簧劲度系数未给，按 k = 40 N/m 演示压缩过程；小车上表面与轨道等高。'
         : '',
     rest,
     k,
+    xCart0,
   };
 }
 
@@ -178,13 +303,30 @@ export function makeSpringImpactScene(p: InclineSpringImpact | Bumper) {
   const bodies: unknown[] = ['A', 'B'].map((id, i) => ({
     kind: 'block',
     id,
-    label: id,
+    label: `物块 ${id}`,
     mass: i ? p.massB : p.massA,
     size: [size, size, size],
     position: [start[id][0], start[id][1], 0],
     velocity: [start[id][2], start[id][3], 0],
     color: i ? '#40c5df' : '#eb9860',
   }));
+  if (!inclined && p.cart && start.C) {
+    bodies.push({
+      kind: 'plank',
+      id: 'C',
+      label: '小车',
+      mass: p.cart.mass,
+      length: Math.max(0.5, p.cart.length),
+      thickness: 0.24,
+      depth: 0.9,
+      wheeled: true,
+      groundFriction: 0,
+      topFriction: p.cart.friction,
+      position: [start.C[0], start.C[1], 0],
+      velocity: [0, 0, 0],
+      color: '#475569',
+    });
+  }
   if (inclined && 'initialLength' in m) {
     bodies.push(
       {
@@ -210,9 +352,14 @@ export function makeSpringImpactScene(p: InclineSpringImpact | Bumper) {
   }
   return physicsSceneSchema.parse({
     mechanism: p,
-    title: inclined ? '斜面弹簧与两物块碰撞' : '两车与弹簧缓冲碰撞',
+    title: inclined
+      ? '斜面弹簧与两物块碰撞'
+      : p.cart
+        ? '弹簧相互作用 → 物块滑上小车'
+        : '两车与弹簧缓冲碰撞',
     summary: m.summary,
-    gravity: inclined ? p.gravity : 10,
+    gravity: inclined ? p.gravity : (p.cart?.gravity ?? 10),
+    ground: !inclined && p.cart ? { y: -0.24 } : undefined,
     duration: Math.max(1, m.duration),
     dt: Math.max(0.002, Math.min(0.02, m.duration / 250)),
     bodies,

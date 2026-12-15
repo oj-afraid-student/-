@@ -42,22 +42,35 @@ def make_ball_mesh(radius: float) -> trimesh.Trimesh:
 
 
 def make_plank_mesh(
-    length: float, thickness: float, depth: float, wheeled: bool = True
+    length: float,
+    thickness: float,
+    depth: float,
+    wheeled: bool = True,
+    baffle: str | None = None,
+    baffle_height: float = 0.62,
+    baffle_thickness: float = 0.18,
 ) -> trimesh.Trimesh:
     deck = trimesh.creation.box(extents=[length, depth, thickness])
-    if not wheeled:
-        return deck
-    wheel_r = min(0.18, thickness * 0.55)
-    wheel_w = 0.14
     meshes = [deck]
-    for sx in (-length * 0.36, length * 0.36):
-        for sy in (-depth * 0.44, depth * 0.44):
-            wheel = trimesh.creation.cylinder(radius=wheel_r, height=wheel_w, sections=18)
-            rot = trimesh.transformations.rotation_matrix(math.pi / 2, [1, 0, 0])
-            wheel.apply_transform(rot)
-            wheel.apply_translation([sx, sy, -thickness * 0.5])
-            meshes.append(wheel)
-    return trimesh.util.concatenate(meshes)
+    if baffle in ("left", "right", "both"):
+        ends = (-1.0, 1.0) if baffle == "both" else (1.0,) if baffle == "right" else (-1.0,)
+        for d in ends:
+            wall = trimesh.creation.box(extents=[baffle_thickness, depth, baffle_height])
+            wall.apply_translation(
+                [d * (length * 0.5 - baffle_thickness * 0.5), 0.0, thickness * 0.5 + baffle_height * 0.5]
+            )
+            meshes.append(wall)
+    if wheeled:
+        wheel_r = min(0.18, thickness * 0.55)
+        wheel_w = 0.14
+        for sx in (-length * 0.36, length * 0.36):
+            for sy in (-depth * 0.44, depth * 0.44):
+                wheel = trimesh.creation.cylinder(radius=wheel_r, height=wheel_w, sections=18)
+                rot = trimesh.transformations.rotation_matrix(math.pi / 2, [1, 0, 0])
+                wheel.apply_transform(rot)
+                wheel.apply_translation([sx, sy, -thickness * 0.5])
+                meshes.append(wheel)
+    return deck if len(meshes) == 1 else trimesh.util.concatenate(meshes)
 
 
 def make_arc_track_mesh(

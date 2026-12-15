@@ -27,6 +27,16 @@ export const bumperSchema = z.object({
   velocityA: z.number(),
   velocityB: z.number(),
   stiffness: z.number().positive().nullable(),
+  cart: z
+    .object({
+      side: z.enum(['left', 'right']),
+      mass,
+      length: z.number().positive().max(40),
+      friction: z.number().positive().max(2),
+      gravity: z.number().min(1).max(30).default(10),
+    })
+    .nullable()
+    .optional(),
 });
 export type Bumper = z.infer<typeof bumperSchema>;
 

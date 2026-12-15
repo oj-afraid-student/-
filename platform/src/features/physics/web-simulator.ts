@@ -28,7 +28,11 @@ interface DynBody {
   restitution: number;
   onPlankId?: string;
   plankTopFriction?: number;
+  plankTopFrictionZones?: Array<{ minLocalX: number; maxLocalX: number; mu: number }>;
   plankGroundFriction?: number;
+  plankBaffle?: 'left' | 'right' | 'both';
+  plankBaffleThickness?: number;
+  plankSpringBumper?: { side: 'left' | 'right'; restLength: number; stiffness: number };
   arcRadius?: number;
   arcFacing?: 'left' | 'right';
   arcMovable?: boolean;
@@ -98,20 +102,24 @@ function initBodies(spec: PhysicsSceneSpec): DynBody[] {
         label: b.label,
         kind: b.kind,
         mass: b.mass,
-        fixed: false,
+        fixed: Boolean(b.fixed),
         x: b.position[0],
         y: b.position[1],
         z: b.position[2],
-        vx: b.velocity[0],
-        vy: b.velocity[1],
-        vz: b.velocity[2],
+        vx: b.fixed ? 0 : b.velocity[0],
+        vy: b.fixed ? 0 : b.velocity[1],
+        vz: b.fixed ? 0 : b.velocity[2],
         halfW: b.length / 2,
         halfH: b.thickness / 2,
         radius: b.thickness / 2,
         friction: b.groundFriction,
         restitution: b.restitution,
         plankTopFriction: b.topFriction,
+        plankTopFrictionZones: b.topFrictionZones,
         plankGroundFriction: b.groundFriction,
+        plankBaffle: b.baffle,
+        plankBaffleThickness: b.baffleThickness ?? 0.18,
+        plankSpringBumper: b.springBumper,
       };
     }
     if (b.kind === 'arc_track') {
@@ -184,12 +192,68 @@ function initBodies(spec: PhysicsSceneSpec): DynBody[] {
   });
 }
 
-function snapshot(t: number, bodies: DynBody[], g: number, groundY: number): SimulationFrame {
+function plankTopMuAt(plank: DynBody, bodyX: number, fallback: number): number {
+  const zones = plank.plankTopFrictionZones;
+  if (zones && zones.length > 0) {
+    const localX = bodyX - (plank.x - plank.halfW);
+    for (const z of zones) {
+      if (localX >= z.minLocalX && localX <= z.maxLocalX) return z.mu;
+    }
+  }
+  return plank.plankTopFriction ?? fallback;
+}
+
+function isBodyOnPlank(b: DynBody, plank: DynBody): boolean {
+  const inX = b.x >= plank.x - plank.halfW - 0.02 && b.x <= plank.x + plank.halfW + 0.02;
+  if (!inX) return false;
+  if (b.onPlankId === plank.id) return true;
+  const surfY = plank.y + plank.halfH;
+  const bottomY = b.y - b.halfH;
+  return bottomY <= surfY + 0.12 && bottomY >= surfY - 0.22;
+}
+
+function snapshot(
+  t: number,
+  bodies: DynBody[],
+  spec: PhysicsSceneSpec,
+  byId: Map<string, DynBody>,
+  g: number,
+  groundY: number,
+): SimulationFrame {
   const map: Record<string, BodyFrameState> = {};
   let totalPx = 0;
   let totalPy = 0;
   let totalKe = 0;
   let totalPe = 0;
+  let springPe = 0;
+  for (const conn of spec.connectors) {
+    if (conn.kind !== 'spring' || t < conn.releaseTime) continue;
+    const a = byId.get(conn.bodyA);
+    const b = byId.get(conn.bodyB);
+    if (!a || !b) continue;
+    const stretch = Math.hypot(b.x - a.x, b.y - a.y) - conn.restLength;
+    springPe += 0.5 * conn.stiffness * stretch * stretch;
+  }
+  for (const plank of bodies) {
+    const bumper = plank.plankSpringBumper;
+    if (plank.kind !== 'plank' || !bumper) continue;
+    const bThick = plank.plankBaffle ? (plank.plankBaffleThickness ?? 0.18) : 0;
+    for (const b of bodies) {
+      if (b.id === plank.id || b.fixed || b.kind === 'plank' || b.kind === 'arc_track') continue;
+      if (!isBodyOnPlank(b, plank)) continue;
+      if (bumper.side === 'right') {
+        const wallX =
+          plank.x + plank.halfW - (plank.plankBaffle === 'right' || plank.plankBaffle === 'both' ? bThick : 0);
+        const comp = b.x + b.halfW - (wallX - bumper.restLength);
+        if (comp > 0) springPe += 0.5 * bumper.stiffness * comp * comp;
+      } else {
+        const wallX =
+          plank.x - plank.halfW + (plank.plankBaffle === 'left' || plank.plankBaffle === 'both' ? bThick : 0);
+        const comp = wallX + bumper.restLength - (b.x - b.halfW);
+        if (comp > 0) springPe += 0.5 * bumper.stiffness * comp * comp;
+      }
+    }
+  }
   for (const b of bodies) {
     const dynamic = !b.fixed && b.kind !== 'incline' && b.kind !== 'conveyor';
     const px = dynamic ? b.mass * b.vx : 0;
@@ -219,6 +283,7 @@ function snapshot(t: number, bodies: DynBody[], g: number, groundY: number): Sim
     bodies: map,
     totalMomentumX: round4(totalPx),
     totalMomentumY: round4(totalPy),
+    ...(springPe > 1e-6 ? { springPe: round4(springPe) } : {}),
     totalKe: round4(totalKe),
     totalPe: round4(totalPe),
   };
@@ -239,7 +304,7 @@ export function runWebSimulation(spec: PhysicsSceneSpec): SimulationResult {
   const byId = new Map(bodies.map((b) => [b.id, b]));
   const g = spec.gravity;
   const groundY = spec.ground.y;
-  const substeps = 4;
+  const substeps = 8;
   const dt = spec.dt / substeps;
   const totalSteps = Math.ceil(spec.duration / spec.dt);
 
@@ -252,7 +317,7 @@ export function runWebSimulation(spec: PhysicsSceneSpec): SimulationResult {
   );
   for (const body of bodies)
     if (body.kind === 'ball' && !body.fixed) advanceBallOnInclines(body, ballRamps, 0);
-  const frames: SimulationFrame[] = [snapshot(0, bodies, g, groundY)];
+  const frames: SimulationFrame[] = [snapshot(0, bodies, spec, byId, g, groundY)];
   const conveyors = bodies.filter((b) => b.kind === 'conveyor');
   const planks = bodies.filter((b) => b.kind === 'plank');
   const arcs = bodies.filter((b) => b.kind === 'arc_track');
@@ -326,46 +391,118 @@ export function runWebSimulation(spec: PhysicsSceneSpec): SimulationResult {
         }
       }
 
-      // 3. Block-on-plank Coulomb friction (equal and opposite horizontal forces -> conserves momentum!)
+      // 3. Block-on-plank support, baffle, bumper spring & exact Coulomb friction
+      const supportedByPlank = new Set<string>();
       for (const plank of planks) {
+        const riders: DynBody[] = [];
         for (const b of bodies) {
           if (b.id === plank.id || b.fixed || b.kind === 'plank' || b.kind === 'arc_track')
             continue;
-          const onTop =
-            b.onPlankId === plank.id ||
-            (Math.abs(b.x - plank.x) <= plank.halfW + b.halfW * 0.5 &&
-              Math.abs(b.y - b.halfH - (plank.y + plank.halfH)) < 0.15);
-          if (!onTop) continue;
+          if (!isBodyOnPlank(b, plank)) {
+            if (b.onPlankId === plank.id) b.onPlankId = undefined;
+            continue;
+          }
+          supportedByPlank.add(b.id);
+          riders.push(b);
           b.y = plank.y + plank.halfH + b.halfH;
           b.vy = 0;
           fy.set(b.id, 0);
-          const mu = plank.plankTopFriction ?? b.friction;
-          const vRel = b.vx - plank.vx;
+
+          // Momentum-conserving collision with plank's L-shaped / U-shaped end baffle
+          if (plank.plankBaffle) {
+            const bThick = plank.plankBaffleThickness ?? 0.18;
+            const eBaffle = Math.max(b.restitution, plank.restitution);
+            const invP = plank.fixed ? 0 : 1 / plank.mass;
+            const invSum = 1 / b.mass + invP;
+            if (plank.plankBaffle === 'right' || plank.plankBaffle === 'both') {
+              const wallX = plank.x + plank.halfW - bThick;
+              if (b.x + b.halfW >= wallX) {
+                b.x = wallX - b.halfW;
+                const rel = b.vx - plank.vx;
+                if (rel > 0.02) {
+                  const imp = ((1 + eBaffle) * rel) / invSum;
+                  b.vx -= imp / b.mass;
+                  if (!plank.fixed) plank.vx += imp * invP;
+                  eventLogs.push({ t: round4(t), label: `${b.label} 撞击 ${plank.label} 右端挡板` });
+                }
+              }
+            }
+            if (plank.plankBaffle === 'left' || plank.plankBaffle === 'both') {
+              const wallX = plank.x - plank.halfW + bThick;
+              if (b.x - b.halfW <= wallX) {
+                b.x = wallX + b.halfW;
+                const rel = b.vx - plank.vx;
+                if (rel < -0.02) {
+                  const imp = ((1 + eBaffle) * rel) / invSum;
+                  b.vx -= imp / b.mass;
+                  if (!plank.fixed) plank.vx += imp * invP;
+                  eventLogs.push({ t: round4(t), label: `${b.label} 撞击 ${plank.label} 左端挡板` });
+                }
+              }
+            }
+          }
+
+          // One-sided light spring mounted on plank's left or right end/baffle
+          let springProbeX = b.x;
+          if (plank.plankSpringBumper) {
+            const bumper = plank.plankSpringBumper;
+            const bThick = plank.plankBaffle ? (plank.plankBaffleThickness ?? 0.18) : 0;
+            if (bumper.side === 'right') {
+              const wallX =
+                plank.x +
+                plank.halfW -
+                (plank.plankBaffle === 'right' || plank.plankBaffle === 'both' ? bThick : 0);
+              const freeX = wallX - bumper.restLength;
+              const comp = b.x + b.halfW - freeX;
+              if (comp > 0) {
+                springProbeX = b.x + b.halfW;
+                const fSpring = bumper.stiffness * comp;
+                fx.set(b.id, (fx.get(b.id) ?? 0) - fSpring);
+                if (!plank.fixed) fx.set(plank.id, (fx.get(plank.id) ?? 0) + fSpring);
+              }
+            } else {
+              const wallX =
+                plank.x -
+                plank.halfW +
+                (plank.plankBaffle === 'left' || plank.plankBaffle === 'both' ? bThick : 0);
+              const freeX = wallX + bumper.restLength;
+              const comp = freeX - (b.x - b.halfW);
+              if (comp > 0) {
+                springProbeX = b.x - b.halfW;
+                const fSpring = bumper.stiffness * comp;
+                fx.set(b.id, (fx.get(b.id) ?? 0) + fSpring);
+                if (!plank.fixed) fx.set(plank.id, (fx.get(plank.id) ?? 0) - fSpring);
+              }
+            }
+          }
+
+          // Exact Coulomb friction (kinetic + zero-chatter static locking, conserves momentum)
+          const mu = plankTopMuAt(plank, springProbeX, b.friction);
           if (mu > 0) {
             const fMax = mu * b.mass * g;
-            if (Math.abs(vRel) > 0.02) {
-              const fFriction = -Math.sign(vRel) * fMax;
-              fx.set(b.id, (fx.get(b.id) ?? 0) + fFriction);
-              fx.set(plank.id, (fx.get(plank.id) ?? 0) - fFriction);
-            } else {
-              // Static friction locking impulse to match velocity
-              const fReq =
-                ((fx.get(plank.id) ?? 0) / plank.mass - (fx.get(b.id) ?? 0) / b.mass) /
-                (1 / b.mass + 1 / plank.mass);
-              const fStatic = Math.max(-fMax, Math.min(fMax, fReq));
-              fx.set(b.id, (fx.get(b.id) ?? 0) + fStatic);
-              fx.set(plank.id, (fx.get(plank.id) ?? 0) - fStatic);
-            }
+            const invP = plank.fixed ? 0 : 1 / plank.mass;
+            const invSum = 1 / b.mass + invP;
+            const fExtB = fx.get(b.id) ?? 0;
+            const fExtP = fx.get(plank.id) ?? 0;
+            const vRelPred =
+              b.vx - plank.vx + (fExtB / b.mass - (plank.fixed ? 0 : fExtP / plank.mass)) * dt;
+            const maxDvRel = fMax * invSum * dt;
+            const fFriction =
+              Math.abs(vRelPred) <= maxDvRel
+                ? -vRelPred / (invSum * dt)
+                : -Math.sign(vRelPred) * fMax;
+            fx.set(b.id, (fx.get(b.id) ?? 0) + fFriction);
+            if (!plank.fixed) fx.set(plank.id, (fx.get(plank.id) ?? 0) - fFriction);
           }
         }
         // Plank ground friction
-        const muG = plank.plankGroundFriction ?? groundMuAt(spec, plank.x);
-        if (muG > 0 && Math.abs(plank.vx) > 0.01) {
-          let totalMass = plank.mass;
-          for (const b of bodies) {
-            if (b.onPlankId === plank.id) totalMass += b.mass;
+        if (!plank.fixed) {
+          const muG = plank.plankGroundFriction ?? groundMuAt(spec, plank.x);
+          if (muG > 0 && Math.abs(plank.vx) > 0.01) {
+            let totalMass = plank.mass;
+            for (const b of riders) totalMass += b.mass;
+            fx.set(plank.id, (fx.get(plank.id) ?? 0) - Math.sign(plank.vx) * muG * totalMass * g);
           }
-          fx.set(plank.id, (fx.get(plank.id) ?? 0) - Math.sign(plank.vx) * muG * totalMass * g);
         }
       }
 
@@ -512,9 +649,33 @@ export function runWebSimulation(spec: PhysicsSceneSpec): SimulationResult {
           b.y += b.vy * dt;
         }
 
-        // Ground contact & friction / conveyor belt
+        // Conveyor belt top-surface support & tangential friction (works at any belt height!)
+        let onBelt = false;
+        if (b.kind !== 'plank' && b.kind !== 'arc_track' && !supportedByPlank.has(b.id)) {
+          for (const belt of conveyors) {
+            const beltTopY = belt.y + 0.14;
+            if (
+              b.x >= belt.x - belt.halfW - 0.02 &&
+              b.x <= belt.x + belt.halfW + 0.02 &&
+              b.y - b.halfH <= beltTopY + 0.1 &&
+              b.y - b.halfH >= beltTopY - 0.35
+            ) {
+              onBelt = true;
+              b.y = beltTopY + b.halfH;
+              b.vy = 0;
+              const vBelt = belt.conveyorSpeed ?? 0;
+              const diff = vBelt - b.vx;
+              const maxDv = belt.friction * g * dt;
+              if (Math.abs(diff) <= maxDv) b.vx = vBelt;
+              else b.vx += Math.sign(diff) * maxDv;
+              break;
+            }
+          }
+        }
+
+        // Ground contact & friction
         const minY = groundY + (b.kind === 'arc_track' ? 0 : b.halfH);
-        if (b.y <= minY) {
+        if (!onBelt && !supportedByPlank.has(b.id) && b.y <= minY) {
           b.y = minY;
           if (b.vy < -0.15) {
             const eGround = Math.min(b.restitution, spec.ground.restitution);
@@ -524,22 +685,8 @@ export function runWebSimulation(spec: PhysicsSceneSpec): SimulationResult {
             b.vy = 0;
           }
 
-          // Conveyor belt interaction
-          let onBelt = false;
-          for (const belt of conveyors) {
-            if (Math.abs(b.x - belt.x) <= belt.halfW) {
-              onBelt = true;
-              const vBelt = belt.conveyorSpeed ?? 0;
-              const diff = vBelt - b.vx;
-              const maxDv = belt.friction * g * dt;
-              if (Math.abs(diff) <= maxDv) b.vx = vBelt;
-              else b.vx += Math.sign(diff) * maxDv;
-              break;
-            }
-          }
-
           // Ground friction (when not on plank and not on conveyor)
-          if (!onBelt && !b.onPlankId && b.kind !== 'plank') {
+          if (!b.onPlankId && b.kind !== 'plank') {
             const mu = Math.max(b.friction, groundMuAt(spec, b.x));
             if (mu > 0 && Math.abs(b.vx) > 0) {
               const dv = mu * g * dt;
@@ -580,6 +727,21 @@ export function runWebSimulation(spec: PhysicsSceneSpec): SimulationResult {
           const overlapX = a.halfW + b.halfW - Math.abs(b.x - a.x);
           const overlapY = a.halfH + b.halfH - Math.abs(b.y - a.y);
           if (overlapX > 0 && overlapY > 0) {
+            // Vertical landing support if one block is a fixed platform underneath the other
+            if ((a.fixed !== b.fixed) && overlapY < overlapX) {
+              const base = a.fixed ? a : b;
+              const top = a.fixed ? b : a;
+              if (top.y >= base.y) {
+                top.y = base.y + base.halfH + top.halfH;
+                if (top.vy < 0) top.vy = 0;
+                const mu = Math.max(base.friction, top.friction);
+                if (mu > 0 && Math.abs(top.vx) > 0) {
+                  const dv = mu * g * dt;
+                  top.vx = Math.abs(top.vx) <= dv ? 0 : top.vx - Math.sign(top.vx) * dv;
+                }
+                continue;
+              }
+            }
             const sign = b.x >= a.x ? 1 : -1;
             const relVx = (b.vx - a.vx) * sign;
             // Positional separation
@@ -607,7 +769,7 @@ export function runWebSimulation(spec: PhysicsSceneSpec): SimulationResult {
         }
     }
 
-    frames.push(snapshot(step * spec.dt, bodies, g, groundY));
+    frames.push(snapshot(step * spec.dt, bodies, spec, byId, g, groundY));
   }
 
   // Deduplicate rapid repeated contact logs within 0.08s

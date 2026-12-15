@@ -95,10 +95,10 @@ function lineImpacts(
   eOverride: number,
   alternate: boolean,
   middleMass?: number,
+  ratio?: number,
 ) {
   const [first, mid, last] = p.objects;
   const transfer =
-    p.alternateElastic &&
     p.objects.length === 3 &&
     mid.v === 0 &&
     last.v === 0 &&
@@ -108,7 +108,13 @@ function lineImpacts(
     [p.impacts[0].a, p.impacts[0].b].includes(mid.id) &&
     [p.impacts[1].a, p.impacts[1].b].includes(mid.id) &&
     [p.impacts[1].a, p.impacts[1].b].includes(last.id);
-  const selectedMass = alternate && transfer ? (middleMass ?? mid.mass) : mid.mass;
+  const optimize = transfer && (alternate || p.impacts.every((i) => i.e === 1));
+  const explore = p.exploreMassRatio && p.representative && p.objects.length === 2;
+  const selectedMass = explore
+    ? first.mass * (ratio ?? mid.mass / first.mass)
+    : optimize
+      ? (middleMass ?? mid.mass)
+      : mid.mass;
   const objects = p.objects.map((o) => (o.id === mid.id ? { ...o, mass: selectedMass } : o));
 
   const particles = objects.map((o) => ({ ...o, group: o.id }));
@@ -124,9 +130,22 @@ function lineImpacts(
   const events: SimulationEventLog[] = [];
   const notes: string[] = [];
   let time = 0;
+  // A textbook may call a stuck pair “AB” in later stages. Resolve that
+  // shorthand only if those bodies have already formed exactly this group.
+  const resolve = (id: string) => {
+    const direct = particles.find((o) => o.id === id);
+    if (direct || id === 'wall') return direct;
+    return particles.find(
+      (o) =>
+        particles
+          .filter((q) => q.group === o.group)
+          .map((q) => q.id)
+          .join('') === id,
+    );
+  };
   for (const [i, impact] of p.impacts.entries()) {
-    const a = particles.find((o) => o.id === impact.a),
-      b = particles.find((o) => o.id === impact.b);
+    const a = resolve(impact.a),
+      b = resolve(impact.b);
     if (!a || (!b && (impact.b !== 'wall' || p.wallX === null)) || a === b)
       throw new ImpactInputError('碰撞对象或挡板缺失。');
     const delta = b ? (b.x - a.x) / (a.v - b.v) : (p.wallX! - a.x) / a.v;
@@ -144,17 +163,38 @@ function lineImpacts(
     particles.forEach((o, j) => {
       o.x = nextPositions[j];
     });
-    const e = alternate ? 1 : (impact.e ?? eOverride);
+
     const u = a.v,
       w = b?.v ?? 0;
     const left = particles.filter((o) => o.group === a.group),
       right = b ? particles.filter((o) => o.group === b.group) : [];
     const m = left.reduce((sum, o) => sum + o.mass, 0),
       n = right.reduce((sum, o) => sum + o.mass, 0);
+    // A measured outgoing velocity or impulse determines restitution. Only an
+    // underdetermined impact should use the exploratory slider.
+    const observations: number[] = [];
+    if (impact.afterA != null) observations.push(m * Math.abs(impact.afterA - u));
+    if (impact.afterB != null) observations.push(n * Math.abs(impact.afterB - w));
+    if (impact.impulseMagnitude != null) observations.push(impact.impulseMagnitude);
+    const inferred = observations.length
+      ? (observations[0] * (1 / m + (b ? 1 / n : 0))) / Math.abs(u - w) - 1
+      : eOverride;
+    const e = alternate ? 1 : (impact.e ?? Math.min(1, Math.max(0, inferred)));
     const momentum = m * u + n * w,
       relative = e * (u - w);
     const nextA = b ? (momentum - n * relative) / (m + n) : -e * u;
     const nextB = (momentum + m * relative) / (m + n);
+    if (!alternate && observations.length) {
+      const close = (a: number, b: number) =>
+        Math.abs(a - b) <= 1e-5 * Math.max(1, Math.abs(a), Math.abs(b));
+      if (
+        observations.some((j) => !close(j, m * Math.abs(nextA - u))) ||
+        (impact.afterA != null && !close(impact.afterA, nextA)) ||
+        (impact.afterB != null && (!b || !close(impact.afterB, nextB)))
+      )
+        throw new ImpactInputError('碰后速度或冲量与动量守恒及恢复系数不一致，请核对正负号。');
+      notes.push(`由碰后观测量反推恢复系数 e = ${show(e)}。`);
+    }
     for (const o of left) o.v = nextA;
     for (const o of right) {
       o.v = nextB;
@@ -190,11 +230,14 @@ function lineImpacts(
       phase.objects.map((o) => [o.id, [o.x + (t - phase.t) * o.v, 0.18, o.v, 0]]),
     );
   };
-  const adjustable = p.impacts.some((k) => k.e === null);
-  if (transfer && alternate)
+  const adjustable = p.impacts.some(
+    (k) => k.e === null && k.afterA == null && k.afterB == null && k.impulseMagnitude == null,
+  );
+  if (optimize)
     notes.unshift(
       `两次均弹碰时，末块速度在中间块质量等于 √(首块质量 × 末块质量) = ${show(Math.sqrt(first.mass * last.mass))} kg 时最大。`,
     );
+  if (p.representative) notes.unshift('按符号量的比例取代表值，图中数值仅适用于这组条件。');
   if (adjustable) notes.unshift('碰撞类型未指定，可调恢复系数 e 检验不同可能的碰后速度。');
   return {
     title:
@@ -220,7 +263,20 @@ function lineImpacts(
     })),
     walls: p.wallX === null ? [] : [{ id: 'wall', x: p.wallX, label: '右挡板' }],
     parameters: [
-      ...(transfer && alternate
+      ...(explore
+        ? [
+            {
+              id: 'massRatio',
+              label: '质量比 ' + mid.id + ' / ' + first.id,
+              value: selectedMass / first.mass,
+              min: 0.1,
+              max: 10,
+              step: 0.1,
+              target: 'impact.massRatio',
+            },
+          ]
+        : []),
+      ...(optimize
         ? [
             {
               id: 'middleMass',
@@ -274,6 +330,7 @@ export function impactTimeline(p: ImpactModel, params: PhysicsSceneSpec['paramet
         value('e', 0.5),
         value('elastic', 0) === 1,
         params.find((k) => k.id === 'middleMass')?.value,
+        params.find((k) => k.id === 'massRatio')?.value,
       );
 }
 export function makeImpactScene(

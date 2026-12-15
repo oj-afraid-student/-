@@ -1,5 +1,10 @@
+import { withSymbols } from './symbols';
+import { resolveSymbols } from './symbolic-plan';
+import { makeMechanismScene } from './mechanisms';
+import { mechanismSchema } from './mechanism-schema';
 import {makeSpringImpactScene,makeVerticalSpringScene} from './spring-impact';
 import { makeMotionScene } from './motion-stages';
+import { makeInclineCollisionScene } from './incline-collision';
 import type { StudyProblem } from '@/shared/study-contract';
 import { physicsSceneSchema, type PhysicsSceneSpec } from './scene-spec';
 
@@ -8,6 +13,22 @@ export interface PhysicsStudioExample {
   label: string;
   problem: StudyProblem;
   spec: PhysicsSceneSpec;
+}
+
+function experiment(
+  id: string,
+  title: string,
+  text: string,
+  question: string,
+  model: unknown,
+): PhysicsStudioExample {
+  const input = resolveSymbols(model,text);
+  return {
+    id,
+    label: title,
+    problem: { title, text, conditions: [], questions: [question], uncertainties: [] },
+    spec: withSymbols(makeMechanismScene(mechanismSchema.parse(input.model)),input.symbols),
+  };
 }
 
 export const PHYSICS_STUDIO_EXAMPLES: PhysicsStudioExample[] = [
@@ -78,6 +99,170 @@ export const PHYSICS_STUDIO_EXAMPLES: PhysicsStudioExample[] = [
       ],
     }),
   },
+  experiment(
+    'arc-transfer', '弹簧释放 · 弹性碰撞与可动圆弧',
+    '1. 如图所示，置于光滑水平面上的轻弹簧左端固定，右端放置质量为2m的小球A，小球A置于弹簧原长位置。质量为m的小球B和质量为4m，半径为R的光滑四分之一圆弧体C静止在足够长的光滑水平面上，圆弧体C的水平面侧与地面的连接处相切。用力向左推动小球A压缩弹簧，由静止释放小球A后A与小球B发生弹性碰撞，小球B运动到圆弧体的最高点时，恰好与圆弧体相对静止。两小球均可视为质点，重力加速度为g。',
+    '求弹簧初始弹性势能、B 与 C 第一次分离时 B 的速率、B 首次到达底端时对 C 的压力。',
+    {kind:'arc_transfer',massA:'2m',massB:'m',arcMass:'4m',radius:'R',gravity:'g',direction:'right',spring:true,entry:{kind:'top'}},
+  ),
+  experiment(
+    'flight-arc-impact', '两球弹性碰撞 · 平抛与竖直圆弧',
+    '小球 A、B 静放在光滑水平平台上。A 向右运动，与 B 发生弹性碰撞。A 从平台左边缘飞出，落到低 h=0.8 m 的地面时距左边缘的水平位移 x=0.4 m。B 从平台右边缘飞出，沿切线进入固定的竖直光滑圆弧轨道的 D 点，恰好能通过最高点 C。B 的质量 m₂=2 kg，轨道半径 R=0.4 m，OD 与竖直方向的夹角 θ=60°，g=10 m/s²。',
+    '求 A 碰后速度、B 在 D 点对轨道的压力、A 碰前的速度和质量。',
+    {kind:'flight_arc_impact',height:0.8,distance:0.4,radius:0.4,angleDeg:60,massB:2,gravity:10,direction:'right'},
+  ),
+  experiment(
+    'pendulum-cart', '绳摆碰撞 · 可动圆弧小车',
+    '质量 M=3 kg 的小车静止在光滑水平面上，左侧为长 s=2 m 的粗糙水平轨道，右侧为半径 R=0.25 m 的光滑四分之一圆弧。质量 m₀=1 kg 的物块静止在车的最左端，质量 m=0.5 kg 的小球用长 L=1.8 m 的轻绳悬挂于 O 点。将小球拉至与 O 等高，由静止释放，在最低点与物块发生弹性碰撞。碰后撤去小球。水平轨道动摩擦因数 μ=0.1，g=10 m/s²。',
+    '求小球与物块碰撞前瞬间小球的速度大小，观察物块与小车的后续运动。',
+    { kind: 'string_pendulum', gravity: 10, length: 1.8, angleDeg: 90, bobMass: 0.5, direction: 'right',
+      hit: { blockMass: 1, restitution: 1, removeBob: true,
+        cart: { cartMass: 3, distance: 2, radius: 0.25, friction: 0.1 } } },
+  ),
+  experiment(
+    'spring-belt',
+    '弹簧释放、倾斜传送带与斜抛',
+    '左端固定的弹簧储能 4.5 J，将质量 1 kg 的滑块沿光滑水平导轨向右弹出。滑块平滑进入倾角 30°、长度 8 m 的传送带，带速 8 m/s，顺时针转动。动摩擦因数为 √3/2，g=10 m/s²。滑块从顶端飞出后落地。求离带速度、电机多做的功，以及使落点不随储能变化的最小弹性势能。',
+    '调节弹性势能，观察滑块在何处达到带速以及落点如何变化。',
+    {
+      kind: 'belt_motion',
+      mass: 1,
+      length: 8,
+      angleDeg: 30,
+      direction: 'right',
+      beltSpeed: 8,
+      friction: Math.sqrt(3) / 2,
+      entry: { kind: 'spring', energy: 4.5 },
+      landingDrop: 'entry',
+    },
+  ),
+  experiment(
+    'reverse-belt',
+    '水平传送带上的折返',
+    '水平传送带长 4 m，上表面以 2 m/s 向右运动。质量 1 kg 的小物块从右端以 3 m/s 向左滑上，动摩擦因数为 0.2，g=10 m/s²。',
+    '物块从哪一端离开？',
+    {
+      kind: 'belt_motion',
+      mass: 1,
+      length: 4,
+      angleDeg: 0,
+      direction: 'left',
+      beltSpeed: -2,
+      friction: 0.2,
+      entry: { kind: 'speed', speed: 3 },
+    },
+  ),
+  experiment(
+    'arc-plank-spring',
+    '符号题 · 可动圆弧木板与弹簧',
+    '光滑水平面上，质量为 m 的长木板静止，左端为半径为 R 的四分之一光滑圆弧，在 B 点与水平部分相切。右端固定轻弹簧，弹簧自由端在 D 点上方。BC = CD = R，BC 段光滑，CD 段均匀粗糙。质量为 m 的小物块 Q 静止在 B 点，质量为 m 的小物块 P 从 A 点上方 R 处静止下落，沿切线进入圆弧。P 和 Q 碰后粘在一起，第二次到达 C 点时相对木板静止。重力加速度为 g。',
+    '求碰撞前木板的位移、碰撞中损失的机械能与最大弹性势能。',
+    { kind:'arc_plank_spring', boardMass:'m', massP:'m', massQ:'m', radius:'R', drop:'R',
+      bc:'R', cd:'R', gravity:'g', stop:'second_C', stiffness:null, friction:null },
+  ),
+  experiment(
+    'pendulum-board',
+    '可动悬点摆 · 木板多次碰壁',
+    '质量 m₁=4 kg 的滑块 C 套在光滑水平杆上，用长 L=2.25 m 的轻绳连接质量 m₀=1 kg 的小球 A。光滑地面上有质量 M=4 kg 的足够长木板 Q，右端放质量 m=2 kg 的物块 B，动摩擦因数 μ=0.2。木板左侧 x 处有固定挡板 P，碰后速度大小不变、方向反向。将滑块 C 向左移动，让轻绳水平拉直，同时静止释放。A 到最低点与 B 弹性碰撞，此后不再相碰。g=10 m/s²。',
+    '求滑块移动距离、碰后 B 的速度和木板撞挡板 n 次后静止所需的 x。',
+    {
+      kind: 'wall_board',
+      entry: { kind: 'moving_pendulum', massA: 1, massC: 4, length: 2.25 },
+      massB: 2, boardMass: 4, gravity: 10, friction: 0.2, wallSide: 'left',
+    },
+  ),
+  experiment(
+    'return-belt',
+    '曲面下滑 · 传送带折返与弹簧锁定',
+    '左侧光滑台面上弹簧左端固定，右端连接质量 M=2 kg 的物块 A。中间水平传送带长 l=1 m，以 v=2 m/s 逆时针转动。右边光滑曲面上质量 m=1 kg 的物块 B 自高度 h=1 m 静止释放，带面动摩擦因数 μ=0.2。A 初始静止在平衡位置，与 B 发生对心弹性碰撞。每次碰后 A 回到平衡位置时立即锁定，下一次碰撞前解锁。g=10 m/s²。',
+    '求 B 首次碰前速率、能否返回曲面和第 n 次碰后速率。',
+    {
+      kind: 'return_belt',
+      entry: { kind: 'drop', height: 1 },
+      massA: 2, massB: 1, length: 1, beltSpeed: 2, friction: 0.2, gravity: 10,
+      lockAtEquilibrium: true,
+    },
+  ),
+  experiment(
+    'spring-cart-arc',
+    '弹簧分离 · 滑上小车与半圆上行',
+    '光滑水平轨道右端与固定半圆轨道相切，半径 R=0.32 m。两个静止物块质量分别为 m_A=2 kg、m_B=1 kg，中间夹着未拴接的压缩弹簧。剪断细绳后 A 向左滑上静止小车，B 向右恰好通过半圆轨道最高点。地面光滑，车面与水平轨道等高，车长 L=0.5 m，动摩擦因数 μ=0.2，1 kg≤M≤3.5 kg，g=10 m/s²。',
+    '求 B 在最低点对轨道的压力、初始弹性势能和 A 在小车上滑动产生的热量 Q。',
+    {
+      kind: 'spring_cart_arc',
+      massA: 2,
+      massB: 1,
+      radius: 0.32,
+      length: 0.5,
+      friction: 0.2,
+      gravity: 10,
+      massRange: [1, 3.5],
+      arcSide: 'right',
+      topCondition: 'critical_contact',
+    },
+  ),
+  experiment(
+    'free-plank',
+    '板块模型 · 共速与滑离',
+    '质量 2 kg 的滑块以 5 m/s 从左端滑上静止的平板车。车质量 3 kg，长 4.8 m，地面光滑，板面动摩擦因数为 0.2，g=10 m/s²。',
+    '多大的相对初速会使滑块滑离？',
+    {
+      kind: 'free_plank',
+      mass: 2,
+      boardMass: 3,
+      length: 4.8,
+      friction: 0.2,
+      velocity: 5,
+      boardVelocity: 0,
+    },
+  ),
+  experiment(
+    'spring-release',
+    '弹簧释放与双车反冲',
+    '光滑水平面上两车紧靠着压缩的轻弹簧，均静止。左车质量 2 kg，右车质量 1 kg，释放后弹性势能 3 J 全部转化为两车动能，弹簧与车不相连。',
+    '比较双车的动量变化与动能。',
+    {
+      kind: 'separation',
+      massA: 2,
+      massB: 1,
+      initialSpeed: 0,
+      spring: true,
+      release: { kind: 'energy', value: 3 },
+    },
+  ),
+  experiment(
+    'person-boat',
+    '人船模型 · 质心守恒',
+    '质量 60 kg 的人沿静止的 180 kg 小船向右行走 4 m 后停止，历时 4 s，水的阻力不计。',
+    '人在岸上的观察者看来前进了多远？',
+    { kind: 'relative_walk', mass: 60, boardMass: 180, direction: 'right', distance: 4, time: 4 },
+  ),
+  experiment(
+    'free-wedge',
+    '滑块与可动斜面',
+    '质量 3 kg 的光滑斜面静置于光滑水平面，倾角 30°，斜边长 4 m。质量 1 kg 的物块从顶端静止释放，向右下滑，g=10 m/s²。',
+    '物块到达底端时斜面移动多远？',
+    { kind: 'free_wedge', mass: 1, boardMass: 3, direction: 'right', angleDeg: 30, length: 4 },
+  ),
+  experiment(
+    'chain',
+    '连续正碰 · 弹碰与粘连',
+    '光滑水平面上，质量分别为 3 kg、1 kg、2 kg 的三个滑块 A、B、C 依次排开，相邻间距 2 m。A 向右以 4 m/s 撞上静止的 B，发生弹性碰撞，随后 B 与静止的 C 碰撞并粘连。',
+    '对比改成两次弹性碰撞时的能量变化。',
+    {
+      kind: 'line_impacts',
+      objects: [
+        { id: 'A', mass: 3, x: -2, v: 4 },
+        { id: 'B', mass: 1, x: 0, v: 0 },
+        { id: 'C', mass: 2, x: 2, v: 0 },
+      ],
+      impacts: [
+        { a: 'A', b: 'B', e: 1 },
+        { a: 'B', b: 'C', e: 0 },
+      ],
+      alternateElastic: true,
+    },
+  ),
   {
     id: 'spring-cart',
     label: '弹簧释放与平板车（板块模型）',
@@ -467,6 +652,38 @@ export const PHYSICS_STUDIO_EXAMPLES: PhysicsStudioExample[] = [
       {kind:'fixed_arc',radius:0.4,entryElevationDeg:30,exitDirection:'right',smooth:false,entrySpeed:null,bottomSpeed:null,frictionWork:null},
       {kind:'sliding_plank',mass:0.5,direction:'right',entrySpeed:null,finalCommonSpeed:2,kineticFriction:null},
     ]}),
+  },
+  {
+    id: 'incline-baffle',
+    label: '斜面 L 型挡板木板与滑块多次碰撞',
+    problem: {
+      title: '斜面木板挡板与滑块多次碰撞',
+      text: '放置在足够长斜面（倾角 37°）上的 L 型木板 B 上表面光滑、下表面粗糙（μ=0.5），下端有一挡板。质量 1 kg 的滑块 A 置于 B 上表面，距挡板 L=3 m，B 质量 2 kg。撤去外力后 A 与挡板发生多次弹性碰撞，g = 10 m/s²。',
+      conditions: [
+        '斜面倾角 θ = 37°，g = 10 m/s²',
+        'm_A = 1 kg，m_B = 2 kg，初始间距 L = 3 m',
+        'B 上表面光滑，B 与斜面间 μ = 0.5',
+      ],
+      questions: ['求第 1 次碰撞后木板 B 的速率', '求第 2 次碰撞前最大间距与前 3 次碰撞摩擦生热'],
+      uncertainties: [],
+    },
+    spec: makeInclineCollisionScene({
+      kind: 'incline_collision',
+      angleDeg: 37,
+      facing: 'right',
+      gravity: 10,
+      massA: 1,
+      massB: 2,
+      gap: 3,
+      velocityA: 0,
+      velocityB: 0,
+      frictionA: 0,
+      frictionB: 0.5,
+      onBoard: true,
+      restitution: 1,
+      maxImpacts: 3,
+      representative: false,
+    }),
   },
 ];
 

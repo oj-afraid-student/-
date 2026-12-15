@@ -70,7 +70,7 @@ export function PhysicsCharts({
   const dynamicBodies = spec.bodies.filter(
     (b) =>
       !(b.kind === 'arc_track' && !b.movable) &&
-      b.kind !== 'incline' &&
+      (b.kind !== 'incline' || spec.mechanism?.kind === 'free_wedge') &&
       b.kind !== 'conveyor' &&
       !('fixed' in b && b.fixed),
   );
@@ -192,6 +192,7 @@ export function PhysicsCharts({
           />
           {dynamicBodies.map((b) => {
             const pts = sampled
+              .filter((f) => f.bodies[b.id])
               .map((f) => {
                 const s = f.bodies[b.id];
                 const v = s ? (vertical ? s.vel[1] : s.vel[0]) : 0;

@@ -42,7 +42,9 @@ export function motionTimeline(p: MotionStages) {
   const r = arc?.radius ?? 0;
   const q0 = arc ? Math.PI / 2 + (arc.entryElevationDeg * Math.PI) / 180 : 0;
   const [entryX, entryY] = trackPoint(r, q0, sign);
-  let incoming = arc?.entrySpeed ?? null;
+  let incoming =
+    arc?.entrySpeed ??
+    (arc?.criticalTop && arc.entryElevationDeg >= 89 ? Math.sqrt(g * r) : null);
   if (flight) {
     const vx = direction(flight.direction) * flight.speed;
     let dt: number;
@@ -71,10 +73,15 @@ export function motionTimeline(p: MotionStages) {
   }
 
   let exitSpeed = plank?.entrySpeed ?? null;
+  const impact = plank?.impact ?? null;
+  const sliderMass = impact ? impact.targetMass : m;
   if (plank?.finalCommonSpeed != null) {
-    const fromMomentum = (plank.finalCommonSpeed * (m + plank.mass)) / m;
-    if (exitSpeed !== null) agree(exitSpeed, fromMomentum, '上板速度与共速时的总动量不符。');
-    exitSpeed = fromMomentum;
+    const fromMomentum = (plank.finalCommonSpeed * (sliderMass + plank.mass)) / sliderMass;
+    const preImpact = impact
+      ? (fromMomentum * (m + impact.targetMass)) / ((1 + impact.restitution) * m)
+      : fromMomentum;
+    if (exitSpeed !== null) agree(exitSpeed, preImpact, '上板速度与共速时的总动量不符。');
+    exitSpeed = preImpact;
   }
   if (arc) {
     requireCondition(incoming !== null, '需要圆弧入口速度或与之相接的平抛条件。');
@@ -141,7 +148,10 @@ export function motionTimeline(p: MotionStages) {
     notes.push(
       `入轨速度 ${number(v0)} m/s，最低点速度 ${number(exitSpeed)} m/s，轨道所受压力 ${number(m * (g + exitSpeed ** 2 / r))} N。圆弧摩擦功 ${number(dragWork)} J。`,
     );
-    append(times[steps], plank ? '到达最低点，滑上木板' : '到达圆弧最低点', (t) => {
+    append(
+      times[steps],
+      plank ? (impact ? '到达最低点，与滑块 b 碰撞' : '到达最低点，滑上木板') : '到达圆弧最低点',
+      (t) => {
       let lo = 0,
         hi = steps;
       while (lo + 1 < hi) {
@@ -157,19 +167,26 @@ export function motionTimeline(p: MotionStages) {
   }
 
   let plankAt: ((t: number) => Motion) | undefined;
+  let targetAt: ((t: number) => Motion) | undefined;
   let plankLength = 0;
   if (plank) {
     requireCondition(
       direction(plank.direction) === sign && exitSpeed !== null && exitSpeed > 0,
       '木板需放在出口的运动方向上，并给出上板速度或最终共速。',
     );
-    const u = exitSpeed,
-      common = (m * u) / (m + plank.mass);
+    const impactTime = end;
+    const vImpactA = impact
+      ? (exitSpeed * (m - impact.restitution * impact.targetMass)) / (m + impact.targetMass)
+      : exitSpeed;
+    const u = impact
+      ? (exitSpeed * (1 + impact.restitution) * m) / (m + impact.targetMass)
+      : exitSpeed;
+    const common = (sliderMass * u) / (sliderMass + plank.mass);
     const mu = plank.kineticFriction ?? 0.3;
     if (plank.kineticFriction === null) assumptions.push('木板摩擦系数未给，演示取 μ = 0.3');
     const dt = (u - common) / (mu * g);
     const start = end;
-    const boardAccel = (mu * g * m) / plank.mass;
+    const boardAccel = (mu * g * sliderMass) / plank.mass;
     plankLength = Math.max(1.5, (u * dt) / 2 + 0.4);
     requireCondition(plankLength <= 80, '木板相对滑动距离超过显示范围。');
     plankAt = (t) => {
@@ -181,19 +198,44 @@ export function motionTimeline(p: MotionStages) {
         0,
       ];
     };
-    append(dt, '物块与木板达到共同速度', (t) => [
-      sign * (u * t - (mu * g * t ** 2) / 2),
-      0,
-      sign * (u - mu * g * t),
-      0,
-    ]);
-    notes.push(`木板段水平方向动量守恒，共同速度 ${number(common)} m/s。`);
+    if (impact) {
+      targetAt = (t) => {
+        if (t <= impactTime) return [sign * 0.12, 0, 0, 0];
+        const s = Math.min(dt, t - impactTime);
+        return [
+          sign * (0.12 + u * s - (mu * g * s ** 2) / 2),
+          0,
+          sign * (u - mu * g * s),
+          0,
+        ];
+      };
+      append(dt, '滑块 b 与木板达到共同速度', (t) => [
+        sign * (vImpactA * t),
+        0,
+        sign * vImpactA,
+        0,
+      ]);
+      notes.push(
+        `底端碰撞后 v_a' = ${number(vImpactA)} m/s，v_b' = ${number(u)} m/s；木板段水平动量守恒，共同速度 ${number(common)} m/s。`,
+      );
+    } else {
+      append(dt, '物块与木板达到共同速度', (t) => [
+        sign * (u * t - (mu * g * t ** 2) / 2),
+        0,
+        sign * (u - mu * g * t),
+        0,
+      ]);
+      notes.push(`木板段水平方向动量守恒，共同速度 ${number(common)} m/s。`);
+    }
   }
   const sample = (t: number): Record<string, Motion> => {
     const i = phases.findIndex((s) => t <= s.end);
     const index = i < 0 ? phases.length - 1 : i;
     const state = phases[index].at(Math.min(t, end) - (phases[index - 1]?.end ?? 0));
-    return plankAt ? { m: state, M: plankAt(t) } : { m: state };
+    const out: Record<string, Motion> = { m: state };
+    if (targetAt) out.b = targetAt(t);
+    if (plankAt) out.M = plankAt(t);
+    return out;
   };
   return { sample, duration: end, events, notes, assumptions, plankLength };
 }
@@ -204,7 +246,11 @@ export function makeMotionScene(p: MotionStages) {
   const arc = p.stages.find((s) => s.kind === 'fixed_arc');
   const plank = p.stages.find((s) => s.kind === 'sliding_plank');
   const size = Math.min(0.22, (arc?.radius ?? 1) * 0.14);
-  const names = { horizontal_flight: '平抛', fixed_arc: '固定圆弧', sliding_plank: '滑上木板' };
+  const names = {
+    horizontal_flight: '平抛',
+    fixed_arc: arc && arc.entryElevationDeg >= 89 ? '固定半圆轨道' : '固定圆弧',
+    sliding_plank: plank?.impact ? '底端碰撞 → 滑上木板' : '滑上木板',
+  };
   return physicsSceneSchema.parse({
     title: p.stages.map((s) => names[s.kind]).join(' → '),
     mechanism: p,
@@ -219,11 +265,25 @@ export function makeMotionScene(p: MotionStages) {
           ? { kind: 'ball', radius: size / 2 }
           : { kind: 'block', size: [size, size, size] }),
         id: 'm',
-        label: p.shape === 'ball' ? '小球' : '物块',
+        label: plank?.impact ? '滑块 a' : p.shape === 'ball' ? '小球' : '物块',
         mass: p.mass,
         position: [...initial.m.slice(0, 2), 0],
         color: '#ff995b',
       },
+      ...(plank?.impact && initial.b
+        ? [
+            {
+              ...(p.shape === 'ball'
+                ? { kind: 'ball', radius: size / 2 }
+                : { kind: 'block', size: [size, size, size] }),
+              id: 'b',
+              label: '滑块 b',
+              mass: plank.impact.targetMass,
+              position: [...initial.b.slice(0, 2), 0],
+              color: '#38bdf8',
+            },
+          ]
+        : []),
       ...(arc
         ? [
             {

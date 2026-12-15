@@ -329,6 +329,19 @@
   text-align: center;
   color: #c2d5da;
 }
+.physics-generation-error {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: clamp(16px, 3vw, 36px);
+}
+.physics-generation-error p {
+  margin: 0;
+  max-width: 48ch;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  color: #c2d5da;
+}
 .physics-impact-inspector {
   background: #132938;
   justify-content: space-between;

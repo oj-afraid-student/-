@@ -13,9 +13,10 @@ const stageSchema = z.discriminatedUnion('kind', [
     kind: z.literal('fixed_arc'),
     radius: positive.max(20),
     // Angle of the entry radius above the horizontal on the upstream side.
-    entryElevationDeg: z.number().gt(-90).lt(90),
+    entryElevationDeg: z.number().gt(-90).max(90),
     exitDirection: z.enum(['left', 'right']),
     entrySpeed: speed.nullable().default(null),
+    criticalTop: z.boolean().optional(),
     smooth: z.boolean().nullish(),
     kineticFriction: z.number().nonnegative().nullable().optional(),
     frictionWork: z.number().nonpositive().nullable().default(null),
@@ -28,6 +29,13 @@ const stageSchema = z.discriminatedUnion('kind', [
     entrySpeed: positive.nullable().default(null),
     finalCommonSpeed: positive.nullable().default(null),
     kineticFriction: positive.nullable().default(null),
+    impact: z
+      .object({
+        targetMass: positive,
+        restitution: z.number().min(0).max(1).default(1),
+      })
+      .nullable()
+      .optional(),
   }),
 ]);
 

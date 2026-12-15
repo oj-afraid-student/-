@@ -1,3 +1,19 @@
+import {
+  twoBlocksPlankSchema,
+  inclineCollisionSchema,
+  arcTransferSchema,
+  flightArcImpactSchema,
+  pendulumSchema,
+  arcPlankSchema,
+  wallBoardSchema,
+  returnBeltSchema,
+  springCartArcSchema,
+  beltSchema,
+  boatSchema,
+  plankSchema,
+  splitSchema,
+  wedgeSchema,
+} from './transport-schema';
 import { forceProgramSchema } from './force-program-schema';
 import {
   inclineSpringImpactSchema,
@@ -14,6 +30,20 @@ const speed = z.number().nonnegative().max(50);
 const time = z.number().positive().max(20);
 export const mechanismSchema = z
   .discriminatedUnion('kind', [
+    twoBlocksPlankSchema,
+    inclineCollisionSchema,
+    arcTransferSchema,
+    flightArcImpactSchema,
+    pendulumSchema,
+    arcPlankSchema,
+    wallBoardSchema,
+    returnBeltSchema,
+    springCartArcSchema,
+    beltSchema,
+    boatSchema,
+    plankSchema,
+    splitSchema,
+    wedgeSchema,
     forceProgramSchema,
     inclineSpringImpactSchema,
     verticalSpringImpactSchema,

@@ -41,6 +41,27 @@ class CanvasBoundary extends Component<{ children: ReactNode }, { failed: boolea
   }
 }
 
+// Cancellation of opposite momenta can leave a small negative round-off error.
+const signedReading = (value: number) => (Math.abs(value) < 0.005 ? 0 : value).toFixed(2);
+
+const frontPlayback = (spec?: PhysicsSceneSpec) =>
+  [
+    'flight_arc_impact',
+    'arc_transfer',
+    'string_pendulum',
+    'spring_cart_arc',
+    'return_belt',
+    'wall_board',
+    'arc_plank_spring',
+  ].includes(spec?.mechanism?.kind ?? '');
+const initialSpeed = (spec?: PhysicsSceneSpec) =>
+  spec?.mechanism?.kind === 'arc_transfer' ||
+  spec?.mechanism?.kind === 'spring_cart_arc' ||
+  spec?.mechanism?.kind === 'flight_arc_impact'
+    ? 0.25
+    : frontPlayback(spec)
+      ? 0.5
+      : 1;
 const emptyProblem: StudyProblem = {
   title: '我的物理题',
   text: '',
@@ -109,12 +130,24 @@ export function PhysicsLabStudio({
   );
 
   const [viewMode, setViewMode] = useState<'web' | 'viser'>('web');
-  const [cameraPreset, setCameraPreset] = useState<'iso' | 'front' | 'top'>('iso');
+
+  const [cameraPreset, setCameraPreset] = useState<'iso' | 'front' | 'top'>(
+    frontPlayback(preset?.spec) ? 'front' : 'iso',
+  );
   const [showVectors, setShowVectors] = useState(true);
   const [showTrails, setShowTrails] = useState(true);
   const [showLabels, setShowLabels] = useState(true);
   const [playing, setPlaying] = useState(true);
-  const [speed, setSpeed] = useState(1);
+  const [speed, setSpeed] = useState<number>(initialSpeed(preset?.spec));
+  function selectPlayback(spec: PhysicsSceneSpec) {
+    if (frontPlayback(spec)) {
+      setCameraPreset('front');
+      setSpeed(initialSpeed(spec));
+    } else if (frontPlayback(activeSpec)) {
+      setCameraPreset('iso');
+      setSpeed(1);
+    }
+  }
   const [frameIndex, setFrameIndex] = useState(0);
   const clockTime = useRef(0);
   function seek(t: number) {
@@ -178,7 +211,20 @@ export function PhysicsLabStudio({
     }
     setError('');
 
-    // Immediate local preview while waiting for SAPIEN+Viser sidecar
+    // Analytic scenes run in the same solver on both sides. Update all frames
+    // atomically so a previous Viser view never masks a new set of parameters.
+    if (applied.mechanism) {
+      const local = runWebSimulation(applied);
+      setActiveSpec(applied);
+      setParamValues(Object.fromEntries(applied.parameters.map((p) => [p.id, p.value])));
+      setSimulation(local);
+      setViewMode('web');
+      clockTime.current = 0;
+      setFrameIndex(0);
+      setStatus(local.engineNote);
+      return;
+    }
+
     setActiveSpec(applied);
     clockTime.current = 0;
     setFrameIndex(0);
@@ -196,7 +242,7 @@ export function PhysicsLabStudio({
       setSimulation(res.simulation);
       if (res.simulation.engine === 'sapien+viser' && res.simulation.viserUrl) {
         setViewMode('viser');
-      }
+      } else setViewMode('web');
       setStatus(res.simulation.engineNote);
     } catch {
       if (ctrl.signal.aborted) return;
@@ -208,8 +254,12 @@ export function PhysicsLabStudio({
 
   async function generateFromProblem(targetProblem: StudyProblem, targetPhoto?: string) {
     simAbort.current?.abort();
+    // Edits and new uploads already clear sceneReady. Retain the working
+    // simulation while retrying the same problem, even if the request fails.
+    const retry =
+      sceneReady && !exampleId && targetProblem === problem && (targetPhoto ?? '') === photo;
     setBusy(true);
-    setSceneReady(false);
+    setSceneReady(retry);
     setPlaying(false);
     setError('');
     setStatus('AI 正在按题图建立物体、受力和运动阶段…');
@@ -227,6 +277,7 @@ export function PhysicsLabStudio({
       setExampleId('');
       setViewMode('web');
       setSceneReady(true);
+      selectPlayback(res.spec);
       setBaseSpec(res.spec);
       setActiveSpec(res.spec);
       setParamValues(Object.fromEntries(res.spec.parameters.map((p) => [p.id, p.value])));
@@ -240,7 +291,9 @@ export function PhysicsLabStudio({
       setStatus(`${res.verification}（${res.simulation.engineNote}）`);
     } catch (e) {
       setError(errorMessage(e));
-      setStatus('本次仿真未生成，题图和题干已保留。');
+      setStatus(
+        retry ? '重新生成失败，保留上次成功的仿真。' : '本次仿真未生成，题图和题干已保留。',
+      );
     } finally {
       setBusy(false);
     }
@@ -287,6 +340,7 @@ export function PhysicsLabStudio({
     setProblem(next.problem);
     setPhoto('');
     setPhotoName('');
+    selectPlayback(next.spec);
     setBaseSpec(next.spec);
     const nextParams = Object.fromEntries(next.spec.parameters.map((p) => [p.id, p.value]));
     setParamValues(nextParams);
@@ -328,6 +382,7 @@ export function PhysicsLabStudio({
     event?.afterT !== undefined
       ? simulation.frames[indexAtTime(simulation.frames, event.afterT)]
       : null;
+  const deltaKe = preFrame && postFrame ? postFrame.totalKe - preFrame.totalKe : null;
   function seekImpact(after: boolean) {
     if (!event) return;
     setPlaying(false);
@@ -447,27 +502,32 @@ export function PhysicsLabStudio({
             >
               {busy ? '正在构建物理场景…' : '识别并生成物理仿真'}
             </button>
+            {status && (
+              <p className="physics-status-text" role="status">
+                {status}
+              </p>
+            )}
+            {error && (sceneReady || busy) && (
+              <p className="field-error" role="alert">
+                {error}
+              </p>
+            )}
             {studyContext?.hint && (
               <div className="physics-hint-box">
                 <strong>来自学题页的第一阶段提示</strong>
                 <p>{studyContext.hint}</p>
               </div>
             )}
-            {status && (
-              <p className="physics-status-text" role="status">
-                {status}
-              </p>
-            )}
-            {error && (
-              <p className="field-error" role="alert">
-                {error}
-              </p>
-            )}
           </section>
 
           {sceneReady && (
             <section className="physics-card">
               <h3>实验参数</h3>
+              {!!activeSpec.symbols?.length && (
+                <p className="field-hint">
+                  符号题使用示例数值。调节同一个字母会同步更新所有相关物理量。
+                </p>
+              )}
               {activeSpec.parameters.length === 0 ? (
                 <p className="field-hint">当前场景暂无可调滑块。</p>
               ) : (
@@ -479,7 +539,7 @@ export function PhysicsLabStudio({
                         <div className="physics-param-head">
                           <span>{param.label}</span>
                           <output>
-                            {val} {param.unit}
+                            {Number(val.toFixed(5))} {param.unit}
                           </output>
                         </div>
                         <input
@@ -513,13 +573,24 @@ export function PhysicsLabStudio({
         {/* Center stage: Viser iframe OR Built-in Three.js 3D viewport */}
         {!sceneReady ? (
           <main className="physics-stage">
-            <div className="physics-empty-stage" role="status">
-              {busy
-                ? '正在为本题生成仿真…'
-                : error
-                  ? '本题的方案未通过检查'
-                  : '点击「识别并生成物理仿真」查看本题的运动过程'}
-            </div>
+            {!busy && error ? (
+              <div className="physics-generation-error" role="alert">
+                <strong>未能生成仿真</strong>
+                <p>{error}</p>
+                <button
+                  className="btn"
+                  type="button"
+                  disabled={photoBusy || (!problem.text.trim() && !photo)}
+                  onClick={() => void generateFromProblem(problem, photo || undefined)}
+                >
+                  重新生成
+                </button>
+              </div>
+            ) : (
+              <div className="physics-empty-stage" role="status">
+                {busy ? '正在为本题生成仿真…' : '点击「识别并生成物理仿真」查看本题的运动过程'}
+              </div>
+            )}
           </main>
         ) : (
           <>
@@ -593,24 +664,40 @@ export function PhysicsLabStudio({
 
               <div className="physics-viewport">
                 <div className="physics-hud">
-                  <span>{playing ? '播放中' : '已暂停'}</span>
+                  <span>
+                    {activeSpec.partial ? '仅生成前段 · ' : ''}
+                    {playing ? '播放中' : '已暂停'}
+                  </span>
                   <h3>{activeSpec.title}</h3>
                   <output>
                     {(currentFrame?.t ?? 0).toFixed(2)} <small>s</small>
                   </output>
                 </div>
-                {[
-                  'motion_stages',
-                  'incline_spring_impact',
-                  'vertical_spring_impact',
-                  'spring_bumper',
-                  'force_program',
-                ].includes(activeSpec.mechanism?.kind ?? '') &&
+                {activeSpec.preview ? (
+                  <div className="physics-motion-assumptions" role="status">
+                    <strong>演示说明</strong> {activeSpec.preview}
+                  </div>
+                ) : (
+                  [
+                    'flight_arc_impact',
+                    'arc_transfer',
+                    'string_pendulum',
+                    'motion_stages',
+                    'spring_cart_arc',
+                    'arc_plank_spring',
+                    'wall_board',
+                    'return_belt',
+                    'incline_spring_impact',
+                    'vertical_spring_impact',
+                    'spring_bumper',
+                    'force_program',
+                  ].includes(activeSpec.mechanism?.kind ?? '') &&
                   activeSpec.summary && (
                     <div className="physics-motion-assumptions">
                       <strong>演示假设</strong> {activeSpec.summary}
                     </div>
-                  )}
+                  )
+                )}
                 {viewMode === 'viser' && simulation.viserUrl ? (
                   <iframe
                     src={simulation.viserUrl}
@@ -638,8 +725,8 @@ export function PhysicsLabStudio({
                   <div>
                     <span>碰撞观察</span>
                     <strong>{event.label}</strong>
-                    {preFrame && postFrame && (
-                      <small>ΔEₖ {(postFrame.totalKe - preFrame.totalKe).toFixed(2)} J</small>
+                    {deltaKe !== null && (
+                      <small>ΔEₖ {(Math.abs(deltaKe) < 0.005 ? 0 : deltaKe).toFixed(2)} J</small>
                     )}
                   </div>
                   <div className="physics-step-pair">
@@ -740,10 +827,9 @@ export function PhysicsLabStudio({
                           系统总动量 P<sub>{axis}</sub>
                         </span>
                         <strong>
-                          {(vertical
-                            ? currentFrame.totalMomentumY
-                            : currentFrame.totalMomentumX
-                          ).toFixed(2)}{' '}
+                          {signedReading(
+                            vertical ? currentFrame.totalMomentumY : currentFrame.totalMomentumX,
+                          )}{' '}
                           kg·m/s
                         </strong>
                       </div>
@@ -761,6 +847,30 @@ export function PhysicsLabStudio({
                           <strong>{currentFrame.springPe.toFixed(2)} J</strong>
                         </div>
                       )}
+                      {currentFrame.frictionHeat !== undefined && (
+                        <div className="physics-kpi">
+                          <span>摩擦生热 Q</span>
+                          <strong>{currentFrame.frictionHeat.toFixed(2)} J</strong>
+                        </div>
+                      )}
+                      {(activeSpec.mechanism?.kind === 'arc_transfer' ||
+                        activeSpec.mechanism?.kind === 'spring_cart_arc' ||
+                        activeSpec.mechanism?.kind === 'flight_arc_impact') && (
+                        <div className="physics-kpi">
+                          <span>B 对圆轨道的压力</span>
+                          <strong>
+                            {currentFrame.trackNormal === undefined
+                              ? '未上弧'
+                              : currentFrame.trackNormal.toFixed(2) + ' N'}
+                          </strong>
+                        </div>
+                      )}
+                      {currentFrame.springLocked !== undefined && (
+                        <div className="physics-kpi">
+                          <span>平衡位置锁扣</span>
+                          <strong>{currentFrame.springLocked ? '已锁定' : '已释放'}</strong>
+                        </div>
+                      )}
                       <div className="physics-kpi">
                         <span>机械能 E_总</span>
                         <strong>
@@ -776,16 +886,16 @@ export function PhysicsLabStudio({
 
                     <div className="physics-body-table">
                       {Object.values(currentFrame.bodies)
-                        .filter((b) => b.kind !== 'incline' && b.kind !== 'conveyor')
+                        .filter((b) => b.mass > 0 && b.kind !== 'conveyor')
                         .map((b) => (
                           <div key={b.id} className="physics-body-row">
                             <strong>{b.label}</strong>
                             <span>
-                              v = ({b.vel[0].toFixed(2)}, {b.vel[1].toFixed(2)}) m/s
+                              v = ({signedReading(b.vel[0])}, {signedReading(b.vel[1])}) m/s
                             </span>
                             <span>
                               p<sub>{axis}</sub> ={' '}
-                              {(vertical ? b.momentumY : b.momentumX).toFixed(2)} · E_k ={' '}
+                              {signedReading(vertical ? b.momentumY : b.momentumX)} · E_k ={' '}
                               {b.ke.toFixed(2)} J
                             </span>
                           </div>

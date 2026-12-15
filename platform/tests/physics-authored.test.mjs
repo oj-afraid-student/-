@@ -1,5 +1,6 @@
 import './helpers/server-loader.mjs';
 import test from 'node:test';
+import { mockVision } from './helpers/physics-vision.mjs';
 import assert from 'node:assert/strict';
 const { forceProgramSchema } = await import('../src/features/physics/force-program-schema.ts');
 const { makeForceProgramScene, forceProgramTimeline } =
@@ -106,6 +107,29 @@ test('拒绝不存在的触发、未声明的穿透与非法表达式', () => {
   near(compileScalar('-2^2+2^3^2', [])(0, []), 508);
   assert.throws(() => compileScalar('globalThis.process.exit()', []), /表达式/);
 });
+test('自编弹簧把 fixed 当成端点名时，可找回唯一的固定支点', async (t) => {
+  const { authorPhysicsScene } = await import('../src/server/ai/physics-author.ts');
+  const text = '轻弹簧左端固定，A 在水平面做简谐运动。';
+  const model = plan(
+    [{ ...obj('wall', 0), axis: 'fixed' }, obj('A', 2.3)],
+    [{ a: 'fixed', b: 'A', length: 2, k: 4 }],
+    [{ label: '观察', seconds: 1 }],
+  );
+  mockVision(
+    t,
+    { text, model },
+    {
+      matches: true,
+      reason: '符合初始位置',
+      checks: [{ id: 'A', at: 0, quantity: 'x', expected: 2.3 }],
+    },
+  );
+  const { result } = await authorPhysicsScene(text, '按图连接弹簧');
+  assert.equal(result.spec.mechanism.springs[0].a, 'wall');
+  near(runWebSimulation(result.spec).frames.at(-1).bodies.A.vel[0], -0.6 * Math.sin(2));
+  assert.equal(fetch.mock.callCount(), 2);
+});
+
 const live = { skip: process.env.ZHIXU_TEST_LIVE_PHYSICS !== '1' };
 for (const [name, text, verify] of [
   [

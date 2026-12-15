@@ -19,7 +19,7 @@ export const verticalImpactSchema = z.object({
 });
 const id = z
   .string()
-  .regex(/^[A-Za-z][A-Za-z0-9]{0,7}$/)
+  .regex(/^[A-Za-z\u4e00-\u9fff][A-Za-z0-9\u4e00-\u9fff]{0,7}$/)
   .refine((s) => s !== 'wall' && !(s in Object.prototype));
 export const lineImpactSchema = z.object({
   kind: z.literal('line_impacts'),
@@ -41,11 +41,22 @@ export const lineImpactSchema = z.object({
         a: id,
         b: z.union([id, z.literal('wall')]),
         e: z.number().min(0).max(1).nullable(),
+        afterA: z.number().nullish(),
+        afterB: z.number().nullish(),
+        impulseMagnitude: z.number().nonnegative().nullish(),
       }),
     )
     .min(1)
     .max(8),
   wallX: z.number().min(-40).max(40).nullable().default(null),
-  alternateElastic: z.boolean().default(false),
+  representative: z
+    .boolean()
+    .nullish()
+    .transform((v) => v ?? false),
+  exploreMassRatio: z.boolean().optional(),
+  alternateElastic: z
+    .boolean()
+    .nullish()
+    .transform((v) => v ?? false),
 });
 export type ImpactModel = z.infer<typeof verticalImpactSchema> | z.infer<typeof lineImpactSchema>;

@@ -1,3 +1,15 @@
+import { makeArcTransferScene, arcTransferTimeline } from './arc-transfer';
+import { inclineCollisionTimeline, makeInclineCollisionScene } from './incline-collision';
+import { twoBlocksPlankTimeline, makeTwoBlocksPlankScene } from './two-blocks-plank';
+import { flightArcImpactTimeline, makeFlightArcImpactScene } from './flight-arc-impact';
+import { makeArcPlankScene, arcPlankTimeline } from './arc-plank';
+import { makeWallBoardScene, wallBoardTimeline } from './wall-board';
+import { makeReturnBeltScene, returnBeltTimeline } from './return-belt';
+import { angularPath } from './angular-path';
+import { makeSpringCartArcScene, springCartArcTimeline } from './spring-cart-arc';
+import { beltTimeline, makeBeltScene } from './belt-motion';
+import { exchangeTimeline, makeExchangeScene } from './momentum-exchange';
+import { pendulumTimeline, makePendulumScene } from './string-pendulum';
 import { forceProgramTimeline, makeForceProgramScene } from './force-program';
 import {
   verticalSpringTimeline,
@@ -33,6 +45,31 @@ const block = (id: string, mass: number, x: number, y = 0.15) => ({
 export function makeMechanismScene(p: Mechanism): PhysicsSceneSpec {
   const base = { mechanism: p, dt: 0.02, gravity: 'gravity' in p ? p.gravity : 10 };
   switch (p.kind) {
+    case 'two_blocks_plank':
+      return makeTwoBlocksPlankScene(p);
+    case 'incline_collision':
+      return makeInclineCollisionScene(p);
+    case 'arc_transfer':
+      return makeArcTransferScene(p);
+    case 'flight_arc_impact':
+      return makeFlightArcImpactScene(p);
+    case 'string_pendulum':
+      return makePendulumScene(p);
+    case 'arc_plank_spring':
+      return makeArcPlankScene(p);
+    case 'wall_board':
+      return makeWallBoardScene(p);
+    case 'return_belt':
+      return makeReturnBeltScene(p);
+    case 'spring_cart_arc':
+      return makeSpringCartArcScene(p);
+    case 'belt_motion':
+      return makeBeltScene(p);
+    case 'relative_walk':
+    case 'free_wedge':
+    case 'free_plank':
+    case 'separation':
+      return makeExchangeScene(p);
     case 'force_program':
       return makeForceProgramScene(p);
     case 'vertical_spring_impact':
@@ -160,62 +197,66 @@ type Motion = [x: number, y: number, vx: number, vy: number];
 type Sample = (t: number) => Record<string, Motion>;
 type Event = SimulationResult['events'][number];
 
-// Integrate angle and angular speed to first contact, resolving the crossing within the last step.
-function angularPath(q: number, w: number, end: number, accel: (q: number, w: number) => number) {
-  const sign = Math.sign(end - q);
-  const step = 0.002;
-  const states = [[q, w]];
-  function advance(h: number) {
-    const a = accel(q, w),
-      w2 = w + (h * a) / 2,
-      q2 = q + (h * w) / 2,
-      a2 = accel(q2, w2);
-    const w3 = w + (h * a2) / 2,
-      a3 = accel(q + (h * w2) / 2, w3),
-      w4 = w + h * a3;
-    return [
-      q + (h * (w + 2 * w2 + 2 * w3 + w4)) / 6,
-      w + (h * (a + 2 * a2 + 2 * a3 + accel(q + h * w3, w4))) / 6,
-    ];
-  }
-  while (states.length < 20000) {
-    const next = advance(step);
-    if ((next[0] - end) * sign >= 0) {
-      let lo = 0,
-        hi = step;
-      for (let i = 0; i < 24; i++) {
-        const mid = (lo + hi) / 2;
-        if ((advance(mid)[0] - end) * sign >= 0) hi = mid;
-        else lo = mid;
-      }
-      const duration = (states.length - 1) * step + hi;
-      states.push([end, advance(hi)[1]]);
-      return {
-        duration,
-        at(t: number) {
-          const i = Math.min(states.length - 2, Math.floor(Math.max(0, t) / step));
-          const f = Math.min(
-            1,
-            Math.max(0, (t - i * step) / (i === states.length - 2 ? hi : step)),
-          );
-          return states[i].map((v, j) => v + f * (states[i + 1][j] - v));
-        },
-      };
-    }
-    [q, w] = next;
-    states.push(next);
-  }
-  throw new Error('角运动超出可演示时长。');
-}
-
 export function simulateMechanism(spec: PhysicsSceneSpec, p: Mechanism): SimulationResult {
   const events: Event[] = [];
   let duration = spec.duration;
   let springEnergy: ((t: number) => number) | undefined;
   let sample: Sample;
+  let readings:
+    | ((t: number) => Pick<SimulationFrame, 'frictionHeat' | 'trackNormal' | 'springLocked'>)
+    | undefined;
   let keep = (t: number) => t >= 0;
-  if (p.kind === 'force_program') {
-    const m = forceProgramTimeline(p);
+  if (p.kind === 'string_pendulum' || p.kind === 'flight_arc_impact') {
+    const m = p.kind === 'string_pendulum' ? pendulumTimeline(p) : flightArcImpactTimeline(p);
+    sample = m.sample;
+    duration = m.duration;
+    events.push(...m.events);
+    readings = m.readings;
+  } else if (p.kind === 'two_blocks_plank') {
+    const m = twoBlocksPlankTimeline(p);
+    sample = m.sample;
+    duration = m.duration;
+    events.push(...m.events);
+    readings = m.readings;
+  } else if (p.kind === 'incline_collision') {
+    const m = inclineCollisionTimeline(p);
+    sample = m.sample;
+    duration = m.duration;
+    events.push(...m.events);
+    readings = m.readings;
+  } else if (p.kind === 'arc_plank_spring' || p.kind === 'arc_transfer') {
+    const m = p.kind === 'arc_transfer' ? arcTransferTimeline(p) : arcPlankTimeline(p);
+    sample = m.sample;
+    duration = m.duration;
+    events.push(...m.events);
+    springEnergy = m.springEnergy;
+    readings = m.readings;
+  } else if (p.kind === 'spring_cart_arc' || p.kind === 'wall_board' || p.kind === 'return_belt') {
+    const m =
+      p.kind === 'wall_board'
+        ? wallBoardTimeline(p)
+        : p.kind === 'return_belt'
+          ? returnBeltTimeline(p)
+          : springCartArcTimeline(p);
+    sample = m.sample;
+    duration = m.duration;
+    events.push(...m.events);
+    if ('springEnergy' in m) springEnergy = m.springEnergy;
+    readings = m.readings;
+  } else if (
+    p.kind === 'belt_motion' ||
+    p.kind === 'free_plank' ||
+    p.kind === 'free_wedge' ||
+    p.kind === 'relative_walk' ||
+    p.kind === 'separation'
+  ) {
+    const motion = p.kind === 'belt_motion' ? beltTimeline(p) : exchangeTimeline(p);
+    sample = motion.sample;
+    duration = motion.duration;
+    events.push(...motion.events);
+    if (p.kind !== 'belt_motion' || p.entry.kind === 'spring') springEnergy = motion.springEnergy;
+  } else if (p.kind === 'force_program') {
+    const m = forceProgramTimeline(p, { allowPartial: !!spec.preview });
     sample = m.sample;
     duration = m.duration;
     events.push(...m.events);
@@ -369,18 +410,31 @@ export function simulateMechanism(spec: PhysicsSceneSpec, p: Mechanism): Simulat
         totalPe: 0,
       };
       if (springEnergy) f.springPe = springEnergy(t);
+      if (readings) Object.assign(f, readings(t));
       const moving = sample(t);
       for (const body of spec.bodies) {
         const state = moving[body.id];
+        if (!state && p.kind === 'string_pendulum' && body.id === 'bob') continue;
         const [x, y, vx, vy] = state ?? [body.position[0], body.position[1], 0, 0];
-        const mass = state && 'mass' in body ? body.mass : 0;
+        const mass =
+          p.kind === 'free_wedge' && body.id === 'M'
+            ? p.boardMass
+            : state && 'mass' in body
+              ? body.mass
+              : 0;
         const ke = (mass * (vx ** 2 + vy ** 2)) / 2,
           pe =
-            mass *
-            spec.gravity *
-            (y -
-              spec.ground.y -
-              (p.kind === 'vertical_impact' || p.kind === 'line_impacts' ? 0.18 : 0));
+            p.kind === 'wall_board' && body.id === 'C'
+              ? 0
+              : mass *
+                spec.gravity *
+                (y -
+                  spec.ground.y -
+                  (p.kind === 'vertical_impact' ||
+                  p.kind === 'line_impacts' ||
+                  p.kind === 'separation'
+                    ? 0.18
+                    : 0));
         f.bodies[body.id] = {
           id: body.id,
           label: body.label,

@@ -5,7 +5,9 @@ import { NextResponse } from 'next/server';
 import bankFixtures from '../../../fixtures/server/question-bank.json';
 import geometryRelease from '../../../fixtures/server/geometry-release.json';
 import physicsRelease from '../../../fixtures/server/physics-release.json';
+import physicsTopicUnits from '../../../fixtures/server/physics-topic-units.json';
 import { buildPhysicsDirectory } from '@/features/knowledge-map/physics-directory';
+import { findPhysicsTopic, MOMENTUM_TOPIC, PHYSICS_TOPIC_PARAM } from '@/shared/physics-topics';
 import { selection as selectPublished } from '@/server/practice/rules';
 import { subjectQuery } from '@/server/practice/request';
 import type {
@@ -51,6 +53,7 @@ const store: Store = (globals.zhixuDevelopmentStore ??= {
 const units: KnowledgeDetail[] = geometryRelease.units;
 const bank = [...bankFixtures, ...geometryRelease.bank] as QuestionVersionRecord[];
 const physicsBank = physicsRelease.bank as QuestionVersionRecord[];
+const physicsUnits: KnowledgeDetail[] = [...physicsRelease.units, ...physicsTopicUnits];
 const cookieName = 'zhixu_development_session';
 const invalid = (message = '请求字段不符合契约。'): never => {
   throw new ApiError('VALIDATION_ERROR', 400, message);
@@ -363,15 +366,19 @@ export async function handleDevelopment(
   const user = currentUser(request);
   if (method === 'GET') await noBody(request);
   if (method === 'GET' && path === 'auth/me') return success(user);
-  if (method === 'GET' && path === 'knowledge-map/physics')
-    return success(buildPhysicsDirectory(physicsRelease.units));
+  if (method === 'GET' && path === 'knowledge-map/physics') {
+    const topic =
+      findPhysicsTopic(request.nextUrl.searchParams.get(PHYSICS_TOPIC_PARAM) ?? MOMENTUM_TOPIC) ??
+      invalid('请选择有效的物理专题。');
+    return success(buildPhysicsDirectory(physicsUnits, topic));
+  }
   if (method === 'GET' && path === 'knowledge-map/questions') {
     const selected = subjectQuery(request.nextUrl.searchParams) === 'PHYSICS' ? physicsBank : bank;
     return success(selected.map(({ question }) => publicQuestion(question)));
   }
   if (method === 'GET' && path === 'knowledge-points')
     return success(
-      (subjectQuery(request.nextUrl.searchParams) === 'PHYSICS' ? physicsRelease.units : units).map(
+      (subjectQuery(request.nextUrl.searchParams) === 'PHYSICS' ? physicsUnits : units).map(
         (unit) => {
           const { sections: _sections, figures: _figures, ...summary } = unit;
           void _sections;
@@ -382,10 +389,9 @@ export async function handleDevelopment(
     );
   if (method === 'GET' && segments.length === 2 && segments[0] === 'knowledge-points')
     return success(
-      (subjectQuery(request.nextUrl.searchParams) === 'PHYSICS'
-        ? physicsRelease.units
-        : units
-      ).find((unit) => unit.id === segments[1]) ?? missing(),
+      (subjectQuery(request.nextUrl.searchParams) === 'PHYSICS' ? physicsUnits : units).find(
+        (unit) => unit.id === segments[1],
+      ) ?? missing(),
     );
   if (method === 'POST' && path === 'practices') {
     const input = await body(request);

@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } fro
 import { useRouter } from 'next/navigation';
 import type { Subject } from '@/shared/contracts';
 import { subjectPath } from '@/shared/subjects';
+import { MOMENTUM_TOPIC, physicsTopicHref } from '@/shared/physics-topics';
 import { useSession } from '@/features/auth/session';
 import { ApiClientError, errorMessage } from '@/shared/api/client';
 import { GeometryFigure, MathText } from '@/shared/ui/common';
@@ -12,6 +13,7 @@ import type { GraphNode, GraphQuestion, GraphStructure } from './graph-model';
 
 interface QuestionPanelProps {
   subject: Subject;
+  physicsTopic?: string;
   data: GraphStructure;
   focus: GraphNode;
   questions: GraphQuestion[];
@@ -83,6 +85,7 @@ function QuestionPanelContent({
   questionId,
   selectQuestion,
   subject,
+  physicsTopic,
   panel,
 }: QuestionPanelProps & { panel: RefObject<HTMLElement | null> }) {
   const requestedIndex = questions.findIndex((question) => question.id === questionId);
@@ -94,6 +97,11 @@ function QuestionPanelContent({
   const { api, expire } = useSession();
   const router = useRouter();
   const question = questions[index];
+  const examHref =
+    physicsTopic && physicsTopic !== MOMENTUM_TOPIC
+      ? physicsTopicHref('/physics/question-bank', physicsTopic) +
+        (focus.code ? '&focus=' + encodeURIComponent(focus.code) : '')
+      : undefined;
   useLayoutEffect(() => {
     active.current = true;
     return () => {
@@ -163,6 +171,13 @@ function QuestionPanelContent({
           <GeometryFigure key={f.id} figure={f} />
         ))}
       </details>
+      {examHref && (
+        <p>
+          <Link className="text-link" href={examHref}>
+            查看此知识范围的真题
+          </Link>
+        </p>
+      )}
       {questionId && requestedIndex < 0 && (
         <p className="notice amber" role="status">
           原题当前不在此节点的可练习题目中，可查看下方其他关联题。

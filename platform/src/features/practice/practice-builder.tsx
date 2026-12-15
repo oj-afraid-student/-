@@ -201,11 +201,13 @@ export function PracticeBuilder({
                                 ))}
                               </optgroup>
                             ))
-                          : state.data?.map((unit) => (
-                              <option key={unit.id} value={unit.id}>
-                                {unit.title}
-                              </option>
-                            ))}
+                          : state.data
+                              ?.filter((unit) => !physics || unit.questionIds.length > 0)
+                              .map((unit) => (
+                                <option key={unit.id} value={unit.id}>
+                                  {unit.title}
+                                </option>
+                              ))}
                       </select>
                     </label>
                     <label className="field">

@@ -54,6 +54,13 @@ const classroomNav = {
   icon: 'book',
   hint: '使用班级码加入',
 };
+const physicsQuestionBankNav = {
+  href: '/question-bank',
+  text: '物理题库',
+  theme: 'practice',
+  icon: 'book',
+  hint: '按专题查看原题',
+};
 const teacherNav = {
   href: '/teacher',
   text: '班级工作台',
@@ -115,7 +122,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     : learningPath.startsWith('/practice')
       ? '/practice/new'
       : learningPath;
-  const items = teacher ? [teacherNav] : [...navigation, classroomNav];
+  const items = teacher
+    ? [teacherNav]
+    : [...navigation, ...(physics ? [physicsQuestionBankNav] : []), classroomNav];
   const current =
     items.find((item) => currentPath === item.href || currentPath.startsWith(item.href + '/')) ??
     (teacher ? teacherNav : navigation[1]);

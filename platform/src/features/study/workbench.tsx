@@ -11,7 +11,7 @@ import type { StudyProblem, StudyGuidance } from '@/shared/study-contract';
 import { useSession } from '@/features/auth/session';
 import {
   STUDY_RETURN_PARAM,
-  mathTopicsForTags,
+  topicsForTags,
   studyReturnHref,
   uploadedTopicHref,
 } from '@/shared/api/knowledge-tags';
@@ -104,7 +104,7 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
   function locateKnowledge(knowledge: StudyKnowledgeSelection) {
     const returnId = rememberStudy(knowledge);
     if (!returnId) return;
-    const [topic] = mathTopicsForTags(knowledge.result.tags, knowledge.selected);
+    const [topic] = topicsForTags(knowledge.result.tags, knowledge.selected, subject);
     router.push(uploadedTopicHref(knowledge.selected, returnId, subject, topic?.id));
   }
   async function choose(file: File) {

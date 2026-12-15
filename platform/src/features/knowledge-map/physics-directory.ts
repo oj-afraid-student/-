@@ -1,4 +1,5 @@
 import type { KnowledgeDetail } from '@/shared/contracts';
+import { findPhysicsTopic, MOMENTUM_TOPIC, type PhysicsTopic } from '@/shared/physics-topics';
 import type { GraphNode, GraphStructure } from './graph-model';
 
 type DirectoryUnit = Pick<
@@ -6,12 +7,20 @@ type DirectoryUnit = Pick<
   'id' | 'title' | 'summary' | 'order' | 'extension' | 'knowledgeIds' | 'sections' | 'figures'
 >;
 
-export function buildPhysicsDirectory(units: readonly DirectoryUnit[]): GraphStructure {
+export function buildPhysicsDirectory(
+  units: readonly DirectoryUnit[],
+  topic?: PhysicsTopic,
+): GraphStructure {
+  const momentum = findPhysicsTopic(MOMENTUM_TOPIC)!;
+  const selected =
+    topic ?? (units.every((unit) => momentum.unitIds.includes(unit.id)) ? momentum : undefined);
+  const selectedUnits = topic ? units.filter((unit) => topic.unitIds.includes(unit.id)) : units;
   return buildCatalogDirectory(
-    units,
-    '动量及其守恒定律',
+    selectedUnits,
+    selected?.title ?? '高中物理',
     '/physics/learn/',
-    '从动量、冲量与守恒条件出发，探索碰撞、反冲和综合模型。',
+    selected?.summary ??
+      (topic ? selectedUnits.map((unit) => unit.title).join('、') + '。' : undefined),
   );
 }
 

@@ -23,13 +23,21 @@ import {
   SOLID_GEOMETRY,
   type MathTopic,
 } from '@/shared/math-topics';
+import {
+  MOMENTUM_TOPIC,
+  physicsTopicForCode,
+  physicsTopicHref,
+  type PhysicsTopic,
+} from '@/shared/physics-topics';
 
 export function LearningList({
   subject = 'MATH',
   mathTopic,
+  physicsTopic,
 }: {
   subject?: Subject;
   mathTopic?: MathTopic;
+  physicsTopic?: PhysicsTopic;
 }) {
   const { api, user } = useSession();
   const physics = subject === 'PHYSICS';
@@ -40,31 +48,43 @@ export function LearningList({
   const state = useResource(loader);
   if (state.loading) return <LoadingState />;
   if (state.error) return <ErrorState message={state.error} retry={state.retry} />;
+  const topic = physicsTopic ?? mathTopic;
   const units = (state.data ?? [])
-    .filter((unit) => !mathTopic || mathTopic.unitIds.includes(unit.id))
+    .filter((unit) => !topic || topic.unitIds.includes(unit.id))
     .sort((a, b) => a.order - b.order);
   const geometry = mathTopic?.id === SOLID_GEOMETRY;
+  const momentum = physics && (!physicsTopic || physicsTopic.id === MOMENTUM_TOPIC);
   return (
     <>
       <PageHead
         eyebrow="LEARNING / 知识学习"
-        title={mathTopic?.title ?? `你好，${user?.username ?? '同学'}`}
+        title={topic?.title ?? `你好，${user?.username ?? '同学'}`}
         description={
-          physics
+          momentum
             ? '从动量和冲量出发，学习动量定理与动量守恒定律。'
             : geometry
               ? '从空间关系出发，把条件、图形与推理连在一起。'
               : '按单元学习，练习对应知识点。'
         }
         actions={
-          mathTopic && (
-            <Link className="btn" href="/learn">
-              选择专题
-            </Link>
+          topic && (
+            <>
+              <Link className="btn" href={subjectPath(subject, '/learn')}>
+                选择专题
+              </Link>
+              {physicsTopic && !momentum && (
+                <Link
+                  className="btn"
+                  href={physicsTopicHref('/physics/question-bank', physicsTopic.id)}
+                >
+                  查看专题真题
+                </Link>
+              )}
+            </>
           )
         }
       />
-      {(physics || geometry) && (
+      {(momentum || geometry) && (
         <section className="learning-hero">
           <div>
             <span className="tag hero-tag">{physics ? '高中物理' : '高中数学 · 立体几何'}</span>
@@ -164,7 +184,7 @@ function UnitCard({ unit, subject }: { unit: KnowledgeSummary; subject: Subject 
       <p>{unit.summary}</p>
       <div className="unit-card-meta">
         <span>{unit.knowledgeIds.length} 个知识点</span>
-        <span>{unit.questionIds.length} 道关联练习</span>
+        {!!unit.questionIds.length && <span>{unit.questionIds.length} 道关联练习</span>}
       </div>
       <Link
         className="unit-link"
@@ -208,6 +228,13 @@ export function KnowledgeView({ id, subject = 'MATH' }: { id: string; subject?: 
   const unit = state.data;
   if (!unit) return null;
   const mathTopic = subject === 'MATH' ? mathTopicForUnits([unit.id]) : undefined;
+  const physicsTopic = subject === 'PHYSICS' ? physicsTopicForCode(unit.id) : undefined;
+  const examHref =
+    physicsTopic && physicsTopic.id !== MOMENTUM_TOPIC
+      ? physicsTopicHref('/physics/question-bank', physicsTopic.id) +
+        '&focus=' +
+        encodeURIComponent(unit.id)
+      : undefined;
   return (
     <>
       <PageHead
@@ -218,7 +245,11 @@ export function KnowledgeView({ id, subject = 'MATH' }: { id: string; subject?: 
           <Link
             className="btn"
             href={
-              mathTopic ? mathTopicHref('/learn', mathTopic.id) : subjectPath(subject, '/learn')
+              physicsTopic
+                ? physicsTopicHref('/physics/learn', physicsTopic.id)
+                : mathTopic
+                  ? mathTopicHref('/learn', mathTopic.id)
+                  : subjectPath(subject, '/learn')
             }
           >
             返回目录
@@ -230,7 +261,8 @@ export function KnowledgeView({ id, subject = 'MATH' }: { id: string; subject?: 
           <div className="row wrap">
             <span className="tag green">{unit.extension ? '拓展单元' : '核心单元'}</span>
             <span className="muted small">
-              {unit.sections.length} 个知识点 · {unit.questionIds.length} 道关联练习
+              {unit.sections.length} 个知识点
+              {!!unit.questionIds.length && ` · ${unit.questionIds.length} 道关联练习`}
             </span>
           </div>
           {unit.figures.map((figure) => (
@@ -272,26 +304,36 @@ export function KnowledgeView({ id, subject = 'MATH' }: { id: string; subject?: 
               ))}
             </nav>
           </div>
-          <div className="panel soft">
-            <Icon name="pen" />
-            <h2>用练习检验理解</h2>
-            <p>完成本单元关联的 {unit.questionIds.length} 道题，记录你的独立思考过程。</p>
-            {error && (
-              <p className="notice error" role="alert">
-                {error}
-              </p>
-            )}
-            <button className="btn primary wide" onClick={() => void practice()} disabled={busy}>
-              {busy ? '正在创建练习…' : '开始单元练习'}
-              <Icon name="arrow" />
-            </button>
-            <Link
-              className="text-link"
-              href={subjectPath(subject, `/practice/new?unit=${encodeURIComponent(unit.id)}`)}
-            >
-              自行选择题型与难度
-            </Link>
-          </div>
+          {examHref && (
+            <div className="panel soft">
+              <h2>关联真题</h2>
+              <Link className="text-link" href={examHref}>
+                按本单元查找真题
+              </Link>
+            </div>
+          )}
+          {!!unit.questionIds.length && (
+            <div className="panel soft">
+              <Icon name="pen" />
+              <h2>用练习检验理解</h2>
+              <p>完成本单元关联的 {unit.questionIds.length} 道题，记录你的独立思考过程。</p>
+              {error && (
+                <p className="notice error" role="alert">
+                  {error}
+                </p>
+              )}
+              <button className="btn primary wide" onClick={() => void practice()} disabled={busy}>
+                {busy ? '正在创建练习…' : '开始单元练习'}
+                <Icon name="arrow" />
+              </button>
+              <Link
+                className="text-link"
+                href={subjectPath(subject, `/practice/new?unit=${encodeURIComponent(unit.id)}`)}
+              >
+                自行选择题型与难度
+              </Link>
+            </div>
+          )}
         </aside>
       </div>
     </>

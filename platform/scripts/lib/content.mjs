@@ -41,10 +41,11 @@ export function readContentRelease({ includePhysics = false, includeMathTopics =
   }
   if (includePhysics) {
     const physics = JSON.parse(readReviewedFile('fixtures/server/physics-release.json'));
+    const topics = JSON.parse(readReviewedFile('fixtures/server/physics-topic-units.json'));
     for (const asset of Object.keys(release.files)) {
       if (/^public\/physics-content\/image\d+\.png$/.test(asset)) readReviewedFile(asset);
     }
-    units.push(...physics.units);
+    units.push(...physics.units, ...topics);
     bank.push(...physics.bank);
   }
   if (includeMathTopics) {

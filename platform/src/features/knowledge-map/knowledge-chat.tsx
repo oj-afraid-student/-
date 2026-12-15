@@ -19,13 +19,15 @@ export function KnowledgeChat({
   question,
   subject,
   mathTopic,
+  physicsTopic,
 }: {
   focus: GraphNode;
   question?: GraphQuestion;
   subject: Subject;
   mathTopic?: string;
+  physicsTopic?: string;
 }) {
-  const [scope, setScope] = useState<GraphChatTarget['kind']>('node');
+  const [scope, setScope] = useState<'node' | 'question'>('node');
   const selectedQuestion = scope === 'question' ? question : undefined;
   const target: GraphChatTarget = selectedQuestion
     ? { kind: 'question', id: selectedQuestion.id, version: selectedQuestion.version }
@@ -63,9 +65,35 @@ export function KnowledgeChat({
         target={target}
         subject={subject}
         mathTopic={mathTopic}
+        physicsTopic={physicsTopic}
         title={
           selectedQuestion ? `${selectedQuestion.id} · ${selectedQuestion.title}` : focus.label
         }
+      />
+    </section>
+  );
+}
+
+export function ExamChat({
+  id,
+  title,
+  physicsTopic,
+}: {
+  id: string;
+  title: string;
+  physicsTopic: string;
+}) {
+  return (
+    <section className="km-chat" aria-label="AI 学习助手">
+      <header>
+        <h2>AI 学习助手</h2>
+      </header>
+      <ChatConversation
+        key={id}
+        target={{ kind: 'exam', id }}
+        title={title}
+        subject="PHYSICS"
+        physicsTopic={physicsTopic}
       />
     </section>
   );
@@ -76,11 +104,13 @@ function ChatConversation({
   title,
   subject,
   mathTopic,
+  physicsTopic,
 }: {
   target: GraphChatTarget;
   title: string;
   subject: Subject;
   mathTopic?: string;
+  physicsTopic?: string;
 }) {
   const { expire } = useSession();
   const [draft, setDraft] = useState('');
@@ -110,6 +140,7 @@ function ChatConversation({
         body: {
           subject,
           mathTopic,
+          physicsTopic,
           target,
           question,
           history: turns.slice(-GRAPH_CHAT_HISTORY_LIMIT),

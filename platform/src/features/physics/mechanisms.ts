@@ -149,7 +149,7 @@ export function makeMechanismScene(p: Mechanism): PhysicsSceneSpec {
         conservationNotes: [
           `底端碰前速度 ${round(bottom)} m/s，压力 ${round(p.massA * (p.gravity + bottom ** 2 / p.radius))} N，粘连后速度 ${round(shared)} m/s。`,
           `共速条件给出 μ = ${round(Math.abs(accel) / p.gravity)}，带上摩擦生热 ${round(heat)} J。`,
-          '飞出后仅展示平抛初段，题目没有给出落地高度。',
+          '飞出后仅显示平抛初段，题目没有给出落地高度。',
         ],
       });
     }

@@ -30,7 +30,7 @@ function verticalImpact(p: Extract<ImpactModel, { kind: 'vertical_impact' }>, bu
   ];
   if (dt)
     notes.push(
-      `接触 ${show(dt)} s，平均支持力 ${show(p.mass * p.gravity + impulse / dt)} N。只展示接触前后状态，接触期间的力没有给定。`,
+      `接触 ${show(dt)} s，平均支持力 ${show(p.mass * p.gravity + impulse / dt)} N。只显示接触前后状态，接触期间的力没有给定。`,
     );
   if (v)
     notes.push(

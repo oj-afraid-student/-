@@ -1,5 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { useSession } from '@/features/auth/session';
+import { studyLabInput } from '@/features/study/study-return';
 import Link from 'next/link';
 import { z } from 'zod';
 import { photoSchema, problemSchema } from '@/shared/study-contract';
@@ -15,10 +17,12 @@ const transferSchema = z.object({
   returnId: z.uuid().optional(),
 });
 export function GeometryLabEntry({ task, example }: { task?: string; example?: string }) {
+  const { user } = useSession();
+  const input = task ? studyLabInput(user?.id, task, 'MATH') : undefined;
   const [value, setValue] = useState<z.infer<typeof transferSchema> | null>(null),
     [error, setError] = useState('');
   useEffect(() => {
-    if (!task) return;
+    if (!task || studyLabInput(user?.id, task, 'MATH')) return;
     const timer = setTimeout(() => {
       try {
         const p = transferSchema.parse(
@@ -34,7 +38,16 @@ export function GeometryLabEntry({ task, example }: { task?: string; example?: s
       }
     }, 0);
     return () => clearTimeout(timer);
-  }, [task]);
+  }, [task, user?.id]);
+  if (input)
+    return (
+      <LabStudio
+        initialProblem={input.problem}
+        initialPhoto={input.photo}
+        studyContext={input.studyContext}
+      />
+    );
+
   if (!task) return <LabStudio example={example} />;
   if (error)
     return (

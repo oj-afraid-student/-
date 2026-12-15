@@ -1,6 +1,7 @@
 'use client';
 
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { SimulationTask } from '../study/simulation-task';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -49,7 +50,7 @@ const emptyProblem: StudyProblem = {
   uncertainties: [],
 };
 
-interface PhysicsSceneApiResponse {
+export interface PhysicsSceneApiResponse {
   spec: PhysicsSceneSpec;
   source: 'ai' | 'template';
   verification: string;
@@ -81,7 +82,13 @@ export function PhysicsLabStudio({
 }: {
   initialProblem?: StudyProblem;
   initialPhoto?: string;
-  studyContext?: { question: number; progress: string; hint: string; returnId?: string };
+  studyContext?: {
+    question: number;
+    progress: string;
+    hint: string;
+    returnId?: string;
+    simulation?: SimulationTask;
+  };
   example?: string;
 }) {
   const preset = useMemo(
@@ -89,6 +96,9 @@ export function PhysicsLabStudio({
     [initialProblem, example],
   );
 
+  const [localTask] = useState(() => new SimulationTask());
+  const task = studyContext?.simulation ?? localTask;
+  useEffect(() => () => localTask.cancel(), [localTask]);
   const [problem, setProblem] = useState<StudyProblem>(
     initialProblem ?? preset?.problem ?? emptyProblem,
   );
@@ -206,7 +216,11 @@ export function PhysicsLabStudio({
     }
   }
 
-  async function generateFromProblem(targetProblem: StudyProblem, targetPhoto?: string) {
+  async function generateFromProblem(
+    targetProblem: StudyProblem,
+    targetPhoto?: string,
+    resume = false,
+  ) {
     simAbort.current?.abort();
     setBusy(true);
     setSceneReady(false);
@@ -214,14 +228,30 @@ export function PhysicsLabStudio({
     setError('');
     setStatus('AI 正在按题图建立物体、受力和运动阶段…');
     try {
-      const res = await request<PhysicsSceneApiResponse>('/api/v1', '/ai/physics-scene', {
-        method: 'POST',
-        body: {
-          problem: targetProblem,
-          ...(targetPhoto ? { photo: targetPhoto } : {}),
-        },
-        timeoutMs: AI_REQUEST_TIMEOUT_MS * 3,
-      });
+      const job =
+        resume && task.current
+          ? task.current
+          : task.start({ problem: targetProblem, photo: targetPhoto }, async (signal) => ({
+              subject: 'PHYSICS',
+              scene: await request<PhysicsSceneApiResponse>('/api/v1', '/ai/physics-scene', {
+                method: 'POST',
+                body: {
+                  problem: targetProblem,
+                  ...(targetPhoto ? { photo: targetPhoto } : {}),
+                },
+                signal,
+                timeoutMs: AI_REQUEST_TIMEOUT_MS * 3,
+              }),
+            }));
+      if (resume) {
+        targetProblem = job.input.problem;
+        targetPhoto = job.input.photo;
+        setProblem(targetProblem);
+        setPhoto(targetPhoto ?? '');
+      }
+      const output = await job.promise;
+      if (job.controller.signal.aborted || output.subject !== 'PHYSICS') return;
+      const res = output.scene;
       if (targetPhoto && !targetProblem.text.trim())
         setProblem({ ...targetProblem, text: res.recognizedText, title: res.spec.title });
       setExampleId('');
@@ -252,7 +282,7 @@ export function PhysicsLabStudio({
     const timer = window.setTimeout(() => {
       didInit.current = true;
       if (initialProblem) {
-        void generateFromProblem(initialProblem, initialPhoto);
+        void generateFromProblem(initialProblem, initialPhoto, true);
       } else if (preset) {
         void syncSimulation(preset.spec);
       }
@@ -344,7 +374,7 @@ export function PhysicsLabStudio({
       <header className="physics-topbar">
         <div className="physics-topbar-group">
           <Link className="btn small" href={returnHref}>
-            ← 拍照学题
+            {busy && studyContext?.simulation ? '← 返回原题，后台继续' : '← 拍照学题'}
           </Link>
           <strong className="physics-brand-title">物理仿真实验室</strong>
           <span

@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { MathText, PageHead } from '@/shared/ui/common';
 import { request, errorMessage } from '@/shared/api/client';
 import { AI_REQUEST_TIMEOUT_MS, HINT_REQUEST_TIMEOUT_MS } from '@/shared/api/timeouts';
@@ -17,7 +17,7 @@ import {
 } from '@/shared/api/knowledge-tags';
 import { StudyKnowledgeLinks } from './study-knowledge-links';
 import {
-  readStudyReturn,
+  studySession,
   saveStudyReturn,
   STUDY_KNOWLEDGE_ANCHOR,
   type StudyKnowledgeSelection,
@@ -28,14 +28,16 @@ import { isSpatialStudyProblem } from '@/features/geometry/spatial-study';
 import { PhysicsVisualizeButton } from '@/features/physics/physics-visualize-button';
 import { DiagramRedraw } from '@/shared/ui/diagram-redraw';
 import type { CandidateDiagram } from '@/shared/candidate-diagram';
+const idle = () => 'idle' as const;
+const noSubscription = () => () => {};
 export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
   const physics = subject === 'PHYSICS';
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user } = useSession();
-  const [restored] = useState(() =>
-    readStudyReturn(user?.id, searchParams.get(STUDY_RETURN_PARAM), subject),
-  );
+  const returnId = searchParams.get(STUDY_RETURN_PARAM);
+  const session = studySession(user?.id, returnId, subject);
+  const [restored] = useState(() => session?.draft);
   const [text, setText] = useState(restored?.text ?? ''),
     [photo, setPhoto] = useState(restored?.photo ?? ''),
     [photoName, setPhotoName] = useState(restored?.photoName ?? ''),
@@ -49,6 +51,13 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
     [guidance, setGuidance] = useState<StudyGuidance | null>(restored?.guidance ?? null),
     [busy, setBusy] = useState(false),
     [error, setError] = useState('');
+  const task = confirmed && session?.draft.problem === problem ? session?.simulation : undefined;
+  const phase = useSyncExternalStore(
+    task?.subscribe ?? noSubscription,
+    task?.snapshot ?? idle,
+    idle,
+  );
+  const resume = phase !== 'idle';
   const pending = useRef<AbortController | null>(null);
   const [redrawn, setRedrawn] = useState<{ diagram: CandidateDiagram; photo: string } | null>(
     restored?.redrawn ?? null,
@@ -83,7 +92,8 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
         followup,
         guidance,
         redrawn,
-        knowledge,
+        knowledge:
+          knowledge ?? (session?.draft.problem === problem ? session.draft.knowledge : undefined),
         anchorTop: anchor?.getBoundingClientRect().top,
       },
       subject,
@@ -178,6 +188,38 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
         title={physics ? '物理拍照学题' : '拍照学题'}
         description="上传自己的题目，核对条件，再从一个分问开始思考。"
       />
+      {resume && (
+        <aside
+          className="panel study-simulation"
+          data-phase={phase}
+          role="status"
+          aria-live="polite"
+        >
+          <strong>
+            {physics ? '物理仿真' : '几何模型'}
+            {phase === 'ready'
+              ? '已完成'
+              : phase === 'failed'
+                ? '生成失败，原题和作答已保留'
+                : '正在后台生成，可以继续作答'}
+          </strong>
+          <button
+            className="btn primary"
+            type="button"
+            disabled={busy}
+            onClick={() => {
+              const id = rememberStudy();
+              if (id) router.push((physics ? '/physics/geometry' : '/geometry') + '?task=' + id);
+            }}
+          >
+            {phase === 'ready'
+              ? '查看仿真结果'
+              : phase === 'failed'
+                ? '查看原因并重试'
+                : '回到本次仿真'}
+          </button>
+        </aside>
+      )}
       <div className="study-grid">
         <section className="panel study-stack">
           <h2>1 · 导入题目</h2>
@@ -442,7 +484,7 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
                 给我一个下一步提示
               </button>
               {!confirmed && <p>先在左侧核对并确认题目。</p>}
-              {!guidance && (physics || isSpatialStudyProblem(problem)) && (
+              {!resume && !guidance && (physics || isSpatialStudyProblem(problem)) && (
                 <div>
                   <button className="btn" type="button" disabled>
                     {physics ? 'AI 仿真可视化 · 前往物理实验室' : 'AI 可视化 · 前往几何实验室'}
@@ -458,15 +500,8 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
                 <div className="study-guidance" aria-live="polite">
                   <h3>下一步</h3>
                   <MathText>{guidance.hint}</MathText>
-                  {physics ? (
-                    <PhysicsVisualizeButton
-                      photo={photo || undefined}
-                      problem={problem}
-                      hint={guidance.hint}
-                      question={selected}
-                      progress={answers[selected] || ''}
-                      rememberStudy={rememberStudy}
-                    />
+                  {resume ? null : physics ? (
+                    <PhysicsVisualizeButton rememberStudy={rememberStudy} />
                   ) : isSpatialStudyProblem(problem) ? (
                     <VisualizeButton
                       photo={photo || undefined}

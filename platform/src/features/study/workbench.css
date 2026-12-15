@@ -111,3 +111,29 @@
   max-width: 100%;
   white-space: normal;
 }
+
+.study-simulation {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(110deg, #eef2ff, #fff);
+  border-left: 4px solid #6253cf;
+  color: #382e90;
+}
+.study-simulation[data-phase='ready'] {
+  background: linear-gradient(110deg, #def9ed, #fff);
+  color: #12634d;
+  border-color: #119671;
+}
+.study-simulation[data-phase='failed'] {
+  background: #fff5ea;
+  color: #8d390f;
+  border-color: #cd5f1b;
+}

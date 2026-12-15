@@ -10,6 +10,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { clearStudyReturns } from '@/features/study/study-return';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import type { CurrentUser } from '@/shared/contracts';
@@ -46,6 +47,9 @@ export function SessionProvider({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [warning, setWarning] = useState('');
+  useEffect(() => {
+    if (!user) clearStudyReturns();
+  }, [user]);
   const epoch = useRef(0);
   const checking = useRef(false);
   const updateUser = useCallback((current: CurrentUser | null) => {

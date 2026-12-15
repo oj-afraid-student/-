@@ -11,6 +11,7 @@ import type {
   SubmissionDetail,
 } from '@/shared/contracts';
 import { subjectPath } from '@/shared/subjects';
+import { mathTopicForUnits, mathTopicHref, SOLID_GEOMETRY } from '@/shared/math-topics';
 import { useSession } from '@/features/auth/session';
 import { ApiClientError, errorMessage } from '@/shared/api/client';
 import { useResource } from '@/shared/api/use-resource';
@@ -204,7 +205,14 @@ function ResultContent({ result, subject }: { result: SubmissionDetail; subject:
               {item.question.subject !== 'PHYSICS' && (
                 <Link
                   className="text-link"
-                  href={'/knowledge-map?question=' + encodeURIComponent(item.question.id)}
+                  href={
+                    mathTopicHref(
+                      '/knowledge-map',
+                      mathTopicForUnits(item.question.unitIds)?.id ?? SOLID_GEOMETRY,
+                    ) +
+                    '&question=' +
+                    encodeURIComponent(item.question.id)
+                  }
                   prefetch={false}
                 >
                   在知识图谱中查看关联知识点

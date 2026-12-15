@@ -18,12 +18,16 @@ export function KnowledgeChat({
   focus,
   question,
   subject,
+  mathTopic,
+  physicsTopic,
 }: {
   focus: GraphNode;
   question?: GraphQuestion;
   subject: Subject;
+  mathTopic?: string;
+  physicsTopic?: string;
 }) {
-  const [scope, setScope] = useState<GraphChatTarget['kind']>('node');
+  const [scope, setScope] = useState<'node' | 'question'>('node');
   const selectedQuestion = scope === 'question' ? question : undefined;
   const target: GraphChatTarget = selectedQuestion
     ? { kind: 'question', id: selectedQuestion.id, version: selectedQuestion.version }
@@ -60,9 +64,36 @@ export function KnowledgeChat({
         key={contextKey}
         target={target}
         subject={subject}
+        mathTopic={mathTopic}
+        physicsTopic={physicsTopic}
         title={
           selectedQuestion ? `${selectedQuestion.id} · ${selectedQuestion.title}` : focus.label
         }
+      />
+    </section>
+  );
+}
+
+export function ExamChat({
+  id,
+  title,
+  physicsTopic,
+}: {
+  id: string;
+  title: string;
+  physicsTopic: string;
+}) {
+  return (
+    <section className="km-chat" aria-label="AI 学习助手">
+      <header>
+        <h2>AI 学习助手</h2>
+      </header>
+      <ChatConversation
+        key={id}
+        target={{ kind: 'exam', id }}
+        title={title}
+        subject="PHYSICS"
+        physicsTopic={physicsTopic}
       />
     </section>
   );
@@ -72,10 +103,14 @@ function ChatConversation({
   target,
   title,
   subject,
+  mathTopic,
+  physicsTopic,
 }: {
   target: GraphChatTarget;
   title: string;
   subject: Subject;
+  mathTopic?: string;
+  physicsTopic?: string;
 }) {
   const { expire } = useSession();
   const [draft, setDraft] = useState('');
@@ -102,7 +137,14 @@ function ChatConversation({
     try {
       const { answer } = await request<GraphChatReply>('/api/v1', '/ai/knowledge-map', {
         method: 'POST',
-        body: { subject, target, question, history: turns.slice(-GRAPH_CHAT_HISTORY_LIMIT) },
+        body: {
+          subject,
+          mathTopic,
+          physicsTopic,
+          target,
+          question,
+          history: turns.slice(-GRAPH_CHAT_HISTORY_LIMIT),
+        },
         signal: controller.signal,
         timeoutMs: AI_REQUEST_TIMEOUT_MS,
       });

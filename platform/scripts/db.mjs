@@ -39,7 +39,7 @@ try {
   } else if (command === 'import-content') {
     const { units, questions } = await importContent(
       client,
-      readContentRelease({ includePhysics: true }),
+      readContentRelease({ includePhysics: true, includeMathTopics: true }),
     );
     console.log('正式内容导入完成：' + units + ' 个知识单元，' + questions + ' 道已发布题目。');
   } else {

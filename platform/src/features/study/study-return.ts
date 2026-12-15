@@ -1,5 +1,6 @@
 'use client';
 
+import { SimulationTask } from './simulation-task';
 import type { Subject } from '@/shared/contracts';
 import type { CandidateDiagram } from '@/shared/candidate-diagram';
 import type { StudyGuidance, StudyProblem } from '@/shared/study-contract';
@@ -26,28 +27,69 @@ interface StudyReturnDraft {
   anchorTop?: number;
 }
 
-// Keep one same-tab snapshot when leaving the study page, scoped to the signed-in user.
-let pendingReturn:
-  { id: string; userId: string; draft: StudyReturnDraft; subject: Subject } | undefined;
+// A new recognition creates a new problem object. Editing an answer keeps that identity.
+const drafts = new Map<
+  string,
+  { userId: string; draft: StudyReturnDraft; subject: Subject; simulation: SimulationTask }
+>();
+
+export function clearStudyReturns() {
+  for (const item of drafts.values()) item.simulation.cancel();
+  drafts.clear();
+}
 
 export function saveStudyReturn(
   userId: string,
   draft: StudyReturnDraft,
   subject: Subject = 'MATH',
 ) {
+  for (const [id, item] of drafts) {
+    if (
+      item.userId === userId &&
+      item.subject === subject &&
+      item.draft.problem === draft.problem
+    ) {
+      item.draft = draft;
+      drafts.delete(id);
+      drafts.set(id, item);
+      return id;
+    }
+  }
+  // Bound retained photos and scene data without evicting in-flight work.
+  for (const [id, item] of drafts) {
+    if (drafts.size < 6) break;
+    if (item.simulation.snapshot() !== 'running') drafts.delete(id);
+  }
   const id = crypto.randomUUID();
-  pendingReturn = { id, userId, draft, subject };
+  drafts.set(id, { userId, subject, draft, simulation: new SimulationTask() });
   return id;
 }
 
+export function studySession(userId: string | undefined, id: string | null, subject: Subject) {
+  const item = id ? drafts.get(id) : undefined;
+  return item && item.userId === userId && item.subject === subject ? item : undefined;
+}
 export function readStudyReturn(
   userId: string | undefined,
   id: string | null,
   subject: Subject = 'MATH',
 ) {
-  return pendingReturn?.id === id &&
-    pendingReturn.userId === userId &&
-    pendingReturn.subject === subject
-    ? pendingReturn.draft
-    : undefined;
+  return studySession(userId, id, subject)?.draft;
+}
+
+export function studyLabInput(userId: string | undefined, returnId: string, subject: Subject) {
+  const item = studySession(userId, returnId, subject);
+  if (!item) return;
+  const { problem, photo, selectedQuestion: question, answers, guidance } = item.draft;
+  return {
+    problem,
+    photo: photo || undefined,
+    studyContext: {
+      returnId,
+      question,
+      progress: answers[question] || '',
+      hint: guidance?.hint || '',
+      simulation: item.simulation,
+    },
+  };
 }

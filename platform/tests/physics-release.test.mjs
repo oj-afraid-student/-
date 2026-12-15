@@ -7,10 +7,13 @@ import { importContent, readContentRelease } from '../scripts/lib/content.mjs';
 
 const { buildPhysicsDirectory } =
   await import('../src/features/knowledge-map/physics-directory.ts');
+const { findPhysicsTopic, MOMENTUM_TOPIC, physicsTopics } =
+  await import('../src/shared/physics-topics.ts');
 const { questionsForNode, uploadTopicPaths, validateStructure, withPublishedQuestions } =
   await import('../src/features/knowledge-map/graph-model.ts');
 const { getKnowledgeUnit, listKnowledgeUnits, listKnowledgeDetails, listPublishedQuestions } =
   await import('../src/server/catalog/service.ts');
+const { getPhysicsExam } = await import('../src/server/catalog/physics-exams.ts');
 const { searchQuestions } = await import('../src/server/classroom/question-search.ts');
 const { createClassroom, getClassroomMemberProgress, joinClassroom } =
   await import('../src/server/classroom/service.ts');
@@ -43,20 +46,23 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
     );
   }
   const release = readContentRelease({ includePhysics: true });
-  assert.deepEqual(await importContent(db, release), { units: 25, questions: 115 });
-  assert.deepEqual(await importContent(db, release), { units: 25, questions: 115 });
+  assert.deepEqual(await importContent(db, release), { units: 76, questions: 115 });
+  assert.deepEqual(await importContent(db, release), { units: 76, questions: 115 });
   const {
     rows: [user],
   } = await db.query(
     "INSERT INTO app_user(username,password_hash) VALUES ('physics_test','test') RETURNING id,username",
   );
   const physicsUnits = await listKnowledgeUnits('PHYSICS');
-  assert.equal(physicsUnits.length, 10);
+  assert.equal(physicsUnits.length, 61);
   assert.equal(physicsUnits.filter(({ extension }) => extension).length, 3);
   assert.equal((await listKnowledgeUnits()).length, 15);
   assert.equal((await getKnowledgeUnit('PH-SG-02', 'PHYSICS')).title, '动量定理');
   await assert.rejects(getKnowledgeUnit('PH-SG-02'), { status: 404 });
-  const directory = validateStructure(buildPhysicsDirectory(await listKnowledgeDetails('PHYSICS')));
+  const details = await listKnowledgeDetails('PHYSICS');
+  const directory = validateStructure(
+    buildPhysicsDirectory(details, findPhysicsTopic(MOMENTUM_TOPIC)),
+  );
   const published = await listPublishedQuestions('PHYSICS');
   const graph = withPublishedQuestions(directory, published);
   assert.equal(graph.nodes.filter((node) => node.kind === 'unit').length, 10);
@@ -67,6 +73,40 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
   assert.equal(graph.nodes.find(({ id }) => id === 'point:PH-SG-04').label, '弹性碰撞');
   assert.deepEqual(questionsForNode(graph, 'point:PH-E2'), []);
   assert.ok(published.every(({ subject }) => subject === 'PHYSICS'));
+  const exams = JSON.parse(
+    await readFile(new URL('../fixtures/server/physics-exam-index.json', import.meta.url), 'utf8'),
+  );
+  const newTopics = physicsTopics.filter(({ id }) => id !== MOMENTUM_TOPIC);
+  assert.equal(newTopics.length, 12);
+  assert.equal(exams.length, 480);
+  assert.equal(new Set(exams.map(({ id }) => id)).size, 480);
+  assert.equal(new Set(exams.map(({ url }) => url)).size, 480);
+  for (const topic of newTopics) {
+    const dir = validateStructure(buildPhysicsDirectory(details, topic));
+    assert.equal(dir.nodes[0].label, topic.title);
+    assert.equal(dir.nodes.filter(({ kind }) => kind === 'unit').length, topic.unitIds.length);
+    const related = exams.filter(({ topicId }) => topicId === topic.id);
+    assert.equal(related.length, 40);
+    assert.deepEqual(
+      new Set(related.map(({ knowledgeId }) => knowledgeId)),
+      new Set(dir.nodes.filter(({ kind }) => kind === 'point').map(({ code }) => code)),
+    );
+    for (const { id, unitId, url } of related) {
+      assert.ok(topic.unitIds.includes(unitId));
+      const original = getPhysicsExam(id);
+      assert.equal(original?.topicId, topic.id);
+      assert.ok(original?.stem.trim());
+      assert.doesNotMatch(
+        original.stem,
+        /\\(?:xzanswer|tkanswer|jdanswer|memoanswer)\b|\banswer\s*=/,
+      );
+      assert.match(
+        url,
+        /^https:\/\/github\.com\/YLXDXX\/gaokao-physics-archive\/blob\/[a-f0-9]{40}\/.*#L\d+-L\d+$/,
+      );
+    }
+  }
+  assert.equal(getPhysicsExam('PHY-01'), undefined);
   assert.ok((await listPublishedQuestions()).every(({ subject }) => subject !== 'PHYSICS'));
   const paths = uploadTopicPaths(graph.nodes, ['PH-SG-04', 'PH-E1']);
   assert.deepEqual([...paths.leafIds], ['point:PH-SG-04', 'point:PH-E1']);

@@ -1,0 +1,1400 @@
+[
+  {
+    "id": "PH-KIN-01",
+    "subject": "PHYSICS",
+    "title": "运动的描述与图像",
+    "order": 1,
+    "extension": false,
+    "knowledgeIds": ["PH-KIN-01-01", "PH-KIN-01-02", "PH-KIN-01-03"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-KIN-01-01",
+        "title": "质点、参考系与位移",
+        "paragraphs": [
+          "当形状和尺寸对所求运动可以忽略时，可把物体看成质点。先选参考系，再用末位置减初位置求位移。折返过程中，位移大小可以小于路程。"
+        ]
+      },
+      {
+        "id": "PH-KIN-01-02",
+        "title": "平均速度、瞬时速度与加速度",
+        "paragraphs": [
+          "平均速度等于位移除以时间。瞬时速度描述某一时刻的运动快慢和方向，加速度 $a=\\Delta v/\\Delta t$ 描述速度变化。判断加速或减速要比较速度与加速度的方向。"
+        ]
+      },
+      {
+        "id": "PH-KIN-01-03",
+        "title": "位移和速度图像判读",
+        "paragraphs": [
+          "位置—时间图的斜率表示速度。速度—时间图的斜率表示加速度，图线与时间轴之间的有向面积表示位移。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "质点、参考系与位移、平均速度、瞬时速度与加速度、位移和速度图像判读。"
+  },
+  {
+    "id": "PH-KIN-02",
+    "subject": "PHYSICS",
+    "title": "匀变速直线运动",
+    "order": 2,
+    "extension": false,
+    "knowledgeIds": ["PH-KIN-02-01", "PH-KIN-02-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-KIN-02-01",
+        "title": "匀变速基本关系",
+        "paragraphs": [
+          "恒定加速度下可用 $v=v_0+at$、$\\Delta x=v_0t+at^2/2$ 和 $v^2-v_0^2=2a\\Delta x$。先规定正方向，再给速度、位移和加速度带符号。"
+        ]
+      },
+      {
+        "id": "PH-KIN-02-02",
+        "title": "自由落体与竖直上抛",
+        "paragraphs": [
+          "忽略空气阻力，落体和上抛都具有竖直向下的加速度 $g$。上抛到达最高点时速度为零，加速度仍向下。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "匀变速基本关系、自由落体与竖直上抛。"
+  },
+  {
+    "id": "PH-KIN-03",
+    "subject": "PHYSICS",
+    "title": "追及与相遇",
+    "order": 3,
+    "extension": false,
+    "knowledgeIds": ["PH-KIN-03-01", "PH-KIN-03-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-KIN-03-01",
+        "title": "同向追及与共同位置",
+        "paragraphs": [
+          "相遇条件是同一时刻坐标相同。把两物体的位置写成同一时间起点下的函数，解方程后用实际运动时段筛选根。"
+        ]
+      },
+      {
+        "id": "PH-KIN-03-02",
+        "title": "分段运动与安全间距",
+        "paragraphs": [
+          "制动、起步和匀速阶段要分别建立位移式，并在分界处接续位置与速度。最小间距既可能出现在两车速度相等时，也可能出现在分段的端点。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "同向追及与共同位置、分段运动与安全间距。"
+  },
+  {
+    "id": "PH-KIN-04",
+    "subject": "PHYSICS",
+    "title": "运动测量与数据处理",
+    "order": 4,
+    "extension": false,
+    "knowledgeIds": ["PH-KIN-04-01", "PH-KIN-04-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-KIN-04-01",
+        "title": "测速装置和瞬时速度",
+        "paragraphs": [
+          "窄遮光片通过光电门时，用片宽除以遮光时间估算该位置的瞬时速度。打点计时器相邻计数点的时间由实际打点周期和采点方式确定。"
+        ]
+      },
+      {
+        "id": "PH-KIN-04-02",
+        "title": "逐差法和运动数据图像",
+        "paragraphs": [
+          "等时间间隔 $T$ 内，匀变速运动相邻两段位移差为 $aT^2$。逐差法或拟合速度—时间图可利用多组数据估算加速度。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "测速装置和瞬时速度、逐差法和运动数据图像。"
+  },
+  {
+    "id": "PH-DYN-01",
+    "subject": "PHYSICS",
+    "title": "常见力与受力分析",
+    "order": 1,
+    "extension": false,
+    "knowledgeIds": ["PH-DYN-01-01", "PH-DYN-01-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-DYN-01-01",
+        "title": "弹力与摩擦力",
+        "paragraphs": [
+          "弹力来自接触处的形变。在仍相对静止时，静摩擦力按平衡或运动条件求出且受最大值限制。滑动摩擦力方向与相对滑动方向相反。"
+        ]
+      },
+      {
+        "id": "PH-DYN-01-02",
+        "title": "施力物体与相互作用",
+        "paragraphs": [
+          "受力分析先定研究对象，再给每个力找施力物体。作用力和反作用力作用在不同物体上，因此不能在同一张受力图上抵消。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "弹力与摩擦力、施力物体与相互作用。"
+  },
+  {
+    "id": "PH-DYN-02",
+    "subject": "PHYSICS",
+    "title": "力的合成与共点力平衡",
+    "order": 2,
+    "extension": false,
+    "knowledgeIds": ["PH-DYN-02-01", "PH-DYN-02-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-DYN-02-01",
+        "title": "力的合成、分解与等效实验",
+        "paragraphs": [
+          "合力是各分力的矢量和，可按平行四边形法则合成或沿选定方向分解。等效实验应让橡皮条结点到达同一个位置。"
+        ]
+      },
+      {
+        "id": "PH-DYN-02-02",
+        "title": "静态与动态平衡",
+        "paragraphs": [
+          "静止和匀速直线运动的物体都满足合力为零。某个力的方向缓慢改变时，可用闭合矢量三角形比较其他力的变化。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "力的合成、分解与等效实验、静态与动态平衡。"
+  },
+  {
+    "id": "PH-DYN-03",
+    "subject": "PHYSICS",
+    "title": "单体动力学",
+    "order": 3,
+    "extension": false,
+    "knowledgeIds": ["PH-DYN-03-01", "PH-DYN-03-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-DYN-03-01",
+        "title": "由合力求加速度或反推受力",
+        "paragraphs": [
+          "在惯性参考系中用 $\\sum\\vec F=m\\vec a$。先画受力图并给各轴规定正向，再沿选定坐标轴列式。"
+        ]
+      },
+      {
+        "id": "PH-DYN-03-02",
+        "title": "惯性、超重与失重",
+        "paragraphs": [
+          "质量是惯性大小的量度。支持力随竖直加速度改变，取向上为正可写成 $N-mg=ma$。超重和失重描述支持力的变化。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "由合力求加速度或反推受力、惯性、超重与失重。"
+  },
+  {
+    "id": "PH-DYN-04",
+    "subject": "PHYSICS",
+    "title": "连接体与接触约束",
+    "order": 4,
+    "extension": false,
+    "knowledgeIds": ["PH-DYN-04-01", "PH-DYN-04-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-DYN-04-01",
+        "title": "整体与隔离下的连接体",
+        "paragraphs": [
+          "连接体可先作为整体求共同加速度，再隔离一个物体求内力。绳必须保持绷紧，接触面必须维持接触，才能使用相应约束。"
+        ]
+      },
+      {
+        "id": "PH-DYN-04-02",
+        "title": "接触约束与传送带",
+        "paragraphs": [
+          "传送带上的摩擦方向由物块相对带面的滑动方向决定。达到共同速度时，重新判断物块是否能随带面运动。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "整体与隔离下的连接体、接触约束与传送带。"
+  },
+  {
+    "id": "PH-DYN-05",
+    "subject": "PHYSICS",
+    "title": "动力学实验",
+    "order": 5,
+    "extension": false,
+    "knowledgeIds": ["PH-DYN-05-01", "PH-DYN-05-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-DYN-05-01",
+        "title": "探究力、质量和加速度关系",
+        "paragraphs": [
+          "探究牛顿第二定律时分别控制质量或合力，通过 $a$ 与 $F$、$a$ 与 $1/m$ 的关系检验比例。在有阻力时要校准合力。"
+        ]
+      },
+      {
+        "id": "PH-DYN-05-02",
+        "title": "动力学实验的图像与误差",
+        "paragraphs": [
+          "拟合实验图像时，斜率有明确的物理意义。分析非零截距时，先检查阻力补偿和测量零点，再判断模型近似是否成立。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "探究力、质量和加速度关系、动力学实验的图像与误差。"
+  },
+  {
+    "id": "PH-CUR-01",
+    "subject": "PHYSICS",
+    "title": "运动的合成与分解",
+    "order": 1,
+    "extension": false,
+    "knowledgeIds": ["PH-CUR-01-01", "PH-CUR-01-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-CUR-01-01",
+        "title": "合速度与分速度",
+        "paragraphs": [
+          "速度的合成遵循矢量加法。船相对地面的速度等于船相对水的速度与水相对地面的速度之和。"
+        ]
+      },
+      {
+        "id": "PH-CUR-01-02",
+        "title": "分运动的独立性与方向",
+        "paragraphs": [
+          "选择便于分析的两个方向，分别研究各分运动，两个方向使用同一经过时间。合速度方向由对应时刻的两个速度分量决定。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "合速度与分速度、分运动的独立性与方向。"
+  },
+  {
+    "id": "PH-CUR-02",
+    "subject": "PHYSICS",
+    "title": "抛体运动",
+    "order": 2,
+    "extension": false,
+    "knowledgeIds": ["PH-CUR-02-01", "PH-CUR-02-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-CUR-02-01",
+        "title": "平抛的分运动与落点",
+        "paragraphs": [
+          "理想平抛中水平方向匀速，竖直方向为自由落体。先由高度差求落地时间，再用水平速度求落点。"
+        ]
+      },
+      {
+        "id": "PH-CUR-02-02",
+        "title": "斜抛及抛体实验",
+        "paragraphs": [
+          "斜抛时初速度按水平和竖直方向分解。上升到最高点时竖直分量为零，在无空气阻力的模型中水平分量仍保持不变。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "平抛的分运动与落点、斜抛及抛体实验。"
+  },
+  {
+    "id": "PH-CUR-03",
+    "subject": "PHYSICS",
+    "title": "圆周运动",
+    "order": 3,
+    "extension": false,
+    "knowledgeIds": ["PH-CUR-03-01", "PH-CUR-03-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-CUR-03-01",
+        "title": "圆周运动的物理量与向心条件",
+        "paragraphs": [
+          "匀速圆周运动满足 $v=\\omega r$、$a_{\\mathrm n}=v^2/r$。沿半径向心方向的合力分量提供向心加速度。"
+        ]
+      },
+      {
+        "id": "PH-CUR-03-02",
+        "title": "竖直圆周与运动临界",
+        "paragraphs": [
+          "分析竖直圆周的临界状态，先判断约束可否提供双向作用。轻绳在顶点恰好绷紧时张力为零，重力提供所需向心力。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "圆周运动的物理量与向心条件、竖直圆周与运动临界。"
+  },
+  {
+    "id": "PH-CUR-04",
+    "subject": "PHYSICS",
+    "title": "万有引力与天体轨道",
+    "order": 4,
+    "extension": false,
+    "knowledgeIds": ["PH-CUR-04-01", "PH-CUR-04-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-CUR-04-01",
+        "title": "开普勒定律与天体参数",
+        "paragraphs": [
+          "绕同一中心天体的轨道满足开普勒第三定律 $a^3/T^2$ 为常量，其中 $a$ 为半长轴。近圆轨道可用引力提供向心力求中心天体质量。"
+        ]
+      },
+      {
+        "id": "PH-CUR-04-02",
+        "title": "卫星轨道、周期与变轨",
+        "paragraphs": [
+          "圆轨道满足 $v=\\sqrt{GM/r}$ 与 $T^2=4\\pi^2r^3/(GM)$。一次变轨前后的瞬时速度应按实际加速方向分析，再比较最终圆轨道。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "开普勒定律与天体参数、卫星轨道、周期与变轨。"
+  },
+  {
+    "id": "PH-ENE-01",
+    "subject": "PHYSICS",
+    "title": "功与功率",
+    "order": 1,
+    "extension": false,
+    "knowledgeIds": ["PH-ENE-01-01", "PH-ENE-01-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-ENE-01-01",
+        "title": "力做功的正负与大小",
+        "paragraphs": [
+          "恒力做功为 $W=Fs\\cos\\theta$，夹角取力与位移之间的角。垂直于位移的力在该段做功为零。"
+        ]
+      },
+      {
+        "id": "PH-ENE-01-02",
+        "title": "瞬时功率和机车启动",
+        "paragraphs": [
+          "瞬时功率是力与速度的点积。同向恒定功率行驶时 $F=P/v$，牵引力可随速度增加而减小。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "力做功的正负与大小、瞬时功率和机车启动。"
+  },
+  {
+    "id": "PH-ENE-02",
+    "subject": "PHYSICS",
+    "title": "动能定理",
+    "order": 2,
+    "extension": false,
+    "knowledgeIds": ["PH-ENE-02-01", "PH-ENE-02-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-ENE-02-01",
+        "title": "单段过程的总功与动能变化",
+        "paragraphs": [
+          "在初末状态之间，作用于同一物体的各力所做总功等于动能的变化。重力、摩擦力和支持力是否做功要分别判断。"
+        ]
+      },
+      {
+        "id": "PH-ENE-02-02",
+        "title": "多阶段过程的功与动能",
+        "paragraphs": [
+          "多阶段问题可按作用力或运动条件改变的时刻分段求功，再相加求总功。若只关心初末动能，对整个过程列式通常更直接。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "单段过程的总功与动能变化、多阶段过程的功与动能。"
+  },
+  {
+    "id": "PH-ENE-03",
+    "subject": "PHYSICS",
+    "title": "机械能守恒及实验验证",
+    "order": 3,
+    "extension": false,
+    "knowledgeIds": ["PH-ENE-03-01", "PH-ENE-03-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-ENE-03-01",
+        "title": "系统机械能守恒条件",
+        "paragraphs": [
+          "对选定系统，只有重力或弹力等已计入势能的力做功时机械能守恒。先选清系统和势能零点，再写初末机械能。"
+        ]
+      },
+      {
+        "id": "PH-ENE-03-02",
+        "title": "验证机械能守恒与误差",
+        "paragraphs": [
+          "验证机械能守恒时比较同一物体的重力势能减少量与动能增加量。选取清晰数据点，并估计阻力和测速带来的影响。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "系统机械能守恒条件、验证机械能守恒与误差。"
+  },
+  {
+    "id": "PH-ENE-04",
+    "subject": "PHYSICS",
+    "title": "功能关系与能量转化",
+    "order": 4,
+    "extension": false,
+    "knowledgeIds": ["PH-ENE-04-01", "PH-ENE-04-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-ENE-04-01",
+        "title": "势能变化与功能关系",
+        "paragraphs": [
+          "重力做功等于重力势能的减少量，弹簧弹力做功等于弹性势能的减少量。势能取决于系统的状态，功取决于过程。"
+        ]
+      },
+      {
+        "id": "PH-ENE-04-02",
+        "title": "阻力做功与机械能损失",
+        "paragraphs": [
+          "对物体和接触面组成的系统，滑动摩擦产生的内能可用摩擦力大小乘相对滑动路程求出。对单个物体计算摩擦做功时使用该物体的位移。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "势能变化与功能关系、阻力做功与机械能损失。"
+  },
+  {
+    "id": "PH-EST-01",
+    "subject": "PHYSICS",
+    "title": "电荷相互作用与电场强度",
+    "order": 1,
+    "extension": false,
+    "knowledgeIds": ["PH-EST-01-01", "PH-EST-01-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-EST-01-01",
+        "title": "电荷相互作用与电场叠加",
+        "paragraphs": [
+          "真空中静止点电荷之间的作用遵循库仑定律。多个电荷在一点产生的场强要按方向做矢量叠加。"
+        ]
+      },
+      {
+        "id": "PH-EST-01-02",
+        "title": "场强方向与电场线",
+        "paragraphs": [
+          "电场强度的方向取正试探电荷所受电场力方向。电场线的切线表示场强方向，疏密表示同一幅图内场强的相对大小。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "电荷相互作用与电场叠加、场强方向与电场线。"
+  },
+  {
+    "id": "PH-EST-02",
+    "subject": "PHYSICS",
+    "title": "电势与电势能",
+    "order": 2,
+    "extension": false,
+    "knowledgeIds": ["PH-EST-02-01", "PH-EST-02-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-EST-02-01",
+        "title": "电势差、电场力做功与电势能",
+        "paragraphs": [
+          "从 $A$ 移到 $B$ 时，电场力做功 $W_{AB}=q(\\varphi_A-\\varphi_B)$，电势能变化为 $-W_{AB}$。负电荷的电荷量必须带负号。"
+        ]
+      },
+      {
+        "id": "PH-EST-02-02",
+        "title": "等势面与电势分布",
+        "paragraphs": [
+          "沿电场线方向电势降低。等势面与电场线垂直，电荷沿同一等势面移动时电场力做功为零。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "电势差、电场力做功与电势能、等势面与电势分布。"
+  },
+  {
+    "id": "PH-EST-03",
+    "subject": "PHYSICS",
+    "title": "电容器与电容",
+    "order": 3,
+    "extension": false,
+    "knowledgeIds": ["PH-EST-03-01", "PH-EST-03-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-EST-03-01",
+        "title": "平行板电容与状态变化",
+        "paragraphs": [
+          "平行板电容理想模型中 $C=\\varepsilon S/d$。改变极板间距后，先判断电池是否接通，再确定恒定的是电压还是电荷量。"
+        ]
+      },
+      {
+        "id": "PH-EST-03-02",
+        "title": "电容器充放电现象",
+        "paragraphs": [
+          "电容器的带电量满足 $Q=CU$。计算充放电时要弄清回路是否闭合，以及所比较的是某一时刻还是达到稳态以后。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "平行板电容与状态变化、电容器充放电现象。"
+  },
+  {
+    "id": "PH-EST-04",
+    "subject": "PHYSICS",
+    "title": "带电粒子在电场中的运动",
+    "order": 4,
+    "extension": false,
+    "knowledgeIds": ["PH-EST-04-01", "PH-EST-04-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-EST-04-01",
+        "title": "带电粒子的加速与平衡",
+        "paragraphs": [
+          "粒子在电场中加速时可用动能定理连接电势差与速度。分析平衡时，把电场力 $q\\vec E$ 与重力等真实作用力一起列入受力图。"
+        ]
+      },
+      {
+        "id": "PH-EST-04-02",
+        "title": "电场偏转与轨迹",
+        "paragraphs": [
+          "粒子垂直于匀强电场方向射入时，可沿初速度方向和电场力方向分别求位移；通过电场的时间由不受力方向的位移决定。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "带电粒子的加速与平衡、电场偏转与轨迹。"
+  },
+  {
+    "id": "PH-DCC-01",
+    "subject": "PHYSICS",
+    "title": "电阻与电路分析",
+    "order": 1,
+    "extension": false,
+    "knowledgeIds": ["PH-DCC-01-01", "PH-DCC-01-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-DCC-01-01",
+        "title": "电阻定律和伏安特性",
+        "paragraphs": [
+          "均匀导线的电阻由 $R=\\rho L/S$ 给出。伏安曲线若不经过原点或不为直线，应在指定工作点用 $U/I$ 比较电阻。"
+        ]
+      },
+      {
+        "id": "PH-DCC-01-02",
+        "title": "串并联及电路状态变化",
+        "paragraphs": [
+          "串联电路电流相等，并联电路各支路电压相等。开关状态改变后先重画电路，找到仍然连通的支路。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "电阻定律和伏安特性、串并联及电路状态变化。"
+  },
+  {
+    "id": "PH-DCC-02",
+    "subject": "PHYSICS",
+    "title": "闭合电路与电源",
+    "order": 2,
+    "extension": false,
+    "knowledgeIds": ["PH-DCC-02-01", "PH-DCC-02-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-DCC-02-01",
+        "title": "电动势、内阻与路端电压",
+        "paragraphs": [
+          "电源供电时可用 $U=E-Ir$。若外电路为纯电阻 $R$，则 $I=E/(R+r)$。断路和短路是两种不同的极限。"
+        ]
+      },
+      {
+        "id": "PH-DCC-02-02",
+        "title": "电源输出功率与效率",
+        "paragraphs": [
+          "纯电阻负载在 $R=r$ 时获得最大输出功率。此时电源内部与负载分得同样功率，效率为百分之五十。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "电动势、内阻与路端电压、电源输出功率与效率。"
+  },
+  {
+    "id": "PH-DCC-03",
+    "subject": "PHYSICS",
+    "title": "电功与电功率",
+    "order": 3,
+    "extension": false,
+    "knowledgeIds": ["PH-DCC-03-01", "PH-DCC-03-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-DCC-03-01",
+        "title": "电功率、焦耳热与用电",
+        "paragraphs": [
+          "功率 $P=UI$ 适用于直流用电器的输入功率。用 $P=I^2R$ 计算电阻发热，并注意电流与时间的实际取值。"
+        ]
+      },
+      {
+        "id": "PH-DCC-03-02",
+        "title": "非纯电阻电路的能量",
+        "paragraphs": [
+          "直流电机的输入功率为 $UI$。扣除线圈焦耳热 $I^2r$ 和题设给出的其他损耗后，可得机械输出功率。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "电功率、焦耳热与用电、非纯电阻电路的能量。"
+  },
+  {
+    "id": "PH-DCC-04",
+    "subject": "PHYSICS",
+    "title": "电学测量与实验电路",
+    "order": 4,
+    "extension": false,
+    "knowledgeIds": ["PH-DCC-04-01", "PH-DCC-04-02", "PH-DCC-04-03"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-DCC-04-01",
+        "title": "伏安法测阻及电阻率",
+        "paragraphs": [
+          "伏安法先根据待测电阻和电表内阻选择接法。求电阻率还需测量样品长和截面积，圆形截面积由直径计算。"
+        ]
+      },
+      {
+        "id": "PH-DCC-04-02",
+        "title": "电源参数测量及图像",
+        "paragraphs": [
+          "测电源电动势和内阻，可把多组端电压与电流绘成 $U$—$I$ 图。纵截距给出电动势，斜率绝对值给出内阻。"
+        ]
+      },
+      {
+        "id": "PH-DCC-04-03",
+        "title": "电表改装与多用电表",
+        "paragraphs": [
+          "小量程电流表并联分流电阻可增大量程，串联分压电阻可测电压。欧姆表换挡后要依照仪表要求重新调零。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "伏安法测阻及电阻率、电源参数测量及图像、电表改装与多用电表。"
+  },
+  {
+    "id": "PH-DCC-05",
+    "subject": "PHYSICS",
+    "title": "传感器与简单控制电路",
+    "order": 5,
+    "extension": false,
+    "knowledgeIds": ["PH-DCC-05-01", "PH-DCC-05-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-DCC-05-01",
+        "title": "敏感元件的伏安关系",
+        "paragraphs": [
+          "热敏、光敏等元件的电阻随环境变化。分析给定电路时，用箭头顺着环境量、电阻、电流和节点电压逐级判断。"
+        ]
+      },
+      {
+        "id": "PH-DCC-05-02",
+        "title": "自动控制与阈值判定",
+        "paragraphs": [
+          "控制电路在传感器输出达到阈值时改变状态。先找控制端的比较条件，再计算刚好动作时分压或支路电流。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "敏感元件的伏安关系、自动控制与阈值判定。"
+  },
+  {
+    "id": "PH-MAG-01",
+    "subject": "PHYSICS",
+    "title": "磁场与电流的磁效应",
+    "order": 1,
+    "extension": false,
+    "knowledgeIds": ["PH-MAG-01-01", "PH-MAG-01-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-MAG-01-01",
+        "title": "磁场方向、磁感线与磁感应强度",
+        "paragraphs": [
+          "磁感应强度是矢量。由小磁针北极所指方向判断磁场方向，不能把磁场线视为真实存在的轨道。"
+        ]
+      },
+      {
+        "id": "PH-MAG-01-02",
+        "title": "电流的磁场与方向判断",
+        "paragraphs": [
+          "通电直导线周围的磁场方向可用右手握拳判断。对螺线管，四指沿常规电流方向绕行，拇指给出管内磁场方向。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "磁场方向、磁感线与磁感应强度、电流的磁场与方向判断。"
+  },
+  {
+    "id": "PH-MAG-02",
+    "subject": "PHYSICS",
+    "title": "安培力与通电导体",
+    "order": 2,
+    "extension": false,
+    "knowledgeIds": ["PH-MAG-02-01", "PH-MAG-02-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-MAG-02-01",
+        "title": "安培力方向与大小",
+        "paragraphs": [
+          "均匀磁场中直导体所受安培力大小为 $BIL\\sin\\theta$。用左手定则时，电流方向取正电荷运动方向。"
+        ]
+      },
+      {
+        "id": "PH-MAG-02-02",
+        "title": "电流受力平衡与运动",
+        "paragraphs": [
+          "通电杆在轨道上运动或静止时，沿允许运动的方向列平衡方程或动力学方程，同时用垂直方向的约束确定支持力和摩擦力。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "安培力方向与大小、电流受力平衡与运动。"
+  },
+  {
+    "id": "PH-MAG-03",
+    "subject": "PHYSICS",
+    "title": "洛伦兹力与粒子轨迹",
+    "order": 3,
+    "extension": false,
+    "knowledgeIds": ["PH-MAG-03-01", "PH-MAG-03-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-MAG-03-01",
+        "title": "洛伦兹力和匀强磁场轨迹",
+        "paragraphs": [
+          "磁场对垂直入射的粒子提供向心力，轨迹半径为 $r=mv/(|q|B)$。洛伦兹力与速度垂直，所以磁场本身不改变粒子的速率。"
+        ]
+      },
+      {
+        "id": "PH-MAG-03-02",
+        "title": "磁场边界与粒子装置",
+        "paragraphs": [
+          "有界磁场中先用入射方向和受力方向定位圆心，再与边界联立求交点。停留时间由轨迹对应的圆心角和角速度决定。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "洛伦兹力和匀强磁场轨迹、磁场边界与粒子装置。"
+  },
+  {
+    "id": "PH-MAG-04",
+    "subject": "PHYSICS",
+    "title": "带电粒子在组合场与复合场中的运动",
+    "order": 4,
+    "extension": false,
+    "knowledgeIds": ["PH-MAG-04-01", "PH-MAG-04-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-MAG-04-01",
+        "title": "分区运动与衔接条件",
+        "paragraphs": [
+          "粒子跨越电场与磁场的分界时，在没有额外冲击的模型中速度连续。上一段末速度是下一段初速度。"
+        ]
+      },
+      {
+        "id": "PH-MAG-04-02",
+        "title": "共同作用与速度选择",
+        "paragraphs": [
+          "匀强电场和磁场中，电场力与洛伦兹力反向且大小相等时，入射粒子可以直行。垂直入射的理想速度选择条件为 $v=E/B$。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "分区运动与衔接条件、共同作用与速度选择。"
+  },
+  {
+    "id": "PH-IND-01",
+    "subject": "PHYSICS",
+    "title": "磁通量与感应方向",
+    "order": 1,
+    "extension": false,
+    "knowledgeIds": ["PH-IND-01-01", "PH-IND-01-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-IND-01-01",
+        "title": "磁通量变化与感应条件",
+        "paragraphs": [
+          "匀强磁场穿过平面线圈的磁通量为 $\\Phi=BS\\cos\\theta$，其中夹角是磁场与面法线之间的角。闭合线圈有变化磁通时产生感应电流。"
+        ]
+      },
+      {
+        "id": "PH-IND-01-02",
+        "title": "楞次定律与方向判断",
+        "paragraphs": [
+          "楞次定律判断感应电流方向时，先确定原磁通是增加还是减少，再选取能够阻碍该变化的感应磁场方向。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "磁通量变化与感应条件、楞次定律与方向判断。"
+  },
+  {
+    "id": "PH-IND-02",
+    "subject": "PHYSICS",
+    "title": "感应电动势与感应电路",
+    "order": 2,
+    "extension": false,
+    "knowledgeIds": ["PH-IND-02-01", "PH-IND-02-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-IND-02-01",
+        "title": "法拉第定律与动生电动势",
+        "paragraphs": [
+          "法拉第定律给出平均感应电动势大小 $n|\\Delta\\Phi/\\Delta t|$。导杆沿垂直于磁场和杆长的方向运动时，常用 $E=BLv$。"
+        ]
+      },
+      {
+        "id": "PH-IND-02-02",
+        "title": "感应电路、电量与图像",
+        "paragraphs": [
+          "先画实际闭合回路，再用总电阻计算感应电流。在总电阻恒定的单回路中，带符号的累计电量可由磁通变化求得。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "法拉第定律与动生电动势、感应电路、电量与图像。"
+  },
+  {
+    "id": "PH-IND-03",
+    "subject": "PHYSICS",
+    "title": "电磁感应中的动力学与能量",
+    "order": 3,
+    "extension": false,
+    "knowledgeIds": ["PH-IND-03-01", "PH-IND-03-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-IND-03-01",
+        "title": "感应电流、安培力与运动反馈",
+        "paragraphs": [
+          "切割磁感线的导杆所受安培力通常会改变速度，速度又反过来影响感应电流。列动力学方程可判断极限速度是否存在。"
+        ]
+      },
+      {
+        "id": "PH-IND-03-02",
+        "title": "电磁感应中的能量转化",
+        "paragraphs": [
+          "忽略耗散以外的能量损失时，可把变化的机械能和外力做功同电路发热联系起来。注意比较同一段运动和同一个系统。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "感应电流、安培力与运动反馈、电磁感应中的能量转化。"
+  },
+  {
+    "id": "PH-IND-04",
+    "subject": "PHYSICS",
+    "title": "交变电流与变压器",
+    "order": 4,
+    "extension": false,
+    "knowledgeIds": ["PH-IND-04-01", "PH-IND-04-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-IND-04-01",
+        "title": "交变电流的图像与有效值",
+        "paragraphs": [
+          "正弦交流的有效值是峰值的 $1/\\sqrt 2$，其定义来自相同时间内在同一电阻上产生相同热量。非正弦交流需按一个周期的热效应计算。"
+        ]
+      },
+      {
+        "id": "PH-IND-04-02",
+        "title": "变压器和远距离输电",
+        "paragraphs": [
+          "理想变压器的电压比等于匝数比，输入和输出功率相等。输送同样功率时升高线路电压可减小电流，从而减小电阻损耗。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "交变电流的图像与有效值、变压器和远距离输电。"
+  },
+  {
+    "id": "PH-IND-05",
+    "subject": "PHYSICS",
+    "title": "电磁振荡与电磁波",
+    "order": 5,
+    "extension": false,
+    "knowledgeIds": ["PH-IND-05-01", "PH-IND-05-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-IND-05-01",
+        "title": "LC振荡的电磁能量转化",
+        "paragraphs": [
+          "理想 LC 回路的电场能与磁场能交替转化。电容器电压最大时电流为零，电容器电压为零时理想回路电流的大小最大。"
+        ]
+      },
+      {
+        "id": "PH-IND-05-02",
+        "title": "电磁波传播、波谱与应用",
+        "paragraphs": [
+          "电磁波能够在真空中传播，在真空中满足 $c=f\\lambda$。频率决定波段，进入另一介质时频率保持不变。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "LC振荡的电磁能量转化、电磁波传播、波谱与应用。"
+  },
+  {
+    "id": "PH-WAV-01",
+    "subject": "PHYSICS",
+    "title": "简谐运动与单摆",
+    "order": 1,
+    "extension": false,
+    "knowledgeIds": ["PH-WAV-01-01", "PH-WAV-01-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-WAV-01-01",
+        "title": "简谐运动、弹簧振子和振动图像",
+        "paragraphs": [
+          "简谐运动满足回复加速度与位移成正比且反向。振动图中平衡位置对应最大速率，端点对应最大加速度大小。"
+        ]
+      },
+      {
+        "id": "PH-WAV-01-02",
+        "title": "单摆周期与测重力加速度",
+        "paragraphs": [
+          "小振幅下单摆周期约为 $T=2\\pi\\sqrt{\\ell/g}$，摆长从悬点量到摆球质心。分多次测量若干完整周期可减少计时误差。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "简谐运动、弹簧振子和振动图像、单摆周期与测重力加速度。"
+  },
+  {
+    "id": "PH-WAV-02",
+    "subject": "PHYSICS",
+    "title": "受迫振动与共振",
+    "order": 2,
+    "extension": false,
+    "knowledgeIds": ["PH-WAV-02-01", "PH-WAV-02-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-WAV-02-01",
+        "title": "驱动力与受迫振动频率",
+        "paragraphs": [
+          "稳定的受迫振动频率由外界驱动力给定。固有频率反映系统自身性质，与人施加驱动力的频率是不同的量。"
+        ]
+      },
+      {
+        "id": "PH-WAV-02-02",
+        "title": "共振条件及共振曲线",
+        "paragraphs": [
+          "驱动频率接近系统固有频率时，振幅可显著增大。在共振曲线上用峰值判断频率范围，阻尼会限制最大振幅。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "驱动力与受迫振动频率、共振条件及共振曲线。"
+  },
+  {
+    "id": "PH-WAV-03",
+    "subject": "PHYSICS",
+    "title": "波的传播与图像",
+    "order": 3,
+    "extension": false,
+    "knowledgeIds": ["PH-WAV-03-01", "PH-WAV-03-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-WAV-03-01",
+        "title": "波的形成与波速关系",
+        "paragraphs": [
+          "机械波由相邻介质质点依次被带动而形成。波速主要取决于介质，波源频率与波速共同决定波长。"
+        ]
+      },
+      {
+        "id": "PH-WAV-03-02",
+        "title": "波形图、振动图与时间变化",
+        "paragraphs": [
+          "波形图给出同一时刻各位置的位移，振动图给出同一质点不同时刻的位移。已知传播方向后，可平移波形来判断质点随后向哪边运动。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "波的形成与波速关系、波形图、振动图与时间变化。"
+  },
+  {
+    "id": "PH-WAV-04",
+    "subject": "PHYSICS",
+    "title": "波的干涉与衍射等现象",
+    "order": 4,
+    "extension": false,
+    "knowledgeIds": ["PH-WAV-04-01", "PH-WAV-04-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-WAV-04-01",
+        "title": "波的叠加与干涉条件",
+        "paragraphs": [
+          "波叠加时位移相加。频率相同且相位差恒定的两列波能形成稳定干涉，判断加强或减弱时还需计入波源初相位差。"
+        ]
+      },
+      {
+        "id": "PH-WAV-04-02",
+        "title": "衍射与多普勒效应",
+        "paragraphs": [
+          "障碍物或孔宽与波长相近时，衍射更明显。波源和观察者相向运动时，通常收到更高的频率。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "波的叠加与干涉条件、衍射与多普勒效应。"
+  },
+  {
+    "id": "PH-OPT-01",
+    "subject": "PHYSICS",
+    "title": "折射与全反射",
+    "order": 1,
+    "extension": false,
+    "knowledgeIds": ["PH-OPT-01-01", "PH-OPT-01-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-OPT-01-01",
+        "title": "折射定律与光路",
+        "paragraphs": [
+          "折射角和入射角都相对法线测量。应用 $n_1\\sin i=n_2\\sin r$ 前，先标出光由哪种介质进入哪种介质。"
+        ]
+      },
+      {
+        "id": "PH-OPT-01-02",
+        "title": "临界角、全反射与应用",
+        "paragraphs": [
+          "从高折射率介质射向低折射率介质时，若入射角大于临界角可发生全反射。临界角满足 $\\sin C=n_2/n_1$。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "折射定律与光路、临界角、全反射与应用。"
+  },
+  {
+    "id": "PH-OPT-02",
+    "subject": "PHYSICS",
+    "title": "光的干涉",
+    "order": 2,
+    "extension": false,
+    "knowledgeIds": ["PH-OPT-02-01", "PH-OPT-02-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-OPT-02-01",
+        "title": "双缝干涉与条纹规律",
+        "paragraphs": [
+          "双缝形成的相干光在屏上叠加。近轴条件下条纹间距 $\\Delta x=\\lambda L/d$，缝距越大，条纹越密。"
+        ]
+      },
+      {
+        "id": "PH-OPT-02-02",
+        "title": "薄膜干涉与应用",
+        "paragraphs": [
+          "薄膜前后表面反射的光会叠加。比较强弱时要同时考虑膜内传播造成的光程差和反射时可能发生的相位变化。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "双缝干涉与条纹规律、薄膜干涉与应用。"
+  },
+  {
+    "id": "PH-OPT-03",
+    "subject": "PHYSICS",
+    "title": "光的衍射与偏振",
+    "order": 3,
+    "extension": false,
+    "knowledgeIds": ["PH-OPT-03-01", "PH-OPT-03-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-OPT-03-01",
+        "title": "衍射条件与图样识别",
+        "paragraphs": [
+          "单缝衍射中，缩小缝宽通常使中央亮纹变宽。识别图样时可用中央亮区宽度以及两侧亮纹强度变化。"
+        ]
+      },
+      {
+        "id": "PH-OPT-03-02",
+        "title": "偏振与光的横波证据",
+        "paragraphs": [
+          "线偏振片只让沿透振方向的电场分量通过。改变检偏片与入射偏振方向的相对角度，透射光强随之变化。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "衍射条件与图样识别、偏振与光的横波证据。"
+  },
+  {
+    "id": "PH-OPT-04",
+    "subject": "PHYSICS",
+    "title": "光学测量实验",
+    "order": 4,
+    "extension": false,
+    "knowledgeIds": ["PH-OPT-04-01", "PH-OPT-04-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-OPT-04-01",
+        "title": "测定玻璃折射率及误差",
+        "paragraphs": [
+          "插针法确定入射和出射光路后，用界面法线确定角度。读数误差与针间距、瞄准时是否消除视差有关。"
+        ]
+      },
+      {
+        "id": "PH-OPT-04-02",
+        "title": "双缝干涉测量波长及误差",
+        "paragraphs": [
+          "双缝测波长用多个相邻亮纹间隔的总距离求平均条纹间距。亮纹个数比间隔数多一，计算时同时检查长度单位。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "测定玻璃折射率及误差、双缝干涉测量波长及误差。"
+  },
+  {
+    "id": "PH-THR-01",
+    "subject": "PHYSICS",
+    "title": "分子动理论",
+    "order": 1,
+    "extension": false,
+    "knowledgeIds": ["PH-THR-01-01", "PH-THR-01-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-THR-01-01",
+        "title": "分子热运动与分子间作用",
+        "paragraphs": [
+          "温度越高，分子热运动的平均动能越大。分子间引力和斥力可以同时存在，距离变化会改变两者的相对大小。"
+        ]
+      },
+      {
+        "id": "PH-THR-01-02",
+        "title": "分子尺度与油膜法实验",
+        "paragraphs": [
+          "油膜法把单分子层厚度估作分子大小，使用 $d=V/S$。$V$ 是膜中纯油酸的体积，需由溶液浓度和滴体积算出。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "分子热运动与分子间作用、分子尺度与油膜法实验。"
+  },
+  {
+    "id": "PH-THR-02",
+    "subject": "PHYSICS",
+    "title": "固体、液体与物态变化",
+    "order": 2,
+    "extension": false,
+    "knowledgeIds": ["PH-THR-02-01", "PH-THR-02-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-THR-02-01",
+        "title": "固体和液体的结构与宏观性质",
+        "paragraphs": [
+          "晶体具有有序结构，某些性质随测量方向而变。液体通常有相对确定的体积，但会随容器改变宏观形状。"
+        ]
+      },
+      {
+        "id": "PH-THR-02-02",
+        "title": "液体表面性质与物态变化",
+        "paragraphs": [
+          "液体表面张力沿液面切线作用，使自由表面趋向缩小。汽化需要吸热，凝结会放热，同温两相之间也可以有内能差。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "固体和液体的结构与宏观性质、液体表面性质与物态变化。"
+  },
+  {
+    "id": "PH-THR-03",
+    "subject": "PHYSICS",
+    "title": "气体状态及其变化",
+    "order": 3,
+    "extension": false,
+    "knowledgeIds": ["PH-THR-03-01", "PH-THR-03-02", "PH-THR-03-03"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-THR-03-01",
+        "title": "气体定律与理想气体状态方程",
+        "paragraphs": [
+          "一定量理想气体满足 $pV=nRT$，温度必须用开尔文，压强使用绝对压强。先识别等温、等容或等压条件，再写比例式。"
+        ]
+      },
+      {
+        "id": "PH-THR-03-02",
+        "title": "状态图像与多阶段过程",
+        "paragraphs": [
+          "在 $p$—$V$ 图上分阶段读终点状态。准静态过程下气体对外做功可由曲线下的有向面积求出。"
+        ]
+      },
+      {
+        "id": "PH-THR-03-03",
+        "title": "气体定律实验与数据处理",
+        "paragraphs": [
+          "验证气体定律时要保证各组测量对应同一份气体，并在温度达到稳定后读数。作图前核对传感器测的是绝对压强还是表压。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "气体定律与理想气体状态方程、状态图像与多阶段过程、气体定律实验与数据处理。"
+  },
+  {
+    "id": "PH-THR-04",
+    "subject": "PHYSICS",
+    "title": "热力学定律",
+    "order": 4,
+    "extension": false,
+    "knowledgeIds": ["PH-THR-04-01", "PH-THR-04-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-THR-04-01",
+        "title": "内能、热量与热力学第一定律",
+        "paragraphs": [
+          "采用外界对气体做功为正的约定时，热力学第一定律为 $\\Delta U=Q+W$。吸热为正，气体膨胀对外做功对应 $W<0$。"
+        ]
+      },
+      {
+        "id": "PH-THR-04-02",
+        "title": "热力学第二定律与能量利用",
+        "paragraphs": [
+          "热量可以自发由高温物体转向低温物体。用制冷机将热量从低温端送往高温端时，需要对外界产生其他影响，例如消耗电能。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "内能、热量与热力学第一定律、热力学第二定律与能量利用。"
+  },
+  {
+    "id": "PH-MOD-01",
+    "subject": "PHYSICS",
+    "title": "光电效应与波粒二象性",
+    "order": 1,
+    "extension": false,
+    "knowledgeIds": ["PH-MOD-01-01", "PH-MOD-01-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-MOD-01-01",
+        "title": "光电效应与遏止电压",
+        "paragraphs": [
+          "光电效应满足 $E_{k,\\max}=h\\nu-W_0=eU_c$。同一金属的遏止电压取决于光频率，饱和光电流还与入射光强有关。"
+        ]
+      },
+      {
+        "id": "PH-MOD-01-02",
+        "title": "物质波与微观量子化",
+        "paragraphs": [
+          "物质波波长满足 $\\lambda=h/p$。在非相对论范围内，可由速度或动能求粒子动量，再比较不同粒子的波长。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "光电效应与遏止电压、物质波与微观量子化。"
+  },
+  {
+    "id": "PH-MOD-02",
+    "subject": "PHYSICS",
+    "title": "原子结构与能级",
+    "order": 2,
+    "extension": false,
+    "knowledgeIds": ["PH-MOD-02-01", "PH-MOD-02-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-MOD-02-01",
+        "title": "原子结构模型及实验依据",
+        "paragraphs": [
+          "卢瑟福散射实验中，少数粒子发生大角度散射，说明原子内部的正电荷和大部分质量集中在很小的原子核中。"
+        ]
+      },
+      {
+        "id": "PH-MOD-02-02",
+        "title": "玻尔能级、光谱与跃迁",
+        "paragraphs": [
+          "原子跃迁时光子能量等于两个能级的能量差。原子吸收光子时跃迁到高能级，向低能级跃迁时发射光子。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "原子结构模型及实验依据、玻尔能级、光谱与跃迁。"
+  },
+  {
+    "id": "PH-MOD-03",
+    "subject": "PHYSICS",
+    "title": "放射性与衰变",
+    "order": 3,
+    "extension": false,
+    "knowledgeIds": ["PH-MOD-03-01", "PH-MOD-03-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-MOD-03-01",
+        "title": "射线性质与衰变方程",
+        "paragraphs": [
+          "写核衰变方程时，左右的质量数总和和电荷数总和分别相同。利用偏转方向与穿透能力可以区分常见射线。"
+        ]
+      },
+      {
+        "id": "PH-MOD-03-02",
+        "title": "半衰期与统计规律",
+        "paragraphs": [
+          "半衰期描述大量同类原子核的统计规律。经历 $n$ 个半衰期时，未衰变核数的期望为初始数量的 $(1/2)^n$。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "射线性质与衰变方程、半衰期与统计规律。"
+  },
+  {
+    "id": "PH-MOD-04",
+    "subject": "PHYSICS",
+    "title": "核反应与核能",
+    "order": 4,
+    "extension": false,
+    "knowledgeIds": ["PH-MOD-04-01", "PH-MOD-04-02"],
+    "questionIds": [],
+    "sections": [
+      {
+        "id": "PH-MOD-04-01",
+        "title": "核反应方程与守恒量",
+        "paragraphs": [
+          "核反应方程用质量数和电荷数的守恒先确定未知核素。实际静质量的变化可用于判断吸收或释放的能量。"
+        ]
+      },
+      {
+        "id": "PH-MOD-04-02",
+        "title": "质能关系、结合能与核能",
+        "paragraphs": [
+          "结合能是把原子核完全拆成自由核子所需的能量。核反应释放能量可由反应前后总静质量的减少量用 $E=\\Delta mc^2$ 求出。"
+        ]
+      }
+    ],
+    "figures": [],
+    "summary": "核反应方程与守恒量、质能关系、结合能与核能。"
+  }
+]

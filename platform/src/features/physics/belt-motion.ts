@@ -103,7 +103,7 @@ export function beltTimeline(p: Belt) {
       stopped = true;
       if (a < -eps)
         throw new ImpactInputError('初速度为零且带面不能将物体送入，请核对方向或上带速度。');
-      event('物体保持静止，展示后续 0.5 s');
+      event('物体保持静止，显示后续 0.5 s');
       // At rest with a moving belt (drag balances gravity), work and
       // dissipation continue. Only the displayed interval is accounted for.
       const wait = 0.5;
@@ -186,7 +186,7 @@ export function beltTimeline(p: Belt) {
     event(preview ? '飞行示意结束' : '落地前一瞬');
     notes.push(
       preview
-        ? '未给出高度，仅展示离带后 0.4 s 的运动。'
+        ? '未给出高度，仅显示离带后 0.4 s 的运动。'
         : `${p.landingDrop === 'entry' ? '按地面与入口等高演示。' : ''}离带后飞行 ${show(flight)} s，距带端水平距离 ${show(Math.abs(vx * flight))} m。`,
     );
   }

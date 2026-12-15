@@ -14,13 +14,17 @@ import {
   type ReactNode,
 } from 'react';
 import type { Subject } from '@/shared/contracts';
+import type { MathTopic } from '@/shared/math-topics';
+import type { PhysicsTopic } from '@/shared/physics-topics';
 import { useSession } from '@/features/auth/session';
 import { useResource } from '@/shared/api/use-resource';
 import {
   STUDY_RETURN_PARAM,
   UPLOAD_TOPIC_LIMIT,
   UPLOAD_TOPIC_PARAM,
+  topicsForTags,
   studyReturnHref,
+  uploadedTopicHref,
 } from '@/shared/api/knowledge-tags';
 import { readStudyReturn } from '@/features/study/study-return';
 import { EmptyState, ErrorState, LoadingState } from '@/shared/ui/common';
@@ -55,15 +59,19 @@ function readLocation() {
 export function KnowledgeMap({
   initialQuery,
   subject = 'MATH',
+  mathTopic,
+  physicsTopic,
 }: {
   initialQuery: string;
   subject?: Subject;
+  mathTopic?: MathTopic;
+  physicsTopic?: PhysicsTopic;
 }) {
   const { api } = useSession();
   const read = useCallback(
     async (signal: AbortSignal) =>
-      validateStructure(await loadGraphStructure(api, signal, subject)),
-    [api, subject],
+      validateStructure(await loadGraphStructure(api, signal, subject, mathTopic, physicsTopic)),
+    [api, subject, mathTopic, physicsTopic],
   );
   const state = useResource(read);
   if (state.loading) return <LoadingState text="正在整理知识结构…" />;
@@ -73,7 +81,14 @@ export function KnowledgeMap({
       <EmptyState title="知识目录尚未准备好">知识内容接入后，可从这里探索上下层关系。</EmptyState>
     );
   return (
-    <GraphWorkspace key={subject} data={state.data} initialQuery={initialQuery} subject={subject} />
+    <GraphWorkspace
+      key={physicsTopic?.id ?? mathTopic?.id ?? subject}
+      data={state.data}
+      initialQuery={initialQuery}
+      subject={subject}
+      mathTopic={mathTopic?.id}
+      physicsTopic={physicsTopic?.id}
+    />
   );
 }
 export function GraphWorkspace({
@@ -81,11 +96,15 @@ export function GraphWorkspace({
   initialQuery,
   subject,
   personalPanel,
+  mathTopic,
+  physicsTopic,
 }: {
   data: GraphStructure;
   initialQuery: string;
   subject: Subject;
   personalPanel?: (focus: GraphNode, select: (id: string) => void) => ReactNode;
+  mathTopic?: string;
+  physicsTopic?: string;
 }) {
   const root = data.nodes.find((node) => node.parentId === null)!;
   const location = useSyncExternalStore(observeFocus, readLocation, () => initialQuery);
@@ -96,6 +115,15 @@ export function GraphWorkspace({
   const returnHref = studyReturn && studyDraft ? studyReturnHref(studyReturn, subject) : null;
   const questionId = personalPanel ? null : query.get('question');
   const codes = personalPanel ? [] : query.getAll(UPLOAD_TOPIC_PARAM).slice(0, UPLOAD_TOPIC_LIMIT);
+  const otherTopicLinks =
+    studyReturn && studyDraft?.knowledge
+      ? topicsForTags(studyDraft.knowledge.result.tags, codes, subject)
+          .filter((topic) => topic.id !== (physicsTopic ?? mathTopic))
+          .map((topic) => ({
+            title: topic.title,
+            href: uploadedTopicHref(codes, studyReturn, subject, topic.id),
+          }))
+      : undefined;
   const topicPaths = uploadTopicPaths(data.nodes, codes);
   const firstTopic = topicPaths.nodes.find((node) => topicPaths.leafIds.has(node.id));
   const requestedNode = query.get('node') ?? firstTopic?.parentId ?? null;
@@ -420,6 +448,7 @@ export function GraphWorkspace({
             <KnowledgePanel
               data={data}
               subject={subject}
+              physicsTopic={physicsTopic}
               focus={focus}
               questions={questions}
               select={select}
@@ -438,6 +467,7 @@ export function GraphWorkspace({
                           partial={topicPaths.partial}
                           focusId={focusId}
                           select={selectUploadTopic}
+                          otherTopicLinks={otherTopicLinks}
                         />
                       ),
                     }
@@ -449,6 +479,8 @@ export function GraphWorkspace({
               focus={focus}
               question={uploadActive ? undefined : currentQuestion}
               subject={subject}
+              mathTopic={mathTopic}
+              physicsTopic={physicsTopic}
             />
           </>
         )}

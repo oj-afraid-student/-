@@ -9,6 +9,7 @@ export function VisualizeButton({
   question = 0,
   photo,
   rememberStudy,
+  catalogGeometry = false,
 }: {
   problem: StudyProblem;
   hint: string;
@@ -16,6 +17,7 @@ export function VisualizeButton({
   question?: number;
   photo?: string;
   rememberStudy?: () => string | undefined;
+  catalogGeometry?: boolean;
 }) {
   const router = useRouter();
   const [error, setError] = useState('');
@@ -27,6 +29,11 @@ export function VisualizeButton({
         onClick={() => {
           try {
             const checked = problemSchema.parse(problem);
+            const returnId = rememberStudy?.();
+            if (returnId) {
+              router.push('/geometry?task=' + returnId);
+              return;
+            }
             const id = crypto.randomUUID();
             sessionStorage.setItem(
               'geometry-transfer:' + id,
@@ -35,8 +42,8 @@ export function VisualizeButton({
                 hint,
                 progress,
                 question,
+                catalogGeometry,
                 photo,
-                returnId: rememberStudy?.(),
               }),
             );
             router.push('/geometry?task=' + id);
@@ -47,7 +54,11 @@ export function VisualizeButton({
       >
         AI 可视化 · 前往几何实验室
       </button>
-      <p className="field-hint">需要图形帮助理解时再打开，不影响继续文字作答。</p>
+      <p className="field-hint">
+        {rememberStudy
+          ? '生成时可以返回原题继续作答，完成后会在原题上方提示。'
+          : '需要图形帮助理解时再打开，不影响继续文字作答。'}
+      </p>
       {error && <p role="alert">{error}</p>}
     </>
   );

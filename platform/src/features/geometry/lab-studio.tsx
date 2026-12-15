@@ -1,5 +1,14 @@
 'use client';
-import { useEffect, useMemo, useRef, useState, Component, type ReactNode } from 'react';
+import {
+  useEffectEvent,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  Component,
+  type ReactNode,
+} from 'react';
+import { SimulationTask } from '../study/simulation-task';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -36,7 +45,7 @@ class CanvasBoundary extends Component<{ children: ReactNode }, { failed: boolea
 type Result = ReturnType<typeof validateUniversal> & {
   foldDecision?: { mode?: 'static' | 'moving' | 'fold'; required: boolean; reason: string };
 };
-type Entry = { problem: StudyProblem; photo?: string; result: Result };
+export type GeometryEntry = { problem: StudyProblem; photo?: string; result: Result };
 const empty: StudyProblem = {
   title: '我的几何题',
   text: '',
@@ -99,13 +108,22 @@ export function LabStudio({
 }: {
   initialProblem?: StudyProblem;
   initialPhoto?: string;
-  studyContext?: { question: number; progress: string; hint: string; returnId?: string };
+  studyContext?: {
+    question: number;
+    progress: string;
+    hint: string;
+    returnId?: string;
+    simulation?: SimulationTask;
+  };
   example?: string;
 }) {
   const initial = useMemo(
     () => (!initialProblem ? studioExample(example ?? 'cylinder') : null),
     [initialProblem, example],
   );
+  const [localTask] = useState(() => new SimulationTask());
+  const task = studyContext?.simulation ?? localTask;
+  useEffect(() => () => localTask.cancel(), [localTask]);
   const [problem, setProblem] = useState(initialProblem ?? initial?.problem ?? empty),
     [photo, setPhoto] = useState(initialPhoto ?? ''),
     [photoName, setPhotoName] = useState(initialPhoto ? '带入的题图' : ''),
@@ -139,7 +157,7 @@ export function LabStudio({
     [selectedFace, setSelectedFace] = useState(''),
     [choosingFace, setChoosingFace] = useState(false),
     [playing, setPlaying] = useState(false);
-  const [history, setHistory] = useState<Entry[]>([]),
+  const [history, setHistory] = useState<GeometryEntry[]>([]),
     [historyIndex, setHistoryIndex] = useState(-1),
     [exampleKind, setExampleKind] = useState(example ?? 'cylinder'),
     [settings, setSettings] = useState(false),
@@ -156,14 +174,19 @@ export function LabStudio({
     studyContext && problem.text === initialProblem?.text && photo === (initialPhoto ?? '')
       ? initialProblem.questions[studyContext.question]
       : undefined;
+  const attached = useRef(false);
+  useEffect(() => {
+    attached.current = true;
+    return () => {
+      attached.current = false;
+    };
+  }, []);
   const root = useRef<HTMLDivElement>(null),
     file = useRef<HTMLInputElement>(null),
-    controller = useRef<AbortController | null>(null),
     imageVersion = useRef(0),
     observationCounter = useRef(0);
   useEffect(
     () => () => {
-      controller.current?.abort();
       imageVersion.current++;
     },
     [],
@@ -174,8 +197,7 @@ export function LabStudio({
     return () => document.removeEventListener('fullscreenchange', on);
   }, []);
   const stopRequest = () => {
-    controller.current?.abort();
-    controller.current = null;
+    if (task.snapshot() === 'running') task.cancel();
     setBusy(false);
   };
   function resetTools() {
@@ -193,7 +215,7 @@ export function LabStudio({
     setTraceEnabled(false);
     setValues({});
   }
-  function install(entry: Entry, remember = true) {
+  function install(entry: GeometryEntry, remember = true) {
     stopRequest();
     imageVersion.current++;
     setPhotoBusy(false);
@@ -251,9 +273,9 @@ export function LabStudio({
       setError('无法读取剪贴板，请在本页按 Ctrl+V 粘贴图片，或使用“选择图片”。');
     }
   }
-  async function generate() {
-    if (busy || photoBusy) return;
-    const c = new AbortController();
+  async function build(
+    signal: AbortSignal,
+  ): Promise<{ subject: 'MATH'; entry: GeometryEntry; generationId: string }> {
     const id = crypto.randomUUID();
     let stage = 'input';
     const report = (event: string) => {
@@ -264,10 +286,6 @@ export function LabStudio({
       }).catch(() => {});
     };
     report('started');
-    controller.current = c;
-    setBusy(true);
-    setError('');
-    setPlaying(false);
     try {
       let p = problem;
       if (needsRecognition) {
@@ -276,10 +294,12 @@ export function LabStudio({
         p = await request<StudyProblem>('/api/v1', '/ai/study', {
           method: 'POST',
           body: { action: 'recognize', text: problem.text, photo },
-          signal: c.signal,
+          signal,
           generationId: id,
           timeoutMs: 110000,
         });
+        signal.throwIfAborted();
+        task.recognized(signal, p);
         setProblem(p);
         setNeedsRecognition(false);
       }
@@ -295,7 +315,7 @@ export function LabStudio({
       const next = await request<Result>('/api/v1', '/ai/geometry-scene', {
         method: 'POST',
         body: { problem: p, ...(photo ? { photo } : {}) },
-        signal: c.signal,
+        signal,
         generationId: id,
         timeoutMs: SCENE_REQUEST_TIMEOUT_MS,
       });
@@ -309,24 +329,60 @@ export function LabStudio({
         throw new Error(
           '严格模式：仍有未确认或未覆盖的条件，请补充条件后重试，或在模型设置切换到探索模式。',
         );
-      if (!c.signal.aborted) {
-        stage = 'display';
-        install({ problem: p, photo, result: next });
-        report('displayed');
-      } else report('cancelled');
+      signal.throwIfAborted();
+      return { subject: 'MATH', generationId: id, entry: { problem: p, photo, result: next } };
     } catch (e) {
-      report(c.signal.aborted ? 'cancelled' : 'failed');
-      if (!c.signal.aborted) {
-        setError(errorMessage(e) + '（追踪编号 ' + id + '）');
+      report(signal.aborted ? 'cancelled' : 'failed');
+      throw new Error(errorMessage(e) + '（追踪编号 ' + id + '）');
+    }
+  }
+
+  async function generate(resume = false) {
+    if (!resume && (busy || photoBusy)) return;
+    const job = resume
+      ? task.current
+      : task.start({ problem, photo, strictCoverage, needsRecognition }, build);
+    if (!job) return;
+    setBusy(true);
+    setPlaying(false);
+    setError('');
+    if (resume) {
+      setProblem(job.input.problem);
+      setPhoto(job.input.photo ?? '');
+      setStrictCoverage(!!job.input.strictCoverage);
+      setNeedsRecognition(!!job.input.needsRecognition);
+      setStatus('正在等待本次几何模型生成…');
+    }
+    try {
+      const output = await job.promise;
+      if (!attached.current || job.controller.signal.aborted || output.subject !== 'MATH') return;
+      install(output.entry);
+      if (task.markDisplayed(job.controller)) {
+        void request('/api/v1', '/ai/geometry-event', {
+          method: 'POST',
+          generationId: output.generationId,
+          body: { event: 'displayed', stage: 'display' },
+        }).catch(() => {});
+      }
+    } catch (e) {
+      if (attached.current && !job.controller.signal.aborted) {
+        setProblem(job.input.problem);
+        setNeedsRecognition(!!job.input.needsRecognition);
+        setError(errorMessage(e));
         setStatus('生成未完成，已保留题目供修改重试');
       }
     } finally {
-      if (controller.current === c) {
-        controller.current = null;
-        setBusy(false);
-      }
+      if (task.current === job) setBusy(false);
     }
   }
+  const reconnect = useEffectEvent(() => {
+    void generate(true);
+  });
+  useEffect(() => {
+    if (!task.current) return;
+    const timer = window.setTimeout(() => reconnect(), 0);
+    return () => window.clearTimeout(timer);
+  }, [task]);
   const evaluation = useMemo(() => {
     if (!result) return null;
     try {
@@ -525,7 +581,7 @@ export function LabStudio({
         </Link>
         {studyContext?.returnId && (
           <Link className="btn" href={studyReturnHref(studyContext.returnId)}>
-            返回拍照学题
+            {busy && studyContext.simulation ? '返回原题，后台继续' : '返回拍照学题'}
           </Link>
         )}
         <div className="studio-history">

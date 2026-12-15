@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { StudyProblem } from '@/shared/study-contract';
 import { MathText } from '@/shared/ui/common';
 import type { GraphNode } from './graph-model';
@@ -9,6 +10,7 @@ export function TopicPaths({
   focusId,
   select,
   partial,
+  otherTopicLinks,
 }: {
   nodes: GraphNode[];
   uploadedProblem?: StudyProblem;
@@ -16,6 +18,7 @@ export function TopicPaths({
   focusId: string;
   select: (id: string) => void;
   partial: boolean;
+  otherTopicLinks?: { title: string; href: string }[];
 }) {
   const byParent = new Map<string | null, GraphNode[]>();
   for (const node of nodes) {
@@ -58,6 +61,15 @@ export function TopicPaths({
         </details>
       )}
       <h3>本题涉及的知识路径</h3>
+      {!!otherTopicLinks?.length && (
+        <nav className="row wrap" aria-label="本题关联的其他专题">
+          {otherTopicLinks.map(({ title, href }) => (
+            <Link className="btn small" key={href} href={href}>
+              {title}
+            </Link>
+          ))}
+        </nav>
+      )}
       {leafIds.size > 0 ? (
         <>
           <p>已定位 {leafIds.size} 个知识点及其上级。点击任一节点在圈图中定位。</p>

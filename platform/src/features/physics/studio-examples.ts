@@ -1,4 +1,4 @@
-import {makeSpringImpactScene,makeVerticalSpringScene} from './spring-impact';
+import { makeSpringImpactScene, makeVerticalSpringScene } from './spring-impact';
 import { makeMotionScene } from './motion-stages';
 import type { StudyProblem } from '@/shared/study-contract';
 import { physicsSceneSchema, type PhysicsSceneSpec } from './scene-spec';
@@ -67,10 +67,46 @@ export const PHYSICS_STUDIO_EXAMPLES: PhysicsStudioExample[] = [
       connectors: [],
       events: [],
       parameters: [
-        { id: 'mA', label: 'A 质量 m_A', unit: 'kg', value: 2, min: 0.5, max: 10, step: 0.5, target: 'body:A.mass' },
-        { id: 'vA', label: 'A 初速 v_0', unit: 'm/s', value: 4, min: 0.5, max: 10, step: 0.5, target: 'body:A.vx' },
-        { id: 'mB', label: 'B 质量 m_B', unit: 'kg', value: 3, min: 0.5, max: 10, step: 0.5, target: 'body:B.mass' },
-        { id: 'e', label: '恢复系数 e', unit: '', value: 1, min: 0, max: 1, step: 0.1, target: 'all.restitution' },
+        {
+          id: 'mA',
+          label: 'A 质量 m_A',
+          unit: 'kg',
+          value: 2,
+          min: 0.5,
+          max: 10,
+          step: 0.5,
+          target: 'body:A.mass',
+        },
+        {
+          id: 'vA',
+          label: 'A 初速 v_0',
+          unit: 'm/s',
+          value: 4,
+          min: 0.5,
+          max: 10,
+          step: 0.5,
+          target: 'body:A.vx',
+        },
+        {
+          id: 'mB',
+          label: 'B 质量 m_B',
+          unit: 'kg',
+          value: 3,
+          min: 0.5,
+          max: 10,
+          step: 0.5,
+          target: 'body:B.mass',
+        },
+        {
+          id: 'e',
+          label: '恢复系数 e',
+          unit: '',
+          value: 1,
+          min: 0,
+          max: 1,
+          step: 0.1,
+          target: 'all.restitution',
+        },
       ],
       conservationNotes: [
         '水平方向不受外力，系统总动量 P_x 始终守恒',
@@ -164,10 +200,46 @@ export const PHYSICS_STUDIO_EXAMPLES: PhysicsStudioExample[] = [
       ],
       events: [],
       parameters: [
-        { id: 'mA', label: 'A 质量 m_A', unit: 'kg', value: 3, min: 1, max: 8, step: 0.5, target: 'body:A.mass' },
-        { id: 'mB', label: 'B 质量 m_B', unit: 'kg', value: 2, min: 1, max: 8, step: 0.5, target: 'body:B.mass' },
-        { id: 'mu', label: '车面摩擦 μ', unit: '', value: 0.25, min: 0, max: 0.8, step: 0.05, target: 'body:C.topFriction' },
-        { id: 'k', label: '弹簧劲度 k', unit: 'N/m', value: 45, min: 10, max: 120, step: 5, target: 'spring:S1.stiffness' },
+        {
+          id: 'mA',
+          label: 'A 质量 m_A',
+          unit: 'kg',
+          value: 3,
+          min: 1,
+          max: 8,
+          step: 0.5,
+          target: 'body:A.mass',
+        },
+        {
+          id: 'mB',
+          label: 'B 质量 m_B',
+          unit: 'kg',
+          value: 2,
+          min: 1,
+          max: 8,
+          step: 0.5,
+          target: 'body:B.mass',
+        },
+        {
+          id: 'mu',
+          label: '车面摩擦 μ',
+          unit: '',
+          value: 0.25,
+          min: 0,
+          max: 0.8,
+          step: 0.05,
+          target: 'body:C.topFriction',
+        },
+        {
+          id: 'k',
+          label: '弹簧劲度 k',
+          unit: 'N/m',
+          value: 45,
+          min: 10,
+          max: 120,
+          step: 5,
+          target: 'spring:S1.stiffness',
+        },
       ],
       conservationNotes: [
         '地面光滑，A + B + C 系统水平总动量始终为 0',
@@ -230,9 +302,36 @@ export const PHYSICS_STUDIO_EXAMPLES: PhysicsStudioExample[] = [
       connectors: [],
       events: [],
       parameters: [
-        { id: 'm', label: '小球质量 m', unit: 'kg', value: 1, min: 0.5, max: 6, step: 0.5, target: 'body:ball.mass' },
-        { id: 'M', label: '轨道质量 M', unit: 'kg', value: 3, min: 1, max: 10, step: 0.5, target: 'body:track.mass' },
-        { id: 'v0', label: '初速度 v_0', unit: 'm/s', value: 6, min: 2, max: 12, step: 0.5, target: 'body:ball.vx' },
+        {
+          id: 'm',
+          label: '小球质量 m',
+          unit: 'kg',
+          value: 1,
+          min: 0.5,
+          max: 6,
+          step: 0.5,
+          target: 'body:ball.mass',
+        },
+        {
+          id: 'M',
+          label: '轨道质量 M',
+          unit: 'kg',
+          value: 3,
+          min: 1,
+          max: 10,
+          step: 0.5,
+          target: 'body:track.mass',
+        },
+        {
+          id: 'v0',
+          label: '初速度 v_0',
+          unit: 'm/s',
+          value: 6,
+          min: 2,
+          max: 12,
+          step: 0.5,
+          target: 'body:ball.vx',
+        },
       ],
       conservationNotes: [
         '系统水平方向不受外力，水平总动量 P_x 守恒',
@@ -306,9 +405,36 @@ export const PHYSICS_STUDIO_EXAMPLES: PhysicsStudioExample[] = [
         },
       ],
       parameters: [
-        { id: 'v0', label: '炸前速度 v_0', unit: 'm/s', value: 4, min: 0, max: 10, step: 0.5, target: 'body:A.vx' },
-        { id: 'J', label: '爆炸冲量 I', unit: 'N·s', value: 6, min: 1, max: 16, step: 1, target: 'event:0.impulse' },
-        { id: 'h', label: '爆炸高度 h', unit: 'm', value: 5, min: 2, max: 10, step: 0.5, target: 'body:A.y' },
+        {
+          id: 'v0',
+          label: '炸前速度 v_0',
+          unit: 'm/s',
+          value: 4,
+          min: 0,
+          max: 10,
+          step: 0.5,
+          target: 'body:A.vx',
+        },
+        {
+          id: 'J',
+          label: '爆炸冲量 I',
+          unit: 'N·s',
+          value: 6,
+          min: 1,
+          max: 16,
+          step: 1,
+          target: 'event:0.impulse',
+        },
+        {
+          id: 'h',
+          label: '爆炸高度 h',
+          unit: 'm',
+          value: 5,
+          min: 2,
+          max: 10,
+          step: 0.5,
+          target: 'body:A.y',
+        },
       ],
       conservationNotes: [
         '爆炸瞬间内力远大于重力，水平总动量 P_x 守恒',
@@ -382,10 +508,46 @@ export const PHYSICS_STUDIO_EXAMPLES: PhysicsStudioExample[] = [
       connectors: [],
       events: [],
       parameters: [
-        { id: 'muRamp', label: '斜面摩擦 μ', unit: '', value: 0.1, min: 0, max: 0.5, step: 0.05, target: 'body:ramp.friction' },
-        { id: 'mA', label: 'A 质量 m_A', unit: 'kg', value: 2, min: 0.5, max: 8, step: 0.5, target: 'body:A.mass' },
-        { id: 'mB', label: 'B 质量 m_B', unit: 'kg', value: 2, min: 0.5, max: 8, step: 0.5, target: 'body:B.mass' },
-        { id: 'e', label: '碰撞恢复系数 e', unit: '', value: 1, min: 0, max: 1, step: 0.1, target: 'all.restitution' },
+        {
+          id: 'muRamp',
+          label: '斜面摩擦 μ',
+          unit: '',
+          value: 0.1,
+          min: 0,
+          max: 0.5,
+          step: 0.05,
+          target: 'body:ramp.friction',
+        },
+        {
+          id: 'mA',
+          label: 'A 质量 m_A',
+          unit: 'kg',
+          value: 2,
+          min: 0.5,
+          max: 8,
+          step: 0.5,
+          target: 'body:A.mass',
+        },
+        {
+          id: 'mB',
+          label: 'B 质量 m_B',
+          unit: 'kg',
+          value: 2,
+          min: 0.5,
+          max: 8,
+          step: 0.5,
+          target: 'body:B.mass',
+        },
+        {
+          id: 'e',
+          label: '碰撞恢复系数 e',
+          unit: '',
+          value: 1,
+          min: 0,
+          max: 1,
+          step: 0.1,
+          target: 'all.restitution',
+        },
       ],
       conservationNotes: [
         '下滑阶段重力与摩擦力做功，水平碰撞阶段 A、B 系统水平动量守恒',
@@ -435,24 +597,85 @@ export const PHYSICS_STUDIO_EXAMPLES: PhysicsStudioExample[] = [
       connectors: [],
       events: [],
       parameters: [
-        { id: 'h', label: '释放高度 h', unit: 'm', value: 3.2, min: 0.8, max: 8, step: 0.2, target: 'body:ball.y' },
-        { id: 'm', label: '小球质量 m', unit: 'kg', value: 0.5, min: 0.1, max: 5, step: 0.1, target: 'body:ball.mass' },
-        { id: 'e', label: '反弹系数 e', unit: '', value: 0.72, min: 0, max: 1, step: 0.05, target: 'ground.restitution' },
+        {
+          id: 'h',
+          label: '释放高度 h',
+          unit: 'm',
+          value: 3.2,
+          min: 0.8,
+          max: 8,
+          step: 0.2,
+          target: 'body:ball.y',
+        },
+        {
+          id: 'm',
+          label: '小球质量 m',
+          unit: 'kg',
+          value: 0.5,
+          min: 0.1,
+          max: 5,
+          step: 0.1,
+          target: 'body:ball.mass',
+        },
+        {
+          id: 'e',
+          label: '反弹系数 e',
+          unit: '',
+          value: 0.72,
+          min: 0,
+          max: 1,
+          step: 0.05,
+          target: 'ground.restitution',
+        },
       ],
-      conservationNotes: [
-        '反弹时速度反向，动量变化量大小 |Δp| = m(v_1 + v_2)，注意正方向符号',
-      ],
+      conservationNotes: ['反弹时速度反向，动量变化量大小 |Δp| = m(v_1 + v_2)，注意正方向符号'],
     }),
   },
   {
-    id: 'vertical-spring-impact', label: '落块撞上弹簧钢板',
-    problem: {title:'竖直弹簧与落块',text:'竖直轻弹簧下端固定，上端支撑质量为 m 的静止钢板。质量为 m 的物块从板上方 h 处自由落下，碰后粘连，共同下移 x₀ 至最低点 Q。', conditions:[], questions:['求碰后速度与弹性势能的增加量。'], uncertainties:[]},
-    spec: makeVerticalSpringScene({kind:'vertical_spring_impact',plateMass:1,fallingMass:1,gravity:10,dropHeight:1,travelToLowest:0.5,stiffness:null,representative:true}),
+    id: 'vertical-spring-impact',
+    label: '落块撞上弹簧钢板',
+    problem: {
+      title: '竖直弹簧与落块',
+      text: '竖直轻弹簧下端固定，上端支撑质量为 m 的静止钢板。质量为 m 的物块从板上方 h 处自由落下，碰后粘连，共同下移 x₀ 至最低点 Q。',
+      conditions: [],
+      questions: ['求碰后速度与弹性势能的增加量。'],
+      uncertainties: [],
+    },
+    spec: makeVerticalSpringScene({
+      kind: 'vertical_spring_impact',
+      plateMass: 1,
+      fallingMass: 1,
+      gravity: 10,
+      dropHeight: 1,
+      travelToLowest: 0.5,
+      stiffness: null,
+      representative: true,
+    }),
   },
   {
-    id:'incline-spring-impact', label:'斜面弹簧与两物块碰撞',
-    problem:{title:'斜面上的弹簧与碰撞',text:'光滑固定斜面向右升高，底端固定的轻弹簧连接物块 A。A 原先静止，弹簧压缩 ℓ。等质量物块 B 从弹簧原长处静止释放，沿坡下滑，与 A 完全非弹性碰撞但不粘连。',conditions:[],questions:['碰后会不会分离？'],uncertainties:[]},
-    spec:makeSpringImpactScene({kind:'incline_spring_impact',massA:1,massB:1,angleDeg:30,gravity:10,compression:1,stiffness:null,release:{from:'natural_length'},initialDownSpeed:0,uphill:'right',contact:'unbonded',representative:true}),
+    id: 'incline-spring-impact',
+    label: '斜面弹簧与两物块碰撞',
+    problem: {
+      title: '斜面上的弹簧与碰撞',
+      text: '光滑固定斜面向右升高，底端固定的轻弹簧连接物块 A。A 原先静止，弹簧压缩 ℓ。等质量物块 B 从弹簧原长处静止释放，沿坡下滑，与 A 完全非弹性碰撞但不粘连。',
+      conditions: [],
+      questions: ['碰后会不会分离？'],
+      uncertainties: [],
+    },
+    spec: makeSpringImpactScene({
+      kind: 'incline_spring_impact',
+      massA: 1,
+      massB: 1,
+      angleDeg: 30,
+      gravity: 10,
+      compression: 1,
+      stiffness: null,
+      release: { from: 'natural_length' },
+      initialDownSpeed: 0,
+      uphill: 'right',
+      contact: 'unbonded',
+      representative: true,
+    }),
   },
   {
     id: 'flight-arc-plank',
@@ -460,13 +683,36 @@ export const PHYSICS_STUDIO_EXAMPLES: PhysicsStudioExample[] = [
     problem: {
       title: '固定圆弧与自由木板',
       text: '物块从右侧以 1 m/s 水平向左抛出，沿切线进入半径 0.4 m 的固定圆弧，入口半径向左上方与水平成 30°。物块质量 1 kg，从最低点向右滑上光滑地面上静止的足够长木板。板质量 0.5 kg，最终速度 2 m/s，g = 10 m/s²。',
-      conditions: [], questions: ['求平抛落差、最低点压力及轨道摩擦功。'], uncertainties: [],
+      conditions: [],
+      questions: ['求平抛落差、最低点压力及轨道摩擦功。'],
+      uncertainties: [],
     },
-    spec: makeMotionScene({kind:'motion_stages',mass:1,gravity:10,stages:[
-      {kind:'horizontal_flight',speed:1,direction:'left',drop:null},
-      {kind:'fixed_arc',radius:0.4,entryElevationDeg:30,exitDirection:'right',smooth:false,entrySpeed:null,bottomSpeed:null,frictionWork:null},
-      {kind:'sliding_plank',mass:0.5,direction:'right',entrySpeed:null,finalCommonSpeed:2,kineticFriction:null},
-    ]}),
+    spec: makeMotionScene({
+      kind: 'motion_stages',
+      mass: 1,
+      gravity: 10,
+      stages: [
+        { kind: 'horizontal_flight', speed: 1, direction: 'left', drop: null },
+        {
+          kind: 'fixed_arc',
+          radius: 0.4,
+          entryElevationDeg: 30,
+          exitDirection: 'right',
+          smooth: false,
+          entrySpeed: null,
+          bottomSpeed: null,
+          frictionWork: null,
+        },
+        {
+          kind: 'sliding_plank',
+          mass: 0.5,
+          direction: 'right',
+          entrySpeed: null,
+          finalCommonSpeed: 2,
+          kineticFriction: null,
+        },
+      ],
+    }),
   },
 ];
 
@@ -479,7 +725,9 @@ export function physicsStudioExample(id?: string): PhysicsStudioExample {
  * Picks the closest template object composition from problem text & conditions.
  */
 export function matchPhysicsTemplate(problem: StudyProblem): PhysicsSceneSpec {
-  const joined = [problem.title, problem.text, ...problem.conditions, ...problem.questions].join(' ');
+  const joined = [problem.title, problem.text, ...problem.conditions, ...problem.questions].join(
+    ' ',
+  );
   let base = PHYSICS_STUDIO_EXAMPLES[0].spec;
   if (/圆弧|弧形|弧槽|人船/.test(joined)) {
     base = physicsStudioExample('arc-track').spec;
@@ -489,7 +737,10 @@ export function matchPhysicsTemplate(problem: StudyProblem): PhysicsSceneSpec {
     base = physicsStudioExample('recoil').spec;
   } else if (/斜面|斜坡|倾角/.test(joined)) {
     base = physicsStudioExample('incline-collision').spec;
-  } else if (/下落|坠|缓冲|反弹|碰地|落地|蹦床/.test(joined) && !/两球|两滑块|小车|追/.test(joined)) {
+  } else if (
+    /下落|坠|缓冲|反弹|碰地|落地|蹦床/.test(joined) &&
+    !/两球|两滑块|小车|追/.test(joined)
+  ) {
     base = physicsStudioExample('rebound').spec;
   } else {
     base = physicsStudioExample('collision').spec;

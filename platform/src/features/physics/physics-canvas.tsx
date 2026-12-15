@@ -177,28 +177,34 @@ function BodyLabel({
   const { gl } = useThree();
   const anchor = useRef<THREE.Group>(null);
   const point = useMemo(() => new THREE.Vector3(), []);
-  const elements = useMemo(() => {
+  const elements = useRef<{ root: HTMLSpanElement; value: HTMLElement } | null>(null);
+  useEffect(() => {
     const root = document.createElement('span'),
       value = document.createElement('b');
     root.className = 'physics-3d-label';
     root.append(document.createTextNode(name), value);
-    return { root, value };
-  }, [name]);
+    gl.domElement.parentElement?.appendChild(root);
+    elements.current = { root, value };
+    return () => {
+      elements.current = null;
+      root.remove();
+    };
+  }, [gl, name]);
   useEffect(() => {
-    gl.domElement.parentElement?.appendChild(elements.root);
-    return () => elements.root.remove();
-  }, [gl, elements]);
-  useEffect(() => {
-    elements.value.textContent = speed === null ? '' : ` ${speed.toFixed(2)} m/s`;
-  }, [elements, speed]);
+    const value = elements.current?.value;
+    value?.replaceChildren(speed === null ? '' : ` ${speed.toFixed(2)} m/s`);
+  }, [gl, name, speed]);
   useFrame(({ camera, size }) => {
-    if (!anchor.current) return;
+    const root = elements.current?.root;
+    if (!anchor.current || !root) return;
     anchor.current.getWorldPosition(point).project(camera);
     const x = ((point.x + 1) * size.width) / 2,
       y = ((1 - point.y) * size.height) / 2;
-    elements.root.hidden =
-      point.z < -1 || point.z > 1 || x < 0 || y < 0 || x > size.width || y > size.height;
-    elements.root.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`;
+    root.toggleAttribute(
+      'hidden',
+      point.z < -1 || point.z > 1 || x < 0 || y < 0 || x > size.width || y > size.height,
+    );
+    root.style.setProperty('transform', `translate(${x}px,${y}px) translate(-50%,-50%)`);
   });
   return <group ref={anchor} position={[0, height, 0]} />;
 }

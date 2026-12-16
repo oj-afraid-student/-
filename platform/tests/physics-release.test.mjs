@@ -28,7 +28,7 @@ const { createClassroom, getClassroomMemberProgress, joinClassroom } =
   await import('../src/server/classroom/service.ts');
 const { publishTask, saveDraft, startTask, studentTasks } =
   await import('../src/server/classroom/tasks.ts');
-const { createPractice, getSubmission, listSubmissions, submitPractice } =
+const { createPractice, getPractice, getSubmission, listSubmissions, submitPractice } =
   await import('../src/server/practice/service.ts');
 const { getStudentProgress, getPracticeRecommendations } =
   await import('../src/server/progress/service.ts');
@@ -59,13 +59,41 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
     );
   }
   const release = readContentRelease({ includePhysics: true });
-  assert.deepEqual(await importContent(db, release), { units: 76, questions: 115 });
-  assert.deepEqual(await importContent(db, release), { units: 76, questions: 115 });
   const {
     rows: [user],
   } = await db.query(
     "INSERT INTO app_user(username,password_hash) VALUES ('physics_test','test') RETURNING id,username",
   );
+  const questionSelection = { mode: 'EXPLICIT', subject: 'PHYSICS', questionIds: ['PHY-01'] };
+  const firstMomentum = release.bank.find(({ question }) => question.id === 'PHY-01');
+  assert.equal(firstMomentum.question.version, 2);
+  let imageNumber = 2;
+  const oldStem = firstMomentum.question.stem.replace(
+    /\$[^$]+\$/g,
+    () => '![原题公式](/physics-content/image' + imageNumber++ + '.png)',
+  );
+  assert.equal(imageNumber, 6);
+  const oldRelease = {
+    ...release,
+    bank: release.bank.map((record) =>
+      record === firstMomentum
+        ? { ...record, question: { ...record.question, version: 1, stem: oldStem } }
+        : record,
+    ),
+  };
+  assert.deepEqual(await importContent(db, oldRelease), { units: 76, questions: 115 });
+  const oldPractice = await createPractice(user.id, questionSelection);
+  assert.deepEqual(await importContent(db, release), { units: 76, questions: 115 });
+  assert.deepEqual(await importContent(db, release), { units: 76, questions: 115 });
+  await t.test('新练习使用 LaTeX，导入新版后存量练习仍引用原题面', async () => {
+    const saved = await getPractice(user.id, oldPractice.id);
+    assert.equal(saved.items[0].question.version, 1);
+    assert.equal(saved.items[0].question.stem, oldStem);
+    const latest = await createPractice(user.id, questionSelection);
+    assert.equal(latest.items[0].question.version, 2);
+    assert.match(latest.items[0].question.stem, /\$m=10\\,\\mathrm\{g\}\$/);
+    assert.doesNotMatch(latest.items[0].question.stem, /!\[/);
+  });
   await t.test('物理图谱按专题加载，保留默认动量并校验会话与查询参数', async (ctx) => {
     const token = randomBytes(32).toString('base64url');
     await db.query(
@@ -187,7 +215,7 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
   );
   const physics = await createPractice(user.id, { mode: 'ALL', subject: 'PHYSICS' });
   assert.equal(physics.totalCount, 30);
-  await t.test('动量练习按整题或小问获取物理提示，并附上题面公式图片', async (ctx) => {
+  await t.test('动量练习按整题或小问获取物理提示，传入 LaTeX 和原题配图', async (ctx) => {
     const model = {
       ZHIXU_AI_BASE_URL: 'https://model.test/v1',
       ZHIXU_AI_API_KEY: 'test-key',
@@ -220,9 +248,10 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
     const [instructions, input] = calls[0];
     assert.match(instructions.content, /高中物理助教/);
     assert.match(instructions.content, /正方向/);
-    assert.equal(JSON.parse(input.content[0].text).studentProgress, progress);
-    assert.equal(input.content.filter(({ type }) => type === 'image_url').length, 4);
-    assert.match(input.content[1].text, /\/physics-content\/image\d+\.png/);
+    assert.equal(typeof input.content, 'string');
+    const singleInput = JSON.parse(input.content);
+    assert.equal(singleInput.studentProgress, progress);
+    assert.equal(singleInput.question.stem, single.question.stem);
 
     const written = physics.items.find(({ question }) => question.id === 'PHY-16');
     const target = written.question.parts.at(-1);
@@ -233,10 +262,9 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
     });
     assert.match(reply.hint, /正方向/);
     const writtenInput = calls[1][1].content;
-    assert.deepEqual(
-      JSON.parse(typeof writtenInput === 'string' ? writtenInput : writtenInput[0].text).target,
-      target,
-    );
+    assert.deepEqual(JSON.parse(writtenInput[0].text).target, target);
+    assert.equal(writtenInput.filter(({ type }) => type === 'image_url').length, 1);
+    assert.match(writtenInput[1].text, /\/physics-content\/image72\.png/);
   });
   assert.equal(
     physics.items.reduce((sum, { question }) => sum + question.figures.length, 0),
@@ -278,7 +306,8 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
     result.items.map(({ evaluation }) => evaluation.status),
     ['CORRECT', 'CORRECT', 'PENDING_REVIEW'],
   );
-  assert.match(result.items[2].reference.answerText, /data:image\/png;base64,/);
+  assert.match(result.items[2].reference.answerText, /\$2\\sqrt\{10\}/);
+  assert.doesNotMatch(result.items[2].reference.answerText, /!\[/);
   assert.equal((await listSubmissions(user.id, new URLSearchParams('subject=PHYSICS'))).total, 1);
   assert.equal((await listSubmissions(user.id, new URLSearchParams(), 'MATH')).total, 0);
   assert.equal((await getStudentProgress(user.id, 'PHYSICS')).overall.gradedCount, 2);

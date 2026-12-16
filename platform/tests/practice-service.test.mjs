@@ -22,7 +22,8 @@ const { loadQuestionForRevision } = await import('../src/server/ai/revision.ts')
 const { suggestTags } = await import('../src/server/ai/tags.ts');
 const { validateCandidate } = await import('../src/server/ai/learning.ts');
 const { candidateDiagramSchema } = await import('../src/shared/candidate-diagram.ts');
-const { getStudentProgress } = await import('../src/server/progress/service.ts');
+const { getPracticeRecommendations, getStudentProgress } =
+  await import('../src/server/progress/service.ts');
 import { NextRequest } from 'next/server.js';
 const read = async (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 const bank = JSON.parse(await read('fixtures/server/question-bank.json'));
@@ -569,6 +570,21 @@ test('学习画像统计已提交的原题版本，排除待复核分母且按�
     'INSUFFICIENT_EVIDENCE',
   );
   assert.equal(afterFirst.points.find((point) => point.id === 'E3').accuracy, null);
+  const recommendations = await getPracticeRecommendations(student, 'MATH');
+  const recommended = recommendations.find(({ question }) => question.id === 'Q01');
+  assert.equal(recommended.question.version, 2);
+  assert.equal(recommended.evidence.gradedCount, 1);
+  assert.equal(recommended.evidence.insufficientEvidence, true);
+  assert.equal(
+    recommendations.some(({ question }) => question.id === 'Q24'),
+    false,
+  );
+  assert.doesNotMatch(JSON.stringify(recommendations), /reference|correctOptionIds|acceptedValues/);
+  assert.deepEqual(await getPracticeRecommendations(other, 'MATH'), []);
+  assert.deepEqual(await getPracticeRecommendations(student, 'PHYSICS'), []);
+  const previewedSelection = { mode: 'EXPLICIT', questionIds: ['Q01'], questionVersions: [2] };
+  const fromRecommendation = await createPractice(student, previewedSelection);
+  assert.deepEqual(fromRecommendation.items[0].question, recommended.question);
 
   const repeat = () => createPractice(student, { mode: 'EXPLICIT', questionIds: ['Q01'] });
   const second = await repeat();
@@ -584,6 +600,7 @@ test('学习画像统计已提交的原题版本，排除待复核分母且按�
   record.question.version = 3;
   record.question.knowledgeIds = [pointIds[2]];
   await insertVersion(record, true);
+  await assert.rejects(createPractice(student, previewedSelection), error(409));
   const profile = await getStudentProgress(student);
   assert.equal(profile.submissionCount, 3);
   assert.equal(profile.minimumGradedCount, 3);

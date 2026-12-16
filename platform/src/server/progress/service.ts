@@ -2,12 +2,24 @@ import 'server-only';
 import type { PoolClient } from 'pg';
 import type { Subject } from '@/shared/contracts';
 import { withTransaction } from '@/server/db';
+import { practiceCatalog } from '@/server/practice/catalog';
 import { buildStudentProgress, type ProgressAttempt, type ProgressUnit } from './model';
+import { rankedEvidence, recommendPractice } from './recommendations';
 
 export async function getStudentProgress(userId: string, subject?: Subject) {
   return withTransaction(async (client) => {
     await client.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
     return readStudentProgress(client, userId, subject);
+  });
+}
+
+export async function getPracticeRecommendations(userId: string, subject: Subject) {
+  return withTransaction(async (client) => {
+    await client.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
+    const evidence = rankedEvidence(await readStudentProgress(client, userId, subject));
+    if (!evidence.length) return [];
+    const bank = await practiceCatalog(client).listPublished();
+    return recommendPractice(evidence, bank, subject);
   });
 }
 

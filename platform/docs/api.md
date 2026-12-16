@@ -60,6 +60,7 @@ FILTERED 的单元、难度、questionTypes、count 均可选，筛选条件之�
 ```
 
 EXPLICIT 指定 1—100 个不重复题号，按请求顺序返回；不存在或未发布题返回 404，不能静默省略。
+从预览开始练习时可传 `questionVersions`，按 `questionIds` 的顺序填写公开版本号。版本已变化时返回 409，客户端重新加载预览。
 ALL 或未设置 count 的 FILTERED 匹配超过 100 题时返回 400，要求缩小范围，不隐式截断；设置 count 时按明确请求取前 count 题。100 是本版接口上限，不是题库总量上限。
 不接受旧版只有 knowledgePointId 的请求，不默认退回五题。ALL 不接受任何筛选字段。
 创建时保存题序和不可变题目版本，totalCount = items.length；提交时不重新抽题或读取新版答案。
@@ -105,12 +106,18 @@ Q06 三个空分别存交线、交线、关系；Q14 一个空内存两个距离
 
 ## 学习画像
 
-`GET /me/progress`（完整路径 `/api/v1/me/progress`）返回当前登录学生的 `StudentProgress`，不接受请求参数或请求体。接口使用 `private, no-store`，按数据库当前已提交答卷计算。
+`GET /me/progress`（完整路径 `/api/v1/me/progress`）返回当前登录学生的 `StudentProgress`。接口使用 `private, no-store`，按数据库当前已提交答卷计算。
 
 - `submissionCount` 是已提交练习数。 `overall` 汇总每道题的作答，`points` 按原题版本的知识标签汇总。一次提交中的同一道题最多计一次，在每个关联知识点也各计一次。
 - `attemptCount` 包括待复核题。 `gradedCount` 只纳入已明确判对或判错的题。 `accuracy` 为 `correctCount / gradedCount`，取值 0 到 1，无判定数据时为 `null`。
 - 每个知识点返回样本状态。未作答为 `NO_ATTEMPTS`，有作答但已判定题次少于 `minimumGradedCount`（当前为 3）为 `INSUFFICIENT_EVIDENCE`，达到门槛为 `ENOUGH_EVIDENCE`。最近作答可从 `latestSubmissionId` 回看。
 - 汇总直接使用现有提交、逐题作答和题目版本表，从 002 迁移起即可读取既有记录。新提交或判定更新在事务提交后反映到下一次请求。
+
+`GET /me/progress/recommendations` 返回最多 6 道同学科的已发布题，附对应知识点正确率、已判题次和证据不足标记。按知识点正确率从低到高匹配，题目仅含学生可见字段。没有已判样本或没有匹配题时返回空列表。
+
+`POST /me/progress/diagnosis` 重新读取本人作答统计，调用现有服务端模型生成复习和练习建议。报告附服务端统计作为依据，证据不足的知识点保留标记。没有已判知识点时返回 400，跳过模型调用。模型配置、超时和返回异常沿用统一模型错误。
+
+这三个接口均支持可选 `subject=MATH|PHYSICS`，默认数学。接口只读取当前登录用户数据，接受空请求体。
 
 ## 历史与错误
 

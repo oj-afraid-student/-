@@ -1,12 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useState } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import { useSession } from '@/features/auth/session';
 import { useResource } from '@/shared/api/use-resource';
 import type { ProgressOverview, StudentProgress, Subject } from '@/shared/contracts';
 import { subjectPath } from '@/shared/subjects';
 import { EmptyState, ErrorState, LoadingState, PageHead } from '@/shared/ui/common';
+import { ProgressFeedback } from './progress-feedback';
 
 const percent = new Intl.NumberFormat('zh-CN', { style: 'percent', maximumFractionDigits: 1 });
 const evidence = {
@@ -39,7 +40,15 @@ export function ProgressView({ subject = 'MATH' }: { subject?: Subject }) {
       ) : state.error ? (
         <ErrorState message={state.error} retry={state.retry} />
       ) : (
-        state.data && <ProgressDetails profile={state.data} subject={subject} />
+        state.data && (
+          <ProgressDetails profile={state.data} subject={subject}>
+            <ProgressFeedback
+              key={subject}
+              subject={subject}
+              hasEvidence={state.data.points.some((point) => point.accuracy !== null)}
+            />
+          </ProgressDetails>
+        )
       )}
     </>
   );
@@ -49,10 +58,12 @@ export function ProgressDetails({
   profile,
   studentActions = true,
   subject = 'MATH',
+  children,
 }: {
   profile: StudentProgress | ProgressOverview;
   studentActions?: boolean;
   subject?: Subject;
+  children?: ReactNode;
 }) {
   const { overall, points, minimumGradedCount } = profile;
   const [unitFilter, setUnitFilter] = useState('');
@@ -95,6 +106,7 @@ export function ProgressDetails({
           )}
         </EmptyState>
       )}
+      {children}
       {points.length > 0 && (
         <section aria-labelledby="knowledge-progress-title">
           <div className="section-head">

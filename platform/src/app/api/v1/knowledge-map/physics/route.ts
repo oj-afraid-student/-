@@ -10,10 +10,9 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(request: NextRequest) {
   return practiceResponse(request, async () => {
-    const topic = findPhysicsTopic(
-      request.nextUrl.searchParams.get(PHYSICS_TOPIC_PARAM) ?? MOMENTUM_TOPIC,
-    );
+    const values = request.nextUrl.searchParams.getAll(PHYSICS_TOPIC_PARAM);
+    const topic = values.length <= 1 ? findPhysicsTopic(values[0] ?? MOMENTUM_TOPIC) : undefined;
     if (!topic) throw new ApiError('VALIDATION_ERROR', 400, '请选择有效的物理专题。');
     return success(buildPhysicsDirectory(await listKnowledgeDetails('PHYSICS'), topic));
-  });
+  }, [PHYSICS_TOPIC_PARAM]);
 }

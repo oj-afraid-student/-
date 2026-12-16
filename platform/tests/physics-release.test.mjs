@@ -1,4 +1,6 @@
 import './helpers/server-loader.mjs';
+import { createRequire } from 'node:module';
+import { randomBytes, createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -29,7 +31,10 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
   const db = new PGlite();
   const oldDatabaseUrl = process.env.DATABASE_URL;
   process.env.DATABASE_URL = 'postgresql://test-only';
-  globalThis.zhixuPool = { connect: async () => ({ query: db.query.bind(db), release() {} }) };
+  globalThis.zhixuPool = {
+    query: db.query.bind(db),
+    connect: async () => ({ query: db.query.bind(db), release() {} }),
+  };
   t.after(async () => {
     delete globalThis.zhixuPool;
     if (oldDatabaseUrl === undefined) delete process.env.DATABASE_URL;
@@ -55,6 +60,44 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
   } = await db.query(
     "INSERT INTO app_user(username,password_hash) VALUES ('physics_test','test') RETURNING id,username",
   );
+  await t.test('物理图谱按专题加载，保留默认动量并校验会话与查询参数', async (ctx) => {
+    const token = randomBytes(32).toString('base64url');
+    await db.query(
+      "INSERT INTO app_session (user_id, token_hash, expires_at) VALUES ($1, $2, now() + interval '1 hour')",
+      [user.id, createHash('sha256').update(token).digest('hex')],
+    );
+    // Supply only the Next.js cookie context. Session and catalog queries run against PGlite.
+    const headers = createRequire(import.meta.url)('next/headers');
+    const jar = new Map();
+    ctx.mock.method(headers, 'cookies', async () => jar);
+    const { NextRequest } = await import('next/server');
+    const { GET } = await import('../src/app/api/v1/knowledge-map/physics/route.ts');
+    const load = (query = '') =>
+      GET(new NextRequest('http://localhost/api/v1/knowledge-map/physics' + query));
+    assert.equal((await load('?physicsTopic=kin')).status, 401);
+    jar.set('zhixu_session', { value: token });
+    for (const topic of physicsTopics) {
+      const response = await load('?physicsTopic=' + topic.id);
+      assert.equal(response.status, 200, topic.id);
+      const graph = validateStructure((await response.json()).data);
+      assert.equal(graph.nodes[0].label, topic.title);
+      assert.deepEqual(
+        new Set(graph.nodes.filter((n) => n.kind === 'unit').map((n) => n.code)),
+        new Set(topic.unitIds),
+      );
+    }
+    assert.equal(
+      (await (await load()).json()).data.nodes[0].label,
+      findPhysicsTopic(MOMENTUM_TOPIC).title,
+    );
+    for (const query of [
+      '?physicsTopic=invalid',
+      '?physicsTopic=kin&physicsTopic=opt',
+      '?physicsTopic=kin&extra=1',
+    ]) {
+      assert.equal((await load(query)).status, 400, query);
+    }
+  });
   const physicsUnits = await listKnowledgeUnits('PHYSICS');
   assert.equal(physicsUnits.length, 61);
   assert.equal(physicsUnits.filter(({ extension }) => extension).length, 3);

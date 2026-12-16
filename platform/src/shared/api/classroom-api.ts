@@ -1,6 +1,7 @@
 import type {
   ClassroomDetail,
   ClassroomMemberProgress,
+  ClassroomProgress,
   ClassroomSummary,
   ClassroomTaskReport,
   TeacherClassroom,
@@ -35,6 +36,12 @@ export const classroomApi = {
     request<TeacherClassroom>(api, teacher, { method: 'POST', body: { name } }),
   detail: (id: string, signal: AbortSignal) =>
     request<ClassroomDetail>(api, `${teacher}/${encodeURIComponent(id)}`, { signal }),
+  classroomProgress: (id: string, subject: Subject, signal: AbortSignal) =>
+    request<ClassroomProgress>(
+      api,
+      `${teacher}/${encodeURIComponent(id)}/progress?subject=${subject}`,
+      { signal },
+    ),
   memberProgress: (id: string, studentId: string, subject: Subject, signal: AbortSignal) =>
     request<ClassroomMemberProgress>(
       api,

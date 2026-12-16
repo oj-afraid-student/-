@@ -235,6 +235,16 @@ export function TeacherClassroomView({ id }: { id: string }) {
         eyebrow="班级管理"
         title={data?.classroom.name ?? '班级详情'}
         description="通过班级码邀请学生。在已发布任务中查看完成情况。"
+        actions={
+          data && (
+            <Link
+              className="btn primary"
+              href={`/teacher/classes/${encodeURIComponent(id)}/progress`}
+            >
+              查看班级画像
+            </Link>
+          )
+        }
       />
       {loading ? (
         <LoadingState />

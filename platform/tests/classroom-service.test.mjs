@@ -14,6 +14,8 @@ const {
   listTeacherClassrooms,
   removeClassroomMember,
 } = await import('../src/server/classroom/service.ts');
+const { getClassroomProgress } = await import('../src/server/classroom/class-progress.ts');
+const { buildClassroomProgress } = await import('../src/server/progress/model.ts');
 const { getStudentProgress } = await import('../src/server/progress/service.ts');
 const { getTaskStudentSubmission } = await import('../src/server/classroom/student-submission.ts');
 const { createPractice, getPractice, submitPractice } =
@@ -22,6 +24,82 @@ const { createPractice, getPractice, submitPractice } =
 const { questionBank, saveDraft, readDraft, publishTask, startTask, studentTasks } =
   await import('../src/server/classroom/tasks.ts');
 const read = (file) => readFile(new URL(`../${file}`, import.meta.url), 'utf8');
+
+test('班级薄弱点按已判定样本和正确率筛选，并优先列出正确率最低的知识点', () => {
+  const answers = {
+    lowest: [
+      ['a', false],
+      ['a', false],
+      ['b', false],
+    ],
+    moreEvidence: [
+      ['a', false],
+      ['a', true],
+      ['b', false],
+      ['b', false],
+      ['b', true],
+      ['a', false],
+    ],
+    lessEvidence: [
+      ['a', true],
+      ['a', false],
+      ['b', false],
+      ['b', null],
+    ],
+    exactly60: [
+      ['a', true],
+      ['a', true],
+      ['a', true],
+      ['b', false],
+      ['b', false],
+    ],
+    tooFew: [
+      ['a', false],
+      ['b', false],
+      ['b', null],
+    ],
+    oneGradedStudent: [
+      ['a', false],
+      ['a', false],
+      ['a', false],
+      ['b', null],
+    ],
+    pendingOnly: [
+      ['a', null],
+      ['b', null],
+    ],
+    unattempted: [],
+  };
+  const units = [{ id: 'unit', title: '样例单元', knowledgeIds: Object.keys(answers) }];
+  const attempts = Object.entries(answers).flatMap(([key, rows]) =>
+    rows.map(([studentId, isCorrect], index) => ({
+      studentId,
+      submissionId: key + index,
+      questionId: key,
+      knowledgeIds: [key],
+      isCorrect,
+    })),
+  );
+  const profile = buildClassroomProgress(units, attempts);
+  assert.equal(profile.participatingCount, 2);
+  assert.equal(profile.eligiblePointCount, 4);
+  assert.deepEqual(
+    profile.weakPoints.map(({ id }) => id),
+    ['lowest', 'moreEvidence', 'lessEvidence'],
+  );
+  assert.deepEqual(
+    profile.weakPoints.map(({ gradedStudentCount, accuracy }) => [gradedStudentCount, accuracy]),
+    [
+      [2, 0],
+      [2, 1 / 3],
+      [2, 1 / 3],
+    ],
+  );
+  const pending = profile.points.find(({ id }) => id === 'pendingOnly');
+  assert.equal(pending.studentCount, 2);
+  assert.equal(pending.gradedStudentCount, 0);
+  assert.equal(pending.accuracy, null);
+});
 
 test('班级和学生画像按权限隔离，真实提交统计遵循发布快照', async (t) => {
   const db = new PGlite();
@@ -312,4 +390,59 @@ test('班级和学生画像按权限隔离，真实提交统计遵循发布快�
     { id: 'G1-01', title: '平面基本事实', gradedCount: 3, correctCount: 2, accuracy: 2 / 3 },
     { id: 'G1-02', title: '空间点线面', gradedCount: 1, correctCount: 1, accuracy: 1 },
   ]);
+
+  await joinClassroom(missing, { joinCode: classroom.joinCode });
+  const extra = await createPractice(scored.id, { mode: 'EXPLICIT', questionIds: ['Q01'] });
+  await submitPractice(scored.id, extra.id, {
+    answers: [
+      {
+        practiceItemId: extra.items[0].id,
+        answer: { type: 'SINGLE_CHOICE', selectedOptionId: 'A' },
+      },
+    ],
+  });
+  const aggregate = () => getClassroomProgress(teacher, classroom.id, 'MATH');
+  const math = await aggregate();
+  assert.equal(math.classroomName, classroom.name);
+  assert.equal(math.memberCount, 3);
+  assert.equal(math.participatingCount, 2);
+  assert.equal(math.submissionCount, 3);
+  assert.deepEqual(math.overall, {
+    attemptCount: 5,
+    gradedCount: 4,
+    correctCount: 2,
+    accuracy: 0.5,
+  });
+  assert.equal(math.points.find(({ id }) => id === 'G1-01').studentCount, 2);
+  assert.deepEqual(
+    math.weakPoints.map(({ id, accuracy, gradedStudentCount }) => [
+      id,
+      accuracy,
+      gradedStudentCount,
+    ]),
+    [['G1-01', 0.5, 2]],
+  );
+  assert.ok(math.points.every((point) => !('latestSubmissionId' in point)));
+  const physics = await getClassroomProgress(teacher, classroom.id, 'PHYSICS');
+  assert.equal(physics.memberCount, 3);
+  assert.equal(physics.participatingCount, 0);
+  assert.equal(physics.overall.accuracy, null);
+  const empty = await getClassroomProgress(otherTeacher, otherClass.id, 'MATH');
+  assert.equal(empty.memberCount, 0);
+  assert.equal(empty.submissionCount, 0);
+  await assert.rejects(getClassroomProgress(scored, classroom.id, 'MATH'), { status: 403 });
+  await assert.rejects(getClassroomProgress(otherTeacher, classroom.id, 'MATH'), { status: 404 });
+
+  await removeClassroomMember(teacher, classroom.id, { studentId: scored.id });
+  const afterRemoval = await aggregate();
+  assert.equal(afterRemoval.memberCount, 2);
+  assert.equal(afterRemoval.participatingCount, 1);
+  assert.equal(afterRemoval.submissionCount, 1);
+  assert.deepEqual(afterRemoval.weakPoints, []);
+  assert.deepEqual(afterRemoval.overall, {
+    attemptCount: 2,
+    gradedCount: 1,
+    correctCount: 0,
+    accuracy: 0,
+  });
 });

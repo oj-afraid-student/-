@@ -1,5 +1,5 @@
 import type { GradingStatus, Subject, SubmissionDetail } from './learning';
-import type { ProgressOverview } from './progress';
+import type { ProgressCounts, ProgressOverview } from './progress';
 
 export interface ClassroomStudentSubmission {
   classroomName: string;
@@ -28,6 +28,27 @@ export interface ClassroomMemberProgress {
   classroomName: string;
   student: Pick<ClassroomMember, 'studentId' | 'username'>;
   progress: ProgressOverview;
+}
+
+type ClassroomProgressPoint = Omit<ProgressOverview['points'][number], 'status'> & {
+  studentCount: number;
+  gradedStudentCount: number;
+};
+
+export interface ClassroomProgress {
+  classroomName: string;
+  memberCount: number;
+  participatingCount: number;
+  submissionCount: number;
+  overall: ProgressCounts;
+  points: ClassroomProgressPoint[];
+  weakPoints: ClassroomProgressPoint[];
+  weakPointCriteria: {
+    minimumGradedCount: number;
+    minimumGradedStudents: number;
+    accuracyBelow: number;
+  };
+  eligiblePointCount: number;
 }
 
 export interface ClassroomTask {

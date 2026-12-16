@@ -15,13 +15,15 @@ const { getKnowledgeUnit, listKnowledgeUnits, listKnowledgeDetails, listPublishe
   await import('../src/server/catalog/service.ts');
 const { getPhysicsExam } = await import('../src/server/catalog/physics-exams.ts');
 const { searchQuestions } = await import('../src/server/classroom/question-search.ts');
+const { getClassroomProgress } = await import('../src/server/classroom/class-progress.ts');
 const { createClassroom, getClassroomMemberProgress, joinClassroom } =
   await import('../src/server/classroom/service.ts');
 const { publishTask, saveDraft, startTask, studentTasks } =
   await import('../src/server/classroom/tasks.ts');
 const { createPractice, getSubmission, listSubmissions, submitPractice } =
   await import('../src/server/practice/service.ts');
-const { getStudentProgress } = await import('../src/server/progress/service.ts');
+const { getStudentProgress, getPracticeRecommendations } =
+  await import('../src/server/progress/service.ts');
 
 test('导入物理题库后，学生按学科作答和回看，教师能检索人船模型题', async (t) => {
   const db = new PGlite();
@@ -243,6 +245,24 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
     const member = await getClassroomMemberProgress(teacher, classroom.id, user.id, subject);
     const own = await getStudentProgress(user.id, subject);
     assert.equal(member.progress.submissionCount, expectedCount);
+    const aggregate = await getClassroomProgress(teacher, classroom.id, subject);
+    assert.equal(aggregate.participatingCount, 1);
+    assert.equal(aggregate.submissionCount, expectedCount);
+    assert.deepEqual(aggregate.overall, own.overall);
+    const recommendations = await getPracticeRecommendations(user.id, subject);
+    assert.ok(recommendations.length > 0);
+    for (const { question, evidence } of recommendations) {
+      assert.equal(question.subject ?? 'MATH', subject);
+      const point = own.points.find(({ id }) => id === evidence.id);
+      const classPoint = aggregate.points.find(({ id }) => id === evidence.id);
+      assert.ok(point && classPoint);
+      assert.equal(evidence.accuracy, point.accuracy);
+      assert.equal(evidence.gradedCount, classPoint.gradedCount);
+      assert.equal(evidence.title, classPoint.title);
+    }
+    if (subject === 'PHYSICS') {
+      assert.equal(aggregate.points.find(({ id }) => id === 'PH-G1-01').title, '动量的基本概念');
+    }
     assert.deepEqual(member.progress, {
       ...own,
       points: own.points.map((point) => {

@@ -13,6 +13,7 @@ export interface ProgressUnit {
   id: string;
   title: string;
   knowledgeIds: string[] | null;
+  sections?: { id: string; title: string }[] | null;
 }
 
 const minimumGradedCount = 3;
@@ -37,12 +38,73 @@ function withAccuracy({ attemptCount, gradedCount, correctCount }: Counts): Prog
   };
 }
 
-// Both callers supply the submitted answers grouped by submission, newest first.
-export function buildStudentProgress(
+export function buildStudentProgress(units: ProgressUnit[], attempts: Iterable<ProgressAttempt>) {
+  return tallyProgress(units, attempts).profile;
+}
+
+export function buildClassroomProgress(
   units: ProgressUnit[],
-  attempts: Iterable<ProgressAttempt>,
-): StudentProgress {
+  attempts: Iterable<ProgressAttempt & { studentId: string }>,
+) {
+  const { profile, participatingStudents, studentsByPoint } = tallyProgress(units, attempts, true);
+  const points = profile.points.map((point) => {
+    const students = studentsByPoint.get(point.id);
+    return {
+      id: point.id,
+      title: point.title,
+      unitId: point.unitId,
+      unitTitle: point.unitTitle,
+      attemptCount: point.attemptCount,
+      gradedCount: point.gradedCount,
+      correctCount: point.correctCount,
+      accuracy: point.accuracy,
+      studentCount: students?.size ?? 0,
+      gradedStudentCount: students ? [...students.values()].filter(Boolean).length : 0,
+    };
+  });
+  const weakPointCriteria = {
+    minimumGradedCount: profile.minimumGradedCount,
+    minimumGradedStudents: 2,
+    accuracyBelow: 0.6,
+  };
+  const eligible = points.filter(
+    (point) =>
+      point.gradedCount >= weakPointCriteria.minimumGradedCount &&
+      point.gradedStudentCount >= weakPointCriteria.minimumGradedStudents,
+  );
+  const weakPoints = eligible
+    .flatMap((point) =>
+      point.accuracy !== null && point.accuracy < weakPointCriteria.accuracyBelow
+        ? [{ ...point, accuracy: point.accuracy }]
+        : [],
+    )
+    .sort(
+      (a, b) =>
+        a.accuracy - b.accuracy || b.gradedCount - a.gradedCount || a.id.localeCompare(b.id),
+    );
+  return {
+    participatingCount: participatingStudents.size,
+    submissionCount: profile.submissionCount,
+    overall: profile.overall,
+    points,
+    weakPoints,
+    weakPointCriteria,
+    eligiblePointCount: eligible.length,
+  };
+}
+
+// Callers supply the submitted answers grouped by submission, newest first.
+function tallyProgress(
+  units: ProgressUnit[],
+  attempts: Iterable<ProgressAttempt & { studentId?: string }>,
+  trackStudents = false,
+) {
   const unitsById = new Map(units.map((unit) => [unit.id, unit]));
+  const sectionTitles = new Map(
+    units.flatMap(({ sections }) =>
+      Array.isArray(sections) ? sections.map(({ id, title }) => [id, title] as const) : [],
+    ),
+  );
   const unitByPoint = new Map<string, ProgressUnit>();
   const tallies = new Map<string, Counts & { latestSubmissionId: string | null }>();
   for (const unit of units) {
@@ -52,6 +114,9 @@ export function buildStudentProgress(
     }
   }
 
+  const participatingStudents = new Set<string>();
+  // Keep whether each student has at least one judged answer for this point.
+  const studentsByPoint = new Map<string, Map<string, boolean>>();
   const overall = emptyCounts();
   let submissionCount = 0;
   let currentSubmissionId: string | null = null;
@@ -65,11 +130,18 @@ export function buildStudentProgress(
     if (seenQuestions.has(attempt.questionId)) continue;
     seenQuestions.add(attempt.questionId);
     countAnswer(overall, attempt.isCorrect);
+    const studentId = trackStudents ? attempt.studentId : undefined;
+    if (studentId) participatingStudents.add(studentId);
     for (const id of new Set(attempt.knowledgeIds)) {
       const counts = tallies.get(id) ?? { ...emptyCounts(), latestSubmissionId: null };
       countAnswer(counts, attempt.isCorrect);
       counts.latestSubmissionId ??= attempt.submissionId;
       tallies.set(id, counts);
+      if (studentId) {
+        const students = studentsByPoint.get(id) ?? new Map<string, boolean>();
+        students.set(studentId, attempt.isCorrect !== null || students.get(studentId) === true);
+        studentsByPoint.set(id, students);
+      }
     }
   }
 
@@ -79,7 +151,7 @@ export function buildStudentProgress(
     return {
       ...withAccuracy(counts),
       id,
-      title: titles.get(id) ?? unitsById.get(id)?.title ?? id,
+      title: titles.get(id) ?? sectionTitles.get(id) ?? unitsById.get(id)?.title ?? id,
       unitId: unit?.id ?? null,
       unitTitle: unit?.title ?? null,
       status: !counts.attemptCount
@@ -90,5 +162,11 @@ export function buildStudentProgress(
       latestSubmissionId: counts.latestSubmissionId,
     };
   });
-  return { submissionCount, minimumGradedCount, overall: withAccuracy(overall), points };
+  const profile: StudentProgress = {
+    submissionCount,
+    minimumGradedCount,
+    overall: withAccuracy(overall),
+    points,
+  };
+  return { profile, participatingStudents, studentsByPoint };
 }

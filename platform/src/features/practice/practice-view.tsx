@@ -301,18 +301,15 @@ function PracticeEditor({
             第 {item.position} 题
           </h2>
           <QuestionContent question={item.question} />
-          {!locked &&
-            !physicsQuestion &&
-            !('parts' in item.question) &&
-            !('statements' in item.question) && (
-              <NextStepHint
-                question={item.question}
-                key={`hint:${item.id}`}
-                practiceId={practice.id}
-                itemId={item.id}
-                progress={JSON.stringify(drafts[item.id])?.slice(0, 16000)}
-              />
-            )}
+          {!locked && !('parts' in item.question) && !('statements' in item.question) && (
+            <NextStepHint
+              question={item.question}
+              key={`hint:${item.id}`}
+              practiceId={practice.id}
+              itemId={item.id}
+              progress={JSON.stringify(drafts[item.id])?.slice(0, 16000)}
+            />
+          )}
           <QuestionRenderer
             key={item.id}
             prefix={item.id}
@@ -322,7 +319,7 @@ function PracticeEditor({
             issues={issues.filter((issue) => issue.itemId === item.id)}
             onChange={changeAnswer}
             partTools={
-              locked || physicsQuestion
+              locked
                 ? undefined
                 : (partId, applyPhoto) => (
                     <>
@@ -333,7 +330,7 @@ function PracticeEditor({
                         partId={partId}
                         progress={hintProgress(drafts[item.id], partId)}
                       />
-                      {applyPhoto && (
+                      {!physicsQuestion && applyPhoto && (
                         <AnswerPhoto
                           practiceId={practice.id}
                           itemId={item.id}

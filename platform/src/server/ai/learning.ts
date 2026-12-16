@@ -5,6 +5,7 @@ import { getPractice } from '@/server/practice/service';
 import { invalid, keys, missing } from '@/server/practice/rules';
 import { modelJson } from './model';
 import { HINT_TEMPLATE, HINT_LENGTH_RETRY } from './hint-template';
+import { PHYSICS_HINT_TEMPLATE } from './physics-hint-template';
 import { HINT_MODEL_TIMEOUT_MS } from '@/shared/api/timeouts';
 import { CANDIDATE_TEMPLATE } from './candidate-template';
 import { candidateDiagramSchema } from '@/shared/candidate-diagram';
@@ -58,27 +59,47 @@ export async function requestHint(userId: string, id: string, value: unknown) {
       ? { question: item.question, target, studentProgress: value.progress }
       : item.question,
   );
-  const images: { type: 'image_url'; image_url: { url: string } }[] = [];
-  for (const figure of item.question.figures.slice(0, 3)) {
-    if (
-      /^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(figure.src) &&
-      figure.src.length <= 950000
-    ) {
-      images.push({ type: 'image_url', image_url: { url: figure.src } });
+  const physics = item.question.subject === 'PHYSICS';
+  const physicsAsset = /^\/physics-content\/image\d{1,6}\.png$/;
+  const figureSources = item.question.figures.map(({ src }) => src);
+  // The published momentum questions also embed original formulas and option figures in Markdown.
+  const sources = physics
+    ? [
+        ...new Set([
+          ...figureSources,
+          ...(JSON.stringify(item.question).match(/\/physics-content\/image\d{1,6}\.png\b/g) ?? []),
+        ]),
+      ].slice(0, 16)
+    : figureSources.slice(0, 3);
+  const images: Array<
+    { type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string } }
+  > = [];
+  for (const src of sources) {
+    if (/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(src) && src.length <= 950000) {
+      images.push({ type: 'image_url', image_url: { url: src } });
       continue;
     }
-    if (!/^\/geometry\/[a-z0-9][a-z0-9._-]*\.(png|jpg|jpeg|webp)$/i.test(figure.src)) continue;
-    const bytes = await readFile(path.join(process.cwd(), 'public', figure.src.slice(1)));
+    const isPhysicsAsset = physics && physicsAsset.test(src);
+    if (!isPhysicsAsset && !/^\/geometry\/[a-z0-9][a-z0-9._-]*\.(png|jpg|jpeg|webp)$/i.test(src))
+      continue;
+    const bytes = await readFile(path.join(process.cwd(), 'public', src.slice(1))).catch(
+      (error: NodeJS.ErrnoException) => {
+        if (isPhysicsAsset && error.code === 'ENOENT') return null;
+        throw error;
+      },
+    );
+    if (!bytes) continue;
     if (bytes.length > 900000) continue;
-    const mime = /\.png$/i.test(figure.src) ? 'png' : /\.webp$/i.test(figure.src) ? 'webp' : 'jpeg';
+    const mime = /\.png$/i.test(src) ? 'png' : /\.webp$/i.test(src) ? 'webp' : 'jpeg';
+    if (isPhysicsAsset) images.push({ type: 'text', text: '下图对应题面中的 ' + src });
     images.push({
       type: 'image_url',
       image_url: { url: `data:image/${mime};base64,${bytes.toString('base64')}` },
     });
   }
   const output = await modelJson(
-    HINT_TEMPLATE +
-      (item.question.figures.length
+    (physics ? PHYSICS_HINT_TEMPLATE : HINT_TEMPLATE) +
+      (!physics && item.question.figures.length
         ? '\n本题有配图。仅引用能从标注或题干确认的条件，不能用视觉比例推断等长或垂直。图中条件不清时请学生核对。'
         : ''),
     images.length ? [{ type: 'text', text: context }, ...images] : context,

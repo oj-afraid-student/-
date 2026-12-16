@@ -21,6 +21,7 @@ const {
 const { getKnowledgeUnit, listKnowledgeUnits, listKnowledgeDetails, listPublishedQuestions } =
   await import('../src/server/catalog/service.ts');
 const { getPhysicsExam } = await import('../src/server/catalog/physics-exams.ts');
+const { requestHint } = await import('../src/server/ai/learning.ts');
 const { searchQuestions } = await import('../src/server/classroom/question-search.ts');
 const { getClassroomProgress } = await import('../src/server/classroom/class-progress.ts');
 const { createClassroom, getClassroomMemberProgress, joinClassroom } =
@@ -186,6 +187,57 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
   );
   const physics = await createPractice(user.id, { mode: 'ALL', subject: 'PHYSICS' });
   assert.equal(physics.totalCount, 30);
+  await t.test('动量练习按整题或小问获取物理提示，并附上题面公式图片', async (ctx) => {
+    const model = {
+      ZHIXU_AI_BASE_URL: 'https://model.test/v1',
+      ZHIXU_AI_API_KEY: 'test-key',
+      ZHIXU_AI_MODEL: 'test-model',
+    };
+    const saved = Object.fromEntries(Object.keys(model).map((key) => [key, process.env[key]]));
+    Object.assign(process.env, model);
+    ctx.after(() => {
+      for (const [key, value] of Object.entries(saved)) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+    });
+    const calls = [];
+    ctx.mock.method(globalThis, 'fetch', async (_url, options) => {
+      calls.push(JSON.parse(options.body).messages);
+      return Response.json({
+        choices: [
+          {
+            finish_reason: 'stop',
+            message: { content: JSON.stringify({ hint: '先选定正方向，再写出各物体的初速度。' }) },
+          },
+        ],
+      });
+    });
+    const single = physics.items.find(({ question }) => question.id === 'PHY-01');
+    assert.deepEqual(single.question.figures, []);
+    const progress = '我把向上取为正方向。草稿备注 /physics-content/image999999.png';
+    await requestHint(user.id, physics.id, { itemId: single.id, progress });
+    const [instructions, input] = calls[0];
+    assert.match(instructions.content, /高中物理助教/);
+    assert.match(instructions.content, /正方向/);
+    assert.equal(JSON.parse(input.content[0].text).studentProgress, progress);
+    assert.equal(input.content.filter(({ type }) => type === 'image_url').length, 4);
+    assert.match(input.content[1].text, /\/physics-content\/image\d+\.png/);
+
+    const written = physics.items.find(({ question }) => question.id === 'PHY-16');
+    const target = written.question.parts.at(-1);
+    const reply = await requestHint(user.id, physics.id, {
+      itemId: written.id,
+      partId: target.id,
+      progress,
+    });
+    assert.match(reply.hint, /正方向/);
+    const writtenInput = calls[1][1].content;
+    assert.deepEqual(
+      JSON.parse(typeof writtenInput === 'string' ? writtenInput : writtenInput[0].text).target,
+      target,
+    );
+  });
   assert.equal(
     physics.items.reduce((sum, { question }) => sum + question.figures.length, 0),
     20,

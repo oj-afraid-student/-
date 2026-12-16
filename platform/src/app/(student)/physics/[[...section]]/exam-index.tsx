@@ -152,7 +152,9 @@ export function ExamDetail({
               href={
                 physicsTopicHref('/physics/knowledge-map', topic.id) +
                 '&node=' +
-                encodeURIComponent('point:' + exam.knowledgeId)
+                encodeURIComponent('point:' + exam.knowledgeId) +
+                '&question=' +
+                encodeURIComponent(exam.id)
               }
               className="text-link"
             >

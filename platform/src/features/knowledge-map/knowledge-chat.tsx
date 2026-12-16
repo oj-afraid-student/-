@@ -30,7 +30,9 @@ export function KnowledgeChat({
   const [scope, setScope] = useState<'node' | 'question'>('node');
   const selectedQuestion = scope === 'question' ? question : undefined;
   const target: GraphChatTarget = selectedQuestion
-    ? { kind: 'question', id: selectedQuestion.id, version: selectedQuestion.version }
+    ? selectedQuestion.examType
+      ? { kind: 'exam', id: selectedQuestion.id }
+      : { kind: 'question', id: selectedQuestion.id, version: selectedQuestion.version }
     : { kind: 'node', id: focus.id };
   const contextKey = selectedQuestion
     ? `question:${selectedQuestion.id}:${selectedQuestion.version}`
@@ -53,7 +55,7 @@ export function KnowledgeChat({
         </button>
         <button
           type="button"
-          aria-pressed={target.kind === 'question'}
+          aria-pressed={target.kind !== 'node'}
           onClick={() => setScope('question')}
           disabled={!question}
         >

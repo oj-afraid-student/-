@@ -11,8 +11,13 @@ const { buildPhysicsDirectory } =
   await import('../src/features/knowledge-map/physics-directory.ts');
 const { findPhysicsTopic, MOMENTUM_TOPIC, physicsTopics } =
   await import('../src/shared/physics-topics.ts');
-const { questionsForNode, uploadTopicPaths, validateStructure, withPublishedQuestions } =
-  await import('../src/features/knowledge-map/graph-model.ts');
+const {
+  graphFocus,
+  questionsForNode,
+  uploadTopicPaths,
+  validateStructure,
+  withPublishedQuestions,
+} = await import('../src/features/knowledge-map/graph-model.ts');
 const { getKnowledgeUnit, listKnowledgeUnits, listKnowledgeDetails, listPublishedQuestions } =
   await import('../src/server/catalog/service.ts');
 const { getPhysicsExam } = await import('../src/server/catalog/physics-exams.ts');
@@ -81,6 +86,22 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
       assert.equal(response.status, 200, topic.id);
       const graph = validateStructure((await response.json()).data);
       assert.equal(graph.nodes[0].label, topic.title);
+      if (topic.id !== MOMENTUM_TOPIC) {
+        const exams = questionsForNode(graph, 'overview');
+        assert.equal(exams.length, 40);
+        assert.equal(new Set(exams.map((exam) => exam.id)).size, 40);
+        for (const q of exams) {
+          const source = getPhysicsExam(q.id);
+          assert.equal(source.topicId, topic.id);
+          assert.equal(q.stem, source.stem);
+          assert.equal(q.examType, source.type);
+          assert.equal(q.readingOnly, true);
+          const point = graphFocus(graph, null, q.id);
+          assert.equal(point.id, 'point:' + source.knowledgeId);
+          assert.ok(questionsForNode(graph, point.id).includes(q));
+          assert.ok(questionsForNode(graph, 'unit:' + source.unitId).includes(q));
+        }
+      }
       assert.deepEqual(
         new Set(graph.nodes.filter((n) => n.kind === 'unit').map((n) => n.code)),
         new Set(topic.unitIds),

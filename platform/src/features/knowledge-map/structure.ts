@@ -2,7 +2,7 @@ import { request } from '@/shared/api/client';
 import type { LearningApi } from '@/shared/api/learning-api';
 import type { Subject } from '@/shared/contracts';
 import { SOLID_GEOMETRY, type MathTopic } from '@/shared/math-topics';
-import type { PhysicsTopic } from '@/shared/physics-topics';
+import { MOMENTUM_TOPIC, type PhysicsTopic } from '@/shared/physics-topics';
 import { withPublishedQuestions, type GraphStructure } from './graph-model';
 
 export async function loadGraphStructure(
@@ -12,6 +12,9 @@ export async function loadGraphStructure(
   mathTopic?: MathTopic,
   physicsTopic?: PhysicsTopic,
 ): Promise<GraphStructure> {
+  if (subject === 'PHYSICS' && physicsTopic && physicsTopic.id !== MOMENTUM_TOPIC) {
+    return api.physicsGraphDirectory(signal, physicsTopic.id);
+  }
   const [directory, questions] = await Promise.all([
     subject === 'PHYSICS'
       ? api.physicsGraphDirectory(signal, physicsTopic?.id)

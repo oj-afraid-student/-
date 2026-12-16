@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Subject } from '@/shared/contracts';
@@ -113,7 +114,13 @@ function QuestionPanelContent({
   }, [index, panel]);
   const children = data.nodes.filter((n) => n.parentId === focus.id);
   async function practice(mode: 'one' | 'group') {
-    if (!question || locked.current || (mode === 'group' && questions.length > 100)) return;
+    if (
+      !question ||
+      question.readingOnly ||
+      locked.current ||
+      (mode === 'group' && questions.length > 100)
+    )
+      return;
     locked.current = true;
     setBusy(mode);
     setError('');
@@ -180,7 +187,7 @@ function QuestionPanelContent({
       )}
       {questionId && requestedIndex < 0 && (
         <p className="notice amber" role="status">
-          原题当前不在此节点的可练习题目中，可查看下方其他关联题。
+          原题当前不在此节点的关联题目中，可查看下方其他关联题。
         </p>
       )}
       {question ? (
@@ -203,13 +210,16 @@ function QuestionPanelContent({
           <article className="km-question-card" key={question.id} aria-label="当前关联题目">
             <div className="row wrap">
               <span className="code-label">
-                {question.id} · 第 {question.version} 版 · {index + 1}/{questions.length}
+                {question.id} · {question.examType ?? '第 ' + question.version + ' 版'} ·{' '}
+                {index + 1}/{questions.length}
               </span>
 
               {question.needsReview && <span className="tag amber">内容待复核</span>}
             </div>
+            {question.examType && <span className="tag">高考真题 · 阅读</span>}
             <h3>{question.title}</h3>
             <MathText className="question-stem">{question.stem}</MathText>
+            {question.examType && <ExamImages stem={question.stem} />}
             {question.figures.map((f) => (
               <GeometryFigure key={f.id} figure={f} />
             ))}
@@ -248,15 +258,24 @@ function QuestionPanelContent({
             >
               下一题
             </button>
-            <button
-              className="btn small primary"
-              disabled={Boolean(busy)}
-              onClick={() => void practice('one')}
-            >
-              {busy === 'one' ? '正在创建…' : '练习此题'}
-            </button>
+            {question.examType ? (
+              <Link
+                className="btn small primary"
+                href={'/physics/question-bank/' + encodeURIComponent(question.id)}
+              >
+                真题详情
+              </Link>
+            ) : (
+              <button
+                className="btn small primary"
+                disabled={Boolean(busy)}
+                onClick={() => void practice('one')}
+              >
+                {busy === 'one' ? '正在创建…' : '练习此题'}
+              </button>
+            )}
           </div>
-          {questions.length > 1 && questions.length <= 100 && (
+          {!question.readingOnly && questions.length > 1 && questions.length <= 100 && (
             <button
               className="btn small wide"
               disabled={Boolean(busy)}
@@ -281,5 +300,37 @@ function QuestionPanelContent({
         </div>
       )}
     </>
+  );
+}
+
+// The archive also contains PDFs. Keep their original Markdown links, and preview image files only.
+function ExamImages({ stem }: { stem: string }) {
+  const images = Array.from(
+    stem.matchAll(
+      /\[([^\]]+)\]\((https:\/\/github\.com\/YLXDXX\/gaokao-physics-archive\/blob\/[a-f0-9]{40}\/[^)\s]+\.(?:png|svg))\)/gi,
+    ),
+  );
+  if (!images.length) return null;
+  return (
+    <div className="km-exam-images">
+      {images.map(([, label, url], i) => (
+        <a key={i} href={url} target="_blank" rel="noreferrer">
+          <Image
+            unoptimized
+            src={url
+              .replace('https://github.com/', 'https://raw.githubusercontent.com/')
+              .replace('/blob/', '/')}
+            width={300}
+            height={180}
+            alt={label}
+            referrerPolicy="no-referrer"
+            onError={(event) => {
+              event.currentTarget.hidden = true;
+            }}
+          />
+          {label} · 查看原图
+        </a>
+      ))}
+    </div>
   );
 }

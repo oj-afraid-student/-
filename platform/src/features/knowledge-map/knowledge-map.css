@@ -815,3 +815,25 @@
 .km-topic-node small {
   font-size: 10px;
 }
+
+.km-exam-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: 8px;
+}
+.km-exam-images a {
+  text-align: center;
+  font-size: 12px;
+}
+.km-exam-images img:not([hidden]) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+  object-fit: contain;
+  background: white;
+  border-radius: 8px;
+}
+.km-exam-images img[hidden] {
+  display: none;
+}

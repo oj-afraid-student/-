@@ -1,5 +1,5 @@
 import type { NextRequest } from 'next/server';
-import { buildPhysicsDirectory } from '@/features/knowledge-map/physics-directory';
+import { physicsGraph } from '@/server/catalog/physics-exams';
 import { listKnowledgeDetails } from '@/server/catalog/service';
 import { ApiError, success } from '@/server/http';
 import { practiceResponse } from '@/server/practice/request';
@@ -13,6 +13,6 @@ export async function GET(request: NextRequest) {
     const values = request.nextUrl.searchParams.getAll(PHYSICS_TOPIC_PARAM);
     const topic = values.length <= 1 ? findPhysicsTopic(values[0] ?? MOMENTUM_TOPIC) : undefined;
     if (!topic) throw new ApiError('VALIDATION_ERROR', 400, '请选择有效的物理专题。');
-    return success(buildPhysicsDirectory(await listKnowledgeDetails('PHYSICS'), topic));
+    return success(physicsGraph(await listKnowledgeDetails('PHYSICS'), topic));
   }, [PHYSICS_TOPIC_PARAM]);
 }

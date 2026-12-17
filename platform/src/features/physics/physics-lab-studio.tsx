@@ -1,5 +1,7 @@
 'use client';
 
+import { truckModel, type Truck } from './truck';
+import { TruckView } from './truck-view';
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { SimulationTask } from '../study/simulation-task';
 import dynamic from 'next/dynamic';
@@ -166,6 +168,7 @@ export function PhysicsLabStudio({
   }
 
   const [exampleId, setExampleId] = useState(preset?.id ?? '');
+  const [truck, setTruck] = useState<Truck | null>(null);
   const [sceneReady, setSceneReady] = useState(Boolean(preset));
   const [busy, setBusy] = useState(false);
   const [photoBusy, setPhotoBusy] = useState(false);
@@ -273,6 +276,7 @@ export function PhysicsLabStudio({
     const retry =
       sceneReady && !exampleId && targetProblem === problem && (targetPhoto ?? '') === photo;
     setBusy(true);
+    setTruck(null);
     setSceneReady(retry);
     setPlaying(false);
     setError('');
@@ -281,18 +285,22 @@ export function PhysicsLabStudio({
       const job =
         resume && task.current
           ? task.current
-          : task.start({ problem: targetProblem, photo: targetPhoto }, async (signal) => ({
-              subject: 'PHYSICS',
-              scene: await request<PhysicsSceneApiResponse>('/api/v1', '/ai/physics-scene', {
-                method: 'POST',
-                body: {
-                  problem: targetProblem,
-                  ...(targetPhoto ? { photo: targetPhoto } : {}),
-                },
-                signal,
-                timeoutMs: AI_REQUEST_TIMEOUT_MS * 3,
-              }),
-            }));
+          : task.start({ problem: targetProblem, photo: targetPhoto }, async (signal) => {
+              const truck = truckModel(targetProblem.text);
+              if (truck) return { subject: 'PHYSICS', truck };
+              return {
+                subject: 'PHYSICS',
+                scene: await request<PhysicsSceneApiResponse>('/api/v1', '/ai/physics-scene', {
+                  method: 'POST',
+                  body: {
+                    problem: targetProblem,
+                    ...(targetPhoto ? { photo: targetPhoto } : {}),
+                  },
+                  signal,
+                  timeoutMs: AI_REQUEST_TIMEOUT_MS * 3,
+                }),
+              };
+            });
       if (resume) {
         targetProblem = job.input.problem;
         targetPhoto = job.input.photo;
@@ -301,6 +309,12 @@ export function PhysicsLabStudio({
       }
       const output = await job.promise;
       if (job.controller.signal.aborted || output.subject !== 'PHYSICS') return;
+      if ('truck' in output) {
+        setTruck(output.truck);
+        setExampleId('');
+        setStatus('已根据题干生成滑动、碰撞与制动过程。');
+        return;
+      }
       const res = output.scene;
       if (targetPhoto && !targetProblem.text.trim())
         setProblem({ ...targetProblem, text: res.recognizedText, title: res.spec.title });
@@ -351,6 +365,7 @@ export function PhysicsLabStudio({
       const dataUrl = await preparePhoto(file);
       setPhoto(dataUrl);
       setPhotoName(file.name);
+      setTruck(null);
       setSceneReady(false);
       setPlaying(false);
       setExampleId('');
@@ -364,6 +379,7 @@ export function PhysicsLabStudio({
   }
 
   function handleSelectPreset(id: string) {
+    setTruck(null);
     const next = physicsStudioExample(id);
     setSceneReady(true);
     setExampleId(next.id);
@@ -435,9 +451,11 @@ export function PhysicsLabStudio({
           <span
             className={`physics-engine-badge ${simulation.engine === 'sapien+viser' ? 'live' : 'fallback'}`}
           >
-            {simulation.engine === 'sapien+viser'
-              ? 'SAPIEN + Viser 实时引擎'
-              : '内置 Three.js 引擎'}
+            {truck
+              ? '分段运动模型'
+              : simulation.engine === 'sapien+viser'
+                ? 'SAPIEN + Viser 实时引擎'
+                : '内置 Three.js 引擎'}
           </span>
         </div>
 
@@ -515,6 +533,7 @@ export function PhysicsLabStudio({
                 disabled={busy}
                 placeholder="输入物理题干，或点击顶部「上传物理题图」…"
                 onChange={(e) => {
+                  setTruck(null);
                   setSceneReady(false);
                   setPlaying(false);
                   setError('');
@@ -601,7 +620,9 @@ export function PhysicsLabStudio({
         </aside>
 
         {/* Center stage: Viser iframe OR Built-in Three.js 3D viewport */}
-        {!sceneReady ? (
+        {truck ? (
+          <TruckView model={truck} />
+        ) : !sceneReady ? (
           <main className="physics-stage">
             {!busy && error ? (
               <div className="physics-generation-error" role="alert">

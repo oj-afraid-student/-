@@ -110,9 +110,10 @@ function lineImpacts(
     [p.impacts[1].a, p.impacts[1].b].includes(last.id);
   const optimize = transfer && (alternate || p.impacts.every((i) => i.e === 1));
   const explore = p.exploreMassRatio && p.representative && p.objects.length === 2;
+  const pair = !explore && p.objects.length === 2 && p.wallX === null && p.impacts.length === 1;
   const selectedMass = explore
     ? first.mass * (ratio ?? mid.mass / first.mass)
-    : optimize
+    : optimize || pair
       ? (middleMass ?? mid.mass)
       : mid.mass;
   const objects = p.objects.map((o) => (o.id === mid.id ? { ...o, mass: selectedMass } : o));
@@ -276,15 +277,15 @@ function lineImpacts(
             },
           ]
         : []),
-      ...(optimize
+      ...(optimize || pair
         ? [
             {
               id: 'middleMass',
-              label: mid.id + ' 的质量',
+              label: mid.id + ' 的质量' + (pair ? '（对比实验）' : ''),
               unit: 'kg',
               value: selectedMass,
-              min: Math.max(0.01, Math.min(first.mass, mid.mass, last.mass) / 2),
-              max: Math.min(1000, Math.max(first.mass, mid.mass, last.mass) * 2),
+              min: Math.max(0.01, Math.min(first.mass, mid.mass, last?.mass ?? mid.mass) / 2),
+              max: Math.min(1000, Math.max(first.mass, mid.mass, last?.mass ?? mid.mass) * 2),
               step: 0.01,
               target: 'impact.middleMass',
             },

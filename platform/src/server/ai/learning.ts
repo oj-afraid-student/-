@@ -79,7 +79,10 @@ export async function requestHint(userId: string, id: string, value: unknown) {
       images.push({ type: 'image_url', image_url: { url: src } });
       continue;
     }
-    const isPhysicsAsset = physics && physicsAsset.test(src);
+    const isPhysicsAsset =
+      physics &&
+      (physicsAsset.test(src) ||
+        /^\/physics\/[a-z0-9][a-z0-9._-]*\.(png|jpg|jpeg|webp)$/i.test(src));
     if (!isPhysicsAsset && !/^\/geometry\/[a-z0-9][a-z0-9._-]*\.(png|jpg|jpeg|webp)$/i.test(src))
       continue;
     const bytes = await readFile(path.join(process.cwd(), 'public', src.slice(1))).catch(

@@ -76,6 +76,25 @@ test('next-step truncation retries original target and prior work without replac
     assert.equal(context.studentProgress, input.progress);
     assert.match(calls[1].messages[0].content, /不要改题、删改条件、退回第一小问/);
     assert.doesNotMatch(calls[1].messages[0].content, /使用容易核验的数据/);
+    const physicsProblem = {
+      ...problem,
+      title: '碰撞后运动',
+      text: '两物体在光滑水平面碰撞，第二问求碰后速度。',
+      questions: ['选择正方向', '列动量方程'],
+    };
+    await generateStudyGuidance({
+      ...input,
+      subject: 'PHYSICS',
+      problem: physicsProblem,
+      previousProgress: [{ question: 0, progress: '取向右为正，m=2 kg，v=-3 m/s' }],
+      progress: '准备对两物体系统列动量守恒方程',
+    });
+    const physicsCall = calls.at(-1);
+    assert.match(physicsCall.messages[0].content, /动量守恒不意味着动能守恒/);
+    assert.match(physicsCall.messages[0].content, /先具体肯定正确步骤/);
+    const physicsContext = JSON.parse(physicsCall.messages[1].content);
+    assert.equal(physicsContext.target.index, 1);
+    assert.match(physicsContext.previousProgress[0].progress, /v=-3 m\/s/);
     const count = calls.length;
     await assert.rejects(generateStudyGuidance({ ...input, question: 9 }), /作答上下文/);
     assert.equal(calls.length, count);

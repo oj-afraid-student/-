@@ -6,8 +6,14 @@ export const photoSchema = z
   .max(950000)
   .regex(/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/);
 const text = z.string().trim().min(1).max(10000);
+const edge = z.number().min(0).max(1000);
+export const figureBoxSchema = z
+  .tuple([edge, edge, edge, edge])
+  .refine(([l, t, r, b]) => r - l >= 20 && b - t >= 20);
+export type FigureBox = z.infer<typeof figureBoxSchema>;
 export const problemSchema = z
   .object({
+    figureBox: figureBoxSchema.optional(),
     title: z.string().trim().min(1).max(MAX_PROBLEM_TITLE_LENGTH),
     text,
     conditions: z.array(z.string().max(1000)).max(30),
@@ -35,6 +41,7 @@ export const studyInputSchema = z.discriminatedUnion('action', [
   z
     .object({
       action: z.literal('recognize'),
+      subject: z.enum(['MATH', 'PHYSICS']).optional(),
       text: z.string().max(12000),
       photo: z
         .string()

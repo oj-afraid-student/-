@@ -1,4 +1,5 @@
 'use client';
+import { FigureCrop } from '@/shared/ui/figure-crop';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
@@ -25,6 +26,7 @@ import {
 import './workbench.css';
 import { VisualizeButton } from '@/features/geometry/visualize-button';
 import { isSpatialStudyProblem } from '@/features/geometry/spatial-study';
+import { PhysicsDrawing } from '@/features/physics/physics-drawing';
 import { PhysicsVisualizeButton } from '@/features/physics/physics-visualize-button';
 import { DiagramRedraw } from '@/shared/ui/diagram-redraw';
 import type { CandidateDiagram } from '@/shared/candidate-diagram';
@@ -59,6 +61,17 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
   );
   const resume = phase !== 'idle';
   const pending = useRef<AbortController | null>(null);
+  const [fullPhoto, setFullPhoto] = useState(restored?.fullPhoto ?? '');
+  function changeRegion(url: string) {
+    setPhoto(url);
+    setProblem(null);
+    setGuidance(null);
+    setConfirmed(false);
+    setCroppedPhoto('');
+    setRedrawn(null);
+    setError('');
+  }
+  const [croppedPhoto, setCroppedPhoto] = useState(restored?.croppedPhoto ?? '');
   const [redrawn, setRedrawn] = useState<{ diagram: CandidateDiagram; photo: string } | null>(
     restored?.redrawn ?? null,
   );
@@ -86,12 +99,14 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
         text,
         photo,
         photoName,
+        fullPhoto,
         problem,
         selectedQuestion: selected,
         answers,
         followup,
         guidance,
         redrawn,
+        croppedPhoto,
         knowledge:
           knowledge ?? (session?.draft.problem === problem ? session.draft.knowledge : undefined),
         anchorTop: anchor?.getBoundingClientRect().top,
@@ -114,8 +129,10 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
     setError('');
     try {
       setPhoto(await preparePhoto(file));
+      setFullPhoto('');
       setPhotoName(file.name);
       setRedrawn(null);
+      setCroppedPhoto('');
       setProblem(null);
       setConfirmed(false);
       setGuidance(null);
@@ -137,12 +154,13 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
       if (action === 'recognize') {
         const result = await request<StudyProblem>('/api/v1', '/ai/study', {
           method: 'POST',
-          body: { action, text, ...(photo ? { photo } : {}) },
+          body: { action, subject, text, ...(photo ? { photo } : {}) },
           signal: controller.signal,
           timeoutMs: AI_REQUEST_TIMEOUT_MS * 2,
         });
         setProblem(result);
         setRedrawn(null);
+        setCroppedPhoto('');
         setConfirmed(false);
         setSelected(0);
         setAnswers({});
@@ -175,8 +193,14 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
       if (!controller.signal.aborted) setBusy(false);
     }
   }
+  const invalidProblem =
+    !!problem &&
+    (!problem.text.trim() ||
+      problem.questions.some((q) => !q.trim()) ||
+      problem.questions.length > 15);
   function edit(next: StudyProblem) {
     setRedrawn(null);
+    setCroppedPhoto('');
     setProblem(next);
     setConfirmed(false);
     setGuidance(null);
@@ -292,12 +316,32 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
                 unoptimized
                 className="study-photo-image"
               />
+              <details>
+                <summary className="btn">框选主问题 · 排除邻题</summary>
+                <FigureCrop
+                  region
+                  photo={fullPhoto || photo}
+                  disabled={busy}
+                  onApply={(url) => {
+                    setFullPhoto(fullPhoto || photo);
+                    changeRegion(url);
+                  }}
+                  onRestore={() => {
+                    if (fullPhoto) {
+                      changeRegion(fullPhoto);
+                      setFullPhoto('');
+                    }
+                  }}
+                />
+              </details>
+              {fullPhoto && <p role="status">仅识别上方选区。重新框选可恢复整张照片。</p>}
               <p className="field-hint">点击下方「识别并整理题目」后，图片才会发送给 AI。</p>
               <button
                 className="btn"
                 disabled={busy}
                 onClick={() => {
                   setPhoto('');
+                  setFullPhoto('');
                   setPhotoName('');
                   setPhotoError('');
                   setProblem(null);
@@ -385,6 +429,18 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
                   }
                 />
               </label>
+              {invalidProblem && <p role="alert">请补全题干和分问，删除空行，最多填写 15 问。</p>}
+              {physics && problem.diagram?.length ? (
+                <details>
+                  <summary>对照图示标注（{problem.diagram.length} 项）</summary>
+                  {problem.diagram.map((item, i) => (
+                    <p key={i}>
+                      {item.source === 'uncertain' ? '待核对：' : ''}
+                      {item.claim} · {item.evidence}
+                    </p>
+                  ))}
+                </details>
+              ) : null}
               {problem.uncertainties.length > 0 && (
                 <div role="note">
                   <strong>需要核对</strong>
@@ -399,7 +455,7 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
                 <input
                   type="checkbox"
                   checked={confirmed}
-                  disabled={busy}
+                  disabled={busy || invalidProblem}
                   onChange={(e) => {
                     setConfirmed(e.target.checked);
                     setGuidance(null);
@@ -484,15 +540,16 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
                 给我一个下一步提示
               </button>
               {!confirmed && <p>先在左侧核对并确认题目。</p>}
-              {!resume && !guidance && (physics || isSpatialStudyProblem(problem)) && (
+              {!resume && !guidance && physics && confirmed && (
+                <PhysicsVisualizeButton rememberStudy={rememberStudy} />
+              )}
+              {!resume && !guidance && !physics && isSpatialStudyProblem(problem) && (
                 <div>
                   <button className="btn" type="button" disabled>
-                    {physics ? 'AI 仿真可视化 · 前往物理实验室' : 'AI 可视化 · 前往几何实验室'}
+                    AI 可视化 · 前往几何实验室
                   </button>
                   <p className="field-hint">
-                    {physics
-                      ? '先核对题目并点击「给我一个下一步提示」，提示成功返回后即可进入本题的物理仿真实验室。'
-                      : '先核对题目并点击「给我一个下一步提示」，提示成功返回后即可进入本题的三维可视化。'}
+                    先核对题目并点击「给我一个下一步提示」，提示成功返回后即可进入本题的三维可视化。
                   </p>
                 </div>
               )}
@@ -538,7 +595,35 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
               onRestore={photo ? () => setRedrawn(null) : undefined}
             />
           )}
-          {!physics && problem && confirmed && (
+          {physics && problem && confirmed && (
+            <PhysicsDrawing problem={problem} photo={photo || undefined} apply={setCroppedPhoto} />
+          )}
+          {physics && problem && confirmed && photo && (
+            <FigureCrop
+              box={problem.figureBox}
+              photo={photo}
+              disabled={busy}
+              onApply={setCroppedPhoto}
+              onRestore={() => setCroppedPhoto('')}
+            />
+          )}
+          {croppedPhoto && problem && confirmed && (
+            <div>
+              <p role="status">已选用下图作为复核配图。</p>
+              <button type="button" className="btn" onClick={() => setCroppedPhoto('')}>
+                取消选用
+              </button>
+              <Image
+                src={croppedPhoto}
+                alt="当前已应用的题图"
+                width={600}
+                height={400}
+                unoptimized
+                style={{ width: '100%', height: 'auto' }}
+              />
+            </div>
+          )}
+          {problem && confirmed && (
             <button
               type="button"
               className="btn"
@@ -548,12 +633,13 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
                   'zhixu-upload-review',
                   JSON.stringify({
                     ...problem,
-                    photo: redrawn?.photo ?? (photo || undefined),
+                    subject,
+                    photo: (physics ? croppedPhoto : redrawn?.photo) || photo || undefined,
                     originalPhoto: photo || undefined,
                     editableDiagram: redrawn?.diagram,
                   }),
                 );
-                router.push('/practice/candidates');
+                router.push('/practice/candidates' + (physics ? '?subject=PHYSICS' : ''));
               }}
             >
               自动标注并进入题库复核

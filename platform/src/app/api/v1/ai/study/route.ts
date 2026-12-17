@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
       const input = parsed.data;
       const output =
         input.action === 'recognize'
-          ? await recognizeStudyProblem(input.text, input.photo)
+          ? await recognizeStudyProblem(input.text, input.photo, input.subject)
           : await generateStudyGuidance(input);
       const result = (input.action === 'recognize' ? problemSchema : guidanceSchema).safeParse(
         output,

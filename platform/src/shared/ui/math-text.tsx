@@ -5,7 +5,7 @@ import remarkBreaks from 'remark-breaks';
 import remarkMath from 'remark-math';
 
 // Recognize the Unicode notation used in the geometry bank at display time.
-const operand = '[A-Za-z0-9αβγδεθλμπφω∞₀-₉⁰¹²³⁴-⁹√∠△⊙∥⊥∩∪⊂∈∉≠≤≥＝=＋+−–—×·°′⃗/()\\[\\]]';
+const operand = '[A-Za-z0-9αβγδεθλμπφω∞₀-₉⁰¹²³⁴-⁹√∠△⊙∥⊥∩∪⊂∈∉≠≤≥＝=＋+−–—×·°′⃗/\\\\_^{}()\\[\\]]';
 const expression = new RegExp(
   '[[(]' +
     operand +
@@ -17,7 +17,8 @@ const expression = new RegExp(
     '|(?<=\\d)\\.(?=\\d)|(?<=[a-z])_(?=[A-Z])|[ \\t])+',
   'gu',
 );
-const notation = /[π∞₀-₉⁰¹²³⁴-⁹√∠△⊙∥⊥∩∪⊂∈∉≠≤≥＝=＋+−×°′⃗/]|[a-z]_[A-Z]|\b(?:sin|cos|tan)\b/u;
+const notation =
+  /[π∞₀-₉⁰¹²³⁴-⁹√∠△⊙∥⊥∩∪⊂∈∉≠≤≥＝=＋+−×°′⃗/^]|[A-Za-z]_[A-Za-z0-9{]|\\[A-Za-z]+|\b(?:sin|cos|tan)\b/u;
 const fractionTerm =
   '(?:\\([A-Za-z0-9π∞√＋+−.]+\\)|(?:√\\([A-Za-z0-9π∞＋+−.]+\\)|[A-Za-z0-9π∞√₀-₉.])+)';
 const fraction = new RegExp('(' + fractionTerm + ')/(' + fractionTerm + ')', 'gu');
@@ -70,22 +71,41 @@ function digits(value: string, alphabet: string): string {
 }
 
 function latex(value: string): string {
+  // Model answers can contain bare LaTeX without $ delimiters. Do not run
+  // Unicode fraction conversion inside existing commands such as \text{m/s}.
+  if (/\\[A-Za-z]+/u.test(value)) return value.replace(/\\\\(?=\s|$)/gu, '\\,');
   return value
-    .replace(
-      fraction,
-      (_match, top: string, bottom: string) =>
-        '\\frac{' + latex(ungroup(top)) + '}{' + latex(ungroup(bottom)) + '}',
-    )
+    .replace(fraction, (_match, top: string, bottom: string) => {
+      // Keep velocity/acceleration units in their familiar slash notation.
+      const unit = /^(\d+(?:\.\d+)?)?(m|cm|mm|km)$/.exec(top);
+      if (unit && /^(s|h)$/.test(bottom))
+        return (unit[1] ?? '') + '\\mathrm{' + unit[2] + '}/\\mathrm{' + bottom + '}';
+      return '\\frac{' + latex(ungroup(top)) + '}{' + latex(ungroup(bottom)) + '}';
+    })
     .replace(
       /√(\([^()]+\)|\d+(?:\.\d+)?|[a-zπ])/gu,
       (_match, radicand: string) => '\\sqrt{' + latex(ungroup(radicand)) + '}',
     )
     .replace(/([A-Z]+)⃗/gu, '\\overrightarrow{$1}')
     .replace(/(?<![\\a-z])(sin|cos|tan)(?![a-z])/gu, '\\$1 ')
-    .replace(/(?<=[a-z])_([A-Z]+)/gu, '_{$1}')
+    .replace(/(?<=[A-Za-z])_([A-Za-z]+|\d+)/gu, '_{$1}')
     .replace(/[₀-₉]+/gu, (value) => '_{' + digits(value, subscriptDigits) + '}')
     .replace(/[⁰¹²³⁴-⁹]+/gu, (value) => '^{' + digits(value, superscriptDigits) + '}')
     .replace(/[αβγδεθλμπφω∞∠△⊙∥⊥∩∪⊂∈∉≠≤≥＝＋−–—×·，°′]/gu, (symbol) => commands[symbol]);
+}
+
+function prepareMathMarkdown(value: string) {
+  // Preserve code and existing dollar math, and translate standard LaTeX
+  // delimiters before Markdown treats their backslashes as punctuation escapes.
+  return value.replace(
+    /(```[\s\S]*?```|`[^`\n]*`|\$\$[\s\S]*?\$\$|\$[^$\n]+\$)|\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/gu,
+    (
+      match,
+      protectedSpan: string | undefined,
+      inline: string | undefined,
+      block: string | undefined,
+    ) => protectedSpan ?? (inline !== undefined ? '$' + inline + '$' : '\n$$\n' + block + '\n$$\n'),
+  );
 }
 
 function inlineMath(node: Text, displayFractions: boolean): ElementContent[] {
@@ -184,7 +204,7 @@ export function MathText({
         disallowedElements={allowLinksAndImages ? undefined : ['a', 'img']}
         unwrapDisallowed
       >
-        {children.replace(/_{4,}/gu, (blank) => '\\_'.repeat(blank.length))}
+        {prepareMathMarkdown(children).replace(/_{4,}/gu, (blank) => '\\_'.repeat(blank.length))}
       </Markdown>
     </div>
   );

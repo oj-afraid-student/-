@@ -1,9 +1,11 @@
+import type { Truck } from '../physics/truck';
 import type { GeometryEntry } from '../geometry/lab-studio';
 import type { PhysicsSceneApiResponse } from '../physics/physics-lab-studio';
 import type { StudyProblem } from '@/shared/study-contract';
 
 type Output =
   | { subject: 'MATH'; entry: GeometryEntry; generationId: string }
+  | { subject: 'PHYSICS'; truck: Truck }
   | { subject: 'PHYSICS'; scene: PhysicsSceneApiResponse };
 type Phase = 'idle' | 'running' | 'ready' | 'failed';
 export interface SimulationInput {

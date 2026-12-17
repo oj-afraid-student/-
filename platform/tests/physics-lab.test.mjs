@@ -251,3 +251,28 @@ test('vertical impact keeps signed momentum, mass conversion and contact interva
   close(at(sim, e.afterT).totalMomentumY - at(sim, e.beforeT).totalMomentumY, 0.48, 0.00001);
   assert.ok(sim.frames.every((f) => f.t <= e.beforeT + 1e-9 || f.t >= e.afterT));
 });
+
+test('two-ball photo scene can vary second mass without altering the original elastic collision', () => {
+  const spec = makeMechanismScene(
+    mechanismSchema.parse({
+      kind: 'line_impacts',
+      shape: 'ball',
+      objects: [
+        { id: 'A', mass: 1, x: -2, v: 6 },
+        { id: 'B', mass: 2, x: 0, v: 0 },
+      ],
+      impacts: [{ a: 'A', b: 'B', e: 1 }],
+    }),
+  );
+  const changed = applyPhysicsParameters(spec, { middleMass: 1 });
+  for (const [scene, a, b] of [
+    [spec, -2, 4],
+    [changed, 0, 6],
+  ]) {
+    const last = runWebSimulation(scene).frames.at(-1);
+    close(last.bodies.A.vel[0], a, 1e-8);
+    close(last.bodies.B.vel[0], b, 1e-8);
+    close(last.totalMomentumX, 6, 1e-8);
+    close(last.totalKe, 18, 1e-8);
+  }
+});

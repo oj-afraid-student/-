@@ -130,8 +130,8 @@ export async function publishCandidate(userId: string, input: unknown) {
         );
       nextVersion = versions[0].version + 1;
     }
-    const { rows: units } = await client.query<{ id: string; tags: string[] }>(
-      "SELECT id, content->'knowledgeIds' AS tags FROM knowledge_point WHERE content ? 'sections' AND (content->'knowledgeIds') ?| $1::text[]",
+    const { rows: units } = await client.query<{ id: string; tags: string[]; subject: string }>(
+      "SELECT id, content->'knowledgeIds' AS tags, coalesce(content->>'subject', 'MATH') AS subject FROM knowledge_point WHERE content ? 'sections' AND (content->'knowledgeIds') ?| $1::text[]",
       [knowledgeIds],
     );
     if (knowledgeIds.some((id) => units.filter((unit) => unit.tags.includes(id)).length !== 1))
@@ -140,7 +140,11 @@ export async function publishCandidate(userId: string, input: unknown) {
       "SELECT 'Q' || (greatest(999, coalesce(max(substring(question_key from 2)::bigint), 0)) + 1) AS id FROM question_version WHERE question_key ~ '^Q[0-9]{1,12}$'",
     );
     const id = revision?.id ?? rows[0].id;
+    if (new Set(units.map((unit) => unit.subject)).size !== 1)
+      return invalid('不能混合不同学科的知识点。');
+    const subject = units[0].subject;
     const base = {
+      ...(subject === 'PHYSICS' ? { subject: 'PHYSICS' as const } : {}),
       id,
       version: nextVersion,
       title: candidate.title.trim(),

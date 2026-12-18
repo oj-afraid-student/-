@@ -34,6 +34,7 @@ export function TaskEditor({ classId }: { classId: string }) {
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
     [stage, setStage] = useState<'select' | 'review'>('select'),
+    [selectorKey, setSelectorKey] = useState(0),
     [edition, setEdition] = useState<'student' | 'analysis'>('student'),
     [paperConfirmed, setPaperConfirmed] = useState(false),
     [clearConfirm, setClearConfirm] = useState(false);
@@ -78,6 +79,7 @@ export function TaskEditor({ classId }: { classId: string }) {
       setPublished(!!d.publishedAt);
       setPaperConfirmed(false);
       setStage(d.publishedAt ? 'review' : 'select');
+      setSelectorKey((key) => key + 1);
       setEdition('student');
     } catch (e) {
       setError(errorMessage(e));
@@ -164,7 +166,7 @@ export function TaskEditor({ classId }: { classId: string }) {
     <div className="task-editor exam-builder">
       <PageHead
         title="题库选题 · 组卷发放"
-        description="按知识点挑题，在试题篮中调整题序，预览学生版与解析版后下发。"
+        description="先选学科，再按单元和知识点挑题。切换学科会保留试题篮中的题目。"
       />
       <div className="paper-toolbar">
         <Link className="task-text-link" href={`/teacher/classes/${classId}`}>
@@ -233,6 +235,7 @@ export function TaskEditor({ classId }: { classId: string }) {
             setPublished(false);
             setPaperConfirmed(false);
             setStage('select');
+            setSelectorKey((key) => key + 1);
             setError('');
           }}
         >
@@ -279,9 +282,14 @@ export function TaskEditor({ classId }: { classId: string }) {
           }}
         />
       </label>
-      {stage === 'select' ? (
+      <div hidden={stage !== 'select'}>
         <div className="paper-workbench">
-          <QuestionSelector selected={selected} onAdd={add} disabled={busy || published} />
+          <QuestionSelector
+            key={selectorKey}
+            selected={selected}
+            onAdd={add}
+            disabled={busy || published}
+          />
           <aside className="panel paper-basket" id="exam-basket">
             <div className="paper-basket-heading">
               <h2>
@@ -290,7 +298,9 @@ export function TaskEditor({ classId }: { classId: string }) {
               <span>最多100题</span>
             </div>
             <p className="task-row-meta">按下列顺序组成试卷，跨页选题不会清空。</p>
-            {!selected.length && <p className="paper-empty">从左侧选择知识点，预览后加入试题。</p>}
+            {!selected.length && (
+              <p className="paper-empty">选择学科后，点击题目下方的「加入试题篮」。</p>
+            )}
             <ol className="basket-list">
               {selected.map((q, i) => (
                 <li key={q.versionId}>
@@ -386,7 +396,8 @@ export function TaskEditor({ classId }: { classId: string }) {
             </button>
           </aside>
         </div>
-      ) : (
+      </div>
+      {stage === 'review' && (
         <>
           <div className="paper-toolbar">
             <div role="tablist" aria-label="整卷版本">

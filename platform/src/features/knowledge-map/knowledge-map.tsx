@@ -448,7 +448,6 @@ export function GraphWorkspace({
             <KnowledgePanel
               data={data}
               subject={subject}
-              physicsTopic={physicsTopic}
               focus={focus}
               questions={questions}
               select={select}

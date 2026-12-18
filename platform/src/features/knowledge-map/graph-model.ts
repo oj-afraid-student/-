@@ -132,7 +132,6 @@ export interface GraphQuestion {
   figures: Figure[];
   options?: { id: string; text: string }[];
   prompts?: { id: string; prompt: string }[];
-  examType?: string;
   readingOnly: boolean;
   needsReview: boolean;
 }

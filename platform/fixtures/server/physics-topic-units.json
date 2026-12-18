@@ -6,7 +6,24 @@
     "order": 1,
     "extension": false,
     "knowledgeIds": ["PH-KIN-01-01", "PH-KIN-01-02", "PH-KIN-01-03"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-KIN-001",
+      "PHY-KIN-002",
+      "PHY-KIN-003",
+      "PHY-KIN-004",
+      "PHY-KIN-005",
+      "PHY-KIN-006",
+      "PHY-KIN-007",
+      "PHY-KIN-008",
+      "PHY-KIN-009",
+      "PHY-KIN-010",
+      "PHY-KIN-011",
+      "PHY-KIN-012",
+      "PHY-KIN-013",
+      "PHY-KIN-014",
+      "PHY-KIN-015",
+      "PHY-KIN-016"
+    ],
     "sections": [
       {
         "id": "PH-KIN-01-01",
@@ -40,7 +57,19 @@
     "order": 2,
     "extension": false,
     "knowledgeIds": ["PH-KIN-02-01", "PH-KIN-02-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-KIN-017",
+      "PHY-KIN-018",
+      "PHY-KIN-019",
+      "PHY-KIN-020",
+      "PHY-KIN-021",
+      "PHY-KIN-022",
+      "PHY-KIN-023",
+      "PHY-KIN-024",
+      "PHY-KIN-025",
+      "PHY-KIN-026",
+      "PHY-KIN-027"
+    ],
     "sections": [
       {
         "id": "PH-KIN-02-01",
@@ -67,7 +96,15 @@
     "order": 3,
     "extension": false,
     "knowledgeIds": ["PH-KIN-03-01", "PH-KIN-03-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-KIN-028",
+      "PHY-KIN-029",
+      "PHY-KIN-030",
+      "PHY-KIN-031",
+      "PHY-KIN-032",
+      "PHY-KIN-033",
+      "PHY-KIN-034"
+    ],
     "sections": [
       {
         "id": "PH-KIN-03-01",
@@ -94,7 +131,14 @@
     "order": 4,
     "extension": false,
     "knowledgeIds": ["PH-KIN-04-01", "PH-KIN-04-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-KIN-035",
+      "PHY-KIN-036",
+      "PHY-KIN-037",
+      "PHY-KIN-038",
+      "PHY-KIN-039",
+      "PHY-KIN-040"
+    ],
     "sections": [
       {
         "id": "PH-KIN-04-01",
@@ -121,7 +165,16 @@
     "order": 1,
     "extension": false,
     "knowledgeIds": ["PH-DYN-01-01", "PH-DYN-01-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-DYN-001",
+      "PHY-DYN-002",
+      "PHY-DYN-003",
+      "PHY-DYN-004",
+      "PHY-DYN-005",
+      "PHY-DYN-006",
+      "PHY-DYN-007",
+      "PHY-DYN-008"
+    ],
     "sections": [
       {
         "id": "PH-DYN-01-01",
@@ -148,7 +201,17 @@
     "order": 2,
     "extension": false,
     "knowledgeIds": ["PH-DYN-02-01", "PH-DYN-02-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-DYN-009",
+      "PHY-DYN-010",
+      "PHY-DYN-011",
+      "PHY-DYN-012",
+      "PHY-DYN-013",
+      "PHY-DYN-014",
+      "PHY-DYN-015",
+      "PHY-DYN-016",
+      "PHY-DYN-017"
+    ],
     "sections": [
       {
         "id": "PH-DYN-02-01",
@@ -175,7 +238,16 @@
     "order": 3,
     "extension": false,
     "knowledgeIds": ["PH-DYN-03-01", "PH-DYN-03-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-DYN-018",
+      "PHY-DYN-019",
+      "PHY-DYN-020",
+      "PHY-DYN-021",
+      "PHY-DYN-022",
+      "PHY-DYN-023",
+      "PHY-DYN-024",
+      "PHY-DYN-025"
+    ],
     "sections": [
       {
         "id": "PH-DYN-03-01",
@@ -202,7 +274,15 @@
     "order": 4,
     "extension": false,
     "knowledgeIds": ["PH-DYN-04-01", "PH-DYN-04-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-DYN-026",
+      "PHY-DYN-027",
+      "PHY-DYN-028",
+      "PHY-DYN-029",
+      "PHY-DYN-030",
+      "PHY-DYN-031",
+      "PHY-DYN-032"
+    ],
     "sections": [
       {
         "id": "PH-DYN-04-01",
@@ -229,7 +309,16 @@
     "order": 5,
     "extension": false,
     "knowledgeIds": ["PH-DYN-05-01", "PH-DYN-05-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-DYN-033",
+      "PHY-DYN-034",
+      "PHY-DYN-035",
+      "PHY-DYN-036",
+      "PHY-DYN-037",
+      "PHY-DYN-038",
+      "PHY-DYN-039",
+      "PHY-DYN-040"
+    ],
     "sections": [
       {
         "id": "PH-DYN-05-01",
@@ -256,7 +345,18 @@
     "order": 1,
     "extension": false,
     "knowledgeIds": ["PH-CUR-01-01", "PH-CUR-01-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-CUR-001",
+      "PHY-CUR-002",
+      "PHY-CUR-003",
+      "PHY-CUR-004",
+      "PHY-CUR-005",
+      "PHY-CUR-006",
+      "PHY-CUR-007",
+      "PHY-CUR-008",
+      "PHY-CUR-009",
+      "PHY-CUR-010"
+    ],
     "sections": [
       {
         "id": "PH-CUR-01-01",
@@ -283,7 +383,18 @@
     "order": 2,
     "extension": false,
     "knowledgeIds": ["PH-CUR-02-01", "PH-CUR-02-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-CUR-011",
+      "PHY-CUR-012",
+      "PHY-CUR-013",
+      "PHY-CUR-014",
+      "PHY-CUR-015",
+      "PHY-CUR-016",
+      "PHY-CUR-017",
+      "PHY-CUR-018",
+      "PHY-CUR-019",
+      "PHY-CUR-020"
+    ],
     "sections": [
       {
         "id": "PH-CUR-02-01",
@@ -310,7 +421,18 @@
     "order": 3,
     "extension": false,
     "knowledgeIds": ["PH-CUR-03-01", "PH-CUR-03-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-CUR-021",
+      "PHY-CUR-022",
+      "PHY-CUR-023",
+      "PHY-CUR-024",
+      "PHY-CUR-025",
+      "PHY-CUR-026",
+      "PHY-CUR-027",
+      "PHY-CUR-028",
+      "PHY-CUR-029",
+      "PHY-CUR-030"
+    ],
     "sections": [
       {
         "id": "PH-CUR-03-01",
@@ -337,7 +459,18 @@
     "order": 4,
     "extension": false,
     "knowledgeIds": ["PH-CUR-04-01", "PH-CUR-04-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-CUR-031",
+      "PHY-CUR-032",
+      "PHY-CUR-033",
+      "PHY-CUR-034",
+      "PHY-CUR-035",
+      "PHY-CUR-036",
+      "PHY-CUR-037",
+      "PHY-CUR-038",
+      "PHY-CUR-039",
+      "PHY-CUR-040"
+    ],
     "sections": [
       {
         "id": "PH-CUR-04-01",
@@ -364,7 +497,19 @@
     "order": 1,
     "extension": false,
     "knowledgeIds": ["PH-ENE-01-01", "PH-ENE-01-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-ENE-001",
+      "PHY-ENE-002",
+      "PHY-ENE-003",
+      "PHY-ENE-004",
+      "PHY-ENE-005",
+      "PHY-ENE-006",
+      "PHY-ENE-007",
+      "PHY-ENE-008",
+      "PHY-ENE-009",
+      "PHY-ENE-010",
+      "PHY-ENE-011"
+    ],
     "sections": [
       {
         "id": "PH-ENE-01-01",
@@ -391,7 +536,17 @@
     "order": 2,
     "extension": false,
     "knowledgeIds": ["PH-ENE-02-01", "PH-ENE-02-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-ENE-012",
+      "PHY-ENE-013",
+      "PHY-ENE-014",
+      "PHY-ENE-015",
+      "PHY-ENE-016",
+      "PHY-ENE-017",
+      "PHY-ENE-018",
+      "PHY-ENE-019",
+      "PHY-ENE-020"
+    ],
     "sections": [
       {
         "id": "PH-ENE-02-01",
@@ -418,7 +573,19 @@
     "order": 3,
     "extension": false,
     "knowledgeIds": ["PH-ENE-03-01", "PH-ENE-03-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-ENE-021",
+      "PHY-ENE-022",
+      "PHY-ENE-023",
+      "PHY-ENE-024",
+      "PHY-ENE-025",
+      "PHY-ENE-026",
+      "PHY-ENE-027",
+      "PHY-ENE-028",
+      "PHY-ENE-029",
+      "PHY-ENE-030",
+      "PHY-ENE-031"
+    ],
     "sections": [
       {
         "id": "PH-ENE-03-01",
@@ -445,7 +612,17 @@
     "order": 4,
     "extension": false,
     "knowledgeIds": ["PH-ENE-04-01", "PH-ENE-04-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-ENE-032",
+      "PHY-ENE-033",
+      "PHY-ENE-034",
+      "PHY-ENE-035",
+      "PHY-ENE-036",
+      "PHY-ENE-037",
+      "PHY-ENE-038",
+      "PHY-ENE-039",
+      "PHY-ENE-040"
+    ],
     "sections": [
       {
         "id": "PH-ENE-04-01",
@@ -472,7 +649,18 @@
     "order": 1,
     "extension": false,
     "knowledgeIds": ["PH-EST-01-01", "PH-EST-01-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-EST-001",
+      "PHY-EST-002",
+      "PHY-EST-003",
+      "PHY-EST-004",
+      "PHY-EST-005",
+      "PHY-EST-006",
+      "PHY-EST-007",
+      "PHY-EST-008",
+      "PHY-EST-009",
+      "PHY-EST-010"
+    ],
     "sections": [
       {
         "id": "PH-EST-01-01",
@@ -499,7 +687,18 @@
     "order": 2,
     "extension": false,
     "knowledgeIds": ["PH-EST-02-01", "PH-EST-02-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-EST-011",
+      "PHY-EST-012",
+      "PHY-EST-013",
+      "PHY-EST-014",
+      "PHY-EST-015",
+      "PHY-EST-016",
+      "PHY-EST-017",
+      "PHY-EST-018",
+      "PHY-EST-019",
+      "PHY-EST-020"
+    ],
     "sections": [
       {
         "id": "PH-EST-02-01",
@@ -526,7 +725,18 @@
     "order": 3,
     "extension": false,
     "knowledgeIds": ["PH-EST-03-01", "PH-EST-03-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-EST-021",
+      "PHY-EST-022",
+      "PHY-EST-023",
+      "PHY-EST-024",
+      "PHY-EST-025",
+      "PHY-EST-026",
+      "PHY-EST-027",
+      "PHY-EST-028",
+      "PHY-EST-029",
+      "PHY-EST-030"
+    ],
     "sections": [
       {
         "id": "PH-EST-03-01",
@@ -553,7 +763,18 @@
     "order": 4,
     "extension": false,
     "knowledgeIds": ["PH-EST-04-01", "PH-EST-04-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-EST-031",
+      "PHY-EST-032",
+      "PHY-EST-033",
+      "PHY-EST-034",
+      "PHY-EST-035",
+      "PHY-EST-036",
+      "PHY-EST-037",
+      "PHY-EST-038",
+      "PHY-EST-039",
+      "PHY-EST-040"
+    ],
     "sections": [
       {
         "id": "PH-EST-04-01",
@@ -580,7 +801,16 @@
     "order": 1,
     "extension": false,
     "knowledgeIds": ["PH-DCC-01-01", "PH-DCC-01-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-DCC-001",
+      "PHY-DCC-002",
+      "PHY-DCC-003",
+      "PHY-DCC-004",
+      "PHY-DCC-005",
+      "PHY-DCC-006",
+      "PHY-DCC-007",
+      "PHY-DCC-008"
+    ],
     "sections": [
       {
         "id": "PH-DCC-01-01",
@@ -607,7 +837,15 @@
     "order": 2,
     "extension": false,
     "knowledgeIds": ["PH-DCC-02-01", "PH-DCC-02-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-DCC-009",
+      "PHY-DCC-010",
+      "PHY-DCC-011",
+      "PHY-DCC-012",
+      "PHY-DCC-013",
+      "PHY-DCC-014",
+      "PHY-DCC-015"
+    ],
     "sections": [
       {
         "id": "PH-DCC-02-01",
@@ -634,7 +872,7 @@
     "order": 3,
     "extension": false,
     "knowledgeIds": ["PH-DCC-03-01", "PH-DCC-03-02"],
-    "questionIds": [],
+    "questionIds": ["PHY-DCC-016", "PHY-DCC-017", "PHY-DCC-018", "PHY-DCC-019", "PHY-DCC-020"],
     "sections": [
       {
         "id": "PH-DCC-03-01",
@@ -661,7 +899,20 @@
     "order": 4,
     "extension": false,
     "knowledgeIds": ["PH-DCC-04-01", "PH-DCC-04-02", "PH-DCC-04-03"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-DCC-021",
+      "PHY-DCC-022",
+      "PHY-DCC-023",
+      "PHY-DCC-024",
+      "PHY-DCC-025",
+      "PHY-DCC-026",
+      "PHY-DCC-027",
+      "PHY-DCC-028",
+      "PHY-DCC-029",
+      "PHY-DCC-030",
+      "PHY-DCC-031",
+      "PHY-DCC-032"
+    ],
     "sections": [
       {
         "id": "PH-DCC-04-01",
@@ -695,7 +946,16 @@
     "order": 5,
     "extension": false,
     "knowledgeIds": ["PH-DCC-05-01", "PH-DCC-05-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-DCC-033",
+      "PHY-DCC-034",
+      "PHY-DCC-035",
+      "PHY-DCC-036",
+      "PHY-DCC-037",
+      "PHY-DCC-038",
+      "PHY-DCC-039",
+      "PHY-DCC-040"
+    ],
     "sections": [
       {
         "id": "PH-DCC-05-01",
@@ -722,7 +982,20 @@
     "order": 1,
     "extension": false,
     "knowledgeIds": ["PH-MAG-01-01", "PH-MAG-01-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-MAG-001",
+      "PHY-MAG-002",
+      "PHY-MAG-003",
+      "PHY-MAG-004",
+      "PHY-MAG-005",
+      "PHY-MAG-006",
+      "PHY-MAG-007",
+      "PHY-MAG-008",
+      "PHY-MAG-009",
+      "PHY-MAG-010",
+      "PHY-MAG-011",
+      "PHY-MAG-012"
+    ],
     "sections": [
       {
         "id": "PH-MAG-01-01",
@@ -749,7 +1022,17 @@
     "order": 2,
     "extension": false,
     "knowledgeIds": ["PH-MAG-02-01", "PH-MAG-02-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-MAG-013",
+      "PHY-MAG-014",
+      "PHY-MAG-015",
+      "PHY-MAG-016",
+      "PHY-MAG-017",
+      "PHY-MAG-018",
+      "PHY-MAG-019",
+      "PHY-MAG-020",
+      "PHY-MAG-021"
+    ],
     "sections": [
       {
         "id": "PH-MAG-02-01",
@@ -776,7 +1059,18 @@
     "order": 3,
     "extension": false,
     "knowledgeIds": ["PH-MAG-03-01", "PH-MAG-03-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-MAG-022",
+      "PHY-MAG-023",
+      "PHY-MAG-024",
+      "PHY-MAG-025",
+      "PHY-MAG-026",
+      "PHY-MAG-027",
+      "PHY-MAG-028",
+      "PHY-MAG-029",
+      "PHY-MAG-030",
+      "PHY-MAG-031"
+    ],
     "sections": [
       {
         "id": "PH-MAG-03-01",
@@ -803,7 +1097,17 @@
     "order": 4,
     "extension": false,
     "knowledgeIds": ["PH-MAG-04-01", "PH-MAG-04-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-MAG-032",
+      "PHY-MAG-033",
+      "PHY-MAG-034",
+      "PHY-MAG-035",
+      "PHY-MAG-036",
+      "PHY-MAG-037",
+      "PHY-MAG-038",
+      "PHY-MAG-039",
+      "PHY-MAG-040"
+    ],
     "sections": [
       {
         "id": "PH-MAG-04-01",
@@ -830,7 +1134,16 @@
     "order": 1,
     "extension": false,
     "knowledgeIds": ["PH-IND-01-01", "PH-IND-01-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-IND-001",
+      "PHY-IND-002",
+      "PHY-IND-003",
+      "PHY-IND-004",
+      "PHY-IND-005",
+      "PHY-IND-006",
+      "PHY-IND-007",
+      "PHY-IND-008"
+    ],
     "sections": [
       {
         "id": "PH-IND-01-01",
@@ -857,7 +1170,16 @@
     "order": 2,
     "extension": false,
     "knowledgeIds": ["PH-IND-02-01", "PH-IND-02-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-IND-009",
+      "PHY-IND-010",
+      "PHY-IND-011",
+      "PHY-IND-012",
+      "PHY-IND-013",
+      "PHY-IND-014",
+      "PHY-IND-015",
+      "PHY-IND-016"
+    ],
     "sections": [
       {
         "id": "PH-IND-02-01",
@@ -884,7 +1206,16 @@
     "order": 3,
     "extension": false,
     "knowledgeIds": ["PH-IND-03-01", "PH-IND-03-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-IND-017",
+      "PHY-IND-018",
+      "PHY-IND-019",
+      "PHY-IND-020",
+      "PHY-IND-021",
+      "PHY-IND-022",
+      "PHY-IND-023",
+      "PHY-IND-024"
+    ],
     "sections": [
       {
         "id": "PH-IND-03-01",
@@ -911,7 +1242,16 @@
     "order": 4,
     "extension": false,
     "knowledgeIds": ["PH-IND-04-01", "PH-IND-04-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-IND-025",
+      "PHY-IND-026",
+      "PHY-IND-027",
+      "PHY-IND-028",
+      "PHY-IND-029",
+      "PHY-IND-030",
+      "PHY-IND-031",
+      "PHY-IND-032"
+    ],
     "sections": [
       {
         "id": "PH-IND-04-01",
@@ -938,7 +1278,16 @@
     "order": 5,
     "extension": false,
     "knowledgeIds": ["PH-IND-05-01", "PH-IND-05-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-IND-033",
+      "PHY-IND-034",
+      "PHY-IND-035",
+      "PHY-IND-036",
+      "PHY-IND-037",
+      "PHY-IND-038",
+      "PHY-IND-039",
+      "PHY-IND-040"
+    ],
     "sections": [
       {
         "id": "PH-IND-05-01",
@@ -965,7 +1314,21 @@
     "order": 1,
     "extension": false,
     "knowledgeIds": ["PH-WAV-01-01", "PH-WAV-01-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-WAV-001",
+      "PHY-WAV-002",
+      "PHY-WAV-003",
+      "PHY-WAV-004",
+      "PHY-WAV-005",
+      "PHY-WAV-006",
+      "PHY-WAV-007",
+      "PHY-WAV-008",
+      "PHY-WAV-009",
+      "PHY-WAV-010",
+      "PHY-WAV-011",
+      "PHY-WAV-012",
+      "PHY-WAV-013"
+    ],
     "sections": [
       {
         "id": "PH-WAV-01-01",
@@ -992,7 +1355,7 @@
     "order": 2,
     "extension": false,
     "knowledgeIds": ["PH-WAV-02-01", "PH-WAV-02-02"],
-    "questionIds": [],
+    "questionIds": ["PHY-WAV-014", "PHY-WAV-015"],
     "sections": [
       {
         "id": "PH-WAV-02-01",
@@ -1019,7 +1382,20 @@
     "order": 3,
     "extension": false,
     "knowledgeIds": ["PH-WAV-03-01", "PH-WAV-03-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-WAV-016",
+      "PHY-WAV-017",
+      "PHY-WAV-018",
+      "PHY-WAV-019",
+      "PHY-WAV-020",
+      "PHY-WAV-021",
+      "PHY-WAV-022",
+      "PHY-WAV-023",
+      "PHY-WAV-024",
+      "PHY-WAV-025",
+      "PHY-WAV-026",
+      "PHY-WAV-027"
+    ],
     "sections": [
       {
         "id": "PH-WAV-03-01",
@@ -1046,7 +1422,21 @@
     "order": 4,
     "extension": false,
     "knowledgeIds": ["PH-WAV-04-01", "PH-WAV-04-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-WAV-028",
+      "PHY-WAV-029",
+      "PHY-WAV-030",
+      "PHY-WAV-031",
+      "PHY-WAV-032",
+      "PHY-WAV-033",
+      "PHY-WAV-034",
+      "PHY-WAV-035",
+      "PHY-WAV-036",
+      "PHY-WAV-037",
+      "PHY-WAV-038",
+      "PHY-WAV-039",
+      "PHY-WAV-040"
+    ],
     "sections": [
       {
         "id": "PH-WAV-04-01",
@@ -1073,7 +1463,18 @@
     "order": 1,
     "extension": false,
     "knowledgeIds": ["PH-OPT-01-01", "PH-OPT-01-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-OPT-001",
+      "PHY-OPT-002",
+      "PHY-OPT-003",
+      "PHY-OPT-004",
+      "PHY-OPT-005",
+      "PHY-OPT-006",
+      "PHY-OPT-007",
+      "PHY-OPT-008",
+      "PHY-OPT-009",
+      "PHY-OPT-010"
+    ],
     "sections": [
       {
         "id": "PH-OPT-01-01",
@@ -1100,7 +1501,19 @@
     "order": 2,
     "extension": false,
     "knowledgeIds": ["PH-OPT-02-01", "PH-OPT-02-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-OPT-011",
+      "PHY-OPT-012",
+      "PHY-OPT-013",
+      "PHY-OPT-014",
+      "PHY-OPT-015",
+      "PHY-OPT-016",
+      "PHY-OPT-017",
+      "PHY-OPT-018",
+      "PHY-OPT-019",
+      "PHY-OPT-020",
+      "PHY-OPT-021"
+    ],
     "sections": [
       {
         "id": "PH-OPT-02-01",
@@ -1127,7 +1540,18 @@
     "order": 3,
     "extension": false,
     "knowledgeIds": ["PH-OPT-03-01", "PH-OPT-03-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-OPT-022",
+      "PHY-OPT-023",
+      "PHY-OPT-024",
+      "PHY-OPT-025",
+      "PHY-OPT-026",
+      "PHY-OPT-027",
+      "PHY-OPT-028",
+      "PHY-OPT-029",
+      "PHY-OPT-030",
+      "PHY-OPT-031"
+    ],
     "sections": [
       {
         "id": "PH-OPT-03-01",
@@ -1154,7 +1578,17 @@
     "order": 4,
     "extension": false,
     "knowledgeIds": ["PH-OPT-04-01", "PH-OPT-04-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-OPT-032",
+      "PHY-OPT-033",
+      "PHY-OPT-034",
+      "PHY-OPT-035",
+      "PHY-OPT-036",
+      "PHY-OPT-037",
+      "PHY-OPT-038",
+      "PHY-OPT-039",
+      "PHY-OPT-040"
+    ],
     "sections": [
       {
         "id": "PH-OPT-04-01",
@@ -1181,7 +1615,20 @@
     "order": 1,
     "extension": false,
     "knowledgeIds": ["PH-THR-01-01", "PH-THR-01-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-THR-001",
+      "PHY-THR-002",
+      "PHY-THR-003",
+      "PHY-THR-004",
+      "PHY-THR-005",
+      "PHY-THR-006",
+      "PHY-THR-007",
+      "PHY-THR-008",
+      "PHY-THR-009",
+      "PHY-THR-010",
+      "PHY-THR-011",
+      "PHY-THR-012"
+    ],
     "sections": [
       {
         "id": "PH-THR-01-01",
@@ -1208,7 +1655,7 @@
     "order": 2,
     "extension": false,
     "knowledgeIds": ["PH-THR-02-01", "PH-THR-02-02"],
-    "questionIds": [],
+    "questionIds": ["PHY-THR-013", "PHY-THR-014"],
     "sections": [
       {
         "id": "PH-THR-02-01",
@@ -1235,7 +1682,27 @@
     "order": 3,
     "extension": false,
     "knowledgeIds": ["PH-THR-03-01", "PH-THR-03-02", "PH-THR-03-03"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-THR-015",
+      "PHY-THR-016",
+      "PHY-THR-017",
+      "PHY-THR-018",
+      "PHY-THR-019",
+      "PHY-THR-020",
+      "PHY-THR-021",
+      "PHY-THR-022",
+      "PHY-THR-023",
+      "PHY-THR-024",
+      "PHY-THR-025",
+      "PHY-THR-026",
+      "PHY-THR-027",
+      "PHY-THR-028",
+      "PHY-THR-029",
+      "PHY-THR-030",
+      "PHY-THR-031",
+      "PHY-THR-032",
+      "PHY-THR-033"
+    ],
     "sections": [
       {
         "id": "PH-THR-03-01",
@@ -1269,7 +1736,15 @@
     "order": 4,
     "extension": false,
     "knowledgeIds": ["PH-THR-04-01", "PH-THR-04-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-THR-034",
+      "PHY-THR-035",
+      "PHY-THR-036",
+      "PHY-THR-037",
+      "PHY-THR-038",
+      "PHY-THR-039",
+      "PHY-THR-040"
+    ],
     "sections": [
       {
         "id": "PH-THR-04-01",
@@ -1296,7 +1771,18 @@
     "order": 1,
     "extension": false,
     "knowledgeIds": ["PH-MOD-01-01", "PH-MOD-01-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-MOD-001",
+      "PHY-MOD-002",
+      "PHY-MOD-003",
+      "PHY-MOD-004",
+      "PHY-MOD-005",
+      "PHY-MOD-006",
+      "PHY-MOD-007",
+      "PHY-MOD-008",
+      "PHY-MOD-009",
+      "PHY-MOD-010"
+    ],
     "sections": [
       {
         "id": "PH-MOD-01-01",
@@ -1323,7 +1809,18 @@
     "order": 2,
     "extension": false,
     "knowledgeIds": ["PH-MOD-02-01", "PH-MOD-02-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-MOD-011",
+      "PHY-MOD-012",
+      "PHY-MOD-013",
+      "PHY-MOD-014",
+      "PHY-MOD-015",
+      "PHY-MOD-016",
+      "PHY-MOD-017",
+      "PHY-MOD-018",
+      "PHY-MOD-019",
+      "PHY-MOD-020"
+    ],
     "sections": [
       {
         "id": "PH-MOD-02-01",
@@ -1350,7 +1847,18 @@
     "order": 3,
     "extension": false,
     "knowledgeIds": ["PH-MOD-03-01", "PH-MOD-03-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-MOD-021",
+      "PHY-MOD-022",
+      "PHY-MOD-023",
+      "PHY-MOD-024",
+      "PHY-MOD-025",
+      "PHY-MOD-026",
+      "PHY-MOD-027",
+      "PHY-MOD-028",
+      "PHY-MOD-029",
+      "PHY-MOD-030"
+    ],
     "sections": [
       {
         "id": "PH-MOD-03-01",
@@ -1377,7 +1885,18 @@
     "order": 4,
     "extension": false,
     "knowledgeIds": ["PH-MOD-04-01", "PH-MOD-04-02"],
-    "questionIds": [],
+    "questionIds": [
+      "PHY-MOD-031",
+      "PHY-MOD-032",
+      "PHY-MOD-033",
+      "PHY-MOD-034",
+      "PHY-MOD-035",
+      "PHY-MOD-036",
+      "PHY-MOD-037",
+      "PHY-MOD-038",
+      "PHY-MOD-039",
+      "PHY-MOD-040"
+    ],
     "sections": [
       {
         "id": "PH-MOD-04-01",

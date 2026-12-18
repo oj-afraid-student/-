@@ -20,7 +20,7 @@ const {
 } = await import('../src/features/knowledge-map/graph-model.ts');
 const { getKnowledgeUnit, listKnowledgeUnits, listKnowledgeDetails, listPublishedQuestions } =
   await import('../src/server/catalog/service.ts');
-const { getPhysicsExam } = await import('../src/server/catalog/physics-exams.ts');
+const { selection, evaluate } = await import('../src/server/practice/rules.ts');
 const { requestHint } = await import('../src/server/ai/learning.ts');
 const { searchQuestions } = await import('../src/server/classroom/question-search.ts');
 const { getClassroomProgress } = await import('../src/server/classroom/class-progress.ts');
@@ -59,6 +59,9 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
     );
   }
   const release = readContentRelease({ includePhysics: true });
+  const exams = JSON.parse(
+    await readFile(new URL('../fixtures/server/physics-exam-index.json', import.meta.url), 'utf8'),
+  );
   const {
     rows: [user],
   } = await db.query(
@@ -81,10 +84,10 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
         : record,
     ),
   };
-  assert.deepEqual(await importContent(db, oldRelease), { units: 76, questions: 115 });
+  assert.deepEqual(await importContent(db, oldRelease), { units: 76, questions: 595 });
   const oldPractice = await createPractice(user.id, questionSelection);
-  assert.deepEqual(await importContent(db, release), { units: 76, questions: 115 });
-  assert.deepEqual(await importContent(db, release), { units: 76, questions: 115 });
+  assert.deepEqual(await importContent(db, release), { units: 76, questions: 595 });
+  assert.deepEqual(await importContent(db, release), { units: 76, questions: 595 });
   await t.test('新练习使用 LaTeX，导入新版后存量练习仍引用原题面', async () => {
     const saved = await getPractice(user.id, oldPractice.id);
     assert.equal(saved.items[0].question.version, 1);
@@ -116,15 +119,21 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
       const graph = validateStructure((await response.json()).data);
       assert.equal(graph.nodes[0].label, topic.title);
       if (topic.id !== MOMENTUM_TOPIC) {
-        const exams = questionsForNode(graph, 'overview');
-        assert.equal(exams.length, 40);
-        assert.equal(new Set(exams.map((exam) => exam.id)).size, 40);
-        for (const q of exams) {
-          const source = getPhysicsExam(q.id);
+        const questions = questionsForNode(graph, 'overview');
+        assert.equal(questions.length, 40);
+        assert.equal(new Set(questions.map((q) => q.id)).size, 40);
+        for (const q of questions) {
+          const source = exams.find((entry) => entry.id === q.id);
           assert.equal(source.topicId, topic.id);
-          assert.equal(q.stem, source.stem);
-          assert.equal(q.examType, source.type);
-          assert.equal(q.readingOnly, true);
+          assert.equal(
+            q.stem,
+            release.bank.find(({ question }) => question.id === q.id).question.stem,
+          );
+          assert.equal(q.readingOnly, false);
+          assert.doesNotMatch(
+            JSON.stringify(q),
+            /correctOptionIds|answerText|reference|grading|github\.com/,
+          );
           const point = graphFocus(graph, null, q.id);
           assert.equal(point.id, 'point:' + source.knowledgeId);
           assert.ok(questionsForNode(graph, point.id).includes(q));
@@ -168,9 +177,7 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
   assert.equal(graph.nodes.find(({ id }) => id === 'point:PH-SG-04').label, '弹性碰撞');
   assert.deepEqual(questionsForNode(graph, 'point:PH-E2'), []);
   assert.ok(published.every(({ subject }) => subject === 'PHYSICS'));
-  const exams = JSON.parse(
-    await readFile(new URL('../fixtures/server/physics-exam-index.json', import.meta.url), 'utf8'),
-  );
+  assert.equal(published.length, 510);
   const newTopics = physicsTopics.filter(({ id }) => id !== MOMENTUM_TOPIC);
   assert.equal(newTopics.length, 12);
   assert.equal(exams.length, 480);
@@ -182,15 +189,43 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
     assert.equal(dir.nodes.filter(({ kind }) => kind === 'unit').length, topic.unitIds.length);
     const related = exams.filter(({ topicId }) => topicId === topic.id);
     assert.equal(related.length, 40);
+    const scope = { mode: 'FILTERED', subject: 'PHYSICS', physicsTopic: topic.id };
+    const selected = selection(scope, release.bank).versions;
+    assert.deepEqual(
+      new Set(selected.map(({ question }) => question.id)),
+      new Set(related.map(({ id }) => id)),
+    );
     assert.deepEqual(
       new Set(related.map(({ knowledgeId }) => knowledgeId)),
       new Set(dir.nodes.filter(({ kind }) => kind === 'point').map(({ code }) => code)),
     );
-    for (const { id, unitId, url } of related) {
+    for (const { id, unitId, knowledgeId, url } of related) {
       assert.ok(topic.unitIds.includes(unitId));
-      const original = getPhysicsExam(id);
-      assert.equal(original?.topicId, topic.id);
+      const record = selected.find(({ question }) => question.id === id);
+      const original = published.find((q) => q.id === id);
+      assert.deepEqual(original.unitIds, [unitId]);
+      assert.deepEqual(original.knowledgeIds, [knowledgeId]);
+      assert.equal(record.source.document, url);
+      assert.ok(record.reference.answerText.trim());
+      assert.ok(record.reference.explanation.trim());
       assert.ok(original?.stem.trim());
+      if ('options' in original) {
+        assert.deepEqual(
+          original.options.map(({ id }) => id),
+          ['A', 'B', 'C', 'D'],
+        );
+        const correct = record.grading.correctOptionIds;
+        assert.equal(correct.join(''), record.reference.answerText);
+        assert.equal(
+          evaluate(
+            record,
+            original.type === 'SINGLE_CHOICE'
+              ? { type: original.type, selectedOptionId: correct[0] }
+              : { type: original.type, selectedOptionIds: correct },
+          ).status,
+          'CORRECT',
+        );
+      }
       assert.doesNotMatch(
         original.stem,
         /\\(?:xzanswer|tkanswer|jdanswer|memoanswer)\b|\banswer\s*=/,
@@ -201,7 +236,15 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
       );
     }
   }
-  assert.equal(getPhysicsExam('PHY-01'), undefined);
+  assert.throws(
+    () => selection({ mode: 'FILTERED', subject: 'MATH', physicsTopic: 'kin' }, release.bank),
+    { status: 400 },
+  );
+  assert.throws(
+    () =>
+      selection({ mode: 'FILTERED', subject: 'PHYSICS', physicsTopic: 'missing' }, release.bank),
+    { status: 400 },
+  );
   assert.ok((await listPublishedQuestions()).every(({ subject }) => subject !== 'PHYSICS'));
   const paths = uploadTopicPaths(graph.nodes, ['PH-SG-04', 'PH-E1']);
   assert.deepEqual([...paths.leafIds], ['point:PH-SG-04', 'point:PH-E1']);
@@ -213,7 +256,11 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
   assert.ok(
     graph.nodes.find(({ id }) => id === 'point:PH-SG-04').detailHref.endsWith('#section-PH-SG-04'),
   );
-  const physics = await createPractice(user.id, { mode: 'ALL', subject: 'PHYSICS' });
+  const physics = await createPractice(user.id, {
+    mode: 'FILTERED',
+    subject: 'PHYSICS',
+    physicsTopic: MOMENTUM_TOPIC,
+  });
   assert.equal(physics.totalCount, 30);
   await t.test('动量练习按整题或小问获取物理提示，传入 LaTeX 和原题配图', async (ctx) => {
     const model = {
@@ -265,6 +312,16 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
     assert.deepEqual(JSON.parse(writtenInput[0].text).target, target);
     assert.equal(writtenInput.filter(({ type }) => type === 'image_url').length, 1);
     assert.match(writtenInput[1].text, /\/physics-content\/image72\.png/);
+    const practice = await createPractice(user.id, {
+      mode: 'EXPLICIT',
+      subject: 'PHYSICS',
+      questionIds: ['PHY-KIN-001'],
+    });
+    await requestHint(user.id, practice.id, { itemId: practice.items[0].id });
+    const examInput = calls[2][1].content;
+    assert.equal(examInput.filter(({ type }) => type === 'image_url').length, 4);
+    assert.match(examInput[2].image_url.url, /^data:image\/webp;base64,/);
+    assert.doesNotMatch(examInput[0].text, /answerText|correctOptionIds|github\.com/);
   });
   assert.equal(
     physics.items.reduce((sum, { question }) => sum + question.figures.length, 0),
@@ -336,6 +393,73 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
     "INSERT INTO app_user(username,password_hash) VALUES ('physics_teacher','test') RETURNING id,username",
   );
   const teacher = { ...teacherAccount, role: 'TEACHER' };
+  await t.test('高考题支持教师检索、指定题号、自动评分和主观题复核', async () => {
+    const results = await searchQuestions(teacher, {
+      subject: 'PHYSICS',
+      unitId: '',
+      knowledgeId: '',
+      keyword: '',
+      type: '',
+      difficulty: '',
+      page: 1,
+      pageSize: 10,
+    });
+    assert.equal(results.total, 510);
+    const topic = await createPractice(user.id, {
+      subject: 'PHYSICS',
+      mode: 'FILTERED',
+      physicsTopic: 'kin',
+    });
+    assert.equal(topic.totalCount, 40);
+    assert.ok(topic.items.every(({ question }) => question.id.startsWith('PHY-KIN-')));
+    const ids = ['PHY-KIN-001', 'PHY-KIN-028', 'PHY-KIN-027', 'PHY-KIN-031'];
+    const mixed = await createPractice(user.id, {
+      subject: 'PHYSICS',
+      mode: 'EXPLICIT',
+      questionIds: ids,
+    });
+    assert.deepEqual(
+      mixed.items.map(({ question }) => question.id),
+      ids,
+    );
+    assert.doesNotMatch(
+      JSON.stringify(mixed.items),
+      /correctOptionIds|acceptedValues|answerText|github\.com/,
+    );
+    const [single, multiple, fill, written] = mixed.items;
+    const { data } = await submitPractice(user.id, mixed.id, {
+      answers: [
+        { practiceItemId: single.id, answer: { type: 'SINGLE_CHOICE', selectedOptionId: 'A' } },
+        {
+          practiceItemId: multiple.id,
+          answer: { type: 'MULTIPLE_CHOICE', selectedOptionIds: ['B', 'C'] },
+        },
+        {
+          practiceItemId: fill.id,
+          answer: {
+            type: 'FILL_BLANK',
+            blanks: [
+              { blankId: 'b1', values: ['2.5'] },
+              { blankId: 'b2', values: ['0'] },
+            ],
+          },
+        },
+        {
+          practiceItemId: written.id,
+          answer: {
+            type: 'COMPREHENSIVE',
+            parts: written.question.parts.map(({ id }) => ({ partId: id, text: '推理过程' })),
+          },
+        },
+      ],
+    });
+    const result = await getSubmission(user.id, data.submissionId);
+    assert.deepEqual(
+      result.items.map(({ evaluation }) => evaluation.status),
+      ['CORRECT', 'CORRECT', 'CORRECT', 'PENDING_REVIEW'],
+    );
+    assert.equal(result.items[0].reference.answerText, 'A');
+  });
   const classroom = await createClassroom(teacher, { name: '动量专题班' });
   await joinClassroom(user, { joinCode: classroom.joinCode });
   const { rows: versions } = await db.query(
@@ -385,7 +509,7 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
   });
   for (const [subject, expectedCount] of [
     ['MATH', 1],
-    ['PHYSICS', 2],
+    ['PHYSICS', 3],
   ]) {
     const member = await getClassroomMemberProgress(teacher, classroom.id, user.id, subject);
     const own = await getStudentProgress(user.id, subject);
@@ -407,6 +531,7 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
     }
     if (subject === 'PHYSICS') {
       assert.equal(aggregate.points.find(({ id }) => id === 'PH-G1-01').title, '动量的基本概念');
+      assert.ok(aggregate.points.find(({ id }) => id === 'PH-KIN-01-01').gradedCount > 0);
     }
     assert.deepEqual(member.progress, {
       ...own,
@@ -418,5 +543,5 @@ test('导入物理题库后，学生按学科作答和回看，教师能检索�
     });
   }
   const legacy = await getClassroomMemberProgress(teacher, classroom.id, user.id);
-  assert.equal(legacy.progress.submissionCount, 3);
+  assert.equal(legacy.progress.submissionCount, 4);
 });

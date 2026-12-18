@@ -94,12 +94,12 @@ test('五个专题能正式导入并重复运行，自主练习保留自动评�
     await db.exec(await readFile(new URL('../db/migrations/' + name, import.meta.url), 'utf8'));
   }
   for (let run = 0; run < 2; run++) {
-    assert.deepEqual(await importContent(db, release), { units: 98, questions: 515 });
+    assert.deepEqual(await importContent(db, release), { units: 98, questions: 995 });
   }
   const { rows } = await db.query(
     'SELECT count(*)::int AS total FROM question_version WHERE is_published',
   );
-  assert.equal(rows[0].total, 515);
+  assert.equal(rows[0].total, 995);
 
   const filtered = selection({ mode: 'FILTERED', knowledgePointId: 'SL-01' }, release.bank);
   assert.ok(filtered.versions.length > 0);

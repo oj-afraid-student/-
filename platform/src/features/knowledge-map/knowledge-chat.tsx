@@ -30,9 +30,7 @@ export function KnowledgeChat({
   const [scope, setScope] = useState<'node' | 'question'>('node');
   const selectedQuestion = scope === 'question' ? question : undefined;
   const target: GraphChatTarget = selectedQuestion
-    ? selectedQuestion.examType
-      ? { kind: 'exam', id: selectedQuestion.id }
-      : { kind: 'question', id: selectedQuestion.id, version: selectedQuestion.version }
+    ? { kind: 'question', id: selectedQuestion.id, version: selectedQuestion.version }
     : { kind: 'node', id: focus.id };
   const contextKey = selectedQuestion
     ? `question:${selectedQuestion.id}:${selectedQuestion.version}`
@@ -71,31 +69,6 @@ export function KnowledgeChat({
         title={
           selectedQuestion ? `${selectedQuestion.id} · ${selectedQuestion.title}` : focus.label
         }
-      />
-    </section>
-  );
-}
-
-export function ExamChat({
-  id,
-  title,
-  physicsTopic,
-}: {
-  id: string;
-  title: string;
-  physicsTopic: string;
-}) {
-  return (
-    <section className="km-chat" aria-label="AI 学习助手">
-      <header>
-        <h2>AI 学习助手</h2>
-      </header>
-      <ChatConversation
-        key={id}
-        target={{ kind: 'exam', id }}
-        title={title}
-        subject="PHYSICS"
-        physicsTopic={physicsTopic}
       />
     </section>
   );

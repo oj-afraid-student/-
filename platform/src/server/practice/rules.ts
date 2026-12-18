@@ -4,6 +4,7 @@ import type { QuestionVersionRecord } from './contracts';
 import { ApiError } from '@/server/http';
 import { restoreAnswer, serializeAnswer, validateAnswer } from '@/features/practice/answer-model';
 import { isSubject } from '@/shared/subjects';
+import { findPhysicsTopic } from '@/shared/physics-topics';
 
 export const invalid = (message = '请求字段不符合契约。'): never => {
   throw new ApiError('VALIDATION_ERROR', 400, message);
@@ -61,6 +62,7 @@ export function selection(
     ['mode'],
     [
       'knowledgePointId',
+      'physicsTopic',
       'difficulty',
       'questionTypes',
       'count',
@@ -90,7 +92,18 @@ export function selection(
     );
     validateQuestionVersions(value.questionVersions, versions);
   } else if (value.mode === 'FILTERED') {
-    keys(value, ['mode'], ['knowledgePointId', 'difficulty', 'questionTypes', 'count', 'subject']);
+    keys(
+      value,
+      ['mode'],
+      ['knowledgePointId', 'physicsTopic', 'difficulty', 'questionTypes', 'count', 'subject'],
+    );
+    if (value.physicsTopic !== undefined) {
+      const topic = findPhysicsTopic(value.physicsTopic);
+      if (subject !== 'PHYSICS' || !topic) return invalid('请选择有效的物理专题。');
+      versions = versions.filter(({ question }) =>
+        question.unitIds.some((id) => topic.unitIds.includes(id)),
+      );
+    }
     if (value.knowledgePointId !== undefined) {
       if (typeof value.knowledgePointId !== 'string') invalid();
       versions = versions.filter(

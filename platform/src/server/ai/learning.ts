@@ -60,14 +60,15 @@ export async function requestHint(userId: string, id: string, value: unknown) {
       : item.question,
   );
   const physics = item.question.subject === 'PHYSICS';
-  const physicsAsset = /^\/physics-content\/image\d{1,6}\.png$/;
+  const physicsAsset =
+    /\/physics-content\/(?:image\d{1,6}\.png|exams\/PHY-[A-Z]{3}-\d{3}-\d{1,2}\.webp)\b/g;
   const figureSources = item.question.figures.map(({ src }) => src);
-  // The published momentum questions also embed original formulas and option figures in Markdown.
+  // Physics papers also embed figures in Markdown options and written prompts.
   const sources = physics
     ? [
         ...new Set([
           ...figureSources,
-          ...(JSON.stringify(item.question).match(/\/physics-content\/image\d{1,6}\.png\b/g) ?? []),
+          ...(JSON.stringify(item.question).match(physicsAsset) ?? []),
         ]),
       ].slice(0, 16)
     : figureSources.slice(0, 3);
@@ -79,7 +80,7 @@ export async function requestHint(userId: string, id: string, value: unknown) {
       images.push({ type: 'image_url', image_url: { url: src } });
       continue;
     }
-    const isPhysicsAsset = physics && physicsAsset.test(src);
+    const isPhysicsAsset = physics && src.match(physicsAsset)?.[0] === src;
     if (!isPhysicsAsset && !/^\/geometry\/[a-z0-9][a-z0-9._-]*\.(png|jpg|jpeg|webp)$/i.test(src))
       continue;
     const bytes = await readFile(path.join(process.cwd(), 'public', src.slice(1))).catch(

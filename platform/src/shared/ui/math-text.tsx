@@ -132,6 +132,27 @@ function rehypeGeometryNotation({ displayFractions }: { displayFractions: boolea
   };
 }
 
+// Keep figure numbers visible in multi-image questions and printed papers.
+function rehypeExamFigures() {
+  return (tree: Root) => {
+    function label(node: Root | Element) {
+      node.children.forEach((child, index) => {
+        if (child.type !== 'element') return;
+        if (child.tagName !== 'img') return label(child);
+        const { src, alt } = child.properties;
+        if (typeof src !== 'string' || !src.startsWith('/physics-content/exams/') || !alt) return;
+        node.children[index] = {
+          type: 'element',
+          tagName: 'span',
+          properties: { className: ['exam-figure'] },
+          children: [child, { type: 'text', value: String(alt) }],
+        };
+      });
+    }
+    label(tree);
+  };
+}
+
 function rehypeMathVariables() {
   return (tree: Root) => {
     function mark(node: Root | Element) {
@@ -174,6 +195,7 @@ export function MathText({
           [rehypeGeometryNotation, { displayFractions }],
           [rehypeKatex, { output: 'mathml', trust: false }],
           rehypeMathVariables,
+          ...(children.includes('/physics-content/exams/') ? [rehypeExamFigures] : []),
         ]}
         skipHtml
         urlTransform={(url, attribute) =>

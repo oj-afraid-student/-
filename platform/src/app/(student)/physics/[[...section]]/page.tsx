@@ -12,8 +12,6 @@ import { PracticeView } from '@/features/practice/practice-view';
 import { ResultView } from '@/features/practice/result-view';
 import { ProgressView } from '@/features/progress/progress-view';
 import { PhysicsLabEntry } from '@/features/physics/physics-lab-entry';
-import { ExamDetail, ExamIndex } from './exam-index';
-import { getPhysicsExam } from '@/server/catalog/physics-exams';
 import { TopicSelection } from '@/features/learning/math-topic-selection';
 import {
   findPhysicsTopic,
@@ -45,29 +43,37 @@ export default async function PhysicsPage({
     );
   }
   if (area === 'practice' && id === 'new') {
-    const { unit } = await searchParams;
-    return <PracticeBuilder initialUnit={typeof unit === 'string' ? unit : ''} subject="PHYSICS" />;
+    const query = await searchParams;
+    const topic = findPhysicsTopic(query[PHYSICS_TOPIC_PARAM]);
+    return (
+      <PracticeBuilder
+        subject="PHYSICS"
+        initialUnit={typeof query.unit === 'string' ? query.unit : ''}
+        initialPhysicsTopic={topic?.id}
+        initialQuestion={typeof query.question === 'string' ? query.question : ''}
+      />
+    );
   }
   if (area === 'practice' && id) return <PracticeView id={id} subject="PHYSICS" />;
   if (area === 'results' && id) return <ResultView id={id} subject="PHYSICS" />;
-  if (area === 'question-bank' && id) {
-    const exam = getPhysicsExam(id);
-    const topic = findPhysicsTopic(exam?.topicId);
-    if (!exam || !topic) notFound();
-    return <ExamDetail exam={exam} topic={topic} />;
+  if (area === 'question-bank') {
+    if (id) {
+      if (!/^PHY-[A-Z]{3}-\d{3}$/.test(id) || !physicsTopicForCode(id)) notFound();
+      redirect('/physics/practice/new?question=' + id);
+    }
+    const query = await searchParams;
+    const topic = findPhysicsTopic(query[PHYSICS_TOPIC_PARAM]);
+    if (!topic) redirect('/physics/practice/new');
+    const unit =
+      typeof query.focus === 'string' &&
+      topic.unitIds.find(
+        (unitId) => query.focus === unitId || String(query.focus).startsWith(unitId + '-'),
+      );
+    redirect(physicsTopicHref('/physics/practice/new', topic.id) + (unit ? '&unit=' + unit : ''));
   }
   if (id) notFound();
   if (area === 'history') return <HistoryView subject="PHYSICS" />;
   if (area === 'progress') return <ProgressView subject="PHYSICS" />;
-  if (area === 'question-bank') {
-    const query = await searchParams;
-    const topic = findPhysicsTopic(query[PHYSICS_TOPIC_PARAM]);
-    return topic ? (
-      <ExamIndex topic={topic} focus={typeof query.focus === 'string' ? query.focus : undefined} />
-    ) : (
-      <PhysicsTopicSelection path="/physics/question-bank" />
-    );
-  }
   if (area === 'knowledge-map') {
     const query = await searchParams;
     const initialQuery = graphQuery(query);
@@ -110,18 +116,13 @@ export default async function PhysicsPage({
   );
 }
 
-function PhysicsTopicSelection({
-  path,
-}: {
-  path: '/physics/learn' | '/physics/knowledge-map' | '/physics/question-bank';
-}) {
+function PhysicsTopicSelection({ path }: { path: '/physics/learn' | '/physics/knowledge-map' }) {
   const graph = path === '/physics/knowledge-map';
-  const bank = path === '/physics/question-bank';
   return (
     <TopicSelection
-      title={graph ? '物理知识图谱' : bank ? '物理题库' : '物理知识学习'}
+      title={graph ? '物理知识图谱' : '物理知识学习'}
       description="选择一个物理专题。"
-      action={graph ? '查看图谱' : bank ? '查看题目' : '进入学习'}
+      action={graph ? '查看图谱' : '进入学习'}
       topics={physicsTopics.map((topic) => ({ ...topic, href: physicsTopicHref(path, topic.id) }))}
     />
   );

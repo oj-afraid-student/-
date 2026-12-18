@@ -1,12 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Subject } from '@/shared/contracts';
 import { subjectPath } from '@/shared/subjects';
-import { MOMENTUM_TOPIC, physicsTopicHref } from '@/shared/physics-topics';
 import { useSession } from '@/features/auth/session';
 import { ApiClientError, errorMessage } from '@/shared/api/client';
 import { GeometryFigure, MathText } from '@/shared/ui/common';
@@ -14,7 +12,6 @@ import type { GraphNode, GraphQuestion, GraphStructure } from './graph-model';
 
 interface QuestionPanelProps {
   subject: Subject;
-  physicsTopic?: string;
   data: GraphStructure;
   focus: GraphNode;
   questions: GraphQuestion[];
@@ -86,7 +83,6 @@ function QuestionPanelContent({
   questionId,
   selectQuestion,
   subject,
-  physicsTopic,
   panel,
 }: QuestionPanelProps & { panel: RefObject<HTMLElement | null> }) {
   const requestedIndex = questions.findIndex((question) => question.id === questionId);
@@ -98,11 +94,6 @@ function QuestionPanelContent({
   const { api, expire } = useSession();
   const router = useRouter();
   const question = questions[index];
-  const examHref =
-    physicsTopic && physicsTopic !== MOMENTUM_TOPIC
-      ? physicsTopicHref('/physics/question-bank', physicsTopic) +
-        (focus.code ? '&focus=' + encodeURIComponent(focus.code) : '')
-      : undefined;
   useLayoutEffect(() => {
     active.current = true;
     return () => {
@@ -178,13 +169,6 @@ function QuestionPanelContent({
           <GeometryFigure key={f.id} figure={f} />
         ))}
       </details>
-      {examHref && (
-        <p>
-          <Link className="text-link" href={examHref}>
-            查看此知识范围的真题
-          </Link>
-        </p>
-      )}
       {questionId && requestedIndex < 0 && (
         <p className="notice amber" role="status">
           原题当前不在此节点的关联题目中，可查看下方其他关联题。
@@ -210,16 +194,13 @@ function QuestionPanelContent({
           <article className="km-question-card" key={question.id} aria-label="当前关联题目">
             <div className="row wrap">
               <span className="code-label">
-                {question.id} · {question.examType ?? '第 ' + question.version + ' 版'} ·{' '}
-                {index + 1}/{questions.length}
+                {question.id} · 第 {question.version} 版 · {index + 1}/{questions.length}
               </span>
 
               {question.needsReview && <span className="tag amber">内容待复核</span>}
             </div>
-            {question.examType && <span className="tag">高考真题 · 阅读</span>}
             <h3>{question.title}</h3>
             <MathText className="question-stem">{question.stem}</MathText>
-            {question.examType && <ExamImages stem={question.stem} />}
             {question.figures.map((f) => (
               <GeometryFigure key={f.id} figure={f} />
             ))}
@@ -258,22 +239,13 @@ function QuestionPanelContent({
             >
               下一题
             </button>
-            {question.examType ? (
-              <Link
-                className="btn small primary"
-                href={'/physics/question-bank/' + encodeURIComponent(question.id)}
-              >
-                真题详情
-              </Link>
-            ) : (
-              <button
-                className="btn small primary"
-                disabled={Boolean(busy)}
-                onClick={() => void practice('one')}
-              >
-                {busy === 'one' ? '正在创建…' : '练习此题'}
-              </button>
-            )}
+            <button
+              className="btn small primary"
+              disabled={Boolean(busy)}
+              onClick={() => void practice('one')}
+            >
+              {busy === 'one' ? '正在创建…' : '练习此题'}
+            </button>
           </div>
           {!question.readingOnly && questions.length > 1 && questions.length <= 100 && (
             <button
@@ -300,37 +272,5 @@ function QuestionPanelContent({
         </div>
       )}
     </>
-  );
-}
-
-// The archive also contains PDFs. Keep their original Markdown links, and preview image files only.
-function ExamImages({ stem }: { stem: string }) {
-  const images = Array.from(
-    stem.matchAll(
-      /\[([^\]]+)\]\((https:\/\/github\.com\/YLXDXX\/gaokao-physics-archive\/blob\/[a-f0-9]{40}\/[^)\s]+\.(?:png|svg))\)/gi,
-    ),
-  );
-  if (!images.length) return null;
-  return (
-    <div className="km-exam-images">
-      {images.map(([, label, url], i) => (
-        <a key={i} href={url} target="_blank" rel="noreferrer">
-          <Image
-            unoptimized
-            src={url
-              .replace('https://github.com/', 'https://raw.githubusercontent.com/')
-              .replace('/blob/', '/')}
-            width={300}
-            height={180}
-            alt={label}
-            referrerPolicy="no-referrer"
-            onError={(event) => {
-              event.currentTarget.hidden = true;
-            }}
-          />
-          {label} · 查看原图
-        </a>
-      ))}
-    </div>
   );
 }

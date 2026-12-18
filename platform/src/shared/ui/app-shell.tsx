@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { LoadingState } from './common';
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { useSession } from '@/features/auth/session';
+import { notifyAccountChange, useSession } from '@/features/auth/session';
 import { errorMessage } from '@/shared/api/client';
 import { Icon } from './icons';
 import { subjectPath } from '@/shared/subjects';
@@ -71,12 +72,10 @@ const teacherNav = {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const router = useRouter();
-  const { user, api, setUser, developmentFixtures, warning, recheck } = useSession();
+  const { user, api, developmentFixtures, warning, recheck } = useSession();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const authPage = pathname === '/login' || pathname === '/register';
   async function logout() {
     setBusy(true);
     setError('');
@@ -90,25 +89,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           /* Cookie logout already succeeded. */
         }
       }
-      setUser(null);
-      router.replace('/login');
+      notifyAccountChange();
+      window.location.replace('/login');
     } catch (error) {
       setError(errorMessage(error));
-    } finally {
       setBusy(false);
     }
   }
-  if (authPage)
-    return (
-      <>
-        {developmentFixtures && (
-          <div className="development-banner" role="status">
-            开发样例环境 · 数据仅用于本地开发，重启后重置
-          </div>
-        )}
-        {children}
-      </>
-    );
+  if (busy) return <LoadingState text="正在退出登录…" />;
   const teacher = user?.role === 'TEACHER';
   const subject = pathname.startsWith('/physics/') ? 'PHYSICS' : 'MATH';
   const physics = subject === 'PHYSICS';
@@ -197,7 +185,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               className="icon-button"
               aria-label="退出登录"
               title="退出登录"
-              disabled={busy}
               onClick={() => void logout()}
             >
               <Icon name="exit" />

@@ -8,7 +8,12 @@ import {
   serializeAnswer,
   validateAnswer,
 } from '../src/features/practice/answer-model.ts';
-import { ApiClientError, request, safeReturnPath } from '../src/shared/api/client.ts';
+import {
+  ApiClientError,
+  loginDestination,
+  request,
+  safeReturnPath,
+} from '../src/shared/api/client.ts';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const practice = read('../fixtures/api/practice/create-response.json').data;
@@ -217,4 +222,22 @@ test('401/409/501/503、非 JSON 与网络中断均明确抛错，不回退样�
   } finally {
     globalThis.fetch = original;
   }
+});
+
+test('登录仅返回本角色有权访问的页面，切换角色时回到各自首页', () => {
+  for (const path of ['/teacher', '/teacher?tab=1', '/teacher/classes/123', '/learn/../teacher']) {
+    assert.equal(loginDestination(path, 'STUDENT'), '/learn');
+  }
+  for (const path of [
+    '/learn',
+    '/physics/knowledge-map?physicsTopic=kin',
+    '/teacher/../progress',
+  ]) {
+    assert.equal(loginDestination(path, 'TEACHER'), '/teacher');
+  }
+  assert.equal(loginDestination('/teacher/classes/123', 'TEACHER'), '/teacher/classes/123');
+  assert.equal(
+    loginDestination('/physics/knowledge-map?physicsTopic=kin', 'STUDENT'),
+    '/physics/knowledge-map?physicsTopic=kin',
+  );
 });

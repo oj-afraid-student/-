@@ -987,8 +987,7 @@ async function planScene(
         verification: '符号题以一组示例数值演示，质量关系见物理规律。',
       };
     }
-    const compositeBelt =
-      needsBelt(apparatus) && /小车|平板车|长木板|木板|挡板/.test(apparatus);
+    const compositeBelt = needsBelt(apparatus) && /小车|平板车|长木板|木板|挡板/.test(apparatus);
     if (compositeBelt) {
       const composed = await composeGeneralPhysicsScene(
         content,

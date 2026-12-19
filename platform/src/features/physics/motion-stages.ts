@@ -43,8 +43,7 @@ export function motionTimeline(p: MotionStages) {
   const q0 = arc ? Math.PI / 2 + (arc.entryElevationDeg * Math.PI) / 180 : 0;
   const [entryX, entryY] = trackPoint(r, q0, sign);
   let incoming =
-    arc?.entrySpeed ??
-    (arc?.criticalTop && arc.entryElevationDeg >= 89 ? Math.sqrt(g * r) : null);
+    arc?.entrySpeed ?? (arc?.criticalTop && arc.entryElevationDeg >= 89 ? Math.sqrt(g * r) : null);
   if (flight) {
     const vx = direction(flight.direction) * flight.speed;
     let dt: number;
@@ -152,18 +151,19 @@ export function motionTimeline(p: MotionStages) {
       times[steps],
       plank ? (impact ? '到达最低点，与滑块 b 碰撞' : '到达最低点，滑上木板') : '到达圆弧最低点',
       (t) => {
-      let lo = 0,
-        hi = steps;
-      while (lo + 1 < hi) {
-        const mid = (lo + hi) >>> 1;
-        if (times[mid] <= t) lo = mid;
-        else hi = mid;
-      }
-      const fraction = Math.max(0, Math.min(1, (t - times[lo]) / (times[hi] - times[lo])));
-      const q = q0 * (1 - (lo + fraction) / steps);
-      const v = speedAt(q);
-      return [...trackPoint(r, q, sign), sign * v * Math.cos(q), -v * Math.sin(q)];
-    });
+        let lo = 0,
+          hi = steps;
+        while (lo + 1 < hi) {
+          const mid = (lo + hi) >>> 1;
+          if (times[mid] <= t) lo = mid;
+          else hi = mid;
+        }
+        const fraction = Math.max(0, Math.min(1, (t - times[lo]) / (times[hi] - times[lo])));
+        const q = q0 * (1 - (lo + fraction) / steps);
+        const v = speedAt(q);
+        return [...trackPoint(r, q, sign), sign * v * Math.cos(q), -v * Math.sin(q)];
+      },
+    );
   }
 
   let plankAt: ((t: number) => Motion) | undefined;
@@ -202,12 +202,7 @@ export function motionTimeline(p: MotionStages) {
       targetAt = (t) => {
         if (t <= impactTime) return [sign * 0.12, 0, 0, 0];
         const s = Math.min(dt, t - impactTime);
-        return [
-          sign * (0.12 + u * s - (mu * g * s ** 2) / 2),
-          0,
-          sign * (u - mu * g * s),
-          0,
-        ];
+        return [sign * (0.12 + u * s - (mu * g * s ** 2) / 2), 0, sign * (u - mu * g * s), 0];
       };
       append(dt, '滑块 b 与木板达到共同速度', (t) => [
         sign * (vImpactA * t),

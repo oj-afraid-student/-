@@ -20,14 +20,7 @@ interface SampleRow {
  * then A+C accelerate together while B decelerates until all three reach common speed).
  */
 export function twoBlocksPlankTimeline(p: TwoBlocksPlank) {
-  const {
-    massA: mA,
-    massB: mB,
-    boardMass: mC,
-    frictionA: muA,
-    frictionB: muB,
-    gravity: g,
-  } = p;
+  const { massA: mA, massB: mB, boardMass: mC, frictionA: muA, frictionB: muB, gravity: g } = p;
 
   const dt = 0.002;
   const maxTime = 12;

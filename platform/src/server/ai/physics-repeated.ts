@@ -134,8 +134,7 @@ export function readRepeated(text: string): Repeated | null {
     // exceeding s_min when the problem states common speed is reached before first wall impact.
     if (gap == null && symbolicGap && massB && boardMass && speed) {
       const sMin =
-        (massB * boardMass * speed * speed) /
-        (2 * friction * gravity * (massB + boardMass) ** 2);
+        (massB * boardMass * speed * speed) / (2 * friction * gravity * (massB + boardMass) ** 2);
       const needsCommonBeforeHit = /首次.{0,10}碰.{0,10}(?:前|之前).{0,12}共/.test(s);
       gap = Number(
         Math.min(12, Math.max(0.5, needsCommonBeforeHit ? sMin * 1.35 : sMin * 0.8)).toFixed(2),

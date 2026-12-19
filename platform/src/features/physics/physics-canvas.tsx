@@ -274,7 +274,7 @@ function GenericConveyor({
   const count = Math.min(48, Math.max(4, Math.round(length / 0.5)));
   const spacing = length / count;
   const offset = ((travel % spacing) + spacing) % spacing;
-  const bottomOffset = (((-travel) % spacing) + spacing) % spacing;
+  const bottomOffset = ((-travel % spacing) + spacing) % spacing;
   return (
     <group>
       <mesh>
@@ -456,11 +456,20 @@ function BodyObject({
             if (!side) return null;
             const bThick = body.baffleThickness ?? 0.18;
             const bHeight = body.baffleHeight ?? 0.62;
-            const ends = side === 'both' ? ([-1, 1] as const) : side === 'right' ? ([1] as const) : ([-1] as const);
+            const ends =
+              side === 'both'
+                ? ([-1, 1] as const)
+                : side === 'right'
+                  ? ([1] as const)
+                  : ([-1] as const);
             return ends.map((dir) => (
               <mesh
                 key={dir}
-                position={[dir * (body.length / 2 - bThick / 2), body.thickness / 2 + bHeight / 2, 0]}
+                position={[
+                  dir * (body.length / 2 - bThick / 2),
+                  body.thickness / 2 + bHeight / 2,
+                  0,
+                ]}
               >
                 <boxGeometry args={[bThick, bHeight, body.depth]} />
                 <meshStandardMaterial color="#1f8aa5" roughness={0.38} />
@@ -483,28 +492,29 @@ function BodyObject({
               </mesh>
             );
           })}
-          {body.springBumper && (() => {
-            const bumper = body.springBumper;
-            const side = body.baffle ?? baffle;
-            const bThick = side ? (body.baffleThickness ?? 0.18) : 0;
-            const wallLocalX =
-              bumper.side === 'right'
-                ? body.length / 2 - (side === 'right' || side === 'both' ? bThick : 0)
-                : -body.length / 2 + (side === 'left' || side === 'both' ? bThick : 0);
-            const defaultTip =
-              bumper.side === 'right'
-                ? wallLocalX - bumper.restLength
-                : wallLocalX + bumper.restLength;
-            const tipLocalX = plankBumperTipLocalX ?? defaultTip;
-            const springY = body.thickness / 2 + 0.16;
-            return (
-              <SpringHelix
-                p1={[wallLocalX, springY, 0]}
-                p2={[tipLocalX, springY, 0]}
-                radius={0.11}
-              />
-            );
-          })()}
+          {body.springBumper &&
+            (() => {
+              const bumper = body.springBumper;
+              const side = body.baffle ?? baffle;
+              const bThick = side ? (body.baffleThickness ?? 0.18) : 0;
+              const wallLocalX =
+                bumper.side === 'right'
+                  ? body.length / 2 - (side === 'right' || side === 'both' ? bThick : 0)
+                  : -body.length / 2 + (side === 'left' || side === 'both' ? bThick : 0);
+              const defaultTip =
+                bumper.side === 'right'
+                  ? wallLocalX - bumper.restLength
+                  : wallLocalX + bumper.restLength;
+              const tipLocalX = plankBumperTipLocalX ?? defaultTip;
+              const springY = body.thickness / 2 + 0.16;
+              return (
+                <SpringHelix
+                  p1={[wallLocalX, springY, 0]}
+                  p2={[tipLocalX, springY, 0]}
+                  radius={0.11}
+                />
+              );
+            })()}
           {body.wheeled &&
             !body.fixed &&
             [-body.length * 0.36, body.length * 0.36].map((wx) =>
@@ -534,12 +544,7 @@ function BodyObject({
         (belt ? (
           <Conveyor model={belt} time={time} />
         ) : (
-          <GenericConveyor
-            length={body.length}
-            speed={body.speed}
-            time={time}
-            color={body.color}
-          />
+          <GenericConveyor length={body.length} speed={body.speed} time={time} color={body.color} />
         ))}
       {showVectors &&
         speed > 0.08 &&

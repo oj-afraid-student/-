@@ -75,9 +75,9 @@ export function LearningList({
               {physicsTopic && !momentum && (
                 <Link
                   className="btn"
-                  href={physicsTopicHref('/physics/question-bank', physicsTopic.id)}
+                  href={physicsTopicHref('/physics/practice/new', physicsTopic.id)}
                 >
-                  查看专题真题
+                  练习本专题
                 </Link>
               )}
             </>
@@ -107,7 +107,14 @@ export function LearningList({
                 </p>
               </>
             )}
-            <Link className="btn primary" href={subjectPath(subject, '/practice/new')}>
+            <Link
+              className="btn primary"
+              href={
+                momentum
+                  ? physicsTopicHref('/physics/practice/new', MOMENTUM_TOPIC)
+                  : subjectPath(subject, '/practice/new')
+              }
+            >
               开始自主练习
               <Icon name="arrow" />
             </Link>
@@ -229,12 +236,6 @@ export function KnowledgeView({ id, subject = 'MATH' }: { id: string; subject?: 
   if (!unit) return null;
   const mathTopic = subject === 'MATH' ? mathTopicForUnits([unit.id]) : undefined;
   const physicsTopic = subject === 'PHYSICS' ? physicsTopicForCode(unit.id) : undefined;
-  const examHref =
-    physicsTopic && physicsTopic.id !== MOMENTUM_TOPIC
-      ? physicsTopicHref('/physics/question-bank', physicsTopic.id) +
-        '&focus=' +
-        encodeURIComponent(unit.id)
-      : undefined;
   return (
     <>
       <PageHead
@@ -304,14 +305,6 @@ export function KnowledgeView({ id, subject = 'MATH' }: { id: string; subject?: 
               ))}
             </nav>
           </div>
-          {examHref && (
-            <div className="panel soft">
-              <h2>关联真题</h2>
-              <Link className="text-link" href={examHref}>
-                按本单元查找真题
-              </Link>
-            </div>
-          )}
           {!!unit.questionIds.length && (
             <div className="panel soft">
               <Icon name="pen" />

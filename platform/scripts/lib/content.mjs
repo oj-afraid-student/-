@@ -42,11 +42,23 @@ export function readContentRelease({ includePhysics = false, includeMathTopics =
   if (includePhysics) {
     const physics = JSON.parse(readReviewedFile('fixtures/server/physics-release.json'));
     const topics = JSON.parse(readReviewedFile('fixtures/server/physics-topic-units.json'));
+    const exams = JSON.parse(readReviewedFile('fixtures/server/physics-exam-release.json'));
+    const examImages = new Set();
+    for (const { question, publicationStatus } of exams) {
+      if (publicationStatus !== 'PUBLISHED' || question.subject !== 'PHYSICS')
+        throw new Error('物理真题发布状态或学科错误：' + question.id);
+      for (const [, src] of JSON.stringify(question).matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) {
+        if (!/^\/physics-content\/exams\/PHY-[A-Z]{3}-\d{3}-\d+\.webp$/.test(src))
+          throw new Error('物理真题配图地址无效：' + src);
+        examImages.add(src);
+      }
+    }
+    for (const src of examImages) readReviewedFile('public' + src);
     for (const asset of Object.keys(release.files)) {
       if (/^public\/physics-content\/image\d+\.png$/.test(asset)) readReviewedFile(asset);
     }
     units.push(...physics.units, ...topics);
-    bank.push(...physics.bank);
+    bank.push(...physics.bank, ...exams);
   }
   if (includeMathTopics) {
     const math = readMathTopics(readReviewedFile);

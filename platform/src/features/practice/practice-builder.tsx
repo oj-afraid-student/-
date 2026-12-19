@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useSession } from '@/features/auth/session';
 import type { CreatePracticeRequest, Difficulty, QuestionType, Subject } from '@/shared/contracts';
 import { subjectPath } from '@/shared/subjects';
+import { findPhysicsTopic, physicsTopics, physicsTopicForCode } from '@/shared/physics-topics';
 import { ApiClientError, errorMessage } from '@/shared/api/client';
 import { useResource } from '@/shared/api/use-resource';
 import { difficultyLabels, PageHead, questionTypeLabels } from '@/shared/ui/common';
@@ -13,32 +14,50 @@ import { GeometryArt, Icon } from '@/shared/ui/icons';
 
 export function PracticeBuilder({
   initialUnit = '',
+  initialPhysicsTopic = '',
+  initialQuestion = '',
   paper = false,
   subject = 'MATH',
 }: {
   initialUnit?: string;
+  initialPhysicsTopic?: string;
+  initialQuestion?: string;
   paper?: boolean;
   subject?: Subject;
 }) {
   const { api, expire } = useSession();
   const router = useRouter();
   const physics = subject === 'PHYSICS';
-  const sample = physics ? 'PHY-02、PHY-06、PHY-14、PHY-24' : 'Q02、SLQ-001、CCQ-001';
+  const sample = physics ? 'PHY-02、PHY-KIN-001、PHY-OPT-010' : 'Q02、SLQ-001、CCQ-001';
   const loader = useCallback(
     (signal: AbortSignal) => api.knowledgePoints(signal, subject),
     [api, subject],
   );
   const state = useResource(loader);
   const [requestedMode, setMode] = useState<'ALL' | 'FILTERED' | 'EXPLICIT'>(
-    initialUnit || paper ? 'FILTERED' : 'ALL',
+    initialQuestion ? 'EXPLICIT' : initialUnit || paper || physics ? 'FILTERED' : 'ALL',
   );
   const overLimit = new Set(state.data?.flatMap((unit) => unit.questionIds)).size > 100;
   const mode = overLimit && requestedMode === 'ALL' ? 'FILTERED' : requestedMode;
   const [unit, setUnit] = useState(initialUnit);
+  const [topicId, setTopicId] = useState(
+    () => physicsTopicForCode(initialUnit)?.id ?? initialPhysicsTopic,
+  );
+  const topic = physics ? findPhysicsTopic(topicId) : undefined;
+  const unitsById = new Map(state.data?.map((entry) => [entry.id, entry]));
+  const topicGroups = physics
+    ? physicsTopics.map((entry) => {
+        const units = entry.unitIds.flatMap((id) => {
+          const item = unitsById.get(id);
+          return item?.questionIds.length ? [item] : [];
+        });
+        return { ...entry, units, count: new Set(units.flatMap((item) => item.questionIds)).size };
+      })
+    : [];
   const [difficulty, setDifficulty] = useState<Difficulty | ''>('');
   const [types, setTypes] = useState<QuestionType[]>([]);
   const [count, setCount] = useState(paper ? '5' : '');
-  const [ids, setIds] = useState('');
+  const [ids, setIds] = useState(initialQuestion);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const creating = useRef(false);
@@ -48,8 +67,12 @@ export function PracticeBuilder({
     setError('');
     let selection: CreatePracticeRequest = { mode: 'ALL' };
     if (mode === 'FILTERED') {
-      if (overLimit && !unit && !difficulty && !types.length && !count) {
-        setError('请指定学习单元或填写题量，每组最多 100 道。');
+      if (overLimit && !topic && !unit && !difficulty && !types.length && !count) {
+        setError(
+          physics
+            ? '请选择专题、单元或填写题量，每组最多 100 道。'
+            : '请指定学习单元或填写题量，每组最多 100 道。',
+        );
         return;
       }
       if ((paper || count) && (!/^\d+$/.test(count) || +count < 1 || +count > 100)) {
@@ -60,6 +83,7 @@ export function PracticeBuilder({
       }
       selection = {
         mode: 'FILTERED',
+        ...(topic ? { physicsTopic: topic.id } : {}),
         ...(unit ? { knowledgePointId: unit } : {}),
         ...(difficulty ? { difficulty } : {}),
         ...(types.length ? { questionTypes: types } : {}),
@@ -75,7 +99,10 @@ export function PracticeBuilder({
         questionIds.length > 100 ||
         new Set(questionIds).size !== questionIds.length ||
         questionIds.some(
-          (id) => !(physics ? /^PHY-\d{2}$/ : /^(?:Q\d{2,}|[A-Z]{3}-\d{3,})$/).test(id),
+          (id) =>
+            !(physics ? /^PHY-(?:\d{2}|[A-Z]{3}-\d{3})$/ : /^(?:Q\d{2,}|[A-Z]{3}-\d{3,})$/).test(
+              id,
+            ),
         )
       ) {
         setError(`请输入 1—100 个不重复题号，例如 ${sample}。`);
@@ -176,6 +203,26 @@ export function PracticeBuilder({
               )}
               {mode === 'FILTERED' && (
                 <div className="filter-fields">
+                  {physics && (
+                    <label className="field">
+                      <span>物理专题</span>
+                      <select
+                        value={topicId}
+                        onChange={(event) => {
+                          setTopicId(event.target.value);
+                          setUnit('');
+                        }}
+                      >
+                        <option value="">全部专题</option>
+                        {topicGroups.map((entry) => (
+                          <option key={entry.id} value={entry.id}>
+                            {entry.title}
+                            {state.data ? `（${entry.count} 题）` : ''}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
                   <div className="grid-two">
                     <label className="field">
                       <span>{paper ? '知识范围' : '学习单元'}</span>
@@ -201,9 +248,22 @@ export function PracticeBuilder({
                                 ))}
                               </optgroup>
                             ))
-                          : state.data
-                              ?.filter((unit) => !physics || unit.questionIds.length > 0)
-                              .map((unit) => (
+                          : physics
+                            ? topicGroups
+                                .filter(
+                                  (entry) =>
+                                    (!topic || entry.id === topic.id) && entry.units.length,
+                                )
+                                .map((entry) => (
+                                  <optgroup key={entry.id} label={entry.title}>
+                                    {entry.units.map((item) => (
+                                      <option key={item.id} value={item.id}>
+                                        {item.title}（{item.questionIds.length} 题）
+                                      </option>
+                                    ))}
+                                  </optgroup>
+                                ))
+                            : state.data?.map((unit) => (
                                 <option key={unit.id} value={unit.id}>
                                   {unit.title}
                                 </option>
@@ -232,7 +292,12 @@ export function PracticeBuilder({
                         .filter(
                           (type) =>
                             !physics ||
-                            ['SINGLE_CHOICE', 'MULTIPLE_CHOICE', 'COMPREHENSIVE'].includes(type),
+                            [
+                              'SINGLE_CHOICE',
+                              'MULTIPLE_CHOICE',
+                              'FILL_BLANK',
+                              'COMPREHENSIVE',
+                            ].includes(type),
                         )
                         .map((type) => (
                           <label className="option-pill" key={type}>

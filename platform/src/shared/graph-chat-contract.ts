@@ -18,7 +18,6 @@ export const graphChatInputSchema = z
     target: z.discriminatedUnion('kind', [
       z.object({ kind: z.literal('node'), id }).strict(),
       z.object({ kind: z.literal('question'), id, version: z.number().int().positive() }).strict(),
-      z.object({ kind: z.literal('exam'), id }).strict(),
     ]),
     question: inquiry,
     history: z

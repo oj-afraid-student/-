@@ -63,7 +63,7 @@ export function physicsTopicForCode(value: unknown) {
 }
 
 export function physicsTopicHref(
-  path: '/physics/learn' | '/physics/knowledge-map' | '/physics/question-bank',
+  path: '/physics/learn' | '/physics/knowledge-map' | '/physics/practice/new',
   id: string,
 ) {
   return path + '?' + new URLSearchParams({ [PHYSICS_TOPIC_PARAM]: id });

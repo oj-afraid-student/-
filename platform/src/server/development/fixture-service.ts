@@ -5,6 +5,7 @@ import { NextResponse } from 'next/server';
 import bankFixtures from '../../../fixtures/server/question-bank.json';
 import geometryRelease from '../../../fixtures/server/geometry-release.json';
 import physicsRelease from '../../../fixtures/server/physics-release.json';
+import examBank from '../../../fixtures/server/physics-exam-release.json';
 import physicsTopicUnits from '../../../fixtures/server/physics-topic-units.json';
 import { physicsGraph } from '@/server/catalog/physics-exams';
 import { findPhysicsTopic, MOMENTUM_TOPIC, PHYSICS_TOPIC_PARAM } from '@/shared/physics-topics';
@@ -55,7 +56,7 @@ const store: Store = (globals.zhixuDevelopmentStore ??= {
 });
 const units: KnowledgeDetail[] = geometryRelease.units;
 const bank = [...bankFixtures, ...geometryRelease.bank] as QuestionVersionRecord[];
-const physicsBank = physicsRelease.bank as QuestionVersionRecord[];
+const physicsBank = [...physicsRelease.bank, ...examBank] as QuestionVersionRecord[];
 const physicsUnits: KnowledgeDetail[] = [...physicsRelease.units, ...physicsTopicUnits];
 const cookieName = 'zhixu_development_session';
 const invalid = (message = '请求字段不符合契约。'): never => {
@@ -374,7 +375,13 @@ export async function handleDevelopment(
     const topic =
       findPhysicsTopic(request.nextUrl.searchParams.get(PHYSICS_TOPIC_PARAM) ?? MOMENTUM_TOPIC) ??
       invalid('请选择有效的物理专题。');
-    return success(physicsGraph(physicsUnits, topic));
+    return success(
+      physicsGraph(
+        physicsUnits,
+        topic,
+        physicsBank.map(({ question }) => publicQuestion(question)),
+      ),
+    );
   }
   if (method === 'GET' && path === 'knowledge-map/questions') {
     const selected = subjectQuery(request.nextUrl.searchParams) === 'PHYSICS' ? physicsBank : bank;

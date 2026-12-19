@@ -87,6 +87,7 @@ export type CreatePracticeRequest = { subject?: Subject } & (
   | { mode: 'ALL' }
   | {
       mode: 'FILTERED';
+      physicsTopic?: string;
       knowledgePointId?: string;
       difficulty?: Difficulty;
       questionTypes?: QuestionType[];

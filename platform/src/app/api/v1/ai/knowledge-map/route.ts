@@ -3,7 +3,6 @@ import { modelJson } from '@/server/ai/model';
 import { buildPhysicsDirectory } from '@/features/knowledge-map/physics-directory';
 import type { Subject } from '@/shared/contracts';
 import { readMathGraphDirectory } from '@/server/catalog/math-graph';
-import { getPhysicsExam } from '@/server/catalog/physics-exams';
 import { listKnowledgeDetails, listPublishedQuestions } from '@/server/catalog/service';
 import { ApiError, success } from '@/server/http';
 import { practiceResponse, readJson } from '@/server/practice/request';
@@ -33,21 +32,6 @@ async function loadContext(
   mathTopic?: MathTopic,
   physicsTopic?: PhysicsTopic,
 ) {
-  if (target.kind === 'exam') {
-    const exam = subject === 'PHYSICS' ? getPhysicsExam(target.id) : undefined;
-    if (!exam || (physicsTopic && physicsTopic.id !== exam.topicId)) {
-      throw new ApiError('NOT_FOUND', 404, '该物理真题不存在于当前专题。');
-    }
-    return {
-      topicTitle: findPhysicsTopic(exam.topicId)?.title,
-      context: {
-        kind: target.kind,
-        title: `${exam.year}年 ${exam.paper}第 ${exam.number} 题`,
-        point: exam.point,
-        stem: exam.stem,
-      },
-    };
-  }
   if (target.kind === 'node') {
     const targetTopic =
       physicsTopic ?? physicsTopicForCode(target.id) ?? findPhysicsTopic(MOMENTUM_TOPIC);

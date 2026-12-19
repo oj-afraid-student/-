@@ -243,12 +243,16 @@ function snapshot(
       if (!isBodyOnPlank(b, plank)) continue;
       if (bumper.side === 'right') {
         const wallX =
-          plank.x + plank.halfW - (plank.plankBaffle === 'right' || plank.plankBaffle === 'both' ? bThick : 0);
+          plank.x +
+          plank.halfW -
+          (plank.plankBaffle === 'right' || plank.plankBaffle === 'both' ? bThick : 0);
         const comp = b.x + b.halfW - (wallX - bumper.restLength);
         if (comp > 0) springPe += 0.5 * bumper.stiffness * comp * comp;
       } else {
         const wallX =
-          plank.x - plank.halfW + (plank.plankBaffle === 'left' || plank.plankBaffle === 'both' ? bThick : 0);
+          plank.x -
+          plank.halfW +
+          (plank.plankBaffle === 'left' || plank.plankBaffle === 'both' ? bThick : 0);
         const comp = wallX + bumper.restLength - (b.x - b.halfW);
         if (comp > 0) springPe += 0.5 * bumper.stiffness * comp * comp;
       }
@@ -423,7 +427,10 @@ export function runWebSimulation(spec: PhysicsSceneSpec): SimulationResult {
                   const imp = ((1 + eBaffle) * rel) / invSum;
                   b.vx -= imp / b.mass;
                   if (!plank.fixed) plank.vx += imp * invP;
-                  eventLogs.push({ t: round4(t), label: `${b.label} 撞击 ${plank.label} 右端挡板` });
+                  eventLogs.push({
+                    t: round4(t),
+                    label: `${b.label} 撞击 ${plank.label} 右端挡板`,
+                  });
                 }
               }
             }
@@ -436,7 +443,10 @@ export function runWebSimulation(spec: PhysicsSceneSpec): SimulationResult {
                   const imp = ((1 + eBaffle) * rel) / invSum;
                   b.vx -= imp / b.mass;
                   if (!plank.fixed) plank.vx += imp * invP;
-                  eventLogs.push({ t: round4(t), label: `${b.label} 撞击 ${plank.label} 左端挡板` });
+                  eventLogs.push({
+                    t: round4(t),
+                    label: `${b.label} 撞击 ${plank.label} 左端挡板`,
+                  });
                 }
               }
             }
@@ -728,7 +738,7 @@ export function runWebSimulation(spec: PhysicsSceneSpec): SimulationResult {
           const overlapY = a.halfH + b.halfH - Math.abs(b.y - a.y);
           if (overlapX > 0 && overlapY > 0) {
             // Vertical landing support if one block is a fixed platform underneath the other
-            if ((a.fixed !== b.fixed) && overlapY < overlapX) {
+            if (a.fixed !== b.fixed && overlapY < overlapX) {
               const base = a.fixed ? a : b;
               const top = a.fixed ? b : a;
               if (top.y >= base.y) {

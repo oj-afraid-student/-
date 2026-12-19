@@ -82,7 +82,9 @@ test('uploaded problem 3: pendulum impact + block on cart with rough flat deck a
 });
 
 test('momentum router detects sub-families and builds focused compact prompts', () => {
-  const f1 = detectMomentumFamilies('光滑水平高台上A、B弹性碰撞后分别飞出，B沿切线进入竖直圆弧轨道');
+  const f1 = detectMomentumFamilies(
+    '光滑水平高台上A、B弹性碰撞后分别飞出，B沿切线进入竖直圆弧轨道',
+  );
   assert.ok(f1.includes('flight_arc'));
   const f2 = detectMomentumFamilies('轻绳悬挂摆球与小车左端物块碰撞');
   assert.ok(f2.includes('pendulum'));
@@ -212,8 +214,14 @@ test('semicircle track with criticalTop + bottom elastic collision + sliding pla
   // v_E = sqrt(10 * 0.32) = sqrt(3.2), v_G = sqrt(5 * 10 * 0.32) = 4.0 m/s
   // Equal-mass elastic collision -> b gets 4.0 m/s, common speed with M=3kg plank -> 1.0 m/s
   const last = sim.frames[sim.frames.length - 1];
-  assert.ok(Math.abs(last.bodies.b.vel[0] - 1.0) < 0.05, `expected v_b ≈ 1.0, got ${last.bodies.b.vel[0]}`);
-  assert.ok(Math.abs(last.bodies.M.vel[0] - 1.0) < 0.05, `expected v_M ≈ 1.0, got ${last.bodies.M.vel[0]}`);
+  assert.ok(
+    Math.abs(last.bodies.b.vel[0] - 1.0) < 0.05,
+    `expected v_b ≈ 1.0, got ${last.bodies.b.vel[0]}`,
+  );
+  assert.ok(
+    Math.abs(last.bodies.M.vel[0] - 1.0) < 0.05,
+    `expected v_M ≈ 1.0, got ${last.bodies.M.vel[0]}`,
+  );
 });
 
 test('Example 3: spring bumper separation followed by block A sliding onto wheeled cart M', () => {
@@ -428,10 +436,35 @@ test('sanitizeGeneralScene repairs real LLM alias keys (beltSpeed, width, xMin, 
     title: '传送带与带挡板小车',
     ground: { y: -0.3, frictionZones: [{ xMin: -5, xMax: 0, friction: 0.5 }] },
     bodies: [
-      { kind: 'conveyor', id: 'belt', width: 4.5, height: 0.28, beltSpeed: 6, static: true, position: [-2.25, -0.14], friction: 0.5 },
-      { kind: 'plank', id: 'cart', size: [4.0, 0.3, 1.0], friction: 0.5, baffle: 'right', static: false, position: [2.2, -0.15] },
+      {
+        kind: 'conveyor',
+        id: 'belt',
+        width: 4.5,
+        height: 0.28,
+        beltSpeed: 6,
+        static: true,
+        position: [-2.25, -0.14],
+        friction: 0.5,
+      },
+      {
+        kind: 'plank',
+        id: 'cart',
+        size: [4.0, 0.3, 1.0],
+        friction: 0.5,
+        baffle: 'right',
+        static: false,
+        position: [2.2, -0.15],
+      },
       { kind: 'plank', id: 'dummy', baffle: 'none', position: [8, -0.15] },
-      { kind: 'block', id: 'A', mass: 1, size: [0.36, 0.36], velocity: [1, 0], position: [-4.3, 0.18], static: false },
+      {
+        kind: 'block',
+        id: 'A',
+        mass: 1,
+        size: [0.36, 0.36],
+        velocity: [1, 0],
+        position: [-4.3, 0.18],
+        static: false,
+      },
     ],
   };
   const clean = sanitizeGeneralScene(messyLlm);
@@ -528,14 +561,29 @@ test('Problem 59 full general composite (fixed left rail + conveyor + rough/smoo
   assert.ok(Math.abs(maxVA - 6.0) < 0.05, `expected v_exit ≈ 6.0 m/s, got ${maxVA}`);
   // 3. Compresses right spring bumper to ~4.5 J elastic potential energy
   const maxSpringPe = Math.max(...sim.frames.map((f) => f.springPe ?? 0));
-  assert.ok(maxSpringPe > 3.8 && maxSpringPe < 5.2, `expected max springPe ≈ 4.5 J, got ${maxSpringPe}`);
+  assert.ok(
+    maxSpringPe > 3.8 && maxSpringPe < 5.2,
+    `expected max springPe ≈ 4.5 J, got ${maxSpringPe}`,
+  );
   // 4. Rebounds and locks at exact common velocity 3.0 m/s near left end P (conserving P_x = 6 kg·m/s)
   const last = sim.frames[sim.frames.length - 1];
-  assert.ok(Math.abs(last.bodies.A.vel[0] - 3.0) < 0.08, `expected final v_A ≈ 3.0, got ${last.bodies.A.vel[0]}`);
-  assert.ok(Math.abs(last.bodies.cart.vel[0] - 3.0) < 0.08, `expected final v_cart ≈ 3.0, got ${last.bodies.cart.vel[0]}`);
-  assert.ok(Math.abs(last.totalMomentumX - 6.0) < 0.1, `expected totalMomentumX ≈ 6.0, got ${last.totalMomentumX}`);
+  assert.ok(
+    Math.abs(last.bodies.A.vel[0] - 3.0) < 0.08,
+    `expected final v_A ≈ 3.0, got ${last.bodies.A.vel[0]}`,
+  );
+  assert.ok(
+    Math.abs(last.bodies.cart.vel[0] - 3.0) < 0.08,
+    `expected final v_cart ≈ 3.0, got ${last.bodies.cart.vel[0]}`,
+  );
+  assert.ok(
+    Math.abs(last.totalMomentumX - 6.0) < 0.1,
+    `expected totalMomentumX ≈ 6.0, got ${last.totalMomentumX}`,
+  );
   const finalLocalX = last.bodies.A.pos[0] - (last.bodies.cart.pos[0] - 1.2);
-  assert.ok(finalLocalX >= -0.05 && finalLocalX < 0.35, `A should stop right near left end P, got localX=${finalLocalX}`);
+  assert.ok(
+    finalLocalX >= -0.05 && finalLocalX < 0.35,
+    `A should stop right near left end P, got localX=${finalLocalX}`,
+  );
 });
 
 test('sanitizeGeneralScene auto-converts far-field spring connector to plank.springBumper and clamps dt', () => {
@@ -546,7 +594,14 @@ test('sanitizeGeneralScene auto-converts far-field spring connector to plank.spr
     duration: 7,
     ground: { y: -0.3 },
     bodies: [
-      { kind: 'conveyor', id: 'belt', length: 4.5, speed: 6, position: [-2.25, 0, 0], friction: 0.5 },
+      {
+        kind: 'conveyor',
+        id: 'belt',
+        length: 4.5,
+        speed: 6,
+        position: [-2.25, 0, 0],
+        friction: 0.5,
+      },
       {
         kind: 'plank',
         id: 'cart',
@@ -562,11 +617,17 @@ test('sanitizeGeneralScene auto-converts far-field spring connector to plank.spr
       },
       { kind: 'block', id: 'A', mass: 1, position: [-4.3, 0.18, 0], velocity: [1, 0, 0] },
     ],
-    connectors: [{ kind: 'spring', id: 'S1', bodyA: 'A', bodyB: 'cart', stiffness: 40, restLength: 1.2 }],
+    connectors: [
+      { kind: 'spring', id: 'S1', bodyA: 'A', bodyB: 'cart', stiffness: 40, restLength: 1.2 },
+    ],
   };
   const parsed = physicsSceneSchema.parse(sanitizeGeneralScene(messy));
   assert.equal(parsed.dt, 0.01);
-  assert.equal(parsed.connectors.length, 0, 'far-field spring connector must be converted out of connectors');
+  assert.equal(
+    parsed.connectors.length,
+    0,
+    'far-field spring connector must be converted out of connectors',
+  );
   const belt = parsed.bodies.find((b) => b.id === 'belt');
   assert.ok(belt && belt.kind === 'conveyor' && Math.abs(belt.position[1] - -0.14) < 1e-6);
   const cart = parsed.bodies.find((b) => b.id === 'cart');

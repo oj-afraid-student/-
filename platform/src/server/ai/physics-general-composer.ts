@@ -59,7 +59,11 @@ const num = (v: unknown, fallback: number) =>
 const str = (v: unknown, fallback: string) =>
   typeof v === 'string' && v.trim() ? v.trim() : fallback;
 const vec3 = (v: unknown, fallback: [number, number, number]): [number, number, number] => {
-  if (Array.isArray(v) && v.length >= 2 && v.every((x) => typeof x === 'number' && Number.isFinite(x))) {
+  if (
+    Array.isArray(v) &&
+    v.length >= 2 &&
+    v.every((x) => typeof x === 'number' && Number.isFinite(x))
+  ) {
     return [v[0], v[1], typeof v[2] === 'number' ? v[2] : fallback[2]];
   }
   return fallback;
@@ -75,9 +79,10 @@ export function sanitizeGeneralScene(raw: unknown): unknown {
   if (!pre || typeof pre !== 'object') return pre;
   const obj = pre as Record<string, unknown>;
 
-  const rawGround = (obj.ground && typeof obj.ground === 'object'
-    ? obj.ground
-    : {}) as Record<string, unknown>;
+  const rawGround = (obj.ground && typeof obj.ground === 'object' ? obj.ground : {}) as Record<
+    string,
+    unknown
+  >;
   const frictionZones = Array.isArray(rawGround.frictionZones)
     ? rawGround.frictionZones
         .filter((z): z is Record<string, unknown> => !!z && typeof z === 'object')
@@ -85,7 +90,9 @@ export function sanitizeGeneralScene(raw: unknown): unknown {
           minX: num(z.minX ?? z.xMin ?? z.startX, -5),
           maxX: num(z.maxX ?? z.xMax ?? z.endX, 5),
           mu: Math.min(2, Math.max(0, num(z.mu ?? z.friction, 0))),
-          ...(typeof z.label === 'string' && z.label.trim() ? { label: z.label.trim().slice(0, 40) } : {}),
+          ...(typeof z.label === 'string' && z.label.trim()
+            ? { label: z.label.trim().slice(0, 40) }
+            : {}),
         }))
         .slice(0, 6)
     : [];
@@ -93,7 +100,10 @@ export function sanitizeGeneralScene(raw: unknown): unknown {
   const ground = {
     y: num(rawGround.y, 0),
     length: Math.min(80, Math.max(4, num(rawGround.length, 28))),
-    defaultFriction: Math.min(2, Math.max(0, num(rawGround.defaultFriction ?? rawGround.friction, 0))),
+    defaultFriction: Math.min(
+      2,
+      Math.max(0, num(rawGround.defaultFriction ?? rawGround.friction, 0)),
+    ),
     restitution: Math.min(1, Math.max(0, num(rawGround.restitution, 0.8))),
     frictionZones,
   };
@@ -165,8 +175,7 @@ export function sanitizeGeneralScene(raw: unknown): unknown {
 
             const rawZones = b.topFrictionZones ?? b.frictionZones;
             let topFrictionZones:
-              | Array<{ minLocalX: number; maxLocalX: number; mu: number }>
-              | undefined;
+              Array<{ minLocalX: number; maxLocalX: number; mu: number }> | undefined;
             if (Array.isArray(rawZones)) {
               const plankLeft = position[0] - length / 2;
               const zones = rawZones
@@ -199,8 +208,7 @@ export function sanitizeGeneralScene(raw: unknown): unknown {
 
             const rawBumper = b.springBumper ?? b.bumperSpring ?? b.spring;
             let springBumper:
-              | { side: 'left' | 'right'; restLength: number; stiffness: number }
-              | undefined;
+              { side: 'left' | 'right'; restLength: number; stiffness: number } | undefined;
             if (rawBumper && typeof rawBumper === 'object') {
               const rb = rawBumper as Record<string, unknown>;
               const side =
@@ -231,9 +239,14 @@ export function sanitizeGeneralScene(raw: unknown): unknown {
               thickness,
               depth,
               position,
-              velocity: fixed ? ([0, 0, 0] as [number, number, number]) : vec3(b.velocity, [0, 0, 0]),
+              velocity: fixed
+                ? ([0, 0, 0] as [number, number, number])
+                : vec3(b.velocity, [0, 0, 0]),
               groundFriction: Math.min(2, Math.max(0, num(b.groundFriction, 0))),
-              topFriction: Math.min(2, Math.max(0, num(b.topFriction ?? b.friction, fixed ? 0 : 0.25))),
+              topFriction: Math.min(
+                2,
+                Math.max(0, num(b.topFriction ?? b.friction, fixed ? 0 : 0.25)),
+              ),
               ...(topFrictionZones ? { topFrictionZones } : {}),
               restitution: Math.min(1, Math.max(0, num(b.restitution, 0.8))),
               wheeled: fixed ? false : Boolean(b.wheeled ?? true),
@@ -356,7 +369,10 @@ export function sanitizeGeneralScene(raw: unknown): unknown {
             const side = plank.baffle === 'left' ? 'left' : 'right';
             plank.springBumper = {
               side,
-              restLength: Math.min(pLen * 0.6, Math.max(0.3, num(rec.restLength ?? rec.length, 1.2))),
+              restLength: Math.min(
+                pLen * 0.6,
+                Math.max(0.3, num(rec.restLength ?? rec.length, 1.2)),
+              ),
               stiffness: Math.min(5000, Math.max(0.5, num(rec.stiffness ?? rec.k, 40))),
             };
           }

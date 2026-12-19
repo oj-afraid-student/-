@@ -152,10 +152,25 @@ export function normalizeModelPayload(value: unknown, parentKey?: string): unkno
       out.kind = rawVal;
       continue;
     }
-    if (typeof rawVal === 'string' && key !== 'text' && key !== 'title' && key !== 'summary' && key !== 'id' && key !== 'label' && key !== 'missing') {
+    if (
+      typeof rawVal === 'string' &&
+      key !== 'text' &&
+      key !== 'title' &&
+      key !== 'summary' &&
+      key !== 'id' &&
+      key !== 'label' &&
+      key !== 'missing'
+    ) {
       const trimmed = rawVal.trim();
-      const siNum = trimmed.match(/^([+-]?\d+(?:\.\d+)?)\s*(?:kg|m|s|m\/s|m\/s\^?2|N\/m|J|°|度)?$/i);
-      if (siNum && !['kind', 'direction', 'shape', 'uphill', 'contact', 'source', 'axis', 'a', 'b'].includes(key)) {
+      const siNum = trimmed.match(
+        /^([+-]?\d+(?:\.\d+)?)\s*(?:kg|m|s|m\/s|m\/s\^?2|N\/m|J|°|度)?$/i,
+      );
+      if (
+        siNum &&
+        !['kind', 'direction', 'shape', 'uphill', 'contact', 'source', 'axis', 'a', 'b'].includes(
+          key,
+        )
+      ) {
         out[key] = Number(siNum[1]);
         continue;
       }
@@ -182,13 +197,19 @@ export function normalizePrimitiveScene(raw: unknown): unknown {
   if (!raw || typeof raw !== 'object') return raw;
   const obj = structuredClone(raw) as Record<string, unknown>;
   const padVec3 = (v: unknown, defZ = 0) => {
-    if (Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && Number.isFinite(n))) {
+    if (
+      Array.isArray(v) &&
+      v.length === 2 &&
+      v.every((n) => typeof n === 'number' && Number.isFinite(n))
+    ) {
       return [v[0], v[1], defZ];
     }
     return v;
   };
   const groundY =
-    obj.ground && typeof obj.ground === 'object' && typeof (obj.ground as Record<string, unknown>).y === 'number'
+    obj.ground &&
+    typeof obj.ground === 'object' &&
+    typeof (obj.ground as Record<string, unknown>).y === 'number'
       ? ((obj.ground as Record<string, unknown>).y as number)
       : 0;
 
@@ -299,15 +320,15 @@ export function readSpringBumperCart(source: string, corrections = '') {
       : undefined;
   const mu = readVal(/(?:动)?摩擦[因系]数(?:为|是|=)?(?:μ=|u=)?(\d+(?:\.\d+)?)/);
   const g = readVal(/g(?:取|为|=)(\d+(?:\.\d+)?)/) ?? 10;
-  const speed = readVal(/(?:初速度|速度)(?:为|是|=)?(?:v0=)?(\d+(?:\.\d+)?)m\/s/) ??
+  const speed =
+    readVal(/(?:初速度|速度)(?:为|是|=)?(?:v0=)?(\d+(?:\.\d+)?)m\/s/) ??
     readVal(/v0=(\d+(?:\.\d+)?)m\/s/);
 
   if (!mA || !mB || !cartMass || !length || mu === undefined || !speed) return null;
 
   // Determine direction & which block carries the initial velocity
-  const leftMotion = /向左(?:运动|的初速度)|轨道左侧[^。]{0,16}小车|左侧[^。]{0,12}停着[^。]{0,12}小车/.test(
-    s,
-  );
+  const leftMotion =
+    /向左(?:运动|的初速度)|轨道左侧[^。]{0,16}小车|左侧[^。]{0,12}停着[^。]{0,12}小车/.test(s);
   const bMovesLeft = leftMotion && /给\s*B|B\s*(?:物体|物块)?以/.test(s);
   const velocityA = bMovesLeft ? 0 : leftMotion ? -speed : speed;
   const velocityB = bMovesLeft ? -speed : 0;
@@ -367,7 +388,9 @@ export function readInclineCollision(source: string, corrections = '') {
     readNum(/m[A1](?:=|为)(\d+(?:\.\d+)?)kg/) ??
     readNum(/质量(?:为|是)?(\d+(?:\.\d+)?)kg的?(?:小)?(?:滑块|物块)A/);
   const mB =
-    readNum(/(?:木板|滑块|物块)?B(?:[(（][^）)]*[）)])?[^。，,]{0,14}质量(?:为|是|=)?(\d+(?:\.\d+)?)kg/) ??
+    readNum(
+      /(?:木板|滑块|物块)?B(?:[(（][^）)]*[）)])?[^。，,]{0,14}质量(?:为|是|=)?(\d+(?:\.\d+)?)kg/,
+    ) ??
     readNum(/m[B2](?:=|为)(\d+(?:\.\d+)?)kg/) ??
     readNum(/质量(?:为|是)?(\d+(?:\.\d+)?)kg的?(?:木板|滑块|物块)B/);
 
@@ -381,7 +404,9 @@ export function readInclineCollision(source: string, corrections = '') {
   const smoothTop = /上表面光滑|A[、,与和]B间光滑/.test(s);
   const muA = smoothTop
     ? 0
-    : (readNum(/(?:A与(?:B|木板|斜面)|A[、,]B间)[^。，,]{0,10}摩擦[因系]数(?:为|是|=)?(\d+(?:\.\d+)?)/) ?? 0);
+    : (readNum(
+        /(?:A与(?:B|木板|斜面)|A[、,]B间)[^。，,]{0,10}摩擦[因系]数(?:为|是|=)?(\d+(?:\.\d+)?)/,
+      ) ?? 0);
   const muB =
     readNum(/(?:B|木板)与斜面间?的?(?:动)?摩擦[因系]数(?:为|是|=)?(\d+(?:\.\d+)?)/) ??
     readNum(/(?:动)?摩擦[因系]数(?:为|是|=)?(?:μ=)?(\d+(?:\.\d+)?)/) ??
@@ -389,7 +414,16 @@ export function readInclineCollision(source: string, corrections = '') {
 
   const inelastic = /完全非弹性|粘连|黏连|粘在一起/.test(s);
   const restitution = inelastic ? 0 : 1;
-  const countMap: Record<string, number> = { 二: 2, 三: 3, 四: 4, 五: 5, '2': 2, '3': 3, '4': 4, '5': 5 };
+  const countMap: Record<string, number> = {
+    二: 2,
+    三: 3,
+    四: 4,
+    五: 5,
+    '2': 2,
+    '3': 3,
+    '4': 4,
+    '5': 5,
+  };
   const mentionedCounts = [...s.matchAll(/第([二三四五2345])次碰撞/g)].map(
     (m) => countMap[m[1]] ?? 2,
   );
@@ -562,9 +596,7 @@ export function recoverMomentumScene(
     const muMatch = s.match(/(?:动)?摩擦[因系]数(?:为|是|=)?(?:μ=)?(\d+(?:\.\d+)?)/);
     const mu = muMatch ? Number(muMatch[1]) : 0.2;
     const lenMatch = s.match(/(?:长|长度)(?:为|是|=)?(?:[Ll]=)?(\d+(?:\.\d+)?)(cm|m)(?!\/)/);
-    const length = lenMatch
-      ? Number(lenMatch[1]) / (lenMatch[2] === 'cm' ? 100 : 1)
-      : 4;
+    const length = lenMatch ? Number(lenMatch[1]) / (lenMatch[2] === 'cm' ? 100 : 1) : 4;
     const parsed = mechanismSchema.safeParse({
       kind: 'free_plank',
       mass: masses[0] ?? 1,

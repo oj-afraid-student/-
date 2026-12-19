@@ -5,11 +5,31 @@ import { readFile } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
 const { searchQuestions, questionCategories } =
   await import('../src/server/classroom/question-search.ts');
+const { groupBankUnits } = await import('../src/features/classroom/question-groups.ts');
 const { taskPaper } = await import('../src/server/classroom/paper.ts');
 const { createClassroom, joinClassroom } = await import('../src/server/classroom/service.ts');
 const { saveDraft, publishTask, startTask } = await import('../src/server/classroom/tasks.ts');
 const { getPractice } = await import('../src/server/practice/service.ts');
 const read = (f) => readFile(new URL('../' + f, import.meta.url), 'utf8');
+
+test('组卷按图谱专题和单元顺序分组，保留有题但尚未归入专题的单元', () => {
+  const groups = (subject, ids) =>
+    groupBankUnits(
+      subject,
+      ids.map((id) => ({ id, title: id, points: [] })),
+    ).map((group) => [group.title, group.units.map((unit) => unit.id)]);
+  assert.deepEqual(groups('MATH', ['SL-02', 'E1', 'NEW', 'JT-02', 'SG-03', 'SL-01']), [
+    ['立体几何', ['SG-03', 'E1']],
+    ['解三角形', ['JT-02']],
+    ['数列', ['SL-01', 'SL-02']],
+    ['其他单元', ['NEW']],
+  ]);
+  assert.deepEqual(groups('PHYSICS', ['PH-KIN-01', 'PH-E1', 'PH-SG-01']), [
+    ['动量及其守恒定律', ['PH-SG-01', 'PH-E1']],
+    ['直线运动', ['PH-KIN-01']],
+  ]);
+});
+
 test('分页选题与知识目录、两版试卷隔离、固定题序和版本及权限', async (t) => {
   const db = new PGlite(),
     old = process.env.DATABASE_URL;
@@ -134,4 +154,43 @@ test('分页选题与知识目录、两版试卷隔离、固定题序和版本�
     studentPaper.questions.map((i) => i.question),
   );
   assert.ok(!JSON.stringify(practice).includes('TEACHER_ONLY_SOLUTION'));
+
+  await t.test('分科目录只列出当前已发布版本能筛到的单元和知识点', async () => {
+    await db.query(
+      `INSERT INTO knowledge_point(id,title,sort_order,content) VALUES
+       ('PH-SG-01','动量',1,'{"knowledgeIds":["A","B"]}'),
+       ('PH-SG-02','冲量',2,'{"knowledgeIds":["C"]}'),
+       ('PH-KIN-01','直线运动',1,'{}')`,
+    );
+    const physics = (unitIds, knowledgeIds) => ({
+      ...q01,
+      question: { ...q01.question, id: 'PHY-01', subject: 'PHYSICS', unitIds, knowledgeIds },
+    });
+    await insert(physics(['PH-KIN-01'], ['X']));
+    await insert(physics(['PH-SG-01', 'PH-SG-02'], ['B', 'C']), 2);
+    await insert(physics(['PH-SG-01'], ['A']), 3, false);
+    await assert.rejects(questionCategories(student, 'PHYSICS'), { status: 403 });
+    assert.deepEqual(
+      (await questionCategories(teacher, 'MATH')).map((u) => u.id),
+      ['SG-01'],
+    );
+    const units = await questionCategories(teacher, 'PHYSICS');
+    assert.deepEqual(
+      units.map((u) => [u.id, u.points.map((p) => p.id)]),
+      [
+        ['PH-SG-01', ['B']],
+        ['PH-SG-02', ['C']],
+      ],
+    );
+    for (const unit of units) {
+      const result = await searchQuestions(teacher, {
+        ...filter,
+        subject: 'PHYSICS',
+        unitId: unit.id,
+        knowledgeId: unit.points[0].id,
+      });
+      assert.equal(result.total, 1);
+      assert.equal(result.items[0].question.version, 2);
+    }
+  });
 });

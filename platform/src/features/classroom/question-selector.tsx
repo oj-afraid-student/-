@@ -4,9 +4,11 @@ import { request } from '@/shared/api/client';
 import { useResource } from '@/shared/api/use-resource';
 import { MathText, questionTypeLabels, difficultyLabels } from '@/shared/ui/common';
 import { QuestionContent, QuestionStructure } from '@/features/practice/question-renderer';
+import type { Subject } from '@/shared/contracts';
 import type { BankEntry, BankFilter, BankPage, BankUnit } from '@/shared/contracts/paper';
-const initial: BankFilter = {
-  subject: '',
+import { groupBankUnits } from './question-groups';
+
+const initial: Omit<BankFilter, 'subject'> = {
   unitId: '',
   knowledgeId: '',
   keyword: '',
@@ -15,23 +17,51 @@ const initial: BankFilter = {
   page: 1,
   pageSize: 10,
 };
-export function QuestionSelector({
-  selected,
-  onAdd,
-  disabled,
-}: {
+type SelectorProps = {
   selected: BankEntry[];
   onAdd: (q: BankEntry) => void;
   disabled: boolean;
-}) {
+};
+
+export function QuestionSelector(props: SelectorProps) {
+  const [subject, setSubject] = useState<Subject | null>(null);
+  return (
+    <section className="question-results">
+      <div className="panel paper-subject-picker" role="group" aria-label="选择学科">
+        <h2>选择学科</h2>
+        {(['MATH', 'PHYSICS'] as const).map((value) => (
+          <button
+            key={value}
+            type="button"
+            className={subject === value ? 'btn primary' : 'btn'}
+            aria-pressed={subject === value}
+            onClick={() => setSubject(value)}
+          >
+            {value === 'MATH' ? '数学' : '物理'}
+          </button>
+        ))}
+      </div>
+      {subject && <SubjectQuestions key={subject} subject={subject} {...props} />}
+    </section>
+  );
+}
+
+function SubjectQuestions({
+  subject,
+  selected,
+  onAdd,
+  disabled,
+}: SelectorProps & { subject: Subject }) {
   const [filter, setFilter] = useState(initial),
     [keyword, setKeyword] = useState(''),
     [preview, setPreview] = useState('');
   const units = useResource(
     useCallback(
       (signal: AbortSignal) =>
-        request<BankUnit[]>('/api/v1', '/teacher/question-bank/categories', { signal }),
-      [],
+        request<BankUnit[]>('/api/v1', `/teacher/question-bank/categories?subject=${subject}`, {
+          signal,
+        }),
+      [subject],
     ),
   );
   const results = useResource(
@@ -39,138 +69,128 @@ export function QuestionSelector({
       (signal: AbortSignal) =>
         request<BankPage>('/api/v1', '/teacher/question-bank/search', {
           method: 'POST',
-          body: filter,
+          body: { subject, ...filter },
           signal,
         }),
-      [filter],
+      [subject, filter],
     ),
   );
-  const change = (patch: Partial<BankFilter>) => setFilter((f) => ({ ...f, ...patch, page: 1 }));
+  const change = (patch: Partial<typeof initial>) =>
+    setFilter((f) => ({ ...f, ...patch, page: 1 }));
+  const groups = groupBankUnits(subject, units.data ?? []);
+  const activeUnit = units.data?.find((unit) => unit.id === filter.unitId);
   const pages = Math.max(1, Math.ceil((results.data?.total ?? 0) / filter.pageSize));
   return (
-    <div className="paper-search-layout">
-      <section className="question-results">
-        <div className="panel search-filter">
+    <>
+      <div className="panel search-filter">
+        <div className="paper-toolbar">
           <h2>筛选题目</h2>
-          <form
-            className="paper-search-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              change({ keyword });
+          <button
+            className="task-text-link"
+            type="button"
+            onClick={() => {
+              setFilter(initial);
+              setKeyword('');
+              setPreview('');
             }}
           >
-            <label className="field">
-              题号 / 题名 / 题干
-              <input
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-                placeholder="输入关键词搜索"
-                maxLength={120}
-              />
-            </label>
-            <button className="btn primary" type="submit">
-              搜索题目
-            </button>
-          </form>
-          <div className="paper-filter-row paper-knowledge-filter">
-            <label>
-              知识单元
-              <select
-                value={filter.unitId}
-                disabled={units.loading || !units.data}
-                onChange={(e) => change({ unitId: e.target.value, knowledgeId: '' })}
-              >
-                <option value="">全部单元</option>
-                {units.data?.map((u) => (
-                  <option key={u.id} value={u.id}>
-                    {u.title}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              知识点
-              <select
-                value={filter.knowledgeId}
-                disabled={units.loading || !units.data}
-                onChange={(e) => {
-                  const id = e.target.value;
-                  const owner = units.data?.find((u) => u.points.some((p) => p.id === id));
-                  change({ knowledgeId: id, ...(owner ? { unitId: owner.id } : {}) });
-                }}
-              >
-                <option value="">全部知识点</option>
-                {units.data
-                  ?.filter((u) => !filter.unitId || u.id === filter.unitId)
-                  .map((u) => (
-                    <optgroup key={u.id} label={u.title}>
-                      {u.points.map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.title}（{p.id}）
-                        </option>
-                      ))}
-                    </optgroup>
-                  ))}
-              </select>
-            </label>
-          </div>
-          {units.loading && <p className="field-hint">正在读取知识点目录…</p>}
-          {units.error && (
-            <p role="alert">
-              {units.error}
-              <button className="btn" onClick={units.retry}>
-                重试知识点目录
-              </button>
-            </p>
-          )}
-          <div className="paper-filter-row">
-            <label>
-              学科
-              <select
-                value={filter.subject}
-                onChange={(e) => change({ subject: e.target.value, unitId: '', knowledgeId: '' })}
-              >
-                <option value="">全部学科</option>
-                <option value="MATH">数学</option>
-                <option value="PHYSICS">物理</option>
-              </select>
-            </label>
-            <label>
-              题型
-              <select value={filter.type} onChange={(e) => change({ type: e.target.value })}>
-                <option value="">全部题型</option>
-                {Object.entries(questionTypeLabels).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              难度
-              <select
-                value={filter.difficulty}
-                onChange={(e) => change({ difficulty: e.target.value })}
-              >
-                <option value="">全部难度</option>
-                {Object.entries(difficultyLabels).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button
-              className="btn"
-              onClick={() => {
-                setFilter(initial);
-                setKeyword('');
-              }}
-            >
-              重置筛选
-            </button>
-          </div>
+            重置筛选
+          </button>
         </div>
+        <div className="paper-filter-row paper-knowledge-filter">
+          <label>
+            知识单元
+            <select
+              value={filter.unitId}
+              disabled={!groups.length}
+              onChange={(e) => change({ unitId: e.target.value, knowledgeId: '' })}
+            >
+              <option value="">全部单元</option>
+              {groups.map((group) => (
+                <optgroup key={group.title} label={group.title}>
+                  {group.units.map((unit) => (
+                    <option key={unit.id} value={unit.id}>
+                      {unit.title}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+          <label>
+            知识点
+            <select
+              value={filter.knowledgeId}
+              disabled={!activeUnit?.points.length}
+              onChange={(e) => change({ knowledgeId: e.target.value })}
+            >
+              <option value="">{activeUnit ? '全部知识点' : '请先选择知识单元'}</option>
+              {activeUnit?.points.map((point) => (
+                <option key={point.id} value={point.id}>
+                  {point.title}（{point.id}）
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        {units.loading && <p className="field-hint">正在读取知识点目录…</p>}
+        {units.error && (
+          <p role="alert">
+            {units.error}
+            <button className="btn" onClick={units.retry}>
+              重试知识点目录
+            </button>
+          </p>
+        )}
+        <div className="paper-filter-row">
+          <label>
+            题型
+            <select value={filter.type} onChange={(e) => change({ type: e.target.value })}>
+              <option value="">全部题型</option>
+              {Object.entries(questionTypeLabels).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            难度
+            <select
+              value={filter.difficulty}
+              onChange={(e) => change({ difficulty: e.target.value })}
+            >
+              <option value="">全部难度</option>
+              {Object.entries(difficultyLabels).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <form
+          className="paper-search-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            change({ keyword });
+          }}
+        >
+          <label className="field">
+            题号 / 题名 / 题干
+            <input
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+              placeholder="输入关键词搜索"
+              maxLength={120}
+            />
+          </label>
+          <button className="btn primary" type="submit">
+            搜索题目
+          </button>
+        </form>
+      </div>
+      <section className="question-results" aria-label="题库检索结果" aria-busy={results.loading}>
         {results.loading ? (
           <div className="panel" role="status">
             正在检索题库…
@@ -270,6 +290,6 @@ export function QuestionSelector({
           </>
         )}
       </section>
-    </div>
+    </>
   );
 }

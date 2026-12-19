@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { withTransaction } from '@/server/db';
 import { ApiError } from '@/server/http';
 import { publicQuestion } from '@/server/practice/catalog';
-import type { CurrentUser, PublicQuestion } from '@/shared/contracts';
+import type { CurrentUser, PublicQuestion, Subject } from '@/shared/contracts';
 import type { BankPage, BankUnit } from '@/shared/contracts/paper';
 function teacher(u: CurrentUser) {
   if (u.role !== 'TEACHER') throw new ApiError('FORBIDDEN', 403, '仅教师可访问选题题库。');
@@ -72,21 +72,42 @@ export async function searchQuestions(user: CurrentUser, input: unknown): Promis
     };
   });
 }
-export async function questionCategories(user: CurrentUser): Promise<BankUnit[]> {
+export async function questionCategories(
+  user: CurrentUser,
+  subject?: Subject,
+): Promise<BankUnit[]> {
   teacher(user);
   return withTransaction(async (c) => {
+    // Match the same published versions as search, including questions tagged with several units.
+    const scoped = `${latest}
+      SELECT k.id, k.title, k.content, available.points
+      FROM knowledge_point k
+      JOIN (
+        SELECT u.unit_id, array_agg(DISTINCT p.point_id) AS points
+        FROM classified
+        CROSS JOIN LATERAL jsonb_array_elements_text(public_question->'unitIds') u(unit_id)
+        LEFT JOIN LATERAL jsonb_array_elements_text(public_question->'knowledgeIds') p(point_id) ON true
+        WHERE subject = $1 GROUP BY u.unit_id
+      ) available ON available.unit_id = k.id
+      ORDER BY k.sort_order, k.id`;
     const { rows } = await c.query<{
       id: string;
       title: string;
+      points?: string[];
       content: { knowledgeIds?: string[]; sections?: { id: string; title: string }[] };
-    }>('SELECT id,title,content FROM knowledge_point ORDER BY sort_order,id');
+    }>(
+      subject ? scoped : 'SELECT id,title,content FROM knowledge_point ORDER BY sort_order,id',
+      subject ? [subject] : [],
+    );
     return rows.map((r) => ({
       id: r.id,
       title: r.title,
-      points: (r.content.knowledgeIds ?? []).map((id) => ({
-        id,
-        title: r.content.sections?.find((s) => s.id === id)?.title ?? id,
-      })),
+      points: (r.content.knowledgeIds ?? [])
+        .filter((id) => !r.points || r.points.includes(id))
+        .map((id) => ({
+          id,
+          title: r.content.sections?.find((s) => s.id === id)?.title ?? id,
+        })),
     }));
   });
 }

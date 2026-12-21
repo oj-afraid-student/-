@@ -84,3 +84,12 @@ export function safeReturnPath(value: string | null | undefined, fallback = '/le
   if (value.includes('\\') || /[\r\n]/.test(value)) return fallback;
   return value;
 }
+
+export function loginDestination(returnTo: string | null, role: 'TEACHER' | 'STUDENT' = 'STUDENT') {
+  const teacher = role === 'TEACHER';
+  const home = teacher ? '/teacher' : '/learn';
+  const path = safeReturnPath(returnTo, home);
+  const normalized = new URL(path, 'https://app.invalid').pathname;
+  if (normalized.startsWith('//')) return home;
+  return /^\/teacher(?:\/|$)/.test(normalized) === teacher ? path : home;
+}

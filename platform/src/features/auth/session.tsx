@@ -11,12 +11,11 @@ import {
   useState,
 } from 'react';
 import { clearStudyReturns } from '@/features/study/study-return';
-import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import type { CurrentUser } from '@/shared/contracts';
 import { ApiClientError, errorMessage } from '@/shared/api/client';
 import { createLearningApi, type LearningApi } from '@/shared/api/learning-api';
-import { EmptyState, ErrorState, LoadingState } from '@/shared/ui/common';
+import { ErrorState, LoadingState } from '@/shared/ui/common';
 
 interface SessionContext {
   api: LearningApi;
@@ -25,12 +24,20 @@ interface SessionContext {
   error: string;
   warning: string;
   developmentFixtures: boolean;
-  setUser: (user: CurrentUser | null) => void;
   reload: () => Promise<void>;
   recheck: () => Promise<void>;
   expire: () => void;
 }
 const Session = createContext<SessionContext | null>(null);
+
+const accountEvent = 'zhixu:account-change';
+export function notifyAccountChange() {
+  try {
+    localStorage.setItem(accountEvent, crypto.randomUUID());
+  } catch {
+    /* Focus recheck remains available. */
+  }
+}
 
 export function SessionProvider({
   children,
@@ -75,6 +82,20 @@ export function SessionProvider({
       if (revision === epoch.current) setLoading(false);
     }
   }, [api]);
+  useEffect(() => {
+    const changed = (event: StorageEvent) => {
+      if (event.key === accountEvent) void reload();
+    };
+    const restored = (event: PageTransitionEvent) => {
+      if (event.persisted) void reload();
+    };
+    window.addEventListener('storage', changed);
+    window.addEventListener('pageshow', restored);
+    return () => {
+      window.removeEventListener('storage', changed);
+      window.removeEventListener('pageshow', restored);
+    };
+  }, [reload]);
   const recheck = useCallback(async () => {
     if (checking.current) return;
     checking.current = true;
@@ -134,7 +155,6 @@ export function SessionProvider({
         error,
         warning,
         developmentFixtures,
-        setUser: updateUser,
         reload,
         recheck,
         expire,
@@ -150,22 +170,17 @@ export function useSession() {
   return session;
 }
 export function StudentAccess({ children }: { children: React.ReactNode }) {
+  return <RoleAccess teacher={false}>{children}</RoleAccess>;
+}
+
+export function RoleAccess({ teacher, children }: { teacher: boolean; children: React.ReactNode }) {
   const { user } = useSession();
   const router = useRouter();
-  const teacher = user?.role === 'TEACHER';
+  const allowed = user && (user.role === 'TEACHER') === teacher;
   useEffect(() => {
-    if (teacher) router.replace('/teacher');
-  }, [router, teacher]);
-  if (teacher) {
-    return (
-      <EmptyState title="正在前往教师工作台">
-        <Link className="btn" href="/teacher">
-          进入教师工作台
-        </Link>
-      </EmptyState>
-    );
-  }
-  return children;
+    if (user && !allowed) router.replace(user.role === 'TEACHER' ? '/teacher' : '/learn');
+  }, [user, allowed, router]);
+  return allowed ? children : <LoadingState text="正在跳转…" />;
 }
 export function RequireUser({ children }: { children: React.ReactNode }) {
   const session = useSession();

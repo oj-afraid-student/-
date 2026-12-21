@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { SessionProvider } from '@/features/auth/session';
-import { AppShell } from '@/shared/ui/app-shell';
 import './globals.css';
 import '@/features/classroom/classroom.css';
 import '@/features/classroom/task-editor.css';
@@ -20,7 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             process.env.NODE_ENV === 'development' && process.env.ZHIXU_DEV_FIXTURES === '1'
           }
         >
-          <AppShell>{children}</AppShell>
+          {children}
         </SessionProvider>
       </body>
     </html>

@@ -1,6 +1,7 @@
 'use client';
+import { paperActions } from './paper-actions';
 import Link from 'next/link';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { request, errorMessage } from '@/shared/api/client';
 import { useResource } from '@/shared/api/use-resource';
 import { PageHead, questionTypeLabels } from '@/shared/ui/common';
@@ -27,7 +28,6 @@ export function TaskEditor({ classId }: { classId: string }) {
   );
   const [title, setTitle] = useState(''),
     [selected, setSelected] = useState<BankEntry[]>([]),
-    [checked, setChecked] = useState<string[]>([]),
     [current, setCurrent] = useState<{ id: string; revision: number } | null>(null),
     [saved, setSaved] = useState(false),
     [published, setPublished] = useState(false),
@@ -54,8 +54,8 @@ export function TaskEditor({ classId }: { classId: string }) {
     changed();
   }
   function remove(id: string) {
+    setClearConfirm(false);
     setSelected(selected.filter((q) => q.versionId !== id));
-    setChecked(checked.filter((q) => q !== id));
     changed();
   }
   function move(from: number, to: number) {
@@ -73,7 +73,7 @@ export function TaskEditor({ classId }: { classId: string }) {
       const d = await request<Draft>('/api/v1', `${base}/${id}/draft`);
       setTitle(d.title);
       setSelected(d.questions);
-      setChecked([]);
+      setClearConfirm(false);
       setCurrent(d);
       setSaved(true);
       setPublished(!!d.publishedAt);
@@ -87,8 +87,22 @@ export function TaskEditor({ classId }: { classId: string }) {
       setBusy(false);
     }
   }
+  const actions = paperActions({
+    busy,
+    published,
+    title,
+    count: selected.length,
+    saved,
+    stage,
+    paperConfirmed,
+  });
+  const [notice, setNotice] = useState<{ title: string; steps: string[] } | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (notice) dialog.current?.showModal();
+  }, [notice]);
   async function save() {
-    if (busy || published) return;
+    if (actions.save) return setNotice({ title: '暂时无法保存草稿', steps: actions.prompts.save });
     setBusy(true);
     setError('');
     try {
@@ -114,16 +128,9 @@ export function TaskEditor({ classId }: { classId: string }) {
     }
   }
   async function publish() {
-    if (
-      busy ||
-      published ||
-      !current ||
-      !saved ||
-      !paperConfirmed ||
-      !selected.length ||
-      checked.length !== selected.length
-    )
-      return;
+    if (actions.publish)
+      return setNotice({ title: '暂时无法发布任务', steps: actions.prompts.publish });
+    if (!current) return;
     setBusy(true);
     setError('');
     try {
@@ -149,19 +156,6 @@ export function TaskEditor({ classId }: { classId: string }) {
       ...(edition === 'analysis' ? { reference: q.reference } : {}),
     })),
   };
-  const hint = published
-    ? '已发布，学生收到题目版。两版试卷均可在任务记录中回看。'
-    : !title.trim()
-      ? '请填写试卷标题。'
-      : !selected.length
-        ? '请先加入题目。'
-        : !saved
-          ? '当前试卷有未保存的修改，请先保存草稿。'
-          : checked.length !== selected.length
-            ? `请在解析版中逐题复核，还剩 ${selected.length - checked.length} 题。`
-            : !paperConfirmed
-              ? '请核对整卷预览并勾选发布确认。'
-              : '全部核对完成，可以发布给当前班级。';
   return (
     <div className="task-editor exam-builder">
       <PageHead
@@ -169,8 +163,21 @@ export function TaskEditor({ classId }: { classId: string }) {
         description="先选学科，再按单元和知识点挑题。切换学科会保留试题篮中的题目。"
       />
       <div className="paper-toolbar">
-        <Link className="task-text-link" href={`/teacher/classes/${classId}`}>
-          ← 返回班级与学情
+        <Link className="btn paper-return" href={`/teacher/classes/${classId}`}>
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M20 12H4m7-7-7 7 7 7" />
+          </svg>
+          返回班级与学情
         </Link>
         <a className="btn" href="#exam-basket" onClick={() => setStage('select')}>
           试题篮 · {selected.length} 题
@@ -228,9 +235,9 @@ export function TaskEditor({ classId }: { classId: string }) {
           disabled={busy}
           onClick={() => {
             setCurrent(null);
+            setClearConfirm(false);
             setTitle('');
             setSelected([]);
-            setChecked([]);
             setSaved(false);
             setPublished(false);
             setPaperConfirmed(false);
@@ -357,10 +364,24 @@ export function TaskEditor({ classId }: { classId: string }) {
             {!published && selected.length > 0 && (
               <>
                 <button
-                  className="task-text-link"
+                  className="btn paper-clear"
+                  aria-expanded={clearConfirm}
                   disabled={busy}
                   onClick={() => setClearConfirm(!clearConfirm)}
                 >
+                  <svg
+                    aria-hidden="true"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" />
+                  </svg>
                   清空试题篮
                 </button>
                 {clearConfirm && (
@@ -370,7 +391,6 @@ export function TaskEditor({ classId }: { classId: string }) {
                       className="btn"
                       onClick={() => {
                         setSelected([]);
-                        setChecked([]);
                         setClearConfirm(false);
                         changed();
                       }}
@@ -426,71 +446,90 @@ export function TaskEditor({ classId }: { classId: string }) {
             </button>
           </div>
           <PaperSheet paper={paper} />
-          {!published && edition === 'analysis' && (
-            <section className="panel paper-review-list">
-              <h2>
-                逐题复核 · {checked.length}/{selected.length}
-              </h2>
-              {selected.map((q, i) => (
-                <label className="task-review-check" key={q.versionId}>
-                  <input
-                    type="checkbox"
-                    disabled={busy}
-                    checked={checked.includes(q.versionId)}
-                    onChange={(e) => {
-                      setChecked(
-                        e.target.checked
-                          ? [...checked, q.versionId]
-                          : checked.filter((v) => v !== q.versionId),
-                      );
-                      setPaperConfirmed(false);
-                    }}
-                  />
-                  第{i + 1}题 {q.question.title}：已核对题意、答案、解析与配图
-                </label>
-              ))}
-            </section>
-          )}
           {!published && (
             <label className="task-review-check">
               <input
                 type="checkbox"
-                disabled={busy || checked.length !== selected.length}
+                aria-disabled={!!actions.prompts.confirm.length}
                 checked={paperConfirmed}
-                onChange={(e) => setPaperConfirmed(e.target.checked)}
+                onChange={(e) => {
+                  if (actions.prompts.confirm.length) {
+                    setNotice({ title: '暂时无法确认整卷', steps: actions.prompts.confirm });
+                    return;
+                  }
+                  setPaperConfirmed(e.target.checked);
+                }}
               />
               已核对学生版与解析版，确认按当前题序向班级发布题目
             </label>
           )}
         </>
       )}
+      <dialog
+        className="paper-notice-dialog"
+        ref={dialog}
+        aria-labelledby="paper-notice-title"
+        aria-describedby="paper-notice-steps"
+        onClose={() => setNotice(null)}
+      >
+        <h2 id="paper-notice-title">{notice?.title}</h2>
+        <ol id="paper-notice-steps">
+          {notice?.steps.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+        <button type="button" className="btn primary" onClick={() => dialog.current?.close()}>
+          我知道了
+        </button>
+      </dialog>
       <footer className="panel paper-publish-bar">
-        <div>
+        <div className="paper-guidance" role="status" aria-atomic="true">
           <strong>
-            {published ? '已发布' : saved ? '草稿已保存' : '组卷中'} · {selected.length}题
+            {published ? '已发布' : saved ? '草稿已保存' : '组卷中'} · {selected.length} 题
           </strong>
-          <p className="task-row-meta" role="status">
-            {hint}
-          </p>
+          {busy || published ? (
+            <p id="paper-notice">{actions.save}</p>
+          ) : (
+            <>
+              {actions.save && (
+                <p id="save-help">
+                  <b>保存前</b>
+                  {actions.save}
+                </p>
+              )}
+              <p id="publish-help">
+                {actions.publish ? (
+                  <>
+                    <b>发布前</b>
+                    {actions.publish}
+                  </>
+                ) : (
+                  '已完成复核，可以发布给当前班级。'
+                )}
+              </p>
+            </>
+          )}
         </div>
         <div className="paper-actions">
           <button
             className="btn"
-            disabled={busy || published || !title.trim() || !selected.length}
+            aria-disabled={!!actions.save}
+            aria-describedby={
+              busy || published ? 'paper-notice' : actions.save ? 'save-help' : undefined
+            }
             onClick={() => void save()}
           >
-            {busy ? '正在处理…' : '保存草稿'}
+            保存草稿
           </button>
           <button
             className="btn primary"
-            disabled={
-              busy ||
-              published ||
-              stage !== 'review' ||
-              !saved ||
-              !paperConfirmed ||
-              !selected.length ||
-              checked.length !== selected.length
+            aria-disabled={!!actions.publish}
+            aria-describedby={
+              busy || published
+                ? 'paper-notice'
+                : actions.save
+                  ? 'save-help publish-help'
+                  : 'publish-help'
             }
             onClick={() => void publish()}
           >

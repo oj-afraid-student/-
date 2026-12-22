@@ -1,5 +1,6 @@
 'use client';
 
+import { TeacherHelp } from './teacher-help';
 import Link from 'next/link';
 import { LoadingState } from './common';
 import { usePathname } from 'next/navigation';
@@ -207,7 +208,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span className="subject-label">
               {teacher ? '教学工作台' : physics ? '高中物理' : '高中数学'}
             </span>
-            <span className="tag green">{teacher ? '教师端' : '学生端'}</span>
+            {teacher ? <TeacherHelp /> : <span className="tag green">学生端</span>}
           </div>
         </header>
         {developmentFixtures && (

@@ -1,0 +1,68 @@
+.btn.teacher-help {
+  color: var(--accent-dark);
+  border-color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.teacher-help span {
+  display: grid;
+  place-items: center;
+  border: 1.5px solid;
+  border-radius: 50%;
+  width: 17px;
+  height: 17px;
+  line-height: 1;
+}
+.teacher-guide {
+  margin: auto;
+  width: min(580px, 92vw);
+  max-height: 85dvh;
+  border: 0;
+  border-radius: 18px;
+  padding: 0;
+  color: inherit;
+  box-shadow: 0 24px 80px #12234833;
+  overscroll-behavior: contain;
+  text-align: left;
+  white-space: normal;
+}
+.teacher-guide::backdrop {
+  background: #0b183b75;
+}
+.teacher-guide header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: white;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.teacher-guide h2 {
+  font-size: 18px;
+  margin: 0;
+}
+.teacher-guide ol {
+  margin: 0;
+  padding: 0 24px 22px 46px;
+  list-style: decimal;
+}
+.teacher-guide li {
+  margin-top: 16px;
+  padding-left: 4px;
+}
+.teacher-guide li::marker {
+  color: var(--accent);
+  font-weight: bold;
+}
+.teacher-guide h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--accent-dark);
+}
+.teacher-guide p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.75;
+}

@@ -544,3 +544,89 @@
   color: var(--muted);
   background: var(--wash);
 }
+
+.task-editor .btn.paper-return {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+.task-editor .btn.paper-return:hover {
+  color: white;
+  background: var(--accent);
+}
+.task-editor .btn.paper-clear:not(:disabled) {
+  width: 100%;
+  border-color: #e8b5ae;
+  color: #a12e23;
+  background: #fff8f6;
+}
+.task-editor .btn.paper-clear:not(:disabled):hover {
+  background: #ffebe6;
+  border-color: #a12e23;
+}
+.paper-guidance {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.paper-guidance p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.paper-guidance b {
+  color: var(--accent-dark);
+  margin-right: 8px;
+}
+@media (max-width: 600px) {
+  .paper-publish-bar .paper-actions {
+    width: 100%;
+  }
+  .paper-publish-bar .btn {
+    flex: 1 1 auto;
+  }
+}
+
+.task-editor .paper-actions .btn[aria-disabled='true'] {
+  cursor: help;
+  color: #52647c;
+  background: #f0f2f5;
+  border-color: #cbd5e1;
+  box-shadow: none;
+}
+.task-editor .paper-actions .btn[aria-disabled='true']:hover {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+.task-review-check input[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: help;
+}
+.paper-notice-dialog {
+  margin: auto;
+  width: min(420px, 92vw);
+  padding: 24px;
+  border: 0;
+  border-radius: 16px;
+  color: inherit;
+  box-shadow: 0 16px 48px #112c5233;
+}
+.paper-notice-dialog::backdrop {
+  background: #12243d70;
+}
+.paper-notice-dialog h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.paper-notice-dialog ol {
+  margin: 16px 0 22px;
+  padding-left: 24px;
+  list-style: decimal;
+  line-height: 1.9;
+  font-size: 15px;
+}
+.paper-notice-dialog li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+.paper-notice-dialog .btn {
+  width: 100%;
+}

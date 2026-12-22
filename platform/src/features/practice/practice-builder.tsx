@@ -100,9 +100,11 @@ export function PracticeBuilder({
         new Set(questionIds).size !== questionIds.length ||
         questionIds.some(
           (id) =>
-            !(physics ? /^PHY-(?:\d{2}|[A-Z]{3}-\d{3})$/ : /^(?:Q\d{2,}|[A-Z]{3}-\d{3,})$/).test(
-              id,
-            ),
+            !(
+              physics
+                ? /^PHY-(?:\d{2}|[A-Z]{3}-\d{3}|UPL-\d{3,12})$/
+                : /^(?:Q\d{2,}|[A-Z]{3}-\d{3,})$/
+            ).test(id),
         )
       ) {
         setError(`请输入 1—100 个不重复题号，例如 ${sample}。`);
@@ -137,15 +139,22 @@ export function PracticeBuilder({
       <div className="builder-layout">
         <section className="panel">
           <h2>{paper ? '设置试卷条件' : '创建练习'}</h2>
-          {!paper && !physics && (
-            <p>
-              <Link className="btn" href="/practice/paper">
-                模拟组卷
-              </Link>{' '}
-              <Link className="btn" href="/practice/candidates">
-                AI 候选练习
+          {!paper && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 16 }}>
+              {!physics && (
+                <>
+                  <Link className="btn" href="/practice/paper">
+                    模拟组卷
+                  </Link>{' '}
+                  <Link className="btn" href="/practice/candidates">
+                    AI 候选练习
+                  </Link>
+                </>
+              )}
+              <Link className="btn" href={subjectPath(subject, '/practice/edit')}>
+                编辑题目
               </Link>
-            </p>
+            </div>
           )}
           {state.loading && (
             <p className="field-hint" role="status">

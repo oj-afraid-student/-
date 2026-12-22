@@ -75,6 +75,63 @@ test('候选题使用字母答案并兼容历史序号，示意图拒绝无效�
   );
 });
 
+test('学生可核对照片并新增数学或物理题，不能冒用入库权限修订或发布 AI 题', async (t) => {
+  await setup(t);
+  const user = users[1];
+  for (const [id, subject, tag] of [
+    ['SG-01', 'MATH', 'G1-01'],
+    ['PH-SG-01', 'PHYSICS', 'PH-G1-01'],
+  ]) {
+    await db.query(
+      'INSERT INTO knowledge_point (id,title,sort_order,content) VALUES ($1,$1,1,$2)',
+      [
+        id,
+        {
+          subject,
+          knowledgeIds: [tag],
+          sections: [{ id: tag, title: tag, paragraphs: ['正文'] }],
+          figures: [],
+          extension: false,
+        },
+      ],
+    );
+    const input = {
+      requestId: crypto.randomUUID(),
+      confirmed: true,
+      subject,
+      title: '学生上传题',
+      origin: 'UPLOAD',
+      stem: '计算结果',
+      fields: ['第一问'],
+      answers: ['2'],
+      explanation: '一加一等于二',
+      type: 'COMPREHENSIVE',
+      difficulty: 'BASIC',
+      knowledgeIds: [tag],
+      photo: 'data:image/jpeg;base64,/9j/AA==',
+    };
+    const post = (patch = {}) => publishCandidate(user, { ...input, ...patch }, 'STUDENT');
+    await assert.rejects(post({ confirmed: false }), error(400));
+    await assert.rejects(post({ photo: undefined }), error(403));
+    await assert.rejects(post({ origin: 'AI_GENERATED' }), error(403));
+    await assert.rejects(post({ subject: subject === 'MATH' ? 'PHYSICS' : 'MATH' }), error(400));
+    const result = await post();
+    assert.deepEqual(await post(), result);
+    assert.match(result.id, subject === 'MATH' ? /^Q[0-9]+$/ : /^PHY-UPL-[0-9]{3}$/);
+    await assert.rejects(post({ revision: { id: result.id, baseVersion: 1 } }), error(403));
+    await assert.rejects(loadQuestionForRevision(user, result.id), error(403));
+    const practice = await createPractice(user, {
+      mode: 'EXPLICIT',
+      subject,
+      questionIds: [result.id],
+    });
+    const question = practice.items[0].question;
+    assert.equal(question.subject ?? 'MATH', subject);
+    assert.equal(question.figures[0].src, input.photo);
+    assert.deepEqual(question.unitIds, [id]);
+  }
+});
+
 test('自动标签只接受正式编号，复核可跨单元发布并保留上传图', async (t) => {
   await setup(t);
   const previous = process.env.ZHIXU_QUESTION_REVIEWER_IDS;

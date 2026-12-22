@@ -1,6 +1,6 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
-import type { Difficulty, PublicQuestion } from '@/shared/contracts';
+import type { Difficulty, PublicQuestion, CurrentUser } from '@/shared/contracts';
 import { withTransaction } from '@/server/db';
 import { ApiError } from '@/server/http';
 import { invalid, keys } from '@/server/practice/rules';
@@ -14,9 +14,23 @@ export function canPublishCandidate(userId: string) {
     .some((id) => id.trim() === userId);
 }
 
-export async function publishCandidate(userId: string, input: unknown) {
-  if (!canPublishCandidate(userId))
-    throw new ApiError('VALIDATION_ERROR', 403, '只有题库复核员可以发布。');
+export async function publishCandidate(userId: string, input: unknown, role?: CurrentUser['role']) {
+  const reviewer = canPublishCandidate(userId);
+  const studentUpload =
+    role === 'STUDENT' &&
+    input &&
+    typeof input === 'object' &&
+    'origin' in input &&
+    input.origin === 'UPLOAD' &&
+    !('revision' in input) &&
+    'photo' in input &&
+    photoSchema.safeParse(input.photo).success;
+  if (!reviewer && !studentUpload)
+    throw new ApiError(
+      'VALIDATION_ERROR',
+      403,
+      '学生只能从拍照学题导入带题图的新题。其他发布操作需要题库复核权限。',
+    );
   keys(
     input,
     [
@@ -30,15 +44,17 @@ export async function publishCandidate(userId: string, input: unknown) {
       'answers',
       'explanation',
     ],
-    ['knowledgeId', 'knowledgeIds', 'photo', 'origin', 'revision'],
+    ['knowledgeId', 'knowledgeIds', 'photo', 'origin', 'revision', 'subject'],
   );
+  const subject = input.subject ?? 'MATH';
+  if (subject !== 'MATH' && subject !== 'PHYSICS') return invalid('未知学科。');
   let revision: { id: string; baseVersion: number } | undefined;
   if (input.revision !== undefined) {
     keys(input.revision, ['id', 'baseVersion']);
     const { id, baseVersion } = input.revision;
     if (
       typeof id !== 'string' ||
-      !/^Q\d{1,12}$/.test(id) ||
+      !/^(?:Q\d{1,12}|PHY-UPL-\d{3,12})$/.test(id) ||
       typeof baseVersion !== 'number' ||
       !Number.isSafeInteger(baseVersion) ||
       baseVersion < 1
@@ -80,6 +96,7 @@ export async function publishCandidate(userId: string, input: unknown) {
       JSON.stringify({
         knowledgeIds: [...knowledgeIds].sort(),
         candidate,
+        ...(subject === 'PHYSICS' ? { subject } : {}),
         photo: input.photo,
         ...(input.origin ? { origin: input.origin } : {}),
         ...(revision ? { revision } : {}),
@@ -128,19 +145,23 @@ export async function publishCandidate(userId: string, input: unknown) {
           409,
           '该题已有更新版本，请重新读取后合并修改，避免覆盖他人更改。',
         );
+      if ((previous.question.subject ?? 'MATH') !== subject) return invalid('修订时不能更改学科。');
       nextVersion = versions[0].version + 1;
     }
     const { rows: units } = await client.query<{ id: string; tags: string[] }>(
-      "SELECT id, content->'knowledgeIds' AS tags FROM knowledge_point WHERE content ? 'sections' AND (content->'knowledgeIds') ?| $1::text[]",
-      [knowledgeIds],
+      "SELECT id, content->'knowledgeIds' AS tags FROM knowledge_point WHERE content ? 'sections' AND (content->'knowledgeIds') ?| $1::text[] AND coalesce(content->>'subject','MATH')=$2",
+      [knowledgeIds, subject],
     );
     if (knowledgeIds.some((id) => units.filter((unit) => unit.tags.includes(id)).length !== 1))
       return invalid('这个知识点尚未正式入库或关联有误，请选择已发布目录中的知识点。');
     const { rows } = await client.query<{ id: string }>(
-      "SELECT 'Q' || (greatest(999, coalesce(max(substring(question_key from 2)::bigint), 0)) + 1) AS id FROM question_version WHERE question_key ~ '^Q[0-9]{1,12}$'",
+      subject === 'PHYSICS'
+        ? "SELECT 'PHY-UPL-' || (greatest(99, coalesce(max(substring(question_key from 9)::bigint),0))+1) AS id FROM question_version WHERE question_key ~ '^PHY-UPL-[0-9]{3,12}$'"
+        : "SELECT 'Q' || (greatest(999, coalesce(max(substring(question_key from 2)::bigint), 0)) + 1) AS id FROM question_version WHERE question_key ~ '^Q[0-9]{1,12}$'",
     );
     const id = revision?.id ?? rows[0].id;
     const base = {
+      ...(subject === 'PHYSICS' ? { subject: 'PHYSICS' as const } : {}),
       id,
       version: nextVersion,
       title: candidate.title.trim(),
@@ -175,6 +196,7 @@ export async function publishCandidate(userId: string, input: unknown) {
           : [],
       sourceLabel:
         previous?.question.sourceLabel ??
+        (!reviewer ? '学生上传 · 自主核对' : undefined) ??
         (input.origin === 'UPLOAD' ? '上传题目 · 人工复核' : 'AI 生成 · 人工复核'),
     };
     const fields = candidate.fields.map((item) => item.trim());
@@ -254,7 +276,7 @@ export async function publishCandidate(userId: string, input: unknown) {
             previous?.source.document ??
             (input.origin === 'UPLOAD' ? '上传题目在线复核' : 'AI 候选题在线复核'),
           questionId: id,
-          note: '人工复核发布',
+          note: reviewer ? '人工复核发布' : '学生拍照自主核对入库',
           reviewerId: userId,
           requestId,
           fingerprint,

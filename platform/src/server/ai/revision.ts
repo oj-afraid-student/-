@@ -7,7 +7,7 @@ import type { QuestionVersionRecord } from '@/server/practice/contracts';
 export async function loadQuestionForRevision(userId: string, id: string) {
   if (!canPublishCandidate(userId))
     throw new ApiError('VALIDATION_ERROR', 403, '只有题库复核员可以读取编辑内容与参考答案。');
-  if (!/^Q\d{1,12}$/.test(id))
+  if (!/^(?:Q\d{1,12}|PHY-UPL-\d{3,12})$/.test(id))
     throw new ApiError('VALIDATION_ERROR', 400, '请输入有效题号，如Q1003。');
   return withTransaction(async (client) => {
     const { rows } = await client.query<{
@@ -55,6 +55,7 @@ export async function loadQuestionForRevision(userId: string, id: string) {
         reference.answers ?? (fields.length === 1 ? [reference.answerText] : fields.map(() => ''));
     }
     return {
+      subject: q.subject ?? 'MATH',
       title: q.title,
       stem: q.stem,
       fields,

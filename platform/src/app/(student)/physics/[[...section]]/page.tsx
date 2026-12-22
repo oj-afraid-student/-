@@ -7,6 +7,7 @@ import { StudyWorkbench } from '@/features/study/workbench';
 import '@/features/knowledge-map/knowledge-map.css';
 import { HistoryView } from '@/features/history/history-view';
 import { KnowledgeView, LearningList } from '@/features/learning/learning-view';
+import { CandidateReview } from '@/features/practice/candidate-review';
 import { PracticeBuilder } from '@/features/practice/practice-builder';
 import { PracticeView } from '@/features/practice/practice-view';
 import { ResultView } from '@/features/practice/result-view';
@@ -42,6 +43,8 @@ export default async function PhysicsPage({
       <PhysicsTopicSelection path="/physics/learn" />
     );
   }
+  if (area === 'practice' && (id === 'upload' || id === 'edit'))
+    return <CandidateReview mode={id} initialSubject="PHYSICS" />;
   if (area === 'practice' && id === 'new') {
     const query = await searchParams;
     const topic = findPhysicsTopic(query[PHYSICS_TOPIC_PARAM]);

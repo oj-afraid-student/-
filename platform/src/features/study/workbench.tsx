@@ -407,6 +407,37 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
                 />{' '}
                 我已核对题干、条件与分问，已修正或明确标注不确定项
               </label>
+              <button
+                type="button"
+                className="btn primary"
+                disabled={busy || !confirmed}
+                onClick={() => {
+                  try {
+                    sessionStorage.setItem(
+                      'zhixu-upload-review',
+                      JSON.stringify({
+                        title: problem.title,
+                        text: problem.text,
+                        questions: problem.questions,
+                        subject,
+                        userId: user?.id,
+                        photo: redrawn?.photo || photo || undefined,
+                        originalPhoto: redrawn && photo ? photo : undefined,
+                        editableDiagram: redrawn?.diagram,
+                      }),
+                    );
+                    router.push(physics ? '/physics/practice/upload' : '/practice/upload');
+                  } catch {
+                    setError('暂存题目失败，请裁剪照片或清理浏览器存储后重试。');
+                  }
+                }}
+              >
+                加入题库 · 自动标注与复核
+              </button>
+              <p className="field-hint">
+                {!confirmed ? '请先勾选上方的题目核对项。' : ''}
+                学生可上传照片题，补充答案和解析后确认入库。请先裁去姓名等个人信息。
+              </p>
               {confirmed && (
                 <StudyKnowledgeLinks
                   problem={problem}
@@ -537,27 +568,6 @@ export function StudyWorkbench({ subject = 'MATH' }: { subject?: Subject }) {
               onApply={(diagram, photo) => setRedrawn({ diagram, photo })}
               onRestore={photo ? () => setRedrawn(null) : undefined}
             />
-          )}
-          {!physics && problem && confirmed && (
-            <button
-              type="button"
-              className="btn"
-              disabled={busy}
-              onClick={() => {
-                sessionStorage.setItem(
-                  'zhixu-upload-review',
-                  JSON.stringify({
-                    ...problem,
-                    photo: redrawn?.photo ?? (photo || undefined),
-                    originalPhoto: photo || undefined,
-                    editableDiagram: redrawn?.diagram,
-                  }),
-                );
-                router.push('/practice/candidates');
-              }}
-            >
-              自动标注并进入题库复核
-            </button>
           )}
           {busy && <p role="status">正在识别题目或复核图示，请稍候…</p>}
           {error && problem && <p role="alert">{error}</p>}

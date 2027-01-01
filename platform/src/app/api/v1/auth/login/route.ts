@@ -21,6 +21,7 @@ export async function POST(request: NextRequest) {
       maxAge: SESSION_SECONDS,
       expires: result.expiresAt,
     });
+    response.cookies.delete('zhixu_preview');
     return response;
   });
 }

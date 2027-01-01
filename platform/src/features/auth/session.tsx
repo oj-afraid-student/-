@@ -176,9 +176,12 @@ export function StudentAccess({ children }: { children: React.ReactNode }) {
 export function RoleAccess({ teacher, children }: { teacher: boolean; children: React.ReactNode }) {
   const { user } = useSession();
   const router = useRouter();
-  const allowed = user && (user.role === 'TEACHER') === teacher;
+  const allowed = user && user.role !== 'ADMIN' && (user.role === 'TEACHER') === teacher;
   useEffect(() => {
-    if (user && !allowed) router.replace(user.role === 'TEACHER' ? '/teacher' : '/learn');
+    if (user && !allowed)
+      router.replace(
+        user.role === 'ADMIN' ? '/admin' : user.role === 'TEACHER' ? '/teacher' : '/learn',
+      );
   }, [user, allowed, router]);
   return allowed ? children : <LoadingState text="正在跳转…" />;
 }

@@ -103,7 +103,15 @@ export async function loginUser(credentials: Credentials, previousToken?: string
 }
 
 function userWithRole({ id, username }: CurrentUser): CurrentUser {
-  return { id, username, role: isTeacherAccount(id) ? 'TEACHER' : 'STUDENT' };
+  return {
+    id,
+    username,
+    role: process.env.ZHIXU_ADMIN_IDS?.split(',').some((x) => x.trim().toLowerCase() === id)
+      ? 'ADMIN'
+      : isTeacherAccount(id)
+        ? 'TEACHER'
+        : 'STUDENT',
+  };
 }
 
 export async function sessionUser(token: string | undefined): Promise<CurrentUser> {

@@ -1,5 +1,6 @@
 'use client';
 
+import { SwitchIdentity } from '@/features/auth/preview';
 import { TeacherHelp } from './teacher-help';
 import Link from 'next/link';
 import { LoadingState } from './common';
@@ -98,7 +99,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const switchHref = physics ? '/learn' : '/physics/learn';
   const switchLabel = physics ? '返回数学学习' : '进入物理学习';
   if ((pathname === '/geometry' || pathname === '/physics/geometry') && !teacher)
-    return <>{children}</>;
+    return (
+      <>
+        {user?.adminPreview && (
+          <div style={{ position: 'fixed', bottom: 12, left: 12, zIndex: 100 }}>
+            <SwitchIdentity mode="ADMIN">← 返回管理员工作台</SwitchIdentity>
+          </div>
+        )}
+        {children}
+      </>
+    );
   const currentPath = learningPath.startsWith('/results')
     ? '/history'
     : learningPath.startsWith('/practice')
@@ -157,6 +167,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
         <div className="sidebar-bottom">
+          {user?.adminPreview && <SwitchIdentity mode="ADMIN">← 返回管理员工作台</SwitchIdentity>}
           {!teacher && (
             <div className="sidebar-note">
               <Icon name="diamond" />

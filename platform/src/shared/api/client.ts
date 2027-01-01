@@ -85,7 +85,11 @@ export function safeReturnPath(value: string | null | undefined, fallback = '/le
   return value;
 }
 
-export function loginDestination(returnTo: string | null, role: 'TEACHER' | 'STUDENT' = 'STUDENT') {
+export function loginDestination(
+  returnTo: string | null,
+  role: 'TEACHER' | 'STUDENT' | 'ADMIN' = 'STUDENT',
+) {
+  if (role === 'ADMIN') return '/admin';
   const teacher = role === 'TEACHER';
   const home = teacher ? '/teacher' : '/learn';
   const path = safeReturnPath(returnTo, home);

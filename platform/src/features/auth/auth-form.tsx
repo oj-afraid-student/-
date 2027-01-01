@@ -115,8 +115,12 @@ export function AuthForm({
             {user && (
               <p className="notice">
                 已登录为 {user.username}，
-                <Link href={user.role === 'TEACHER' ? '/teacher' : '/learn'}>
-                  {user.role === 'TEACHER' ? '进入教师工作台' : '返回学习空间'}
+                <Link href={loginDestination(null, user.role)}>
+                  {user.role === 'ADMIN'
+                    ? '进入管理员工作台'
+                    : user.role === 'TEACHER'
+                      ? '进入教师工作台'
+                      : '返回学习空间'}
                 </Link>
                 。
               </p>

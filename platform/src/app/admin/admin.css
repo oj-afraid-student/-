@@ -1,0 +1,76 @@
+.zx-admin {
+  min-height: 100dvh;
+  background: linear-gradient(125deg, #eef1ff, #fafbff 52%, #def6f1);
+  color: #192544;
+}
+.zx-admin header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 5vw;
+  background: #ffffffcf;
+  box-shadow: 0 4px 22px #283e700d;
+  flex-wrap: wrap;
+}
+.zx-admin header strong {
+  margin-right: auto;
+}
+.zx-admin section {
+  width: min(92%, 940px);
+  margin: auto;
+  padding: clamp(36px, 8vh, 100px) 0;
+}
+.zx-admin h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 12px 0;
+  font-weight: 800;
+}
+.zx-admin p {
+  color: #52617a;
+  line-height: 1.85;
+}
+.zx-admin section small {
+  color: #5042b7;
+  font-weight: 700;
+}
+.zx-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 24px;
+  margin: 32px 0;
+}
+.zx-choices article {
+  --tone: #5244cd;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  padding: 36px;
+  border: 1px solid white;
+  border-radius: 26px;
+  box-shadow: 0 16px 40px #263d7b14;
+  background: linear-gradient(145deg, #fff 38%, #e6e4ff);
+  color: var(--tone);
+}
+.zx-choices article + article {
+  --tone: #00786c;
+  background: linear-gradient(145deg, #fff 38%, #ccf4e9);
+}
+.zx-choices h2 {
+  font-size: 26px;
+  margin: 20px 0 6px;
+  font-weight: 800;
+}
+.zx-choices p {
+  margin: 0 0 28px;
+  flex: 1;
+}
+.zx-choices .btn {
+  background: var(--tone);
+  color: white;
+  padding: 12px 22px;
+  border: none;
+}
+.zx-choices [role='alert'] {
+  color: #a12232;
+  margin-top: 10px;
+}

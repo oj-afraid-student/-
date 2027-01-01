@@ -24,7 +24,8 @@ export type ApiResponse<T> =
 export interface CurrentUser {
   id: string;
   username: string;
-  role?: 'STUDENT' | 'TEACHER';
+  role?: 'STUDENT' | 'TEACHER' | 'ADMIN';
+  adminPreview?: boolean;
 }
 
 export interface HealthStatus {

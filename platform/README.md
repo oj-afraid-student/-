@@ -95,3 +95,15 @@ V4 已接通分类选题、组卷双版本预览、草稿与任务发布、学�
 | 李梓禾 | 公共前端、账号、练习和结果页面                  |
 
 接入前阅读[协作约定](docs/collaboration.md)、[接口契约](docs/api.md)、[存储交接](docs/contracts/storage-handoff.md)和[数据库运行说明](db/README.md)。现有页面和样例可独立开发，正式验收时关闭开发样例。
+
+## 管理员验收入口
+
+使用真实数据库模式（ZHIXU_DEV_FIXTURES=0），完成迁移与题库导入。在 platform 目录使用项目指定的 Node 版本，给一次性初始化进程注入 DATABASE_URL 和 ZHIXU_ADMIN_PASSWORD（16–64 位随机密码），执行：
+
+```sh
+node --conditions=react-server scripts/admin-accounts.mjs
+```
+
+脚本在事务中新增 zhixu_admin、zx_demo_teacher、zx_demo_student 和一个已关联师生的体验班。仅首次执行，重名会回滚，不会接管已有账号。将输出的三个 ID 配置到服务端环境，已有 ZHIXU_ADMIN_IDS 时以英文逗号追加。移除初始化密码变量，重启应用。密码只通过私密渠道交付，不提交到仓库。正式部署使用 HTTPS。
+
+访问 /login 登录 zhixu_admin，进入 /admin，先进入教师端发布任务，从侧栏返回管理员工作台，再进入学生端查看同一班级。体验身份仅允许使用预置账户，切换同步到同浏览器其他标签页。体验操作会写入数据库，题库与普通账号共用，请勿上传敏感资料。退出登录会结束整个会话。

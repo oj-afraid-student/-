@@ -81,7 +81,11 @@ export function CandidateReview({
   const [error, setError] = useState('');
   const [solutionDraft, setSolutionDraft] = useState<SolutionDraft | null>(null);
   const [solutionError, setSolutionError] = useState('');
-  const [editQuestionId, setEditQuestionId] = useState('');
+  const [editQuestionId, setEditQuestionId] = useState(() =>
+    mode === 'edit' && typeof window !== 'undefined'
+      ? (new URLSearchParams(window.location.search).get('id') ?? '').slice(0, 20)
+      : '',
+  );
   const [revisionLoad, setRevisionLoad] = useState(0);
   async function loadRevision(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

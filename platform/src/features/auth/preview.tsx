@@ -6,9 +6,11 @@ import { clearStudyReturns } from '@/features/study/study-return';
 export function SwitchIdentity({
   mode,
   children,
+  question,
 }: {
   mode: 'ADMIN' | 'STUDENT' | 'TEACHER';
   children: React.ReactNode;
+  question?: string;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -29,7 +31,11 @@ export function SwitchIdentity({
       }
       clearStudyReturns();
       notifyAccountChange();
-      window.location.replace(loginDestination(null, mode));
+      window.location.replace(
+        mode === 'STUDENT' && question
+          ? '/practice/edit?id=' + encodeURIComponent(question)
+          : loginDestination(null, mode),
+      );
     } catch {
       setBusy(false);
       setError('连接失败，请重试。');

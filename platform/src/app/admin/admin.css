@@ -74,3 +74,109 @@
   color: #a12232;
   margin-top: 10px;
 }
+
+.zx-admin section {
+  padding: 32px 0;
+  width: min(94%, 1060px);
+}
+.zx-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 14px;
+}
+.zx-summary div,
+.zx-list {
+  background: #ffffffd9;
+  border: 1px solid white;
+  border-radius: 20px;
+  box-shadow: 0 8px 22px #293d7210;
+  padding: 18px 22px;
+  color: #47536b;
+}
+.zx-summary b {
+  display: block;
+  font-size: 30px;
+  color: #5142be;
+}
+.zx-summary div:nth-child(even) b {
+  color: #06786d;
+}
+.zx-tabs,
+.zx-filter,
+.zx-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.zx-tabs {
+  margin: 22px 0;
+  gap: 6px;
+}
+.zx-tabs button {
+  background: transparent;
+  color: #485373;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.zx-tabs button:last-child {
+  margin-left: auto;
+  color: #00786c;
+}
+.zx-tabs button[aria-pressed='true'] {
+  background: #5142be;
+  color: white;
+}
+.zx-filter {
+  margin: 12px 0;
+  justify-content: center;
+}
+.zx-filter input,
+.zx-filter select {
+  border: 1px solid #dde1f3;
+  background: #fafaff;
+  border-radius: 12px;
+  padding: 11px;
+  max-width: 100%;
+  width: auto;
+}
+.zx-filter input {
+  flex: 1;
+  min-width: 150px;
+}
+.zx-row,
+.zx-list details {
+  padding: 15px 3px;
+  border-top: 1px solid #e4e9f6;
+  overflow-wrap: anywhere;
+}
+.zx-row strong {
+  flex: 1;
+  color: #192544;
+}
+.zx-list summary {
+  cursor: pointer;
+  color: #353286;
+  font-weight: 600;
+}
+.zx-list details[open] summary {
+  margin-bottom: 15px;
+}
+.zx-overview:has(.zx-list) + .zx-experience {
+  display: none;
+}
+.zx-admin .zx-choices article {
+  padding: 24px 30px;
+}
+.zx-admin .zx-choices h2 {
+  margin: 6px 0;
+}
+.zx-admin .zx-choices svg {
+  width: 66px;
+}
+.zx-admin .zx-choices {
+  margin: 18px 0;
+}
